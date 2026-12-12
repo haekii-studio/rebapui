@@ -4,7 +4,7 @@
   "type": "module",
   "packageManager": "pnpm@10.33.0",
   "scripts": {
-    "dev": "pnpm --filter @haekii/app-preview-angular build && pnpm --filter @haekii/app-site dev",
+    "dev": "pnpm --filter \"@haekii/app-site^...\" build && pnpm --filter @haekii/app-site dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint .",
@@ -12,7 +12,7 @@
     "format:check": "prettier --check .",
     "knip": "knip",
     "check": "pnpm lint && pnpm format:check && pnpm build && pnpm knip && pnpm typecheck && pnpm test",
-    "test": "pnpm -r test"
+    "test": "pnpm -r --workspace-concurrency=1 test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
