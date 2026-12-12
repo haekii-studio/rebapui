@@ -17,7 +17,7 @@
 
 - **이름**: `docs/guides/components.md`를 기준으로 삼습니다. 새 컴포넌트를 만들 때 먼저 그 표에 한 줄을 추가하고, 정한 slug를 CSS 클래스(`.rbui-<slug>`)·CSS 파일·변형 타입·어댑터 파일·검증 앱 항목 slug에 똑같이 씁니다.
 - **분류**: 컴포넌트는 `apps/site/src/shared/config/categories.ts`의 분류(Apple HIG 분류와 HIG 한국어판 표기, ADR 0025)를 따르고, 확인 사이트의 사이드바·개요가 그 분류로 묶어 보입니다. 새 컴포넌트를 만들 때 분류와 쓰임(쓸 때·쓰지 않을 때·대신 쓸 것·접근성)을 먼저 정합니다.
-- **검증 상태**: 항목은 `unreviewed`에서 시작하고, 상태는 `apps/site/src/shared/config/components.ts`의 `REVIEW`에 적고, 컴포넌트 문서 머리에 보입니다. 사용자가 확인 사이트에서 보고 확인했다고 말한 항목만 `verified`로 올리고, 그 뒤 CSS나 어댑터를 고치면 `reviewing`으로 내려 다시 확인받습니다.
+- **시각 확인**: 컴포넌트 문서 UI에 별도 확인 상태 배지는 두지 않습니다. 사용자가 확인 사이트에서 직접 보고 문제를 알려 주면 그때 수정합니다.
 - **세 구현 함께**: 컴포넌트 하나를 만들 때 CSS·웹 컴포넌트·React·Angular 어댑터·테스트·샌드박스 문서(`entities/catalog/entries/<slug>/`의 guide·sandbox·code와 세 무대의 렌더러)를 한 번에 끝냅니다. 일부 구현만 먼저 내지 않습니다.
 - **CSS 우선**: 생김새 변경은 `packages/styles/src/css/`와 토큰에서 하고, 어댑터는 `.rbui-*` 클래스와 data/ARIA 속성만 붙입니다.
 - **예시 내용**: 시연과 예시 화면은 프로젝트·문서·일정 같은 범용 도메인으로 새로 만듭니다. 특정 회사 제품의 이름·화면·코드·URL은 넣지 않습니다.
@@ -47,5 +47,5 @@
 - **작업 절차**: 이 저장소의 모든 요청은 답하거나 도구를 쓰기 전에 먼저 `kit:goraebap-mode` 스킬을 불러 그 절차를 따릅니다(이미 이 대화에서 불렀으면 생략). 프로젝트 규칙이 다르면 프로젝트 규칙을 우선합니다.
 - **결정기록(ADR)**: `docs/adr/NNNN-<slug>.md`. 되돌리기 어렵고 대안을 기각한 결정을 남깁니다. 작업 전 관련 ADR을 확인해 기각한 안을 다시 제안하지 않습니다. 커밋된 ADR은 고치지 않고 새 ADR로 대체합니다.
 - **기능 명세**: `docs/specs/`는 쓰지 않습니다. 컴포넌트와 패턴의 쓰임은 `entries/<slug>/guide.ts`에, 방향을 정한 이유는 ADR에 둡니다.
-- **기준 스킬**: UI/UX 판단 기준은 이 저장소의 검증 결과(`verified` 항목의 guide.ts와 ADR)입니다. kit `frontend-uiux`는 이 저장소가 다시 쓸 대상이므로 기준으로 삼지 않습니다. `apps/site` 구조는 kit `frontend-engineering`(FSD)과 `docs/guides/astro-fsd.md`를 따릅니다.
+- **기준 스킬**: UI/UX 판단 기준은 이 저장소의 컴포넌트 문서(`entries/<slug>/guide.ts`)와 ADR입니다. kit `frontend-uiux`는 이 저장소가 다시 쓸 대상이므로 기준으로 삼지 않습니다. `apps/site` 구조는 kit `frontend-engineering`(FSD)과 `docs/guides/astro-fsd.md`를 따릅니다.
 - **이슈 트래커**: GitHub(`haekii-studio/rebapui`). 명령과 규칙은 `docs/agents/issue-tracker.md`를 따릅니다.

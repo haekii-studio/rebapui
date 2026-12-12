@@ -10,7 +10,7 @@
 | `ready-for-human` | `ready-for-human` | 사용자가 검증 앱에서 눈으로 확인하거나 결정해야 함             |
 | `wontfix`         | `wontfix`         | 처리하지 않기로 함. 사유를 남기고 닫음                         |
 
-`ready-for-agent`는 준비가 됐다는 판정일 뿐 착수 지시가 아닙니다. 작업은 사용자가 요청하거나 `agent:weekly`를 붙였을 때 시작합니다. 검증 상태를 `verified`로 올리는 일은 항상 `ready-for-human`입니다.
+`ready-for-agent`는 준비가 됐다는 판정일 뿐 착수 지시가 아닙니다. 작업은 사용자가 요청하거나 `agent:weekly`를 붙였을 때 시작합니다. 시각 확인이나 설계 방향 결정이 필요한 일은 항상 `ready-for-human`입니다.
 
 ## 출처 라벨
 

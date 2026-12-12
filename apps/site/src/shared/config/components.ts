@@ -2,39 +2,6 @@
 // 이름은 docs/guides/components.md의 표를, 분류(category)는 shared/config/categories.ts를 따른다.
 import type { CategoryId } from "./categories";
 
-/** 사용자 확인 상태. 확인 전에서 시작해 사용자가 확인했다고 말하면 확인됨, 그 뒤 고치면 다시 확인 중으로 내린다. */
-export type ReviewStatus = "unreviewed" | "reviewing" | "verified";
-
-export const REVIEW_LABELS: Readonly<Record<ReviewStatus, string>> = {
-  unreviewed: "확인 전",
-  reviewing: "다시 확인 중",
-  verified: "확인됨",
-};
-
-// 확인 상태. 여기 없는 컴포넌트는 확인 전이다. 열쇠는 문서 주소의 slug다.
-const REVIEW: Readonly<Record<string, ReviewStatus>> = {
-  button: "reviewing",
-  "segmented-control": "reviewing",
-  popover: "reviewing",
-  drawer: "reviewing",
-  select: "reviewing",
-  combobox: "reviewing",
-  "text-field": "reviewing",
-  checkbox: "reviewing",
-  switch: "reviewing",
-  "radio-group": "reviewing",
-  "modal-dialog": "reviewing",
-  "alert-dialog": "reviewing",
-  "dropdown-menu": "reviewing",
-  tooltip: "reviewing",
-  toast: "reviewing",
-  spinner: "reviewing",
-  "progress-bar": "reviewing",
-  skeleton: "reviewing",
-};
-
-export const reviewStatus = (slug: string): ReviewStatus => REVIEW[slug] ?? "unreviewed";
-
 export const COMPONENTS = [
   {
     href: "/components/button/",

@@ -1,6 +1,5 @@
 ---
 import { ApiTable, SANDBOXES, type ComponentGuide, type Impl } from "@/entities/catalog";
-import { REVIEW_LABELS, reviewStatus } from "@/shared/config/components";
 import { brandSvg, iconSvg } from "@/shared/lib/icon-svg";
 import { Icon } from "@/shared/ui";
 import ImplChoice from "./impl-choice.astro";
@@ -30,24 +29,11 @@ const IMPLS = [
 
 const { guide, impls } = Astro.props;
 const shortName = guide.name.replace(/\(.*\)$/, "");
-const status = reviewStatus(guide.slug);
 ---
 
 <article class="component-doc">
   <header class="doc-header">
-    <div class="doc-top">
-      <p class="eyebrow">
-        컴포넌트
-        <span
-          class="rbui-badge review"
-          data-size="s"
-          data-color={status === "verified" ? "brand" : undefined}
-          data-variant={status === "verified" ? "filled-outlined" : "outlined"}
-        >
-          {REVIEW_LABELS[status]}
-        </span>
-      </p>
-    </div>
+    <p class="eyebrow">컴포넌트</p>
     <h1>{guide.name}</h1>
     <p class="lead">{guide.summary}</p>
     {/* 구현 고르기. 샌드박스 무대와 코드, API 표가 모두 고른 구현을 따르고, 오른쪽에 고른 구현의 로고를 둔다.
@@ -181,24 +167,11 @@ const status = reviewStatus(guide.slug);
     min-width: 0;
   }
 
-  .doc-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
   .eyebrow {
     margin: 0;
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--rbui-sys-color-text-quiet);
-  }
-
-  /* 사용자 확인 상태(디자인 시스템 배지). 확인됨만 강조색이고, 나머지는 테두리 배지다. */
-  .review {
-    margin-inline-start: 0.5rem;
   }
 
   h1 {

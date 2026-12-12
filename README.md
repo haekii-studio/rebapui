@@ -28,10 +28,6 @@ pnpm dev        # http://localhost:5176
 pnpm check      # lint · format · build · knip · typecheck · test
 ```
 
-## 상태
-
-모든 컴포넌트는 `확인 전(unreviewed)` 상태에서 시작합니다. 확인 사이트에서 직접 검토한 항목만 `확인됨(verified)`으로 올리고, 이후 CSS나 어댑터를 고치면 `다시 확인 중(reviewing)`으로 내려 다시 확인받습니다.
-
 ## 만든 곳
 
 <a href="https://github.com/haekii-studio">
