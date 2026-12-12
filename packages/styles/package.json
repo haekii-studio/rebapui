@@ -1,6 +1,6 @@
 {
   "name": "@rebap-ui/styles",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "rebapui 디자인 시스템의 일반 CSS(토큰·테마·컴포넌트 스타일). dist/rbui.css 한 파일로 배포하고, 기본 테마 밖의 테마는 dist/themes/에 따로 둔다.",
   "license": "MIT",
   "author": "Haekii Studio",

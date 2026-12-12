@@ -1,6 +1,6 @@
 {
   "name": "@rebap-ui/web-components",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shadow DOM 없이 진짜 HTML 요소를 그리는 rbui 웹 컴포넌트. rbui.js 하나로 디자인 시스템 CSS까지 적용된다.",
   "license": "MIT",
   "author": "Haekii Studio",

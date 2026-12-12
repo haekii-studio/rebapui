@@ -71,3 +71,10 @@ export {
   type ToastProviderProps,
 } from "./toast/toast.js";
 export { Tooltip, type TooltipProps } from "./tooltip/tooltip.js";
+export {
+  configureIcons,
+  resetIcons,
+  type ConfigureIconsOptions,
+  type IconSlot,
+  type IconVariant,
+} from "@rebap-ui/core/icons";

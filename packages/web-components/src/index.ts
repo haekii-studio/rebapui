@@ -35,3 +35,10 @@ export { RbuiTable } from "./table/rbui-table";
 export { RbuiTabs } from "./tabs/rbui-tabs";
 export { RbuiDatePicker } from "./date-picker/rbui-date-picker";
 export { RbuiEmptyState } from "./empty-state/rbui-empty-state";
+export {
+  configureIcons,
+  resetIcons,
+  type ConfigureIconsOptions,
+  type IconSlot,
+  type IconVariant,
+} from "@rebap-ui/core/icons";

@@ -33,3 +33,10 @@ export { RbuiTextField, RbuiTextFieldControl } from "./text-field/text-field";
 export { RbuiTextarea } from "./textarea/textarea";
 export { RbuiToaster, RbuiToastService, type ToastOptions } from "./toast/toast";
 export { RbuiTooltip } from "./tooltip/tooltip";
+export {
+  configureIcons,
+  resetIcons,
+  type ConfigureIconsOptions,
+  type IconSlot,
+  type IconVariant,
+} from "@rebap-ui/core/icons";

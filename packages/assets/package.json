@@ -1,6 +1,6 @@
 {
   "name": "@rebap-ui/assets",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "rebapui 디자인 시스템의 선택 자산(Soft Squircle 아이콘·빈 상태 일러스트·기본 아바타 프리셋). 쓰는 쪽이 필요한 묶음만 골라 불러온다.",
   "license": "MIT",
   "author": "Haekii Studio",
