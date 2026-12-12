@@ -1,0 +1,59 @@
+import type { Contract } from "@rebapui/styles/contract";
+import type { HTMLAttributes, ReactNode } from "react";
+
+type EmptyStateContract = Contract["emptyState"];
+
+/** 빈 상태 속성. 이 인터페이스에 직접 적은 속성이 문서 속성 표가 된다. */
+export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
+  /**
+   * 크기
+   * @default "m"
+   */
+  size?: EmptyStateContract["size"];
+  /** 그림 자리의 일러스트 스타일. drawing은 다크 컬러 스킴에서 선을 밝게 뒤집고, pixel-8bit는 픽셀 결을 지킨다 */
+  art?: "drawing" | "modern-3d" | "pixel-8bit";
+  /** 그림 자리에 놓을 일러스트(img)나 아이콘(svg). 꾸밈이라 img는 alt=""로 둔다 */
+  illustration?: ReactNode;
+  /** 제목. 화면 제목 흐름에 맞는 단계가 필요하면 children에 h2·h3를 직접 넣는다 */
+  title?: ReactNode;
+  /** 제목 아래 설명 */
+  description?: ReactNode;
+  /** 동작 버튼. 가운데에 줄지어 놓이고, 좁으면 다음 줄로 넘어간다 */
+  actions?: ReactNode;
+  children?: ReactNode;
+}
+
+/**
+ * 빈 상태. 보여 줄 내용이 없을 때 그 자리에 이유와 다음 행동을 안내한다.
+ * 웹 컴포넌트와 같이 `<div class="rbui-empty-state">`를 그리고 그림 자리(slot="illustration") · 제목 · 설명 ·
+ * children · 동작 묶음(slot="actions")을 그 순서로 둔다.
+ */
+export function EmptyState({
+  size,
+  art,
+  illustration,
+  title,
+  description,
+  actions,
+  className,
+  children,
+  ...rest
+}: EmptyStateProps) {
+  return (
+    <div
+      {...rest}
+      className={className ? `rbui-empty-state ${className}` : "rbui-empty-state"}
+      data-size={size}
+    >
+      {illustration !== undefined && (
+        <div slot="illustration" data-art={art}>
+          {illustration}
+        </div>
+      )}
+      {title !== undefined && <p className="rbui-empty-state-title">{title}</p>}
+      {description !== undefined && <p className="rbui-empty-state-description">{description}</p>}
+      {children}
+      {actions !== undefined && <div slot="actions">{actions}</div>}
+    </div>
+  );
+}

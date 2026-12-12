@@ -1,0 +1,660 @@
+---
+import {
+  drawingRecolorMatrix,
+  EMPTY_STATE_ASSETS,
+  EMPTY_STATE_KIND_META,
+  EMPTY_STATE_KINDS,
+  EMPTY_STATE_STYLE_META,
+  EMPTY_STATE_STYLES,
+} from "@rebapui/assets/empty-state";
+import { emptyStateAssetUrl } from "@/shared/lib/empty-state-art";
+import { CodeBlock, DocArticle, Icon } from "@/shared/ui";
+
+// 그림 목록·스타일·상황·장면 이름은 모두 @rebapui/assets/empty-state에서 읽는다. 여기에 옮겨 적지 않는다.
+const STYLE_SHORT: Record<(typeof EMPTY_STATE_STYLES)[number], string> = {
+  drawing: "드로잉",
+  "modern-3d": "3D",
+  "pixel-8bit": "픽셀",
+};
+
+const PREVIEW_ART = EMPTY_STATE_ASSETS.find(
+  (asset) => asset.style === "drawing" && asset.kind === "empty" && asset.variant === 1,
+)!;
+
+// 재착색 체험의 처음 색. 밝은 바탕과 어두운 바탕에서 모두 잘 보이도록 컬러 스킴마다 따로 둔다.
+// 스크립트가 지금 컬러 스킴에 맞는 쌍을 골라 다시 적용한다.
+const RECOLOR_DEFAULTS = {
+  light: { ink: "#1f2a44", accent: "#e8590c" },
+  dark: { ink: "#e9ecf5", accent: "#ff922b" },
+};
+
+const IMPORT_SNIPPET = `import art from "@rebapui/assets/empty-state/drawing/search-01.webp";
+
+<div class="rbui-empty-state">
+  <div slot="illustration" data-art="drawing"><img src={art} alt="" /></div>
+  <h2>검색 결과가 없습니다</h2>
+  <p>다른 검색어로 다시 찾아보세요.</p>
+</div>`;
+const VARIANT_SNIPPET = `import { emptyStateAssetSpecifier, pickEmptyStateVariant } from "@rebapui/assets/empty-state";
+
+// 같은 화면(시드)은 열 때마다 같은 종류가 됩니다.
+const variant = pickEmptyStateVariant("projects-list");
+const specifier = emptyStateAssetSpecifier("modern-3d", "empty", variant);
+// → "@rebapui/assets/empty-state/modern-3d/empty-0N.webp" (번들러의 동적 import로 불러옵니다)`;
+---
+
+<DocArticle eyebrow="에셋 · 묶음" title="빈 상태 일러스트">
+  <Fragment slot="lead">
+    목록이 비었거나 검색 결과가 없을 때 <a href="/components/empty-state/">빈 상태</a> 컴포넌트에
+    넣는 투명 바탕 일러스트입니다. 세 가지 아트 스타일과 다섯 상황, 상황별 3종씩 총{" "}
+    {EMPTY_STATE_ASSETS.length}장을 제공합니다.
+  </Fragment>
+
+  <section aria-labelledby="recolor">
+    <p class="section-index" aria-hidden="true">
+      01
+    </p>
+    <h2 id="recolor">드로잉 재착색 체험</h2>
+    <p>
+      드로잉 스타일은 선과 포인트 두 색만 사용해, SVG 필터 하나로 브랜드 색에 맞게 자유롭게 바꿀 수
+      있습니다.
+    </p>
+
+    <div class="recolor" data-recolor data-defaults={JSON.stringify(RECOLOR_DEFAULTS)}>
+      <svg class="recolor-filter" width="0" height="0" aria-hidden="true" focusable="false">
+        <filter id="assets-recolor" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values={drawingRecolorMatrix(RECOLOR_DEFAULTS.light.ink, RECOLOR_DEFAULTS.light.accent)}
+            data-recolor-matrix
+          ></feColorMatrix>
+        </filter>
+      </svg>
+
+      <div class="recolor-stage">
+        <div class="rbui-empty-state recolor-preview">
+          <div slot="illustration" data-art="drawing">
+            <img src={emptyStateAssetUrl(PREVIEW_ART)} alt="" width="640" height="427" />
+          </div>
+          <h3>아직 프로젝트가 없습니다</h3>
+          <p>첫 프로젝트를 만들어 팀과 일정을 정리해 보세요.</p>
+          <div slot="actions">
+            <button type="button" class="rbui-button" data-color="brand" tabindex="-1">
+              새 프로젝트
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="recolor-controls">
+        <div class="color-fields">
+          <label class="color-field">
+            <input type="color" value={RECOLOR_DEFAULTS.light.ink} data-recolor-input="ink" />
+            <span class="color-text">
+              <span class="color-label">선 색</span>
+              <code data-recolor-value="ink">{RECOLOR_DEFAULTS.light.ink}</code>
+            </span>
+          </label>
+          <label class="color-field">
+            <input type="color" value={RECOLOR_DEFAULTS.light.accent} data-recolor-input="accent" />
+            <span class="color-text">
+              <span class="color-label">포인트 색</span>
+              <code data-recolor-value="accent">{RECOLOR_DEFAULTS.light.accent}</code>
+            </span>
+          </label>
+          <button
+            type="button"
+            class="rbui-button"
+            data-variant="outlined"
+            data-size="s"
+            data-recolor-reset
+          >
+            <span slot="start" aria-hidden="true">
+              <Icon name="refresh" />
+            </span>
+            처음 색으로
+          </button>
+        </div>
+
+        <div class="live-code">
+          <div class="live-code-bar">
+            <span>필터 코드</span>
+            <button
+              type="button"
+              class="rbui-button"
+              data-variant="outlined"
+              data-size="xs"
+              data-recolor-copy
+            >
+              복사
+            </button>
+          </div>
+          <pre><code data-recolor-code></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="gallery">
+    <p class="section-index" aria-hidden="true">
+      02
+    </p>
+    <h2 id="gallery">전체 그림</h2>
+    <p>스타일과 상황별로 필터링해 보고, 필요한 그림의 import 코드를 바로 복사해 쓸 수 있습니다.</p>
+
+    <div class="gallery" data-art-gallery>
+      <div class="filters">
+        <fieldset class="option">
+          <legend>스타일</legend>
+          <div class="rbui-segmented-control" data-size="s">
+            <label>
+              <input type="radio" name="art-style" value="" checked data-art-filter="style" />
+              전체
+            </label>
+            {EMPTY_STATE_STYLES.map((style) => (
+              <label>
+                <input type="radio" name="art-style" value={style} data-art-filter="style" />
+                {STYLE_SHORT[style]}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="option">
+          <p class="option-label" id="art-kind-label">
+            상황
+          </p>
+          <div class="kinds" role="group" aria-labelledby="art-kind-label">
+            <button
+              type="button"
+              class="rbui-button"
+              data-size="s"
+              data-variant="accent"
+              aria-pressed="true"
+              data-art-kind=""
+            >
+              전체
+            </button>
+            {EMPTY_STATE_KINDS.map((kind) => (
+              <button
+                type="button"
+                class="rbui-button"
+                data-size="s"
+                data-variant="outlined"
+                aria-pressed="false"
+                data-art-kind={kind}
+              >
+                {EMPTY_STATE_KIND_META[kind].title}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <p class="count" aria-live="polite" data-art-count>
+        {EMPTY_STATE_ASSETS.length}장
+      </p>
+
+      <ul class="art-grid">
+        {EMPTY_STATE_ASSETS.map((asset) => (
+          <li
+            class="rbui-empty-state art-item"
+            data-size="s"
+            data-art-style={asset.style}
+            data-art-item-kind={asset.kind}
+          >
+            <div slot="illustration" data-art={asset.style}>
+              <img
+                src={emptyStateAssetUrl(asset)}
+                alt=""
+                width="640"
+                height="427"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="art-badges">
+              <span class="rbui-badge" data-size="xs">
+                {EMPTY_STATE_STYLE_META[asset.style].name}
+              </span>
+              <span class="rbui-badge" data-size="xs" data-variant="outlined">
+                종류 {asset.variant}
+              </span>
+            </div>
+            <strong>{EMPTY_STATE_KIND_META[asset.kind].title}</strong>
+            <p>{asset.scene}</p>
+            <div slot="actions">
+              <button
+                type="button"
+                class="rbui-button"
+                data-variant="outlined"
+                data-size="xs"
+                data-art-copy={asset.specifier}
+                data-art-name={`${EMPTY_STATE_STYLE_META[asset.style].name} · ${asset.scene}`}
+              >
+                import 복사
+              </button>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <rbui-toaster></rbui-toaster>
+    </div>
+  </section>
+
+  <section aria-labelledby="usage">
+    <p class="section-index" aria-hidden="true">
+      03
+    </p>
+    <h2 id="usage">코드에서 쓰기</h2>
+    <p>
+      그림 파일을 직접 import해 빈 상태 컴포넌트에 넣으면 됩니다. 드로잉 스타일은 다크 모드에서 선이
+      자동으로 밝아지고, 8비트 픽셀아트는 크기를 키워도 도트 결이 선명하게 유지됩니다.
+    </p>
+    <CodeBlock code={IMPORT_SNIPPET} lang="tsx" />
+    <p>시드로 종류를 고르면 같은 화면을 다시 열어도 늘 같은 그림이 나옵니다.</p>
+    <CodeBlock code={VARIANT_SNIPPET} lang="ts" />
+  </section>
+</DocArticle>
+
+<script>
+  import { drawingRecolorMatrix } from "@rebapui/assets/empty-state";
+
+  type Toaster = HTMLElement & {
+    show(options: { title: string; description?: string; color?: string }): string;
+  };
+  type Colors = { ink: string; accent: string };
+
+  let controller: AbortController | null = null;
+  const timers = new Set<ReturnType<typeof setTimeout>>();
+
+  const copy = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const isDark = () => {
+    const scheme = document.documentElement.dataset.rbuiColorScheme;
+    return scheme ? scheme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  };
+
+  const recolorCode = ({ ink, accent }: Colors) =>
+    `import { renderDrawingRecolorFilterSvg } from "@rebapui/assets/empty-state";
+
+// 문서에 필터를 한 번 넣고, 드로잉 그림에 filter: url(#brand-ink)를 겁니다.
+document.body.insertAdjacentHTML(
+  "beforeend",
+  renderDrawingRecolorFilterSvg("brand-ink", "${ink}", "${accent}"),
+);
+
+/* CSS */
+.rbui-empty-state [data-art="drawing"] img {
+  filter: url(#brand-ink);
+}`;
+
+  const initRecolor = (root: HTMLElement, signal: AbortSignal) => {
+    const defaults = JSON.parse(root.dataset.defaults ?? "{}") as Record<"light" | "dark", Colors>;
+    const matrix = root.querySelector<SVGFEColorMatrixElement>("[data-recolor-matrix]")!;
+    const inputs = {
+      ink: root.querySelector<HTMLInputElement>('[data-recolor-input="ink"]')!,
+      accent: root.querySelector<HTMLInputElement>('[data-recolor-input="accent"]')!,
+    };
+    const values = {
+      ink: root.querySelector<HTMLElement>('[data-recolor-value="ink"]')!,
+      accent: root.querySelector<HTMLElement>('[data-recolor-value="accent"]')!,
+    };
+    const code = root.querySelector<HTMLElement>("[data-recolor-code]")!;
+    const copyButton = root.querySelector<HTMLButtonElement>("[data-recolor-copy]")!;
+    // 직접 고르기 전까지는 컬러 스킴이 바뀌면 처음 색도 따라 바꾼다.
+    let customized = false;
+
+    const apply = () => {
+      const colors = { ink: inputs.ink.value, accent: inputs.accent.value };
+      matrix.setAttribute("values", drawingRecolorMatrix(colors.ink, colors.accent));
+      values.ink.textContent = colors.ink;
+      values.accent.textContent = colors.accent;
+      code.textContent = recolorCode(colors);
+    };
+    const reset = () => {
+      const colors = defaults[isDark() ? "dark" : "light"];
+      inputs.ink.value = colors.ink;
+      inputs.accent.value = colors.accent;
+      customized = false;
+      apply();
+    };
+
+    for (const input of Object.values(inputs))
+      input.addEventListener(
+        "input",
+        () => {
+          customized = true;
+          apply();
+        },
+        { signal },
+      );
+    root.querySelector("[data-recolor-reset]")!.addEventListener("click", reset, { signal });
+
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    copyButton.addEventListener(
+      "click",
+      async () => {
+        if (!(await copy(code.textContent ?? ""))) return;
+        copyButton.dataset.variant = "accent";
+        copyButton.textContent = "복사됨";
+        if (timer) {
+          clearTimeout(timer);
+          timers.delete(timer);
+        }
+        timer = setTimeout(() => {
+          copyButton.dataset.variant = "outlined";
+          copyButton.textContent = "복사";
+        }, 1400);
+        timers.add(timer);
+      },
+      { signal },
+    );
+
+    const follow = () => {
+      if (!customized) reset();
+    };
+    const observer = new MutationObserver(follow);
+    observer.observe(document.documentElement, { attributeFilter: ["data-rbui-color-scheme"] });
+    signal.addEventListener("abort", () => observer.disconnect());
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", follow, { signal });
+
+    reset();
+  };
+
+  const initGallery = (root: HTMLElement, signal: AbortSignal) => {
+    const items = [...root.querySelectorAll<HTMLElement>(".art-item")];
+    const kindButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-art-kind]")];
+    const count = root.querySelector<HTMLElement>("[data-art-count]")!;
+    const state = { style: "", kind: "" };
+
+    const filter = () => {
+      let total = 0;
+      for (const item of items) {
+        const match =
+          (!state.style || item.dataset.artStyle === state.style) &&
+          (!state.kind || item.dataset.artItemKind === state.kind);
+        item.hidden = !match;
+        if (match) total += 1;
+      }
+      count.textContent = `${total}장`;
+    };
+
+    root.addEventListener(
+      "change",
+      (event) => {
+        const input = event.target;
+        if (!(input instanceof HTMLInputElement) || input.dataset.artFilter !== "style") return;
+        state.style = input.value;
+        filter();
+      },
+      { signal },
+    );
+
+    for (const button of kindButtons)
+      button.addEventListener(
+        "click",
+        () => {
+          state.kind = button.dataset.artKind ?? "";
+          for (const other of kindButtons) {
+            const on = other === button;
+            other.setAttribute("aria-pressed", String(on));
+            other.dataset.variant = on ? "accent" : "outlined";
+          }
+          filter();
+        },
+        { signal },
+      );
+
+    root.addEventListener(
+      "click",
+      async (event) => {
+        const button = (event.target as Element | null)?.closest<HTMLButtonElement>(
+          "[data-art-copy]",
+        );
+        if (!button) return;
+        if (!(await copy(`import art from "${button.dataset.artCopy}";`))) return;
+        root.querySelector<Toaster>("rbui-toaster")?.show({
+          title: "import 코드를 복사했습니다",
+          description: button.dataset.artName,
+          color: "success",
+        });
+      },
+      { signal },
+    );
+
+    // 뒤로가기로 돌아와 브라우저가 고른 값을 되살렸을 수 있으니 지금 값으로 맞춘다.
+    state.style =
+      root.querySelector<HTMLInputElement>('[data-art-filter="style"]:checked')?.value ?? "";
+    filter();
+  };
+
+  const init = () => {
+    const recolor = document.querySelector<HTMLElement>("[data-recolor]:not([data-bound])");
+    const gallery = document.querySelector<HTMLElement>("[data-art-gallery]:not([data-bound])");
+    if (!recolor || !gallery) return;
+    recolor.dataset.bound = "";
+    gallery.dataset.bound = "";
+    controller?.abort();
+    controller = new AbortController();
+    initRecolor(recolor, controller.signal);
+    initGallery(gallery, controller.signal);
+  };
+
+  document.addEventListener("astro:page-load", init);
+  document.addEventListener("astro:before-swap", () => {
+    controller?.abort();
+    controller = null;
+    for (const timer of timers) clearTimeout(timer);
+    timers.clear();
+  });
+</script>
+
+<style>
+  .recolor {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .recolor-filter {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  .recolor-stage {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: var(--rbui-sys-radius-l);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: var(--rbui-sys-color-surface-raised);
+  }
+
+  /* 레이어 밖 규칙이라 컴포넌트의 다크 모드 반전보다 앞선다. 고른 두 색이 그대로 보인다. */
+  .recolor-preview [data-art="drawing"] img {
+    filter: url(#assets-recolor);
+  }
+
+  .recolor-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.875rem;
+    align-content: start;
+    min-width: 0;
+  }
+
+  .color-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+
+  .color-field {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    cursor: pointer;
+  }
+
+  .color-field input {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.1875rem;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-neutral-border-loud);
+    border-radius: var(--rbui-sys-radius-field);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: var(--rbui-sys-color-surface-default);
+    cursor: pointer;
+  }
+
+  .color-field input:focus-visible {
+    outline: 2px solid var(--rbui-sys-color-brand-border-loud);
+    outline-offset: 2px;
+  }
+
+  .color-text {
+    display: grid;
+    gap: 0.125rem;
+  }
+
+  .color-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .color-text code {
+    font-family: var(--rbui-sys-font-family-code);
+    font-size: 0.75rem;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .live-code {
+    min-width: 0;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: color-mix(
+      in oklch,
+      var(--rbui-sys-color-text-normal) 3.5%,
+      var(--rbui-sys-color-surface-default)
+    );
+  }
+
+  .live-code-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.375rem 0.5rem 0.375rem 1.125rem;
+    border-bottom: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .live-code pre {
+    margin: 0;
+    padding: 0.875rem 1.125rem;
+    font-family: var(--rbui-sys-font-family-code);
+    font-size: 0.75rem;
+    line-height: 1.65;
+    overflow-x: auto;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem 1.5rem;
+    min-width: 0;
+  }
+
+  .option {
+    display: grid;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .option legend,
+  .option-label {
+    float: left;
+    margin: 0 0 0.375rem;
+    padding: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .kinds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .count {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .art-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .art-item {
+    min-width: 0;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: var(--rbui-sys-radius-l);
+    corner-shape: var(--rbui-sys-corner-box);
+  }
+
+  .art-item[hidden] {
+    display: none;
+  }
+
+  .art-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+
+  @media (min-width: 64rem) {
+    .recolor {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+</style>

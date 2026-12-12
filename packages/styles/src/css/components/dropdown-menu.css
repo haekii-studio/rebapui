@@ -1,0 +1,162 @@
+/*
+ * dropdown-menu · 드롭다운 메뉴. 버튼을 누르면 펼쳐지는 동작 목록이다.
+ * 값을 고르는 데는 쓰지 않는다. 고른 값이 남아야 하면 셀렉트를 쓴다.
+ *
+ * 들어가는 레이어: components
+ *
+ *   <div class="rbui-dropdown-menu">
+ *     <button class="rbui-button" data-variant="outlined" aria-haspopup="menu">작업</button>
+ *     <div class="rbui-dropdown-menu-positioner">
+ *       <div class="rbui-dropdown-menu-content" role="menu">
+ *         <div class="rbui-dropdown-menu-item" role="menuitem">
+ *           <span class="rbui-dropdown-menu-icon" aria-hidden="true"><svg>…</svg></span>
+ *           <span class="rbui-dropdown-menu-label">이름 바꾸기</span>
+ *           <span class="rbui-dropdown-menu-shortcut">F2</span>
+ *         </div>
+ *         <div class="rbui-dropdown-menu-separator" role="separator"></div>
+ *         <div class="rbui-dropdown-menu-item" role="menuitem" data-color="danger">삭제</div>
+ *       </div>
+ *     </div>
+ *   </div>
+ *
+ * 여는 버튼은 버튼(.rbui-button)을 그대로 쓴다.
+ * 항목 앞 아이콘(.rbui-dropdown-menu-icon)과 뒤 단축키(.rbui-dropdown-menu-shortcut)는 골라 둔다. 글만 둔 항목도 그대로 된다.
+ * 단축키는 보이는 안내일 뿐이라 실제 키 연결은 쓰는 쪽이 맡는다.
+ * 열고 닫기·위치 계산·방향키 이동·글자로 찾기는 동작을 붙이는 쪽이 맡고, 상태는 data 속성으로 알린다.
+ *   [data-highlighted]   키보드·마우스로 가리킨 항목
+ *   [data-disabled]      비활성 항목
+ *
+ * 속성
+ *   data-material   solid · frost · glass   메뉴 면의 재질. 생략하면 테마 재질을 따른다
+ *
+ * 항목 속성
+ *   data-color   danger   삭제처럼 되돌리기 어려운 동작. 위험 색으로 칠한다(항목에)
+ *
+ * 면은 테마의 입체감(--rbui-sys-depth)을 따른다. raised면 그림자로 띄우고, flat이면 테두리만 둔다.
+ */
+@layer components {
+  .rbui-dropdown-menu {
+    position: relative;
+    display: inline-block;
+  }
+
+  .rbui-dropdown-menu-positioner {
+    z-index: 50;
+  }
+
+  .rbui-dropdown-menu-content {
+    --_bg: var(--rbui-sys-color-surface-raised);
+    --_border: var(--rbui-sys-color-surface-border);
+    --_shadow: var(--rbui-sys-shadow-m);
+
+    box-sizing: border-box;
+    min-width: calc(11rem * var(--rbui-sys-scale));
+    max-width: calc(100vw - 2rem);
+    margin: 0;
+    padding: calc(0.25rem * var(--rbui-sys-scale));
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style) var(--_border);
+    border-radius: var(--rbui-sys-radius-box);
+    corner-shape: var(--rbui-sys-corner-box);
+    background-color: var(--_bg);
+    color: var(--rbui-sys-color-text-normal);
+    font-size: calc(0.875rem * var(--rbui-sys-scale));
+    box-shadow: var(--_shadow);
+    overflow: hidden;
+    outline: none;
+  }
+
+  .rbui-dropdown-menu-content[hidden] {
+    display: none;
+  }
+
+  @container style(--rbui-sys-depth: flat) {
+    .rbui-dropdown-menu-content {
+      --_shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  .rbui-dropdown-menu-item {
+    --_fg: var(--rbui-sys-color-text-normal);
+
+    display: flex;
+    align-items: center;
+    gap: calc(0.5rem * var(--rbui-sys-scale));
+    box-sizing: border-box;
+    min-height: calc(2.25rem * var(--rbui-sys-scale-field));
+    padding: 0 calc(0.75rem * var(--rbui-sys-scale));
+    border-radius: var(--rbui-sys-radius-m);
+    corner-shape: var(--rbui-sys-corner-box);
+    color: var(--_fg);
+    cursor: default;
+    user-select: none;
+    outline: none;
+  }
+
+  .rbui-dropdown-menu-item[data-color="danger"] {
+    --_fg: var(--rbui-sys-color-danger-on-quiet);
+  }
+
+  .rbui-dropdown-menu-item[data-highlighted] {
+    background: color-mix(in oklch, var(--_fg) 10%, transparent);
+  }
+
+  .rbui-dropdown-menu-item[data-disabled] {
+    --_fg: var(--rbui-sys-color-disabled-text);
+    background: none;
+    cursor: not-allowed;
+  }
+
+  .rbui-dropdown-menu-icon,
+  .rbui-dropdown-menu-item > svg {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    width: 1.05em;
+    height: 1.05em;
+    opacity: 0.8;
+  }
+
+  .rbui-dropdown-menu-icon > :where(svg, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .rbui-dropdown-menu-label {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .rbui-dropdown-menu-shortcut {
+    margin-inline-start: auto;
+    padding-inline-start: var(--rbui-sys-space-m);
+    color: var(--rbui-sys-color-text-quiet);
+    font-size: 0.8em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rbui-dropdown-menu-item[data-disabled] .rbui-dropdown-menu-shortcut {
+    color: inherit;
+  }
+
+  .rbui-dropdown-menu-separator {
+    height: var(--rbui-sys-border-width-s);
+    margin: calc(0.25rem * var(--rbui-sys-scale)) calc(-0.25rem * var(--rbui-sys-scale));
+    background: var(--rbui-sys-color-surface-border);
+  }
+
+  @media (forced-colors: active) {
+    .rbui-dropdown-menu-content {
+      border-color: CanvasText;
+    }
+
+    .rbui-dropdown-menu-item[data-highlighted] {
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    .rbui-dropdown-menu-item[data-disabled] {
+      color: GrayText;
+    }
+  }
+}

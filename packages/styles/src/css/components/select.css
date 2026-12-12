@@ -1,0 +1,254 @@
+/*
+ * select · 셀렉트. 목록에서 하나를 고르는 드롭다운이다. 브라우저 기본 선택 상자(<select>)를 꾸며 쓴다.
+ * 보기가 적어 펼쳐 둘 수 있으면 세그먼트 컨트롤을, 입력해서 찾아야 할 만큼 길면 콤보박스를 쓴다.
+ *
+ * 들어가는 레이어: components
+ *
+ *   <select class="rbui-select" name="status" aria-label="상태">
+ *     <option value="todo">할 일</option>
+ *     <option value="doing">진행 중</option>
+ *   </select>
+ *
+ * 속성
+ *   data-variant  outlined(기본) · filled   스타일
+ *   data-size     xs · s · m(기본) · l · xl
+ *   :disabled     비활성
+ *   [aria-invalid="true"]  오류 상태
+ *
+ * 폭: 담는 칸의 폭을 채운다. 좁히려면 감싸는 칸이나 이 요소에 CSS로 width를 준다.
+ *
+ * 접근성
+ *   - 브라우저 기본 선택 상자라 키보드·첫 글자 이동·스크린 리더 지원이 그대로다.
+ *   - 이름은 연결된 label이나 aria-label로 준다.
+ *
+ * 펼친 목록까지 꾸밀 수 있는 브라우저(appearance: base-select)에서는 목록 면도 디자인 시스템 모양을 따른다.
+ * 그렇지 않은 브라우저에서는 상자만 꾸미고 목록은 브라우저 기본 모양으로 열린다. 어느 쪽이든 동작은 같다.
+ * 목록 면은 테마의 입체감(--rbui-sys-depth)을 따른다.
+ * 생김새·크기·스타일은 텍스트 필드·콤보박스와 같다.
+ */
+@layer components {
+  .rbui-select {
+    /* 스타일이 채우는 자리. outlined가 기본이다. */
+    --_bg: var(--rbui-sys-color-surface-default);
+    --_border: var(--rbui-sys-color-neutral-border-loud);
+
+    /* 크기. m을 기본으로 두고 data-size가 바꾼다. */
+    --_height: 2.5rem;
+    --_padding-x: var(--rbui-sys-space-s);
+    --_font-size: var(--rbui-sys-font-size-s);
+    --_arrow: calc(2.25rem * var(--rbui-sys-scale-field));
+
+    box-sizing: border-box;
+    width: 100%;
+    height: calc(var(--_height) * var(--rbui-sys-scale-field));
+    margin: 0;
+    padding: 0 var(--_arrow) 0 var(--_padding-x);
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style) var(--_border);
+    border-radius: var(--rbui-sys-radius-field);
+    corner-shape: var(--rbui-sys-corner-field);
+    background-color: var(--_bg);
+    color: var(--rbui-sys-color-text-normal);
+    font: inherit;
+    font-size: max(var(--rbui-sys-font-size-input-min), var(--_font-size));
+    cursor: pointer;
+    transition: border-color var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing);
+
+    /* 브라우저 기본 화살표를 지우고, 글자색으로 그린 꺾쇠를 오른쪽에 둔다(그림 파일 없이 색이 테마를 따른다). */
+    appearance: none;
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%), var(--rbui-sys-noise-image, none);
+    background-blend-mode: normal, normal, soft-light;
+    background-position:
+      calc(100% - 1.125rem * var(--rbui-sys-scale-field)) 50%,
+      calc(100% - 0.8125rem * var(--rbui-sys-scale-field)) 50%,
+      0 0;
+    background-size:
+      calc(0.3125rem * var(--rbui-sys-scale-field)) calc(0.3125rem * var(--rbui-sys-scale-field)),
+      calc(0.3125rem * var(--rbui-sys-scale-field)) calc(0.3125rem * var(--rbui-sys-scale-field)),
+      auto;
+    background-repeat: no-repeat, no-repeat, repeat;
+  }
+
+  .rbui-select:hover:not(:disabled) {
+    border-color: color-mix(
+      in oklab,
+      var(--_border),
+      var(--rbui-sys-color-text-normal) var(--rbui-sys-color-mix-border-hover)
+    );
+  }
+
+  .rbui-select:focus-visible {
+    outline: var(--rbui-sys-focus-ring);
+    outline-offset: var(--rbui-sys-focus-ring-offset);
+  }
+
+  /* ---------- 스타일 ---------- */
+  .rbui-select[data-variant="filled"] {
+    --_bg: var(--rbui-sys-color-neutral-fill-quiet);
+    --_border: var(--rbui-sys-color-surface-border);
+  }
+
+  .rbui-select[aria-invalid="true"] {
+    --_border: var(--rbui-sys-color-danger-border-loud);
+  }
+
+  .rbui-select[aria-invalid="true"]:focus-visible {
+    outline-color: var(--rbui-sys-color-danger-border-loud);
+  }
+
+  .rbui-select:disabled {
+    --_bg: var(--rbui-sys-color-disabled-fill);
+    --_border: var(--rbui-sys-color-disabled-border);
+    color: var(--rbui-sys-color-disabled-text);
+    cursor: not-allowed;
+  }
+
+  /* ---------- 크기 ---------- */
+  .rbui-select[data-size="xs"] {
+    --_height: 1.75rem;
+    --_padding-x: var(--rbui-sys-space-xs);
+    --_font-size: var(--rbui-sys-font-size-xs);
+  }
+
+  .rbui-select[data-size="s"] {
+    --_height: 2rem;
+    --_padding-x: calc(0.625rem * var(--rbui-sys-scale-space));
+    --_font-size: calc(0.8125rem * var(--rbui-sys-scale-font-size));
+  }
+
+  .rbui-select[data-size="l"] {
+    --_height: 3rem;
+    --_padding-x: var(--rbui-sys-space-m);
+    --_font-size: var(--rbui-sys-font-size-m);
+  }
+
+  .rbui-select[data-size="xl"] {
+    --_height: 3.5rem;
+    --_padding-x: calc(1.25rem * var(--rbui-sys-scale-space));
+    --_font-size: var(--rbui-sys-font-size-l);
+  }
+
+  /* ---------- 펼친 목록까지 꾸밀 수 있는 브라우저 ---------- */
+  @supports (appearance: base-select) {
+    .rbui-select,
+    .rbui-select::picker(select) {
+      appearance: base-select;
+    }
+
+    .rbui-select {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--rbui-sys-space-xs);
+      padding-inline-end: var(--_padding-x);
+      /* 꺾쇠는 ::picker-icon이 그리므로 바탕 그림에는 노이즈(filled일 때)만 남긴다. */
+      background-image: var(--rbui-sys-noise-image, none);
+      background-blend-mode: soft-light;
+    }
+
+    .rbui-select::picker-icon {
+      color: var(--rbui-sys-color-text-quiet);
+      transition: rotate var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing);
+    }
+
+    .rbui-select:disabled::picker-icon {
+      color: var(--rbui-sys-color-disabled-text);
+    }
+
+    .rbui-select:open::picker-icon {
+      rotate: 180deg;
+    }
+
+    /*
+     * 목록 폭은 선택 상자보다 좁아지지 않게 두고(콤보박스와 같은 모양), 보기가 더 길면 그만큼 넓힌다.
+     * 폭을 상자에 딱 맞추면 상자가 고른 보기 글자만큼만 넓을 때 긴 보기가 넘쳐 가로 스크롤이 생긴다.
+     * 스크롤바는 숨긴다. 휠·터치·키보드로는 그대로 스크롤된다.
+     */
+    .rbui-select::picker(select) {
+      box-sizing: border-box;
+      width: max-content;
+      min-width: anchor-size(width);
+      overflow-x: hidden;
+      scrollbar-width: none;
+      margin-block: var(--rbui-sys-space-2xs);
+      padding: var(--rbui-sys-space-2xs);
+      border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+        var(--rbui-sys-color-surface-border);
+      border-radius: var(--rbui-sys-radius-box);
+      corner-shape: var(--rbui-sys-corner-box);
+      background-color: var(--rbui-sys-color-surface-raised);
+      color: var(--rbui-sys-color-text-normal);
+      box-shadow: var(--rbui-sys-shadow-m);
+    }
+
+    .rbui-select option {
+      display: flex;
+      align-items: center;
+      gap: var(--rbui-sys-space-xs);
+      padding: var(--rbui-sys-space-xs) var(--rbui-sys-space-s);
+      min-height: calc(2.25rem * var(--rbui-sys-scale-field));
+      border-radius: var(--rbui-sys-radius-s);
+      corner-shape: var(--rbui-sys-corner-box);
+      cursor: pointer;
+    }
+
+    /*
+     * 가리킨 보기와 고른 보기의 면은 글자색을 투명하게 섞어 칠한다. 목록 면(surface-raised)이나 반투명 재질 위에서도
+     * 라이트·다크 모두 바탕과 겹치지 않고 드러난다. 고른 보기는 한 단계 진하게 두고, 가리키면 한 단계 더 진해진다.
+     */
+    .rbui-select option:hover:not(:disabled),
+    .rbui-select option:focus-visible {
+      outline: none;
+      background-color: color-mix(in oklch, var(--rbui-sys-color-text-normal) 10%, transparent);
+    }
+
+    .rbui-select option:checked {
+      background-color: color-mix(in oklch, var(--rbui-sys-color-text-normal) 14%, transparent);
+      font-weight: 600;
+    }
+
+    .rbui-select option:checked:hover:not(:disabled),
+    .rbui-select option:checked:focus-visible {
+      background-color: color-mix(in oklch, var(--rbui-sys-color-text-normal) 18%, transparent);
+    }
+
+    /* 고른 보기의 체크 표시는 글자 앞이 아니라 줄 끝에 둔다. 보기 글자가 체크 유무와 상관없이 같은 자리에서 시작한다. */
+    .rbui-select option::checkmark {
+      order: 1;
+      margin-inline-start: auto;
+    }
+
+    .rbui-select option:disabled {
+      color: var(--rbui-sys-color-disabled-text);
+      cursor: not-allowed;
+    }
+
+    /* 판판한 테마는 목록 면에 그림자를 두지 않는다. */
+    @container style(--rbui-sys-depth: flat) {
+      .rbui-select::picker(select) {
+        box-shadow: none;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .rbui-select {
+      border-color: ButtonText;
+    }
+
+    .rbui-select[aria-invalid="true"] {
+      border-width: var(--rbui-sys-border-width-m);
+    }
+
+    .rbui-select:disabled {
+      border-color: GrayText;
+      color: GrayText;
+    }
+
+    .rbui-select option:hover:not(:disabled),
+    .rbui-select option:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}

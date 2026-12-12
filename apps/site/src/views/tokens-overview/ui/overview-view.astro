@@ -1,0 +1,522 @@
+---
+import { CodeBlock, DocPager } from "@/shared/ui";
+import TokenFlowDiagram from "./token-flow-diagram.astro";
+
+const LAYERS = [
+  {
+    step: "1",
+    title: "테마 설정값 (Theme)",
+    prefix: "--rbui-thm-*",
+    ref: "테마 파일이 적음 (themes/*.css)",
+    role: "테마를 만드는 사람이 직접 적는 설정값 묶음입니다. 색상 각도·진하기, 묶음별 둥글기·곡선·크기 배율, 여백 배율, 테두리 두께·진하기, 그림자 진하기, 입체감·노이즈·재질, 글꼴. 모든 테마가 같은 항목을 빠짐없이 적습니다.",
+    example: `--rbui-thm-brand-hue: 260;
+--rbui-thm-brand-chroma: 0.012;
+--rbui-thm-radius-field: 0.5rem;
+--rbui-thm-scale-space: 1;`,
+  },
+  {
+    step: "2",
+    title: "팔레트 (Palette)",
+    prefix: "--rbui-pal-*",
+    ref: "공통 계산 (tokens/palette.css)",
+    role: "색 설정값으로 명도별 색 계단을 계산합니다. 숫자가 실제 명도(oklch L × 100)와 같아 시스템이 숫자 차이만으로 대비를 지킵니다. 특정 칸만 손질하고 싶으면 테마 파일에 그 칸을 직접 적습니다.",
+    example: `--rbui-pal-brand-40: oklch(
+  0.4
+  calc(var(--rbui-thm-brand-chroma) * 0.96)
+  var(--rbui-thm-brand-hue)
+);`,
+  },
+  {
+    step: "3",
+    title: "시스템 (System)",
+    prefix: "--rbui-sys-*",
+    ref: "공통 규칙 (tokens/system.css)",
+    role: "계단 중 몇 번을 어디에 쓸지 정하는 규칙 한 벌입니다. 라이트·다크를 한 줄에 묶습니다. 모양·글꼴은 팔레트를 거치지 않고 설정값을 바로 읽습니다.",
+    example: `--rbui-sys-color-brand-fill-loud: light-dark(
+  var(--rbui-pal-brand-40),
+  var(--rbui-pal-brand-80)
+);
+--rbui-sys-radius-field: var(--rbui-thm-radius-field);`,
+  },
+  {
+    step: "4",
+    title: "컴포넌트 (Component)",
+    prefix: ".rbui-*",
+    ref: "시스템만 참조",
+    role: "컴포넌트 CSS는 시스템 이름만 읽습니다. 그래서 테마가 바뀌어도 컴포넌트 파일은 고치지 않습니다.",
+    example: `.rbui-button { background: var(--rbui-sys-color-fill-loud); }`,
+  },
+];
+
+const AXES = [
+  {
+    name: "테마",
+    attr: 'data-rbui-theme="<이름>"',
+    detail:
+      "만드는 쪽이 색과 모양의 성격을 설정값 한 묶음으로 정합니다. 기본 테마는 처음부터 걸려 있고, 다른 테마도 같은 속성으로 페이지나 영역에 겁니다.",
+  },
+  {
+    name: "컬러 스킴",
+    attr: 'data-rbui-color-scheme="light" | "dark"',
+    detail: "라이트·다크 중 어느 쪽을 쓸지만 고릅니다. 속성을 생략하면 운영체제 설정을 따릅니다.",
+  },
+  {
+    name: "배율",
+    attr: 'data-rbui-scale="<값>"',
+    detail:
+      "컴포넌트 크기를 비율 그대로 키우거나 줄입니다. 값 목록과 곱해 쓰는 법은 배율 토큰 페이지에 있습니다.",
+  },
+  {
+    name: "입력 방식",
+    attr: 'data-rbui-pointer="fine" | "coarse"',
+    detail:
+      "마우스와 터치 중 어느 쪽에 맞출지 고릅니다. 생략하면 기기의 입력 방식을 따르고, 터치에서는 조작 요소가 조금 커집니다.",
+  },
+];
+
+const NAMING_RULES = [
+  {
+    pattern: "--rbui-thm-<이름>",
+    example: "--rbui-thm-brand-hue, --rbui-thm-radius-box, --rbui-thm-scale-field",
+    meaning: "테마 파일이 적는 설정값입니다.",
+  },
+  {
+    pattern: "--rbui-pal-<색>-<밝기>",
+    example: "--rbui-pal-neutral-15, --rbui-pal-brand-40",
+    meaning:
+      "설정값으로 계산되는 색 칸(neutral·brand·success·warning·danger·focus). 숫자는 oklch 명도(L)×100입니다.",
+  },
+  {
+    pattern: "--rbui-sys-<종류>-<역할>",
+    example: "--rbui-sys-color-surface-default, --rbui-sys-radius-m, --rbui-sys-space-m",
+    meaning: "화면과 컴포넌트에서 바로 쓰는 시스템 토큰입니다.",
+  },
+  {
+    pattern: "--rbui-sys-color-<색>-<역할>-<세기>",
+    example: "--rbui-sys-color-danger-fill-loud, --rbui-sys-color-brand-on-quiet",
+    meaning:
+      "의미 색(brand·neutral·success·warning·danger)마다 면(fill)·선(border)·그 위 글자(on)를 조용(quiet)·보통(normal)·강함(loud) 세 세기로 둡니다.",
+  },
+  {
+    pattern: "--rbui-sys-color-<역할>-<세기>",
+    example: "--rbui-sys-color-fill-loud, --rbui-sys-color-on-loud",
+    meaning:
+      "색 이름이 없는 9칸입니다. 컴포넌트는 이것만 쓰고, data-color 값이 이 칸을 해당 색으로 바꿔 끼웁니다.",
+  },
+];
+
+const LIGHT_DARK_SNIPPET = `/* tokens/color-scheme.css: 컬러 스킴만 정한다 */
+:root { color-scheme: light dark; }
+[data-rbui-color-scheme="light"] { color-scheme: light; }
+[data-rbui-color-scheme="dark"]  { color-scheme: dark; }
+
+/* tokens/system.css: 영역에 다른 테마를 걸어도 그 요소에서 다시 푼다 */
+:where(:root, [data-rbui-theme]) {
+  --rbui-sys-color-surface-default: light-dark(
+    var(--rbui-pal-neutral-99),
+    var(--rbui-pal-neutral-15)
+  );
+  --rbui-sys-corner-box: var(--rbui-thm-corner-box);
+}`;
+
+const THEME_SNIPPET = `/* 새 테마: 기본 테마와 같은 설정값 항목을 적는다(아래는 일부) */
+[data-rbui-theme="ocean"] {
+  --rbui-thm-brand-hue: 230;
+  --rbui-thm-brand-chroma: 0.14;
+  --rbui-thm-radius-box: 1rem;
+  --rbui-thm-scale-space: 1.1;
+  /* 계산된 칸 하나만 손으로 다듬기 */
+  --rbui-pal-brand-40: oklch(0.4 0.15 240);
+}`;
+
+const SYSTEM_OVERRIDE_SNIPPET = `/* 특정 역할 매핑만 예외로 덮어쓰기 */
+:root {
+  --rbui-sys-color-brand-fill-loud: light-dark(
+    oklch(0.45 0.15 250),
+    oklch(0.76 0.12 250)
+  );
+}`;
+---
+
+<article class="tokens-doc">
+  <header class="doc-header">
+    <p class="eyebrow">디자인 토큰</p>
+    <h1>구조</h1>
+    <p class="lead">
+      테마 설정값에서 출발해 팔레트, 시스템, 컴포넌트 순서로 값이 이어집니다. 테마 설정값 몇 개만
+      바꾸면 라이트·다크 대비와 컴포넌트 스타일이 한꺼번에 맞춰집니다.
+    </p>
+  </header>
+
+  <section aria-labelledby="layers">
+    <p class="section-index" aria-hidden="true">
+      01
+    </p>
+    <h2 id="layers">참조 순서</h2>
+    <p>
+      위 칸이 아래 칸을 읽고, 거꾸로 읽지는 않습니다. 사람이 적는 곳은 1번 테마 설정값뿐이고, 2번과
+      3번은 모든 테마가 같은 파일을 씁니다. 색 칸 번호가 실제 명도와 같아서, 설정값이 바뀌어도
+      시스템 규칙과 컴포넌트는 손대지 않고 대비가 유지됩니다.
+    </p>
+
+    <TokenFlowDiagram />
+
+    <ol class="layer-stack">
+      {LAYERS.map((layer) => (
+        <li class="layer-card">
+          <div class="layer-head">
+            <span class="layer-step">{layer.step}</span>
+            <h3>{layer.title}</h3>
+            <code class="layer-prefix">{layer.prefix}</code>
+            <span class="layer-ref">{layer.ref}</span>
+          </div>
+          <p class="layer-role">{layer.role}</p>
+          <CodeBlock code={layer.example} lang="css" />
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section aria-labelledby="axes">
+    <p class="section-index" aria-hidden="true">
+      02
+    </p>
+    <h2 id="axes">독립된 축</h2>
+    <p>
+      전역 표현은 서로 독립된 축으로 나눠 나란히 조합합니다. 테마는 만드는 쪽이 색과 모양의 성격을
+      설정값 한 묶음으로 정하는 축이고, 컬러 스킴이나 배율처럼 보는 사람의 취향과 환경에 달린 설정은
+      별도 축으로 떼어 둡니다. 크기는 테마의 크기 배수에 보는 사람의 배율과 입력 방식 배수를 곱해
+      정해집니다.
+    </p>
+
+    <dl class="axes-grid">
+      {AXES.map((axis) => (
+        <div class="axis-card">
+          <dt>{axis.name}</dt>
+          <dd class="axis-attr">
+            <code>{axis.attr}</code>
+          </dd>
+          <dd class="axis-detail">{axis.detail}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section aria-labelledby="naming">
+    <p class="section-index" aria-hidden="true">
+      03
+    </p>
+    <h2 id="naming">이름 규칙</h2>
+    <p>
+      접두사가 층을 나타냅니다(thm·pal·sys). 팔레트 색 이름은 특정 색 이름 대신 역할과 실제 밝기
+      번호로 적습니다. 화면 스타일을 짤 때는 시스템 토큰만 쓰는 편을 권장합니다.
+    </p>
+
+    <div class="naming-table">
+      <div class="rbui-table-scroll" role="region" tabindex="0" aria-labelledby="naming">
+        <table class="rbui-table" data-size="s">
+          <thead>
+            <tr>
+              <th scope="col">패턴</th>
+              <th scope="col">예시</th>
+              <th scope="col">쓰임</th>
+            </tr>
+          </thead>
+          <tbody>
+            {NAMING_RULES.map((row) => (
+              <tr>
+                <th scope="row">
+                  <code>{row.pattern}</code>
+                </th>
+                <td>
+                  <code>{row.example}</code>
+                </td>
+                <td>{row.meaning}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="light-dark">
+    <p class="section-index" aria-hidden="true">
+      04
+    </p>
+    <h2 id="light-dark">light-dark()와 영역 전환</h2>
+    <p>
+      시스템 색 토큰은 라이트와 다크 값을 한 줄에 함께 묶어 두고, 컬러 스킴 설정이 그중 한쪽을
+      고릅니다. 페이지 전체뿐 아니라 안쪽 특정 영역에만 테마와 컬러 스킴을 걸어도 그 영역 안에서
+      값이 다시 풀려 자연스럽게 전환됩니다.
+    </p>
+    <CodeBlock code={LIGHT_DARK_SNIPPET} lang="css" />
+  </section>
+
+  <section aria-labelledby="override">
+    <p class="section-index" aria-hidden="true">
+      05
+    </p>
+    <h2 id="override">어디를 덮어써야 하는가</h2>
+    <p>
+      커스터마이징할 때는 바꾸려는 범위에 맞춰 층을 고르면 됩니다. 테마 단위로 바꿀 때는 설정값을
+      적고, 특정 역할만 예외를 두고 싶을 때는 시스템 토큰을 덮어씁니다.
+    </p>
+
+    <div class="override-grid">
+      <div class="override-card">
+        <h3>테마 만들기 · 색과 모양 조정 → thm</h3>
+        <p>
+          설정값만 적으면 색 계단과 모양이 계산되고 시스템 규칙이 그대로 따라옵니다. 계산된 색 칸이
+          마음에 들지 않으면 그 칸만 직접 적습니다.
+        </p>
+        <CodeBlock code={THEME_SNIPPET} lang="css" />
+      </div>
+
+      <div class="override-card">
+        <h3>특정 역할만 예외 바꾸기 → sys</h3>
+        <p>
+          전체 테마는 유지하면서 강조색이나 경계선처럼 한 역할만 다르게 쓰고 싶을 때 시스템 토큰을
+          덮어씁니다.
+        </p>
+        <CodeBlock code={SYSTEM_OVERRIDE_SNIPPET} lang="css" />
+      </div>
+    </div>
+  </section>
+
+  <DocPager />
+</article>
+
+<style>
+  .tokens-doc {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .doc-header {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    margin: 0.25rem 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.875rem;
+    padding-top: 2rem;
+    border-top: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+  }
+
+  .section-index {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--rbui-sys-color-text-normal);
+  }
+
+  section p {
+    margin: 0;
+    line-height: 1.75;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  code {
+    font-family: var(--rbui-sys-font-family-code);
+    font-size: 0.875em;
+  }
+
+  p code,
+  .layer-prefix,
+  .axis-attr code {
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+    background: color-mix(in oklch, var(--rbui-sys-color-text-normal) 6%, transparent);
+    color: var(--rbui-sys-color-text-normal);
+  }
+
+  .layer-stack {
+    display: grid;
+    gap: 0.875rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .layer-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 1.125rem 1.25rem;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: 0.75rem;
+  }
+
+  .layer-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.625rem;
+  }
+
+  .layer-step {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .layer-ref {
+    margin-inline-start: auto;
+    font-size: 0.75rem;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .layer-role {
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+
+  .axes-grid {
+    display: grid;
+    gap: 0.875rem;
+    margin: 0.5rem 0 0;
+  }
+
+  .axis-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.375rem;
+    align-content: start;
+    padding: 1rem 1.125rem;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: 0.75rem;
+  }
+
+  .axis-card dt {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--rbui-sys-color-text-normal);
+  }
+
+  .axis-card dd {
+    margin: 0;
+  }
+
+  .axis-attr {
+    font-size: 0.8125rem;
+  }
+
+  .axis-detail {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  /* 표는 디자인 시스템 table을 쓰고, 바깥 카드 테두리만 다른 문서의 표와 맞춘다. */
+  .naming-table {
+    min-width: 0;
+    margin-top: 0.5rem;
+    overflow: hidden;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: var(--rbui-sys-radius-l);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: var(--rbui-sys-color-surface-raised);
+  }
+
+  .naming-table .rbui-table-scroll {
+    border-radius: 0;
+  }
+
+  .naming-table :is(th, td) {
+    vertical-align: top;
+  }
+
+  .naming-table thead th {
+    background: var(--rbui-sys-color-neutral-fill-quiet);
+  }
+
+  .naming-table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .naming-table tbody th {
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .override-grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .override-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.625rem;
+    align-content: start;
+    min-width: 0;
+    padding: 1.125rem 1.25rem;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: 0.75rem;
+  }
+
+  .override-card p {
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+
+  @media (min-width: 40rem) {
+    .axes-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .override-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,0 +1,1241 @@
+---
+import { buildExamples, BUTTON_LINK, SANDBOXES } from "@/entities/catalog";
+import { CodeBlock, Icon } from "@/shared/ui";
+import { EXAMPLE_ICONS } from "../lib/example-icons";
+import { IMPL_LABELS } from "../lib/impl-labels";
+import ImplChoice from "./impl-choice.astro";
+import { ReactSandbox } from "./react-sandbox";
+
+// 컴포넌트 문서의 단일 샌드박스. buildExamples가 만든 장면(기본·스타일·색·크기·재질·상태·활용)을
+// 카드 하나의 무대에서 탭으로 골라 보고, 원하면 카드를 화면 전체로 넓혀 본다.
+// 툴바는 한 줄이다. 왼쪽은 장면 고르기, 오른쪽은 도구(반전·전체화면)다. 구현 고르기는 문서 머리에 있고,
+// 전체화면에서는 머리가 가려지므로 툴바 위에 같은 구현 고르기 줄을 하나 더 보인다.
+// 세 구현이 같은 무대를 쓴다. 웹 컴포넌트는 문서에 바로 그리고, React는 아일랜드가,
+// Angular는 iframe 하나에 장면만 바꿔 보낸다. 코드는 장면 × 구현마다 빌드 때 칠해 두고 고른 것만 보인다.
+// 무대의 구현별 판은 한 칸에 겹쳐 두고, 새 구현이 다 그려질 때까지 앞 구현을 보이다가 겹쳐 바꾼다(data-stage-impl).
+// Angular iframe은 embedded=1로 바탕을 비워, 무대 바탕(점 격자·재질 그라데이션)을 바깥 무대 하나가 그린다.
+interface Props {
+  slug: keyof typeof SANDBOXES;
+  /** 컴포넌트 짧은 이름(예: 버튼). */
+  name: string;
+}
+
+const { slug, name } = Astro.props;
+const { spec, code } = SANDBOXES[slug];
+const sections = buildExamples(spec);
+const [first] = sections;
+
+const IMPLS = [
+  { value: "wc", lang: "html" },
+  { value: "react", lang: "tsx" },
+  { value: "angular", lang: "html" },
+] as const;
+
+// 장면마다 바꿔 그릴 때 필요한 것만 브라우저에 싣는다.
+const scenes = sections.map((section) => ({
+  id: section.id,
+  items: section.items,
+  fill: section.fill,
+  divided: section.divided,
+  description: section.description,
+  materialBackdrop: section.materialBackdrop,
+}));
+
+const codes = sections.map((section) => ({
+  id: section.id,
+  impls: IMPLS.map(({ value, lang }) => ({
+    impl: value,
+    lang,
+    source: code(
+      section.items.map((item) => item.values),
+      value,
+      section.spread,
+    ),
+  })),
+}));
+
+// 폭·자리·최소 높이는 컴포넌트마다 정해져(stageWidth·stageAlign·stageMinHeight) 장면이 바뀌어도 같다.
+// 무대는 data-align·--stage-min으로, Angular iframe은 주소(align·width)로 같은 값을 받는다. iframe은 무대 사각형 전체를 덮는다.
+const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ? `&align=${first.align}` : ""}${first.fill ? "&width=fill" : ""}${first.minHeight ? `&min=${encodeURIComponent(first.minHeight)}` : ""}&embedded=1`;
+---
+
+<section class="sandbox-section" aria-labelledby="preview">
+  <h2 id="preview">미리보기</h2>
+  <div
+    class="sandbox-card"
+    data-sandbox={slug}
+    data-scene={first.id}
+    data-scenes={JSON.stringify(scenes)}
+    data-icons={JSON.stringify(EXAMPLE_ICONS)}
+    data-link={BUTTON_LINK}
+  >
+    {/* 전체화면 전용 윗줄. 문서 머리의 구현 고르기가 가려지므로 같은 고르기를 여기 보인다. 평소에는 숨겨 고르기가 머리 한 곳에만 있다. */}
+    <div class="sandbox-fs-bar">
+      <ImplChoice />
+    </div>
+
+    <div class="sandbox-bar">
+      {/* rbui-tabs는 display: contents라 폭을 받지 못한다. 감싸는 칸이 줄의 폭을 맡고, 넘치는 탭은 탭 목록 안에서 가로로 민다. */}
+      <div class="sandbox-scenes">
+        <rbui-tabs variant="filled" size="m" label="장면 선택" value={first.id} data-sandbox-scenes>
+          {sections.map((section) => (
+            <button slot="tab" value={section.id}>
+              {section.title}
+            </button>
+          ))}
+        </rbui-tabs>
+      </div>
+      <div class="sandbox-tools">
+        <rbui-tooltip content="예시만 반대 컬러 스킴으로 보기">
+          <button
+            type="button"
+            class="rbui-button"
+            data-variant="plain"
+            data-size="s"
+            data-icon-only
+            aria-label="예시만 반대 컬러 스킴으로 보기"
+            aria-pressed="false"
+            data-sandbox-invert
+          >
+            <svg
+              aria-hidden="true"
+              width="1em"
+              height="1em"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path>
+            </svg>
+          </button>
+        </rbui-tooltip>
+        <rbui-tooltip content="전체화면으로 확대" data-sandbox-fullscreen-tip>
+          <button
+            type="button"
+            class="rbui-button"
+            data-variant="plain"
+            data-size="s"
+            data-icon-only
+            aria-label="전체화면으로 확대"
+            aria-pressed="false"
+            data-sandbox-fullscreen
+          >
+            <span class="fs-icon" data-when="closed">
+              <Icon name="maximize" />
+            </span>
+            <span class="fs-icon" data-when="open">
+              <Icon name="minimize" />
+            </span>
+          </button>
+        </rbui-tooltip>
+      </div>
+    </div>
+
+    <p class="sandbox-note" data-sandbox-note hidden={!first.description}>
+      {first.description}
+    </p>
+
+    <div
+      class="sandbox-stage"
+      data-example-stage
+      data-stage-impl="wc"
+      data-rbui-theme=""
+      data-material-stage={first.materialBackdrop ? "" : undefined}
+      data-align={first.align}
+      style={first.minHeight ? `--stage-min: ${first.minHeight}` : undefined}
+    >
+      <div class="stage-panel" data-stage-panel="wc">
+        <div
+          class="example-items"
+          data-sandbox-wc
+          data-fill={first.fill ? "" : undefined}
+          data-single={first.items.length === 1 ? "" : undefined}
+          data-divided={first.divided}
+        />
+      </div>
+      <div class="stage-panel example-react" data-stage-panel="react" inert>
+        <ReactSandbox
+          client:only="react"
+          slug={slug}
+          scenes={scenes}
+          icons={EXAMPLE_ICONS}
+          link={BUTTON_LINK}
+        />
+      </div>
+      <div class="stage-panel example-angular" data-stage-panel="angular" inert>
+        <iframe
+          data-sandbox-frame
+          data-src={angularSrc}
+          title={`${name} 미리보기 · ${IMPL_LABELS.angular}`}
+        />
+      </div>
+      <div class="stage-loading" data-stage-loading hidden>
+        <rbui-spinner size="s" label="미리보기 불러오는 중"></rbui-spinner>
+      </div>
+    </div>
+
+    <details class="example-code">
+      <summary>코드 보기</summary>
+      <div class="example-code-body">
+        {codes.map((scene) => (
+          <div data-scene-code={scene.id} hidden={scene.id !== first.id}>
+            {scene.impls.map(({ impl, lang, source }) => (
+              <div data-impl-panel={impl}>
+                <CodeBlock code={source} lang={lang} />
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </details>
+  </div>
+</section>
+
+<script>
+  import type { Impl, StageDivided, StageItem, StageMessage } from "@/entities/catalog/client";
+  import { RENDERERS } from "../lib/wc-renderers";
+
+  interface Scene {
+    id: string;
+    items: StageItem[];
+    fill?: boolean;
+    divided?: StageDivided;
+    description?: string;
+    materialBackdrop?: boolean;
+  }
+
+  type ToasterElement = HTMLElement & { show(options: unknown): string };
+
+  const root = document.documentElement;
+  const currentImpl = () => (root.dataset.siteImpl ?? "wc") as Impl;
+  const isRootDark = () =>
+    root.dataset.rbuiColorScheme === "dark" ||
+    (!root.dataset.rbuiColorScheme && matchMedia("(prefers-color-scheme: dark)").matches);
+
+  /** 열린 전체화면 샌드박스의 닫기 함수. 한 번에 하나만 연다. */
+  let closeOpenFullscreen: (() => void) | null = null;
+
+  /**
+   * 카드 하나를 연결한다. 카드 안 요소에 건 리스너는 카드와 함께 사라지고, 문서·창에 건 리스너와 감시·타이머·공용 토스터는
+   * signal이 끊길 때(사이트 안 이동으로 페이지를 떠날 때) 함께 정리해 앞 페이지의 샌드박스가 남아 듣지 않게 한다.
+   */
+  const setup = (card: HTMLElement, signal: AbortSignal) => {
+    const slug = card.dataset.sandbox ?? "";
+    const scenes = JSON.parse(card.dataset.scenes ?? "[]") as Scene[];
+    const icons = JSON.parse(card.dataset.icons ?? "{}") as Record<
+      string,
+      { viewBox: string; body: string }
+    >;
+    const link = card.dataset.link ?? "#";
+    const tabs = card.querySelector<HTMLElement>("[data-sandbox-scenes]");
+    const note = card.querySelector<HTMLElement>("[data-sandbox-note]");
+    const stage = card.querySelector<HTMLElement>("[data-example-stage]");
+    const wcHost = card.querySelector<HTMLElement>("[data-sandbox-wc]");
+    const frame = card.querySelector<HTMLIFrameElement>("[data-sandbox-frame]");
+    const invertButton = card.querySelector<HTMLButtonElement>("[data-sandbox-invert]");
+    const fullscreenButton = card.querySelector<HTMLButtonElement>("[data-sandbox-fullscreen]");
+    const fullscreenTip = card.querySelector<HTMLElement>("[data-sandbox-fullscreen-tip]");
+    const codePanels = card.querySelectorAll<HTMLElement>("[data-scene-code]");
+    if (!stage || scenes.length === 0) return;
+    const stagePanels = stage.querySelectorAll<HTMLElement>("[data-stage-panel]");
+    const loading = stage.querySelector<HTMLElement>("[data-stage-loading]");
+
+    let scene = scenes[0];
+    let inverted = false;
+    let frameReady = false;
+    /** Angular 무대가 마지막으로 다 그렸다고 알린 장면. */
+    let frameRenderedScene: string | null = null;
+    /** 무대가 지금 보이는 구현. 고른 구현(data-site-impl)은 바로 바뀌고, 무대는 그 구현이 다 그려진 뒤 따라간다. */
+    let stageImpl: Impl = "wc";
+    /** 다 그려지기를 기다리는 구현. 그동안 앞 구현을 그대로 보인다. */
+    let pendingImpl: Impl | null = null;
+    let loadingTimer: number | undefined;
+    let fallbackTimer: number | undefined;
+    let sharedToaster: ToasterElement | null = null;
+
+    const icon = (role: string) => {
+      const data = icons[role];
+      return data
+        ? `<svg aria-hidden="true" width="1em" height="1em" viewBox="${data.viewBox}">${data.body}</svg>`
+        : "";
+    };
+
+    const invertedScheme = () => (inverted ? (isRootDark() ? "light" : "dark") : undefined);
+
+    const setScheme = (element: HTMLElement) => {
+      const scheme = invertedScheme();
+      if (scheme) element.dataset.rbuiColorScheme = scheme;
+      else delete element.dataset.rbuiColorScheme;
+    };
+
+    // Angular iframe 문서에 사이트 보기 설정(테마·배율·글꼴)과 지금 장면의 무대 배경·폭을 옮긴다.
+    const syncFrame = () => {
+      const doc = frame?.contentDocument;
+      if (!frameReady || !doc?.documentElement) return;
+      // data-embedded는 iframe이 스스로 붙인 표시(바탕 비우기)라 남긴다.
+      for (const { name } of [...doc.documentElement.attributes]) {
+        if (name.startsWith("data-") && name !== "data-embedded")
+          doc.documentElement.removeAttribute(name);
+      }
+      for (const { name, value } of [...root.attributes]) {
+        if (
+          name.startsWith("data-") &&
+          name !== "data-site-impl" &&
+          name !== "data-sandbox-fullscreen"
+        )
+          doc.documentElement.setAttribute(name, value);
+      }
+      const scheme = invertedScheme();
+      if (scheme) doc.documentElement.dataset.rbuiColorScheme = scheme;
+      for (const node of document.head.querySelectorAll<HTMLElement>(
+        'link[rel="stylesheet"][href^="https:"], style[data-site-fonts]',
+      )) {
+        const key = node instanceof HTMLLinkElement ? node.href : "site-fonts";
+        if (!doc.head.querySelector(`[data-synced="${key}"]`)) {
+          const copy = node.cloneNode(true) as HTMLElement;
+          copy.dataset.synced = key;
+          doc.head.append(copy);
+        }
+      }
+      const frameStage = doc.querySelector<HTMLElement>(".stage");
+      if (frameStage) {
+        if (scene.materialBackdrop) frameStage.dataset.materialStage = "";
+        else delete frameStage.dataset.materialStage;
+        if (scene.fill) frameStage.dataset.width = "fill";
+        else delete frameStage.dataset.width;
+      }
+      syncFrameHeight();
+    };
+
+    // 전체화면에서는 무대 높이가 화면에 맞춰 정해지므로, 안쪽 무대도 그 높이(소수점 포함)를 채워 견본을 같은 자리에 둔다.
+    // iframe 문서 높이(100%)는 정수 px로 반올림되어 그대로 쓰면 소수점 아래만큼 어긋난다.
+    const syncFrameHeight = () => {
+      const frameStage = frameReady
+        ? frame?.contentDocument?.querySelector<HTMLElement>(".stage")
+        : null;
+      if (!frameStage) return;
+      const fullscreen = card.hasAttribute("data-fullscreen");
+      frameStage.toggleAttribute("data-fullscreen", fullscreen);
+      if (fullscreen)
+        frameStage.style.setProperty(
+          "--stage-fullscreen-height",
+          `${stage.getBoundingClientRect().height}px`,
+        );
+      else frameStage.style.removeProperty("--stage-fullscreen-height");
+    };
+
+    const syncScheme = () => {
+      setScheme(stage);
+      if (sharedToaster) setScheme(sharedToaster);
+      syncFrame();
+    };
+
+    const getToaster = () => {
+      if (!sharedToaster) {
+        sharedToaster = document.createElement("rbui-toaster") as ToasterElement;
+        document.body.append(sharedToaster);
+        setScheme(sharedToaster);
+      }
+      return sharedToaster;
+    };
+
+    // 비교 장면의 견본 사이 구분선. React·Angular 무대와 같은 마크업이다.
+    const divider = (divided: StageDivided) => {
+      if (divided === "horizontal") {
+        const line = document.createElement("hr");
+        line.className = "rbui-divider";
+        return line;
+      }
+      const line = document.createElement("div");
+      line.className = "rbui-divider";
+      line.setAttribute("role", "separator");
+      line.setAttribute("aria-orientation", "vertical");
+      line.dataset.orientation = "vertical";
+      return line;
+    };
+
+    // 웹 컴포넌트 무대에 지금 장면의 견본을 그린다.
+    const renderWc = () => {
+      const render = RENDERERS[slug];
+      if (!wcHost || !render) return;
+      const { divided } = scene;
+      wcHost.toggleAttribute("data-fill", Boolean(scene.fill));
+      wcHost.toggleAttribute("data-single", scene.items.length === 1);
+      if (divided) wcHost.dataset.divided = divided;
+      else delete wcHost.dataset.divided;
+      wcHost.replaceChildren(
+        ...scene.items.flatMap((item, index) => {
+          const cell = document.createElement("div");
+          cell.className = "example-item";
+          if (item.values.fullWidth) cell.setAttribute("data-full", "");
+          cell.append(
+            render(item.values, {
+              prefix: `wc-${scene.id}-${index}`,
+              icon,
+              link,
+              toaster: slug === "toast" ? getToaster : undefined,
+            }),
+          );
+          if (item.caption) {
+            const caption = document.createElement("small");
+            caption.className = "example-caption";
+            caption.append(item.caption.text);
+            if (item.caption.code) {
+              const code = document.createElement("code");
+              code.textContent = item.caption.code;
+              caption.append("(", code, ")");
+            }
+            cell.append(caption);
+          }
+          return divided && index > 0 ? [divider(divided), cell] : [cell];
+        }),
+      );
+    };
+
+    const postFrameScene = () => {
+      if (!frameReady) return;
+      frame?.contentWindow?.postMessage(
+        {
+          type: "rbui:stage",
+          component: slug,
+          items: scene.items,
+          scene: scene.id,
+          divided: scene.divided,
+        } satisfies StageMessage,
+        location.origin,
+      );
+      syncFrame();
+    };
+
+    const showScene = (id: string) => {
+      scene = scenes.find((item) => item.id === id) ?? scenes[0];
+      card.dataset.scene = scene.id;
+      if (note) {
+        note.textContent = scene.description ?? "";
+        note.hidden = !scene.description;
+      }
+      stage.toggleAttribute("data-material-stage", Boolean(scene.materialBackdrop));
+      for (const panel of codePanels) panel.hidden = panel.dataset.sceneCode !== scene.id;
+      renderWc();
+      postFrameScene();
+      document.dispatchEvent(
+        new CustomEvent("rbui:sandbox-scene", { detail: { slug, scene: scene.id } }),
+      );
+    };
+
+    tabs?.addEventListener("change", (event) => {
+      const value = (event as CustomEvent<{ value?: string }>).detail?.value;
+      if (value) showScene(value);
+    });
+
+    // 예시 안의 데모 링크는 페이지를 이동하지 않는다.
+    stage.addEventListener(
+      "click",
+      (event) => {
+        if ((event.target as Element | null)?.closest("a")) event.preventDefault();
+      },
+      true,
+    );
+
+    invertButton?.addEventListener("click", () => {
+      inverted = !inverted;
+      invertButton.setAttribute("aria-pressed", String(inverted));
+      syncScheme();
+    });
+    const rootObserver = new MutationObserver(syncScheme);
+    rootObserver.observe(root, { attributes: true });
+    const stageObserver = new ResizeObserver(syncFrameHeight);
+    stageObserver.observe(stage);
+    signal.addEventListener("abort", () => {
+      rootObserver.disconnect();
+      stageObserver.disconnect();
+      clearPending();
+      sharedToaster?.remove();
+      sharedToaster = null;
+    });
+
+    // Angular는 iframe 하나만 두고, Angular를 처음 고르거나 고르려고 포인터·초점을 올리면(예열) 불러온다.
+    const loadFrame = () => {
+      if (frame && !frame.getAttribute("src")) frame.src = frame.dataset.src ?? "";
+    };
+
+    /** 준비되면 띄우지 않는다. 이만큼 넘게 걸릴 때만 무대 구석에 불러오는 중 표시를 띄운다. */
+    const LOADING_DELAY_MS = 150;
+    /** 다 그렸다는 신호가 끝내 오지 않으면(불러오기 실패 등) 앞 구현에 머물지 않고 그냥 바꾼다. */
+    const FALLBACK_MS = 6000;
+
+    const clearPending = () => {
+      pendingImpl = null;
+      clearTimeout(loadingTimer);
+      clearTimeout(fallbackTimer);
+      if (loading) loading.hidden = true;
+    };
+
+    // 무대를 impl로 바꾼다. 겹침 전환은 CSS(data-stage-impl)가 맡고, 가려진 판은 inert로 초점·조작을 막는다.
+    const showStage = (impl: Impl) => {
+      clearPending();
+      if (impl === "angular") syncFrame();
+      if (impl === stageImpl) return;
+      stageImpl = impl;
+      stage.dataset.stageImpl = impl;
+      for (const panel of stagePanels) panel.inert = panel.dataset.stagePanel !== impl;
+      document.dispatchEvent(new CustomEvent("rbui:sandbox-stage", { detail: { slug, impl } }));
+    };
+
+    const waitFor = (impl: Impl) => {
+      clearPending();
+      pendingImpl = impl;
+      loadingTimer = window.setTimeout(() => {
+        if (loading) loading.hidden = false;
+      }, LOADING_DELAY_MS);
+      fallbackTimer = window.setTimeout(() => {
+        if (pendingImpl === impl) showStage(impl);
+      }, FALLBACK_MS);
+    };
+
+    // 고른 구현을 무대에 보인다. 이미 다 그려져 있으면 바로, 아니면 다 그렸다는 신호를 기다렸다가 바꾼다.
+    // 기다리는 중에 다른 구현을 고르면 앞 대기는 버린다.
+    const requestImpl = (impl: Impl) => {
+      if (impl === stageImpl) {
+        clearPending();
+        return;
+      }
+      // 웹 컴포넌트는 장면마다 이미 그려 두었다.
+      if (impl === "wc") {
+        showStage("wc");
+        return;
+      }
+      if (impl === "react") {
+        // 남아 있는 React 무대가 지금 장면을 그려 두었으면 기다리지 않는다.
+        if (card.dataset.reactScene === scene.id) showStage("react");
+        else waitFor("react");
+        return;
+      }
+      loadFrame();
+      // 장면은 바뀔 때마다 iframe에 보내 두므로, 아직 그리지 못했으면 그 신호만 기다린다.
+      if (frameReady && frameRenderedScene === scene.id) showStage("angular");
+      else waitFor("angular");
+    };
+
+    addEventListener(
+      "message",
+      (event: MessageEvent<StageMessage>) => {
+        if (!frame || event.source !== frame.contentWindow || event.origin !== location.origin)
+          return;
+        const data = event.data;
+        if (data?.type === "rbui:ready") {
+          frameReady = true;
+          postFrameScene();
+        } else if (data?.type === "rbui:rendered") {
+          // 기다림을 버린 뒤 늦게 온 신호는 그린 장면만 적고 무대를 빼앗지 않는다.
+          frameRenderedScene = data.scene ?? null;
+          if (pendingImpl === "angular" && data.scene === scene.id) showStage("angular");
+        } else if (data?.type === "rbui:height") {
+          frame.parentElement?.style.setProperty("--angular-height", `${data.height}px`);
+        }
+      },
+      { signal },
+    );
+
+    document.addEventListener(
+      "rbui:react-ready",
+      (event) => {
+        const detail = (event as CustomEvent<{ slug: string; scene: string }>).detail;
+        if (detail?.slug === slug && pendingImpl === "react" && detail.scene === scene.id)
+          showStage("react");
+      },
+      { signal },
+    );
+
+    document.addEventListener("rbui:impl-change", () => requestImpl(currentImpl()), { signal });
+
+    // 페이지의 Angular 탭(문서 머리·전체화면 윗줄)에 포인터나 초점이 오면 iframe을 미리 불러 둔다. 무대는 바꾸지 않는다.
+    // <rbui-tabs>는 탭 버튼을 자기 탭 목록 안으로 옮기지만 같은 요소라 처음 찾은 버튼에 단 리스너가 그대로 남는다.
+    for (const tab of document.querySelectorAll<HTMLButtonElement>(
+      '[data-impl-tabs] button[value="angular"]',
+    )) {
+      tab.addEventListener("pointerenter", loadFrame);
+      tab.addEventListener("focusin", loadFrame);
+    }
+
+    // 전체화면. 카드를 옮기지 않고 data-fullscreen으로 화면에 고정해 React 상태와 iframe을 그대로 둔다.
+    const setFullscreen = (open: boolean) => {
+      card.toggleAttribute("data-fullscreen", open);
+      root.toggleAttribute("data-sandbox-fullscreen", open);
+      if (fullscreenButton) {
+        const label = open ? "전체화면 닫기" : "전체화면으로 확대";
+        fullscreenButton.setAttribute("aria-pressed", String(open));
+        fullscreenButton.setAttribute("aria-label", label);
+        fullscreenTip?.setAttribute("content", label);
+      }
+      closeOpenFullscreen = open ? () => setFullscreen(false) : null;
+    };
+
+    // 전체화면을 주소(?fullscreen=1)와 방문 기록에 잇는다. 브라우저·모바일 뒤로가기로 닫히고,
+    // 주소를 공유하거나 새로고침하면 전체화면으로 열린다. 경로·다른 쿼리·해시(목차)는 그대로 둔다.
+    const FULLSCREEN_PARAM = "fullscreen";
+    /** 이 페이지에서 확대 버튼으로 방문 기록을 하나 쌓았는지. 쌓았으면 닫을 때 그 기록을 되돌린다. */
+    let pushedFullscreen = false;
+    /** history.back() 뒤 popstate에서 확대 버튼으로 초점을 돌려놓을지. */
+    let pendingRestoreFocus = false;
+
+    const isFullscreenInUrl = () => new URL(location.href).searchParams.has(FULLSCREEN_PARAM);
+    /** 주소의 전체화면이 이 카드 것인지. 기록에 적은 slug를 보고, 없으면(주소로 바로 들어옴) 페이지의 첫 샌드박스가 맡는다. */
+    const ownsFullscreenUrl = () => {
+      const owner = (history.state as { rbuiFullscreen?: string } | null)?.rbuiFullscreen;
+      return owner ? owner === slug : card === document.querySelector("[data-sandbox]");
+    };
+    const fullscreenUrl = (open: boolean) => {
+      const url = new URL(location.href);
+      if (open) url.searchParams.set(FULLSCREEN_PARAM, "1");
+      else url.searchParams.delete(FULLSCREEN_PARAM);
+      return url.href;
+    };
+
+    const openFullscreen = () => {
+      if (card.hasAttribute("data-fullscreen")) return;
+      closeOpenFullscreen?.();
+      if (!isFullscreenInUrl()) {
+        // 사이트 안 이동(ClientRouter)이 기록에 둔 상태(순번·스크롤)를 이어 받아 쌓는다.
+        history.pushState({ ...history.state, rbuiFullscreen: slug }, "", fullscreenUrl(true));
+        pushedFullscreen = true;
+      }
+      setFullscreen(true);
+    };
+
+    const closeFullscreen = (restoreFocus: boolean) => {
+      if (!card.hasAttribute("data-fullscreen")) return;
+      if (pushedFullscreen && isFullscreenInUrl()) {
+        // 쌓은 기록을 되돌리면 popstate가 전체화면을 닫는다.
+        pendingRestoreFocus = restoreFocus;
+        history.back();
+        return;
+      }
+      // 주소로 바로 들어와 쌓은 기록이 없으면, 뒤로 가면 이전 사이트로 나가므로 주소만 정리한다.
+      if (isFullscreenInUrl()) history.replaceState(history.state, "", fullscreenUrl(false));
+      pushedFullscreen = false;
+      setFullscreen(false);
+      if (restoreFocus) fullscreenButton?.focus();
+    };
+
+    fullscreenButton?.addEventListener("click", () => {
+      if (card.hasAttribute("data-fullscreen")) closeFullscreen(false);
+      else openFullscreen();
+    });
+
+    // 안쪽 팝오버·대화상자가 먼저 Esc를 처리했으면(defaultPrevented) 전체화면은 그대로 둔다.
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.key !== "Escape" || event.defaultPrevented) return;
+        closeFullscreen(true);
+      },
+      { signal },
+    );
+
+    // 전체화면 기록 사이를 오갈 때는 같은 페이지의 주소만 바뀐 것이므로, 사이트 안 이동(ClientRouter)이 같은 페이지를
+    // 다시 받아 바꾸지 않도록 라우터보다 먼저(capture) 받아 여기서 끝낸다. 다른 페이지로 가는 기록은 라우터에 맡긴다.
+    const pagePath = location.pathname;
+    addEventListener(
+      "popstate",
+      (event) => {
+        if (location.pathname !== pagePath) return;
+        const open = isFullscreenInUrl();
+        // 전체화면 상태가 그대로인 기록(같은 페이지의 목차 이동 등)은 라우터가 스크롤을 맞추도록 둔다.
+        if (open === card.hasAttribute("data-fullscreen")) return;
+        if (open && !ownsFullscreenUrl()) return;
+        event.stopImmediatePropagation();
+        if (open) {
+          // 앞으로가기로 전체화면 기록에 돌아왔다.
+          pushedFullscreen = true;
+          closeOpenFullscreen?.();
+          setFullscreen(true);
+          return;
+        }
+        pushedFullscreen = false;
+        setFullscreen(false);
+        if (pendingRestoreFocus) {
+          pendingRestoreFocus = false;
+          fullscreenButton?.focus();
+        }
+      },
+      { capture: true, signal },
+    );
+
+    // 주소에 이미 전체화면이 적혀 있으면(공유·새로고침) 바로 연다. 쌓은 기록은 없다.
+    if (isFullscreenInUrl() && ownsFullscreenUrl()) setFullscreen(true);
+
+    renderWc();
+    requestImpl(currentImpl());
+  };
+
+  /** 지금 페이지의 샌드박스들을 정리하는 신호. */
+  let controller: AbortController | null = null;
+
+  // 이 스크립트는 처음 한 번만 돈다. 사이트 안 이동으로 들어온 페이지의 카드는 page-load에서 연결하고,
+  // 이미 연결한 카드(처음 열 때 바로 연결한 카드)는 건너뛴다.
+  const init = () => {
+    const cards = [...document.querySelectorAll<HTMLElement>("[data-sandbox]")].filter(
+      (card) => !card.dataset.bound,
+    );
+    if (cards.length === 0) return;
+    controller ??= new AbortController();
+    for (const card of cards) {
+      card.dataset.bound = "1";
+      setup(card, controller.signal);
+    }
+  };
+
+  init();
+  document.addEventListener("astro:page-load", init);
+
+  // 페이지를 떠나기 전에 앞 페이지 샌드박스의 리스너·감시·타이머·토스터를 정리하고 전체화면 표시를 지운다.
+  document.addEventListener("astro:before-swap", () => {
+    controller?.abort();
+    controller = null;
+    closeOpenFullscreen = null;
+    root.removeAttribute("data-sandbox-fullscreen");
+  });
+</script>
+
+<style>
+  .sandbox-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .sandbox-section > h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  /* 콤보박스·드롭다운 메뉴가 아래로 펼쳐지므로 문서 안에서는 카드가 내용을 자르지 않는다. */
+  .sandbox-card {
+    min-width: 0;
+    max-width: 100%;
+    overflow: visible;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: var(--rbui-sys-radius-box);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: var(--rbui-sys-color-surface-raised);
+    color: var(--rbui-sys-color-text-normal);
+  }
+
+  /*
+   * 전체화면 전용 윗줄: 구현 고르기(밑줄 탭). 문서 머리의 고르기 줄처럼 탭 목록은 자기 선을 긋지 않고, 이 줄이 바닥에
+   * 가는 선을 안쪽 그림자로 그어 고른 탭의 밑줄과 같은 높이에서 오른쪽 끝까지 잇는다. 평소에는 숨긴다.
+   */
+  .sandbox-card:not([data-fullscreen]) .sandbox-fs-bar {
+    display: none;
+  }
+
+  .sandbox-card[data-fullscreen] .sandbox-fs-bar {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: 0.25rem 0.75rem 0;
+    box-shadow: inset 0 calc(var(--rbui-sys-border-width-s) * -1) 0
+      var(--rbui-sys-color-surface-border);
+  }
+
+  /* 툴바: 왼쪽은 장면 탭(좁으면 탭 목록 안에서 가로로 밀림), 오른쪽은 도구 버튼 묶음(줄지 않음). */
+  .sandbox-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+    border-bottom: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+  }
+
+  .sandbox-scenes {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .sandbox-tools {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .fs-icon {
+    display: contents;
+  }
+
+  .sandbox-card:not([data-fullscreen]) .fs-icon[data-when="open"],
+  .sandbox-card[data-fullscreen] .fs-icon[data-when="closed"] {
+    display: none;
+  }
+
+  .sandbox-note {
+    margin: 0;
+    padding: 0.5rem 1rem;
+    border-bottom: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    font-size: 0.8125rem;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  /*
+   * 무대. 장면마다 견본 수가 달라도 높이가 크게 흔들리지 않게 최소 높이를 넉넉히 두고 가운데 놓는다.
+   * 구현별 판은 한 칸(grid-area 1/1)에 겹친다. 바탕(점 격자·재질 그라데이션)은 이 무대 하나가 그려
+   * 구현을 바꾸는 동안에도 끊기지 않는다.
+   */
+  .sandbox-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    justify-items: center;
+    --stage-pad-block: 2rem;
+    --stage-pad-inline: 1.5rem;
+    --stage-height: max(16rem, var(--stage-min, 0px));
+    min-height: var(--stage-height);
+    padding: var(--stage-pad-block) var(--stage-pad-inline);
+    background-color: var(--rbui-sys-color-surface-default);
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--rbui-sys-color-text-normal) 10%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 16px 16px;
+    color: var(--rbui-sys-color-text-normal);
+  }
+
+  /*
+   * 판 하나. 가려진 판은 칸 안에 떠서(absolute, 칸 기준) 무대 높이를 밀어 올리지 않고, 보이는 판과 같은 폭으로
+   * 그려 둔다. 보이는 판만 흐름에 남아 높이를 정한다. 판을 바꾸면 170ms 동안 겹쳐 바꾼다.
+   * absolute 판의 기준은 grid-area로 정한 칸(무대 여백 안쪽)이라 inset: 0이면 보이는 판과 같은 사각형이다.
+   * 끝 줄(2)까지 적어야 한다. 시작 줄만 적으면 absolute 판의 끝은 무대 여백 바깥 가장자리가 되어, 가려지는 순간
+   * 판이 여백만큼 넓어지고 견본이 오른쪽·아래로 밀린다.
+   * 판은 크기 기준 컨테이너라, 무대 폭에 따라 견본 배치를 바꾸는 규칙(@container)이 iframe 안 무대와 같은 폭을 읽는다.
+   */
+  .stage-panel {
+    grid-area: 1 / 1 / 2 / 2;
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    container-type: inline-size;
+    overflow: clip;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 170ms ease-out,
+      visibility 170ms ease-out;
+  }
+
+  .sandbox-stage[data-stage-impl="wc"] > [data-stage-panel="wc"],
+  .sandbox-stage[data-stage-impl="react"] > [data-stage-panel="react"],
+  .sandbox-stage[data-stage-impl="angular"] > [data-stage-panel="angular"] {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    justify-self: stretch;
+    overflow: visible;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  /*
+   * Angular 판은 무대 여백까지 덮어 무대 사각형 전체를 쓴다. iframe 안 무대가 같은 여백을 두므로 견본 자리는
+   * 다른 구현과 같고, 초점 링·그림자·회전하는 스피너가 여백 쪽으로 넘쳐도 iframe 가장자리에 잘리지 않는다.
+   * 가려졌을 때도 같은 사각형(칸에서 여백만큼 바깥)에 떠 있어 겹쳐 바꾸는 동안 움직이지 않는다.
+   */
+  .sandbox-stage > .example-angular {
+    inset: calc(var(--stage-pad-block) * -1) calc(var(--stage-pad-inline) * -1);
+    align-content: stretch;
+  }
+
+  .sandbox-stage[data-stage-impl="angular"] > .example-angular {
+    align-self: stretch;
+    width: calc(100% + var(--stage-pad-inline) * 2);
+    margin: calc(var(--stage-pad-block) * -1) calc(var(--stage-pad-inline) * -1);
+  }
+
+  /*
+   * 아래로 펼쳐지는 목록·달력이 있는 컴포넌트(콤보박스·날짜 선택·드롭다운 메뉴·셀렉트)는 견본을 위쪽에 두고,
+   * 컴포넌트가 정한 최소 높이(--stage-min)만큼 아래 공간을 남겨 세 구현이 같은 자리에서 펼쳐지게 한다.
+   */
+  .sandbox-stage[data-align="start"] {
+    align-items: start;
+  }
+
+  /* Angular 판은 iframe이 판 높이를 다 채워야 하므로 빼고, 견본 자리는 iframe 안 무대가 같은 규칙으로 정한다. */
+  .sandbox-stage[data-align="start"] > .stage-panel:not(.example-angular) {
+    align-content: start;
+  }
+
+  /* 다음 구현이 150ms 안에 준비되지 않을 때만 무대 구석에 띄우는 작은 불러오는 중 표시. */
+  .stage-loading {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+    z-index: 2;
+    display: flex;
+    padding: 0.375rem;
+    border-radius: var(--rbui-sys-radius-pill);
+    background: color-mix(in srgb, var(--rbui-sys-color-surface-raised) 85%, transparent);
+    color: var(--rbui-sys-color-text-quiet);
+    pointer-events: none;
+  }
+
+  .stage-loading[hidden] {
+    display: none;
+  }
+
+  /*
+   * 재질 장면: 뒤 흐림 재질(frost·glass)의 흐림·투명도·채도 차이가 드러나도록 시스템 색 그라데이션이 무대 전체에서 천천히 흐른다.
+   * 맨 아래 층은 무대보다 넓은 여러 색 선형 그라데이션이라 어떤 비율에서도 빈 모서리나 어두운 바탕이 남지 않는다.
+   * 그 위 원 층은 circle과 정사각형(vmax) 크기라 가로로 넓은 카드든 세로로 긴 전체화면이든 찌그러지지 않는다.
+   * 라이트는 밝은 파스텔, 다크는 깊은 오로라 톤으로 섞어 어느 쪽에서도 글자 대비를 지킨다.
+   * 무대 밖으로 펼쳐지는 팝오버를 자르지 않도록 overflow는 건드리지 않고 배경 위치만 움직인다.
+   */
+  .sandbox-stage[data-material-stage] {
+    background-color: var(--rbui-sys-color-surface-default);
+    background-image:
+      radial-gradient(
+        circle closest-side,
+        light-dark(
+          color-mix(in oklch, var(--rbui-sys-color-focus) 50%, transparent),
+          color-mix(in oklch, var(--rbui-sys-color-focus) 46%, transparent)
+        ),
+        transparent
+      ),
+      radial-gradient(
+        circle closest-side,
+        light-dark(
+          color-mix(in oklch, var(--rbui-sys-color-danger-fill-loud) 42%, transparent),
+          color-mix(in oklch, var(--rbui-sys-color-danger-fill-loud) 40%, transparent)
+        ),
+        transparent
+      ),
+      radial-gradient(
+        circle closest-side,
+        light-dark(
+          color-mix(in oklch, var(--rbui-sys-color-success-fill-loud) 42%, transparent),
+          color-mix(in oklch, var(--rbui-sys-color-success-fill-loud) 38%, transparent)
+        ),
+        transparent
+      ),
+      linear-gradient(
+        125deg,
+        light-dark(
+          color-mix(
+            in oklch,
+            var(--rbui-sys-color-focus) 30%,
+            var(--rbui-sys-color-surface-default)
+          ),
+          color-mix(
+            in oklch,
+            var(--rbui-sys-color-focus) 42%,
+            var(--rbui-sys-color-surface-default)
+          )
+        ),
+        light-dark(
+          color-mix(
+            in oklch,
+            var(--rbui-sys-color-warning-fill-loud) 30%,
+            var(--rbui-sys-color-surface-default)
+          ),
+          color-mix(
+            in oklch,
+            var(--rbui-sys-color-warning-fill-loud) 34%,
+            var(--rbui-sys-color-surface-default)
+          )
+        ),
+        light-dark(
+          color-mix(
+            in oklch,
+            var(--rbui-sys-color-danger-fill-loud) 28%,
+            var(--rbui-sys-color-surface-default)
+          ),
+          color-mix(
+            in oklch,
+            var(--rbui-sys-color-danger-fill-loud) 38%,
+            var(--rbui-sys-color-surface-default)
+          )
+        ),
+        light-dark(
+          color-mix(
+            in oklch,
+            var(--rbui-sys-color-success-fill-loud) 28%,
+            var(--rbui-sys-color-surface-default)
+          ),
+          color-mix(
+            in oklch,
+            var(--rbui-sys-color-success-fill-loud) 36%,
+            var(--rbui-sys-color-surface-default)
+          )
+        ),
+        light-dark(
+          color-mix(
+            in oklch,
+            var(--rbui-sys-color-focus) 30%,
+            var(--rbui-sys-color-surface-default)
+          ),
+          color-mix(
+            in oklch,
+            var(--rbui-sys-color-focus) 42%,
+            var(--rbui-sys-color-surface-default)
+          )
+        )
+      );
+    background-size:
+      80vmax 80vmax,
+      72vmax 72vmax,
+      76vmax 76vmax,
+      280% 280%;
+    background-repeat: no-repeat;
+    background-position:
+      15% 20%,
+      85% 80%,
+      50% 100%,
+      0% 50%;
+    animation: sandbox-material-drift 18s ease-in-out infinite;
+  }
+
+  @keyframes sandbox-material-drift {
+    0%,
+    100% {
+      background-position:
+        15% 20%,
+        85% 80%,
+        50% 100%,
+        0% 50%;
+    }
+
+    25% {
+      background-position:
+        70% 10%,
+        20% 90%,
+        90% 40%,
+        50% 0%;
+    }
+
+    50% {
+      background-position:
+        90% 75%,
+        10% 30%,
+        30% 0%,
+        100% 50%;
+    }
+
+    75% {
+      background-position:
+        30% 90%,
+        80% 15%,
+        0% 60%,
+        50% 100%;
+    }
+  }
+
+  /* 움직임 줄이기: 바탕은 멈추고 판은 겹치지 않고 바로 바꾼다. 다 그려진 뒤 바꾸는 순서는 그대로다. */
+  @media (prefers-reduced-motion: reduce) {
+    .sandbox-stage[data-material-stage] {
+      animation: none;
+    }
+
+    .stage-panel {
+      transition-duration: 0ms;
+    }
+  }
+
+  /*
+   * 견본 배치. 아래 규칙은 Angular iframe 안 무대(shared/ui/stage.css의 .stage-items·.stage-item)와 값이 같아야 한다.
+   * 한쪽을 고치면 다른 쪽도 같이 고쳐, 구현을 바꿔도 견본 자리가 움직이지 않게 한다.
+   */
+  .sandbox-stage :global(.example-items) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: end;
+    gap: 1.5rem 1.75rem;
+  }
+
+  .sandbox-stage :global(.example-items[data-fill]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    align-items: start;
+    gap: 1.25rem 1.5rem;
+  }
+
+  .sandbox-stage :global(.example-items[data-fill][data-single]) {
+    grid-template-columns: minmax(0, 28rem);
+    justify-content: center;
+  }
+
+  /* 큰 견본을 비교하는 장면: 한 열로 쌓고 사이에 가로 구분선을 긋는다. */
+  .sandbox-stage :global(.example-items[data-divided="horizontal"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 36rem);
+    justify-content: center;
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  /* 방향 비교 장면: 나란히 두고 사이에 세로 구분선을 긋는다. 좁아 나란히 둘 수 없으면 쌓고 선은 숨긴다. */
+  .sandbox-stage :global(.example-items[data-divided="vertical"]) {
+    flex-wrap: nowrap;
+  }
+
+  @container (max-width: 34rem) {
+    .sandbox-stage :global(.example-items[data-divided="vertical"]) {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .sandbox-stage :global(.example-items[data-divided="vertical"] > .rbui-divider) {
+      display: none;
+    }
+  }
+
+  .sandbox-stage :global(.example-item) {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+  }
+
+  .sandbox-stage :global(.example-items[data-fill] .example-item) {
+    justify-items: stretch;
+  }
+
+  .sandbox-stage :global(.example-item[data-full]) {
+    flex: 1 0 100%;
+    justify-items: stretch;
+  }
+
+  .sandbox-stage :global(.example-caption) {
+    font-size: 0.75rem;
+    color: var(--rbui-sys-color-text-quiet);
+    text-align: center;
+  }
+
+  /* 재질 장면의 움직이는 그라데이션 위에서도 이름표가 또렷이 읽히게 본문 글자색을 쓴다. */
+  .sandbox-stage[data-material-stage] :global(.example-caption) {
+    color: var(--rbui-sys-color-text-normal);
+  }
+
+  .sandbox-stage :global(.example-caption code) {
+    font-family: var(--rbui-sys-font-family-code);
+  }
+
+  /*
+   * iframe 안은 바탕을 비워 두므로(embedded=1) 바깥 무대 바탕이 비친다. iframe은 무대 높이(--stage-height)를
+   * 늘 채우고, 견본이 더 높으면 iframe이 알린 높이(--angular-height, 안쪽 여백 포함)만큼 늘어난다.
+   * 그래서 Angular 무대 전체 높이가 웹 컴포넌트·React 무대와 같아 구현을 바꿔도 높이가 튀지 않는다.
+   */
+  .example-angular iframe {
+    display: block;
+    width: 100%;
+    height: max(var(--stage-height), var(--angular-height, 0px));
+    min-height: 100%;
+    border: 0;
+    background: transparent;
+  }
+
+  .example-code {
+    border-top: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+  }
+
+  .example-code summary {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.625rem 1rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--rbui-sys-color-text-quiet);
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+  }
+
+  .example-code summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .example-code summary::before {
+    content: "";
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-inline-end: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform var(--rbui-sys-transition-fast) var(--rbui-sys-transition-easing);
+  }
+
+  .example-code[open] summary::before {
+    transform: rotate(45deg);
+  }
+
+  .example-code summary:hover {
+    color: var(--rbui-sys-color-text-normal);
+  }
+
+  .example-code-body {
+    padding: 0 1rem 1rem;
+  }
+
+  /* 전체화면: 카드를 화면에 고정하고 무대가 남은 높이를 다 쓴다. */
+  .sandbox-card[data-fullscreen] {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    width: 100dvw;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    background: var(--rbui-sys-color-surface-raised);
+  }
+
+  /* 견본이 무대보다 높아지면 위쪽이 잘리지 않게 safe center로 둔다. */
+  .sandbox-card[data-fullscreen] .sandbox-stage {
+    flex: 1 1 auto;
+    align-items: safe center;
+    min-height: 0;
+    overflow: auto;
+    border-radius: 0;
+  }
+
+  .sandbox-card[data-fullscreen] .sandbox-stage[data-align="start"] {
+    align-items: start;
+  }
+
+  /* 전체화면에서는 iframe이 무대 높이를 채워, 펼쳐지는 면이 iframe 안에서 넉넉한 자리를 쓰게 한다. */
+  .sandbox-card[data-fullscreen] .example-angular iframe {
+    height: auto;
+    min-height: max(100%, var(--angular-height, 0px));
+  }
+
+  /* 전체화면에서 코드를 펼쳐도 무대가 다 가려지지 않게 코드 칸 높이를 묶는다. */
+  .sandbox-card[data-fullscreen] .example-code-body {
+    max-height: 36dvh;
+    overflow: auto;
+  }
+
+  :global(:root[data-sandbox-fullscreen]) {
+    overflow: hidden;
+  }
+
+  /* 고른 구현의 무대와 코드만 보인다. 아무것도 고르지 않았으면 웹 컴포넌트다. */
+  :global(:root:not([data-site-impl])) [data-impl-panel]:not([data-impl-panel="wc"]),
+  :global(:root[data-site-impl="react"]) [data-impl-panel]:not([data-impl-panel="react"]),
+  :global(:root[data-site-impl="angular"]) [data-impl-panel]:not([data-impl-panel="angular"]) {
+    display: none;
+  }
+</style>

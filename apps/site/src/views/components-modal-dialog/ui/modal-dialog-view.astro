@@ -1,0 +1,13 @@
+---
+import { MODAL_DIALOG_GUIDE } from "@/entities/catalog";
+import { ComponentDoc } from "@/widgets/component-doc";
+
+// 모달 다이얼로그 문서. 틀과 샌드박스는 공통 위젯이 그리고, 여기서는 쓰임과 구현별 쓰는 모양만 넘긴다.
+const IMPLS = {
+  wc: { name: "rbui-modal-dialog" },
+  react: { name: "ModalDialog" },
+  angular: { name: "RbuiModalDialog" },
+};
+---
+
+<ComponentDoc guide={{ ...MODAL_DIALOG_GUIDE, slug: "modal-dialog" }} impls={IMPLS} />

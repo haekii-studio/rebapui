@@ -1,0 +1,54 @@
+import { afterEach, describe, expect, it } from "vitest";
+import "../cdn";
+import { axeViolations, mount } from "../shared/test-utils";
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+const MARKUP = `<rbui-button popovertarget="view-options">보기</rbui-button>
+<rbui-popover id="view-options" label="보기 옵션"><p>내용</p></rbui-popover>`;
+
+describe("rbui-popover", () => {
+  it("태그 자신이 popover 면이 되고 내용을 그대로 둔다", async () => {
+    await mount(MARKUP);
+    const popover = document.getElementById("view-options")!;
+    expect(popover.localName).toBe("rbui-popover");
+    expect(popover.classList.contains("rbui-popover")).toBe(true);
+    expect(popover.getAttribute("popover")).toBe("auto");
+    expect(popover.getAttribute("aria-label")).toBe("보기 옵션");
+    expect(popover.querySelector("p")!.textContent).toBe("내용");
+  });
+
+  it("재질을 호스트의 data 속성으로 옮기고, 비우면 지운다", async () => {
+    await mount(MARKUP);
+    const popover = document.getElementById("view-options") as HTMLElement & {
+      updateComplete: Promise<boolean>;
+    };
+    popover.setAttribute("material", "glass");
+    await popover.updateComplete;
+    expect(popover.dataset.material).toBe("glass");
+    popover.removeAttribute("material");
+    await popover.updateComplete;
+    expect(popover.hasAttribute("data-material")).toBe(false);
+  });
+
+  it("rbui-button의 popovertarget으로 열고 닫힌다", async () => {
+    await mount(MARKUP);
+    const popover = document.getElementById("view-options")!;
+    const button = document.querySelector("rbui-button button") as HTMLButtonElement;
+    button.click();
+    expect(popover.matches(":popover-open")).toBe(true);
+    button.click();
+    expect(popover.matches(":popover-open")).toBe(false);
+  });
+
+  it("열린 상태에서 접근성 규칙 위반이 없다", async () => {
+    await mount(MARKUP);
+    const popover = document.getElementById("view-options")!;
+    popover.showPopover();
+    // 열리는 애니메이션이 끝난 뒤 검사한다. 도중에는 글자가 반쯤 투명해 대비 검사에 걸린다(느린 CI에서 드러남).
+    await Promise.all(popover.getAnimations().map((animation) => animation.finished));
+    expect(await axeViolations()).toEqual([]);
+  });
+});

@@ -1,0 +1,25 @@
+// 무대에 놓인 체크박스 견본을 구현마다 옮겨 쓸 코드로 바꾼다. 글자와 함께 label로 감싼다.
+import type { Values } from "../../model/sandbox";
+import type { Impl } from "../../model/types";
+import type { CheckboxValues } from "./sandbox";
+
+function block(item: CheckboxValues, impl: Impl, spread: string | null) {
+  const look: string[] = [];
+  if (spread === "size" || item.size !== "m") look.push(`size="${item.size}"`);
+  if (item.indeterminate) look.push("indeterminate");
+  if (item.invalid) look.push("invalid");
+  const native: string[] = [];
+  if (item.checked) native.push(impl === "react" ? "defaultChecked" : "checked");
+  if (item.disabled) native.push("disabled");
+  if (impl === "wc") {
+    const host = look.length > 0 ? ` ${look.join(" ")}` : "";
+    const input = ['type="checkbox"', 'name="notify"', ...native].join(" ");
+    return `<label>\n  <rbui-checkbox${host}><input ${input} /></rbui-checkbox>\n  ${item.text}\n</label>`;
+  }
+  if (impl === "react")
+    return `<label>\n  <Checkbox ${['name="notify"', ...look, ...native].join(" ")} />\n  ${item.text}\n</label>`;
+  return `<label>\n  <input type="checkbox" rbuiCheckbox ${['name="notify"', ...look, ...native].join(" ")} />\n  ${item.text}\n</label>`;
+}
+
+export const checkboxCode = (items: Values[], impl: Impl, spread: string | null) =>
+  items.map((item) => block(item as unknown as CheckboxValues, impl, spread)).join("\n\n");

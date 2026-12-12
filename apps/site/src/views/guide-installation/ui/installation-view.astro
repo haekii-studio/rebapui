@@ -1,0 +1,242 @@
+---
+import angularPackage from "@rebapui/angular/package.json";
+import reactPackage from "@rebapui/react/package.json";
+import stylesPackage from "@rebapui/styles/package.json";
+import webComponentsPackage from "@rebapui/web-components/package.json";
+import { THEMES } from "@/shared/lib/design-tokens";
+import { CodeBlock, DocArticle } from "@/shared/ui";
+
+// 패키지 이름과 CDN 주소의 버전은 패키지 설정에서 읽는다. 배포할 때마다 문서를 고치지 않게 하려는 것이다.
+const STYLES = stylesPackage.name;
+const CDN_ROOT = `https://cdn.jsdelivr.net/npm/${STYLES}@${stylesPackage.version}/dist`;
+// 기본 번들 밖의 테마 하나를 예로 든다. 테마 목록은 테마 파일(themes/*.css)이 원천이다.
+const OPTIONAL_THEME = THEMES.find((theme) => theme.value !== "default")?.value ?? "default";
+
+const CDN_SNIPPET = `<link rel="stylesheet" href="${CDN_ROOT}/rbui.css" />`;
+const NPM_INSTALL = `pnpm add ${STYLES}`;
+const CSS_IMPORT = `@import "${STYLES}/css";`;
+const TAILWIND_SNIPPET = `@import "tailwindcss";
+@import "${STYLES}/css";`;
+const SCHEME_SNIPPET = `<!-- 페이지 전체는 다크 컬러 스킴 -->
+<html data-rbui-color-scheme="dark">
+  <body>
+    <!-- 필요한 영역만 라이트 컬러 스킴 -->
+    <section data-rbui-color-scheme="light">...</section>
+  </body>
+</html>`;
+const THEME_IMPORT = `/* 리액트·앵귤러·웹 컴포넌트 패키지에서도 같은 경로로 불러올 수 있습니다 */
+@import "@rebapui/react/styles.css";
+@import "@rebapui/react/themes/${OPTIONAL_THEME}.css";
+
+/* 스타일 패키지만 단독으로 쓸 때 */
+@import "${STYLES}/css";
+@import "${STYLES}/themes/${OPTIONAL_THEME}.css";`;
+const THEME_CDN = `<link rel="stylesheet" href="${CDN_ROOT}/rbui.css" />
+<link rel="stylesheet" href="${CDN_ROOT}/themes/${OPTIONAL_THEME}.css" />`;
+const THEME_ATTRIBUTE = `<!-- 페이지 전체 -->
+<html data-rbui-theme="${OPTIONAL_THEME}">
+
+<!-- 한 영역만 -->
+<section data-rbui-theme="${OPTIONAL_THEME}">...</section>`;
+const ASSETS_SNIPPET = `pnpm add @rebapui/assets
+
+import { renderIconSvg } from "@rebapui/assets/icons";
+import { avatarPresetDataUri } from "@rebapui/assets/avatars";
+import art from "@rebapui/assets/empty-state/drawing/search-01.webp";`;
+const PLAIN_CSS_SNIPPET = `<button class="rbui-button" data-variant="outlined" data-size="s">취소</button>
+<button class="rbui-button" data-color="brand" data-variant="accent" data-size="s">저장</button>`;
+
+const IMPLEMENTATIONS = [
+  {
+    title: "웹 컴포넌트",
+    summary:
+      "빌드 도구 없이 HTML에서 바로 씁니다. 스크립트 하나에 스타일까지 들어 있어 따로 설정할 것이 없습니다.",
+    code: `pnpm add ${webComponentsPackage.name}
+
+import "${webComponentsPackage.name}/rbui.js";`,
+    href: "/guide/web-components/getting-started/",
+  },
+  {
+    title: "리액트",
+    summary:
+      "패키지 하나만 설치하면 컴포넌트와 스타일을 함께 씁니다. 폼, 이벤트, ref가 리액트 방식 그대로 동작합니다.",
+    code: `pnpm add ${reactPackage.name}
+
+// 전역 스타일 진입점
+@import "${reactPackage.name}/styles.css";
+
+// 컴포넌트 사용
+import { Button } from "${reactPackage.name}";`,
+    href: "/guide/react/",
+  },
+  {
+    title: "앵귤러",
+    summary:
+      "패키지 하나만 설치하면 독립형 디렉티브와 스타일을 함께 씁니다. 시그널 바인딩과 표준 HTML 요소가 그대로 이어집니다.",
+    code: `pnpm add ${angularPackage.name}
+
+// 전역 스타일 진입점(styles.css)
+@import "${angularPackage.name}/styles.css";
+
+// 컴포넌트 사용
+import { RbuiButton } from "${angularPackage.name}";`,
+    href: "/guide/angular/",
+  },
+];
+---
+
+<DocArticle eyebrow="시작하기" title="설치">
+  <Fragment slot="lead">
+    쓰는 환경에 맞는 패키지 하나만 설치하면 바로 시작할 수 있습니다. 단일 HTML 프로토타입에서는 CDN
+    한 줄로 가볍게 열고, 프로젝트에서는 웹 컴포넌트·리액트·앵귤러 중 필요한 패키지를 골라 씁니다.
+  </Fragment>
+
+  <section aria-labelledby="implementations">
+    <p class="section-index" aria-hidden="true">
+      01
+    </p>
+    <h2 id="implementations">환경에 맞는 패키지 설치</h2>
+    <p>
+      각 패키지에 스타일과 테마가 함께 포함되어 있어, 스타일 패키지를 따로 설치하지 않아도 됩니다.
+      어느 패키지를 골라도 같은 디자인과 키보드·접근성 동작을 씁니다.
+    </p>
+    <ul class="impl-list">
+      {IMPLEMENTATIONS.map((impl) => (
+        <li class="doc-card">
+          <h3>{impl.title}</h3>
+          <p>{impl.summary}</p>
+          <CodeBlock code={impl.code} lang="ts" />
+          <a class="card-link" href={impl.href}>
+            {impl.title} 시작하기 →
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="cdn">
+    <p class="section-index" aria-hidden="true">
+      02
+    </p>
+    <h2 id="cdn">프로토타입에서 바로 쓰기 (CDN)</h2>
+    <p>
+      빌드 설정 없이 HTML 파일 하나로 화면을 확인하고 싶을 때 스타일시트 한 줄만 넣으면 됩니다.
+      나중에 프로젝트로 옮겨도 클래스와 토큰 이름은 그대로 유지됩니다.
+    </p>
+    <CodeBlock code={CDN_SNIPPET} lang="html" />
+  </section>
+
+  <section aria-labelledby="npm">
+    <p class="section-index" aria-hidden="true">
+      03
+    </p>
+    <h2 id="npm">스타일만 따로 설치하기</h2>
+    <p>
+      공식 패키지가 없는 프레임워크를 쓰거나 CSS만 필요할 때는 스타일 패키지만 단독으로 설치해 전역
+      스타일 진입점에서 불러옵니다.
+    </p>
+    <CodeBlock code={NPM_INSTALL} lang="bash" />
+    <CodeBlock code={CSS_IMPORT} lang="css" />
+    <p class="note">
+      페이지 바탕색이나 기본 글꼴은 앱에서 자유롭게 정할 수 있으며, 컴포넌트 스타일과 토큰만
+      제공합니다.
+    </p>
+  </section>
+
+  <section aria-labelledby="tailwind">
+    <p class="section-index" aria-hidden="true">
+      04
+    </p>
+    <h2 id="tailwind">Tailwind CSS와 함께 쓰기</h2>
+    <p>
+      Tailwind v4와 같은 순서로 스타일 레이어가 선언되어 있어, 어느 쪽을 먼저 불러와도
+      토큰·컴포넌트· 유틸리티 우선순위가 자연스럽게 맞습니다.
+    </p>
+    <CodeBlock code={TAILWIND_SNIPPET} lang="css" />
+  </section>
+
+  <section aria-labelledby="scheme">
+    <p class="section-index" aria-hidden="true">
+      05
+    </p>
+    <h2 id="scheme">컬러 스킴 고르기</h2>
+    <p>
+      라이트·다크 전환은 별도 속성으로 제어합니다. 속성을 비워 두면 운영체제 설정을 따르며, 페이지
+      전체뿐 아니라 특정 영역에만 따로 적용할 수 있습니다.
+    </p>
+    <CodeBlock code={SCHEME_SNIPPET} lang="html" />
+  </section>
+
+  <section aria-labelledby="themes">
+    <p class="section-index" aria-hidden="true">
+      06
+    </p>
+    <h2 id="themes">추가 테마 불러오기</h2>
+    <p>
+      기본 테마는 별도 설정 없이 적용됩니다. 다른 테마를 쓰고 싶다면 해당 테마 CSS를 한 줄 더 불러온
+      뒤 페이지나 영역에 테마 이름을 지정합니다.
+    </p>
+    <CodeBlock code={THEME_IMPORT} lang="css" />
+    <CodeBlock code={THEME_CDN} lang="html" />
+    <CodeBlock code={THEME_ATTRIBUTE} lang="html" />
+    <p class="note">
+      테마 비교와 새 테마 만들기는 <a href="/tokens/themes/">테마와 프리셋</a>에서 볼 수 있습니다.
+    </p>
+  </section>
+
+  <section aria-labelledby="assets">
+    <p class="section-index" aria-hidden="true">
+      07
+    </p>
+    <h2 id="assets">선택 자산 더하기</h2>
+    <p>
+      아이콘·빈 상태 일러스트·기본 아바타가 필요할 때만 선택 자산 패키지를 설치합니다. 쓰는 묶음만
+      불러오면 나머지는 번들에 포함되지 않습니다.
+    </p>
+    <CodeBlock code={ASSETS_SNIPPET} lang="ts" />
+    <p class="note">
+      전체 스타일과 미리보기는 <a href="/assets/overview/">에셋</a>에서 확인할 수 있습니다.
+    </p>
+  </section>
+
+  <section aria-labelledby="other">
+    <p class="section-index" aria-hidden="true">
+      08
+    </p>
+    <h2 id="other">다른 프레임워크 · AI 도구에서 쓰기</h2>
+    <p>
+      Vue, Svelte 같은 환경에서도 스타일 패키지만 불러와 컴포넌트 문서의 마크업을 그대로 쓰면 같은
+      생김새를 얻습니다.
+    </p>
+    <CodeBlock code={PLAIN_CSS_SNIPPET} lang="html" />
+    <p>
+      AI 도구로 화면을 만들 때는 함께 제공되는 LLM 안내 문서를 건네면, 실제로 존재하는 태그와 속성만
+      정확하게 사용해 화면을 구성할 수 있습니다.
+    </p>
+    <p class="note">
+      자세한 방법은 <a href="/guide/web-components/llms/">LLM 안내 (llms.txt)</a>에서 볼 수
+      있습니다.
+    </p>
+  </section>
+</DocArticle>
+
+<style>
+  .impl-list {
+    display: grid;
+    gap: 1rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card-link {
+    justify-self: start;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--rbui-sys-color-text-link);
+  }
+
+  a {
+    color: var(--rbui-sys-color-text-link);
+  }
+</style>

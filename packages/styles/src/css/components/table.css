@@ -1,0 +1,240 @@
+/*
+ * table · 표. 행과 열로 정리한 정보를 보여 준다. 같은 항목을 여러 기준으로 견주어 읽어야 할 때 쓴다.
+ * 항목마다 그림·요약이 중심이면 카드를, 열이 하나뿐이면 목록을 쓴다.
+ *
+ * 들어가는 레이어: components
+ *
+ *   <div class="rbui-table-scroll">
+ *     <table class="rbui-table">
+ *       <caption>프로젝트 목록</caption>
+ *       <thead>
+ *         <tr>
+ *           <th scope="col" aria-sort="ascending">
+ *             <button type="button" class="rbui-table-sort">이름</button>
+ *           </th>
+ *           <th scope="col">상태</th>
+ *           <th scope="col" data-align="end">진행률</th>
+ *         </tr>
+ *       </thead>
+ *       <tbody>
+ *         <tr data-selected>
+ *           <td>디자인 시스템</td>
+ *           <td>진행 중</td>
+ *           <td data-align="end">85%</td>
+ *         </tr>
+ *       </tbody>
+ *     </table>
+ *   </div>
+ *
+ * 속성
+ *   data-size            s · m(기본) · l   칸 여백과 글자 크기 단계
+ *   data-striped         짝수 행에 연한 줄무늬
+ *   data-sticky-header   스크롤할 때 머리 줄을 위에 고정
+ *
+ * 칸과 행에 주는 속성: 칸(th·td)의 data-align="end"는 끝 정렬과 같은 폭 숫자, "center"는 가운데 정렬이다.
+ * 행(tr)의 data-selected나 aria-selected="true"는 고른 행을 강조한다.
+ *
+ * 감싸는 .rbui-table-scroll은 표가 담는 칸보다 넓으면 가로로 스크롤한다. 머리 줄 고정은 가장 가까운 스크롤 상자를
+ * 기준으로 하므로, 감싸는 상자를 쓰면 그 상자에 max-height를 주어 상자 안에서 고정한다. 감싸지 않으면 페이지를 기준으로 고정한다.
+ * 칸 경계는 칸마다 그려 머리 줄이 고정된 채 스크롤해도 아래 선이 따라온다.
+ *
+ * 정렬: 정렬할 수 있는 열의 머리 칸에 .rbui-table-sort 버튼을 두고, 머리 칸 aria-sort 값(ascending · descending · none)이 화살표를 정한다.
+ *
+ * 접근성
+ *   - caption이나 aria-label로 표의 이름을 준다. 머리 칸은 th에 scope="col"(행 머리는 scope="row")을 준다.
+ *   - 정렬 상태는 버튼이 아니라 머리 칸(th)의 aria-sort로 알린다. 정렬하지 않은 열에는 aria-sort를 두지 않는다.
+ *   - 고른 행은 색만으로 알리지 말고 행 안 체크박스나 aria-selected로도 알린다.
+ *   - 가로로 넘칠 수 있으면 감싸는 상자에 tabindex="0"·role="region"·aria-label을 주어 키보드로 스크롤하게 한다.
+ */
+@layer components {
+  .rbui-table-scroll {
+    display: block;
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-x: auto;
+    border-radius: var(--rbui-sys-radius-s);
+  }
+
+  .rbui-table-scroll:focus-visible {
+    outline: var(--rbui-sys-focus-ring);
+    outline-offset: var(--rbui-sys-focus-ring-offset);
+  }
+
+  .rbui-table {
+    /* 크기가 채우는 자리. */
+    --_font-size: var(--rbui-sys-font-size-s);
+    --_padding-y: var(--rbui-sys-space-xs);
+    --_padding-x: var(--rbui-sys-space-s);
+    --_line: var(--rbui-sys-color-surface-border);
+
+    width: 100%;
+    margin: 0;
+    /* 칸마다 경계를 그려야 머리 줄을 고정했을 때 아래 선이 칸과 함께 남는다. */
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--rbui-sys-color-text-normal);
+    font-size: var(--_font-size);
+    line-height: 1.5;
+  }
+
+  .rbui-table caption {
+    padding-block-end: var(--rbui-sys-space-xs);
+    color: var(--rbui-sys-color-text-normal);
+    font-weight: 600;
+    text-align: start;
+  }
+
+  .rbui-table :is(th, td) {
+    padding: var(--_padding-y) var(--_padding-x);
+    border-block-end: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style) var(--_line);
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  .rbui-table thead th {
+    color: var(--rbui-sys-color-text-quiet);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .rbui-table tbody th {
+    font-weight: 600;
+  }
+
+  /* 요약 줄은 본문 마지막 행의 아래 선을 경계로 쓰고 따로 선을 긋지 않는다. */
+  .rbui-table tfoot :is(th, td) {
+    border-block-end: 0;
+    font-weight: 600;
+  }
+
+  /* ---------- 행 ---------- */
+  /* 행 바탕(줄무늬·선택)과 호버 덧칠을 따로 두어, 줄무늬 행에 올려도 호버가 바탕을 지우지 않고 덮는다. */
+  .rbui-table tbody tr {
+    --_row-bg: transparent;
+    --_layer: transparent;
+
+    background-color: var(--_row-bg);
+    background-image: linear-gradient(var(--_layer), var(--_layer));
+  }
+
+  .rbui-table tbody tr:hover {
+    --_layer: color-mix(in oklch, var(--rbui-sys-color-text-normal) 4%, transparent);
+  }
+
+  .rbui-table[data-striped] tbody tr:nth-child(even):not([data-selected], [aria-selected="true"]) {
+    --_row-bg: var(--rbui-sys-color-neutral-fill-quiet);
+  }
+
+  .rbui-table tbody tr:is([data-selected], [aria-selected="true"]) {
+    --_row-bg: var(--rbui-sys-color-brand-fill-quiet);
+  }
+
+  /* ---------- 열 정렬 ---------- */
+  .rbui-table :is(th, td)[data-align="end"] {
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .rbui-table :is(th, td)[data-align="center"] {
+    text-align: center;
+  }
+
+  /* ---------- 머리 줄 고정 ---------- */
+  /* 고정된 머리 줄 아래로 본문이 지나가므로 머리 칸에 불투명한 바탕을 깐다. */
+  .rbui-table[data-sticky-header] thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--rbui-sys-color-surface-default);
+  }
+
+  /* ---------- 정렬 버튼 ---------- */
+  .rbui-table-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rbui-sys-space-xs);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--rbui-sys-radius-s);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--rbui-sys-transition-fast) var(--rbui-sys-transition-easing);
+  }
+
+  .rbui-table-sort:hover,
+  :is([aria-sort="ascending"], [aria-sort="descending"]) > .rbui-table-sort {
+    color: var(--rbui-sys-color-text-normal);
+  }
+
+  .rbui-table-sort:focus-visible {
+    outline: var(--rbui-sys-focus-ring);
+    outline-offset: var(--rbui-sys-focus-ring-offset);
+  }
+
+  /* 끝 정렬 열은 화살표를 글 앞에 두어 숫자의 끝 줄이 다른 행과 맞는다. */
+  [data-align="end"] > .rbui-table-sort {
+    flex-direction: row-reverse;
+  }
+
+  /*
+   * 화살표. 두 변을 돌려 그린다. 위아래 방향만 가리키므로 글 방향과 상관없는 물리 변(오른쪽·아래)을 쓴다.
+   * 정렬하지 않은 열은 흐린 아래 화살표로 정렬할 수 있다는 것만 알린다.
+   */
+  .rbui-table-sort::after {
+    content: "";
+    flex: none;
+    box-sizing: border-box;
+    width: 0.4em;
+    height: 0.4em;
+    border-right: calc(var(--rbui-sys-border-width-s) * 1.5) solid;
+    border-bottom: calc(var(--rbui-sys-border-width-s) * 1.5) solid;
+    border-color: color-mix(in oklch, currentColor 35%, transparent);
+    rotate: 45deg;
+    translate: 0 -0.1em;
+  }
+
+  [aria-sort="descending"] > .rbui-table-sort::after {
+    border-color: currentColor;
+  }
+
+  [aria-sort="ascending"] > .rbui-table-sort::after {
+    border-color: currentColor;
+    rotate: -135deg;
+    translate: 0 0.1em;
+  }
+
+  /* ---------- 크기 ---------- */
+  .rbui-table[data-size="s"] {
+    --_font-size: var(--rbui-sys-font-size-xs);
+    --_padding-y: var(--rbui-sys-space-2xs);
+    --_padding-x: var(--rbui-sys-space-xs);
+  }
+
+  .rbui-table[data-size="l"] {
+    --_font-size: var(--rbui-sys-font-size-m);
+    --_padding-y: var(--rbui-sys-space-s);
+    --_padding-x: var(--rbui-sys-space-m);
+  }
+
+  /* 강제 색 모드(고대비)는 면 색을 지우므로, 칸 경계는 시스템 글자색으로, 고른 행은 시스템 강조색으로 남긴다. */
+  @media (forced-colors: active) {
+    .rbui-table {
+      --_line: CanvasText;
+    }
+
+    .rbui-table tbody tr:is([data-selected], [aria-selected="true"]) > * {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+
+    .rbui-table-sort::after {
+      border-color: currentColor;
+    }
+  }
+}

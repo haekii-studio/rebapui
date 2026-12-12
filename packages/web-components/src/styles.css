@@ -1,0 +1,6 @@
+/*
+ * 디자인 시스템 CSS(토큰·기본 테마·컴포넌트 스타일). @rebapui/styles를 따로 설치하지 않고 이 패키지에서 불러온다.
+ *
+ *   @import "@rebapui/web-components/styles.css";
+ */
+@import "@rebapui/styles/css";

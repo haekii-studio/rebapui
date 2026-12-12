@@ -1,0 +1,33 @@
+import { Directive, input } from "@angular/core";
+import type { Contract } from "@rebapui/styles/contract";
+
+type EmptyStateContract = Contract["emptyState"];
+
+/**
+ * 빈 상태. 원래 div 요소에 붙여 디자인 시스템 CSS(.rbui-empty-state)의 안내 묶음으로 만든다.
+ * 보여 줄 내용이 없을 때 그림 자리(slot="illustration") · 제목 · 설명 · 동작 묶음(slot="actions")을 가운데 세로로 쌓는다.
+ *
+ * @example
+ * ```html
+ * <div rbuiEmptyState>
+ *   <div slot="illustration" data-art="drawing"><img src="…/empty-01.webp" alt="" /></div>
+ *   <h2>아직 프로젝트가 없습니다</h2>
+ *   <p>첫 프로젝트를 만들어 팀과 일정을 정리해 보세요.</p>
+ *   <div slot="actions"><button rbuiButton color="brand">새 프로젝트</button></div>
+ * </div>
+ * ```
+ */
+@Directive({
+  selector: "div[rbuiEmptyState]",
+  host: {
+    class: "rbui-empty-state",
+    "[attr.data-size]": "size() ?? null",
+  },
+})
+export class RbuiEmptyState {
+  /**
+   * 크기
+   * @default "m"
+   */
+  readonly size = input<EmptyStateContract["size"]>();
+}

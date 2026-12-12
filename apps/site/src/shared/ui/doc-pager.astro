@@ -1,0 +1,87 @@
+---
+// 문서 아래 이전·다음 링크. 순서는 사이드바 목록(shared/config/site-nav)을 그대로 따른다.
+// 문서를 더하거나 옮겨도 사이드바 한 곳만 고치면 모든 문서의 이동 링크가 함께 맞는다.
+import { SITE_SECTIONS, sectionOf } from "@/shared/config/site-nav";
+
+const current = Astro.url.pathname;
+const section = sectionOf(current);
+const pages = (section?.nav ?? []).flatMap((group) =>
+  group.items.map((item) => ({ ...item, group: group.group })),
+);
+const index = pages.findIndex((page) => page.href === current);
+const prev = index > 0 ? pages[index - 1] : undefined;
+
+// 갈래의 마지막 문서는 다음 갈래의 첫 문서로 이어 준다.
+const nextSection = section ? SITE_SECTIONS[SITE_SECTIONS.indexOf(section) + 1] : undefined;
+const nextFirst = nextSection?.nav[0]?.items[0];
+const next =
+  index >= 0 && index < pages.length - 1
+    ? pages[index + 1]
+    : nextSection && nextFirst && { ...nextFirst, group: nextSection.label };
+---
+
+{(prev || next) && (
+  <nav class="doc-pager" aria-label="문서 이동">
+    {prev && (
+      <a class="pager-link pager-prev" href={prev.href}>
+        <span class="pager-caption">이전 · {prev.group}</span>
+        <span class="pager-title">← {prev.label}</span>
+      </a>
+    )}
+    {next && (
+      <a class="pager-link pager-next" href={next.href}>
+        <span class="pager-caption">다음 · {next.group}</span>
+        <span class="pager-title">{next.label} →</span>
+      </a>
+    )}
+  </nav>
+)}
+
+<style>
+  .doc-pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding-top: 2rem;
+    border-top: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+  }
+
+  .pager-link {
+    display: grid;
+    gap: 0.25rem;
+    min-width: 0;
+    padding: 0.875rem 1.125rem;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: var(--rbui-sys-radius-l);
+    corner-shape: var(--rbui-sys-corner-box);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing);
+  }
+
+  .pager-link:hover {
+    border-color: var(--rbui-sys-color-brand-border-normal);
+  }
+
+  .pager-link:focus-visible {
+    outline: 2px solid var(--rbui-sys-color-focus);
+    outline-offset: 2px;
+  }
+
+  .pager-next {
+    grid-column: 2;
+    text-align: right;
+  }
+
+  .pager-caption {
+    font-size: 0.75rem;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .pager-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+</style>

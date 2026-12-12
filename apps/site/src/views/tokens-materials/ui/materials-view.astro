@@ -1,0 +1,246 @@
+---
+import { THEMES } from "@/shared/lib/design-tokens";
+import { CodeBlock, DocArticle, DocFigure, SettingTable } from "@/shared/ui";
+import MaterialsDiagram from "./materials-diagram.astro";
+
+// 재질 값과 설정값 이름은 디자인 시스템 원본(카드 CSS 머리말·테마 파일)과 같다.
+const MATERIALS = [
+  { value: "solid", title: "불투명", text: "뒤를 가리는 기본 면입니다." },
+  { value: "frost", title: "간유리", text: "뒤가 은은하게 번져 비칩니다." },
+  { value: "glass", title: "맑은 유리", text: "뒤가 맑게 비치고 빛이 맺힙니다." },
+];
+const DEPTHS = [
+  { value: "raised", label: "그림자로 띄움" },
+  { value: "flat", label: "테두리만 둠" },
+];
+const SETTINGS = ["material", "depth", "shadow-strength", "noise"];
+
+const MATERIAL_SNIPPET = `<!-- 바닥에 놓인 카드·버튼은 고른 한 면만 재질을 입습니다 -->
+<article class="rbui-card" data-material="glass">…</article>
+<button class="rbui-button" data-variant="outlined" data-material="frost">보기</button>
+
+<!-- 떠 있는 면(팝오버·메뉴·다이얼로그 등)은 테마 재질을 따르고, 속성을 주면 그 요소만 바꿉니다 -->
+<div class="rbui-popover" popover data-material="solid">…</div>`;
+const THEME_SNIPPET = `[data-rbui-theme="my"] {
+  --rbui-thm-material: frost;     /* solid · frost · glass */
+  --rbui-thm-depth: flat;         /* raised · flat */
+  --rbui-thm-shadow-strength: 60%;
+  --rbui-thm-noise: off;          /* on · off */
+}`;
+---
+
+<DocArticle eyebrow="디자인 토큰" title="재질과 입체감">
+  <Fragment slot="lead">
+    면이 뒤 배경을 비치는 정도(재질), 그림자로 떠 보이는 느낌(입체감과 그림자 진하기), 색이 채워진
+    면의 입자 질감(노이즈)을 테마에서 함께 조절합니다.
+  </Fragment>
+  <DocFigure
+    slot="header"
+    src="/docs/materials-depth.webp"
+    alt="은은한 빛이 번지는 배경 앞에 불투명한 흰 판, 뒤가 흐리게 비치는 간유리 판, 맑게 비치는 유리 판이 나란히 서 있는 그림"
+    eager
+  />
+
+  <section aria-labelledby="materials">
+    <p class="section-index" aria-hidden="true">
+      01
+    </p>
+    <h2 id="materials">재질</h2>
+    <p>
+      재질은 면 뒤의 배경이 비치는 정도입니다. 팝오버·메뉴·다이얼로그처럼 떠 있는 면은 테마 재질을
+      자동으로 따르고, 바닥에 놓인 카드와 버튼은 기본이 불투명이며 고른 한 면만 재질을 입습니다. 한
+      요소에 재질을 주면 테마 재질보다 우선합니다.
+    </p>
+    <div class="material-stage">
+      {MATERIALS.map((material) => (
+        <article class="rbui-card" data-material={material.value} data-size="s">
+          <h3 slot="header">{material.title}</h3>
+          <p>{material.text}</p>
+          <code slot="footer">{material.value}</code>
+        </article>
+      ))}
+    </div>
+    <p>
+      투명도 줄이기·대비 높이기·강제 색 모드를 켠 환경과, 배경 흐림을 지원하지 않는 브라우저에서는
+      모든 재질이 불투명한 면으로 돌아갑니다.
+    </p>
+    <CodeBlock code={MATERIAL_SNIPPET} lang="html" />
+  </section>
+
+  <section aria-labelledby="diagram">
+    <p class="section-index" aria-hidden="true">
+      02
+    </p>
+    <h2 id="diagram">한눈에 보기</h2>
+    <p>
+      재질은 비치는 정도를, 입체감과 그림자 진하기는 떠 있는 면이 바탕에서 떨어져 보이는 정도를
+      정합니다.
+    </p>
+    <MaterialsDiagram />
+  </section>
+
+  <section aria-labelledby="depth">
+    <p class="section-index" aria-hidden="true">
+      03
+    </p>
+    <h2 id="depth">입체감</h2>
+    <p>
+      입체감은 떠 있는 면과 선택된 칸을 그림자로 띄울지, 테두리만으로 구분할지를 정합니다. 아래
+      견본은 같은 토스트와 세그먼트 컨트롤을 두 입체감으로 나란히 보입니다.
+    </p>
+    <div class="depth-grid">
+      {DEPTHS.map((depth) => (
+        <div class="depth-cell" style={`--rbui-sys-depth: ${depth.value}`}>
+          <p class="cell-label">
+            <code>{depth.value}</code> · {depth.label}
+          </p>
+          <div class="rbui-toast">
+            <p class="rbui-toast-title">문서를 저장했습니다</p>
+            <p class="rbui-toast-description">방금 고친 내용이 반영되었습니다.</p>
+          </div>
+          <div class="rbui-segmented-control" data-size="s" role="radiogroup" aria-label="보기">
+            <label>
+              <input type="radio" name={`depth-view-${depth.value}`} value="list" checked />
+              목록
+            </label>
+            <label>
+              <input type="radio" name={`depth-view-${depth.value}`} value="board" />
+              보드
+            </label>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="shadow">
+    <p class="section-index" aria-hidden="true">
+      04
+    </p>
+    <h2 id="shadow">그림자 진하기</h2>
+    <p>
+      그림자 진하기는 떠 있는 면 아래 그림자의 짙기를 테마마다 비율로 정합니다. 다크 컬러 스킴에서는
+      바탕이 어두워 같은 진하기라도 더 짙게 섞습니다. 아래 견본은 테마마다 같은 토스트를 그 테마로
+      보입니다.
+    </p>
+    <div class="depth-grid">
+      {THEMES.map((theme) => (
+        <div class="depth-cell" data-rbui-theme={theme.value}>
+          <p class="cell-label">
+            <code>{theme.value}</code> · {theme.settings.get("shadow-strength")}
+          </p>
+          <div class="rbui-toast">
+            <p class="rbui-toast-title">일정을 옮겼습니다</p>
+            <p class="rbui-toast-description">다음 주 화요일로 바뀌었습니다.</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="noise">
+    <p class="section-index" aria-hidden="true">
+      05
+    </p>
+    <h2 id="noise">노이즈</h2>
+    <p>
+      노이즈를 켜면 강조·채움 버튼, 채움 입력 칸, 배지, 콜아웃, 진행 막대처럼 색이 채워진 면에만
+      고운 입자 질감이 얹힙니다. 원래 색을 흐리지 않고 질감만 선명하게 살리며, 흰 테두리 입력 칸이나
+      플레인 버튼에는 얹지 않아 읽기 깔끔합니다.
+    </p>
+  </section>
+
+  <section aria-labelledby="settings">
+    <p class="section-index" aria-hidden="true">
+      06
+    </p>
+    <h2 id="settings">테마 설정값</h2>
+    <p>테마 파일에서 바꿀 수 있는 효과 설정값 목록입니다.</p>
+    <SettingTable names={SETTINGS} />
+    <CodeBlock code={THEME_SNIPPET} lang="css" />
+  </section>
+</DocArticle>
+
+<style>
+  /* 재질이 비칠 거리를 주는 무늬 배경. 색은 시스템 토큰이라 테마·컬러 스킴을 따른다. */
+  .material-stage {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1rem;
+    padding: clamp(1rem, 4vw, 2rem);
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: var(--rbui-sys-radius-l);
+    corner-shape: var(--rbui-sys-corner-box);
+    background:
+      radial-gradient(
+        circle at 18% 30%,
+        var(--rbui-sys-color-warning-fill-loud) 0 18%,
+        transparent 19%
+      ),
+      radial-gradient(
+        circle at 82% 75%,
+        var(--rbui-sys-color-brand-fill-loud) 0 22%,
+        transparent 23%
+      ),
+      radial-gradient(
+        circle at 55% 10%,
+        var(--rbui-sys-color-success-fill-loud) 0 12%,
+        transparent 13%
+      ),
+      repeating-linear-gradient(
+        125deg,
+        color-mix(in oklch, var(--rbui-sys-color-text-normal) 30%, transparent) 0 6px,
+        transparent 6px 22px
+      ),
+      var(--rbui-sys-color-surface-default);
+  }
+
+  .material-stage h3 {
+    margin: 0;
+  }
+
+  .material-stage p {
+    margin: 0;
+  }
+
+  .material-stage code {
+    font-family: var(--rbui-sys-font-family-code);
+    font-size: 0.8125rem;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .depth-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+  }
+
+  .depth-cell {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    justify-items: start;
+    padding: 1.25rem;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: var(--rbui-sys-radius-l);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: var(--rbui-sys-color-surface-default);
+    color: var(--rbui-sys-color-text-normal);
+  }
+
+  .depth-cell .rbui-toast {
+    width: 100%;
+  }
+
+  .cell-label {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .cell-label code {
+    font-family: var(--rbui-sys-font-family-code);
+  }
+</style>

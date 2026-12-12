@@ -1,0 +1,80 @@
+/*
+ * skeleton · 스켈레톤. 내용을 불러오는 동안 실제 화면 모양대로 놓는 회색 자리다.
+ * 자리 모양을 미리 알 수 없거나 아주 짧게 끝나면 스피너를 쓴다.
+ *
+ * 들어가는 레이어: components
+ *
+ *   <section aria-busy="true" aria-label="프로젝트 불러오는 중">
+ *     <div class="rbui-skeleton" data-shape="circle" style="width: 2.5rem"></div>
+ *     <div class="rbui-skeleton" style="width: 60%"></div>
+ *   </section>
+ *
+ * 속성
+ *   data-shape   text(기본) · circle · rect   텍스트 · 원형(아바타) · 사각형(사진·카드)
+ *
+ * 폭과 높이는 실제 내용에 맞춰 쓰는 쪽이 style로 준다. 텍스트는 한 줄 높이, 원형은 폭과 같은 높이가 기본이다.
+ *
+ * 접근성
+ *   - 자리 자체는 읽을 것이 없어 aria-hidden으로 둔다. 감싼 영역(이름 붙인 section 등)에 aria-busy를 주어 불러오는 중임을 알린다.
+ *   - 움직임 줄이기 설정에서는 빛이 지나가지 않고 옅은 면만 남는다.
+ */
+@layer components {
+  .rbui-skeleton {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    /* style로 고정 폭(16rem 등)을 주어도 감싼 영역보다 넓어지지 않는다. */
+    max-width: 100%;
+    height: 0.75lh;
+    margin-block: 0.125lh;
+    border-radius: var(--rbui-sys-radius-s);
+    corner-shape: var(--rbui-sys-corner-box);
+    background-color: var(--rbui-sys-color-neutral-fill-quiet);
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in oklch, var(--rbui-sys-color-surface-default) 60%, transparent) 50%,
+      transparent 100%
+    );
+    background-repeat: no-repeat;
+    background-size: 50% 100%;
+    animation: rbui-skeleton-shine 1.6s ease-in-out infinite;
+  }
+
+  .rbui-skeleton[data-shape="circle"] {
+    width: 2.5rem;
+    height: auto;
+    margin-block: 0;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+
+  .rbui-skeleton[data-shape="rect"] {
+    height: 6rem;
+    margin-block: 0;
+    border-radius: var(--rbui-sys-radius-m);
+  }
+
+  @keyframes rbui-skeleton-shine {
+    from {
+      background-position: -100% 0;
+    }
+
+    to {
+      background-position: 200% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rbui-skeleton {
+      background-image: none;
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .rbui-skeleton {
+      border: 1px solid GrayText;
+    }
+  }
+}

@@ -1,0 +1,201 @@
+/*
+ * card · 카드. 이미지·제목·요약처럼 하나의 대상에 대한 내용을 한 면으로 묶은 칸이다.
+ * 여러 개를 격자로 늘어놓아 고르게 하거나, 대상 하나를 짧게 소개할 때 쓴다. 긴 본문 속 참고 내용은 콜아웃을 쓴다.
+ *
+ * 들어가는 레이어: components
+ *
+ *   <article class="rbui-card">
+ *     <img slot="media" src="…" alt="" />
+ *     <h3 slot="header"><a class="rbui-card-link" href="/projects/42">주간 회의록</a></h3>
+ *     <p>지난주 결정 사항과 다음 할 일을 정리했습니다.</p>
+ *     <div slot="footer">3일 전 수정</div>
+ *   </article>
+ *
+ * 속성
+ *   data-variant   accent · filled · outlined(기본) · filled-outlined · plain   스타일
+ *   data-size      s · m(기본) · l   안쪽 여백 단계
+ *   data-material  solid(기본) · frost · glass   면의 재질(plain · accent 제외)
+ *
+ * 자리: 안쪽 요소에 slot="media"(미디어, 가장자리까지 채움)·slot="header"(제목)·slot="footer"(푸터)를 준다.
+ * 자리를 주지 않은 요소는 본문이다. 마크업 순서와 상관없이 미디어 → 제목 → 본문 → 푸터 순서로 놓인다.
+ *
+ * 클릭 가능한 카드: 제목 안의 링크나 버튼에 .rbui-card-link를 주면 그 요소가 카드 전체를 덮어 카드 어디를 눌러도 동작한다.
+ * 카드 안에 다른 링크·버튼을 두지 않는다(덮개에 가려 누를 수 없다).
+ *
+ * 접근성
+ *   - 클릭 가능한 카드는 .rbui-card-link 하나만 초점을 받고, 그 글이 카드의 이름이 된다. 카드 자체에 role을 주지 않는다.
+ *   - 초점 고리는 링크가 아니라 카드 테두리에 그려 어디가 눌리는지 보인다.
+ *   - 이미지가 꾸밈이면 alt=""로, 내용이면 그 내용을 alt로 적는다.
+ *
+ * 면과 선은 영역 구분 색(surface)을 쓴다. 입력 칸처럼 선 하나로 알아보는 조작 요소가 아니다.
+ * 안쪽 여백은 data-size가 내부 --_space 하나로 정하고, 미디어·푸터는 그 여백만큼 바깥으로 넓혀 가장자리까지 닿게 한다.
+ */
+@layer components {
+  .rbui-card {
+    --_space: var(--rbui-sys-space-l);
+    /* 스타일이 채우는 자리. outlined가 기본이다. */
+    --_bg: var(--rbui-sys-color-surface-raised);
+    --_fg: var(--rbui-sys-color-text-normal);
+    --_border: var(--rbui-sys-color-surface-border);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--rbui-sys-space-s);
+    box-sizing: border-box;
+    min-width: 0;
+    margin: 0;
+    padding: var(--_space);
+    /* 카드는 넘치는 부분을 자르지 않는다. 안에서 연 드롭다운·콤보박스·날짜 선택기·툴팁이 카드 밖으로 온전히 뜬다. */
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style) var(--_border);
+    border-radius: var(--rbui-sys-radius-box);
+    corner-shape: var(--rbui-sys-corner-box);
+    background-color: var(--_bg);
+    background-image: var(--rbui-sys-noise-image, none);
+    background-blend-mode: soft-light;
+    color: var(--_fg);
+    /* 본문은 한 단계 작은 글자로 두어 제목(m)이 먼저 읽힌다. */
+    font-size: var(--rbui-sys-font-size-s);
+    line-height: 1.6;
+    transition: border-color var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing);
+  }
+
+  .rbui-card > * {
+    margin: 0;
+  }
+
+  /* ---------- 자리 ---------- */
+  .rbui-card > [slot="media"] {
+    order: -2;
+    display: block;
+    width: calc(100% + var(--_space) * 2);
+    max-width: none;
+    margin: calc(var(--_space) * -1) calc(var(--_space) * -1) 0;
+    /* 카드가 자르지 않으므로 미디어가 위쪽 두 모서리를 카드 둥글기(테두리 안쪽)에 맞춰 스스로 자른다. */
+    overflow: hidden;
+    border-start-start-radius: max(
+      0px,
+      calc(var(--rbui-sys-radius-box) - var(--rbui-sys-border-width-s))
+    );
+    border-start-end-radius: max(
+      0px,
+      calc(var(--rbui-sys-radius-box) - var(--rbui-sys-border-width-s))
+    );
+    corner-shape: var(--rbui-sys-corner-box);
+  }
+
+  /* 미디어를 감싼 요소(React의 media 속성 등)에 넣어도 안쪽 요소가 폭을 채운다. */
+  .rbui-card > [slot="media"] > :where(img, video, svg, picture) {
+    display: block;
+    width: 100%;
+  }
+
+  .rbui-card > [slot="header"] {
+    order: -1;
+    font-size: var(--rbui-sys-font-size-m);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .rbui-card > [slot="footer"] {
+    order: 1;
+    margin: auto calc(var(--_space) * -1) calc(var(--_space) * -1);
+    padding: var(--rbui-sys-space-s) var(--_space);
+    border-top: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    font-size: var(--rbui-sys-font-size-xs);
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  /*
+   * 안에서 띄운 면이 열려 있는 카드는 이웃 카드 위로 올린다.
+   * frost·glass 카드는 backdrop-filter로 쌓임 맥락을 만들어, 띄운 면의 z-index가 카드 안에 갇히고 뒤에 오는 카드가 그 위를 덮는다.
+   */
+  .rbui-card:has(
+    [data-state="open"]:is(
+      .rbui-dropdown-menu-content,
+      .rbui-combobox-content,
+      .rbui-date-picker-popup,
+      .rbui-tooltip
+    )
+  ) {
+    z-index: 1;
+  }
+
+  /* ---------- 크기(안쪽 여백 단계) ---------- */
+  .rbui-card[data-size="s"] {
+    --_space: var(--rbui-sys-space-m);
+  }
+
+  .rbui-card[data-size="l"] {
+    --_space: var(--rbui-sys-space-xl);
+  }
+
+  /* ---------- 스타일 ---------- */
+  .rbui-card[data-variant="accent"] {
+    --_bg: var(--rbui-sys-color-neutral-fill-loud);
+    --_fg: var(--rbui-sys-color-neutral-on-loud);
+    --_border: transparent;
+  }
+
+  .rbui-card[data-variant="filled"] {
+    --_bg: var(--rbui-sys-color-neutral-fill-quiet);
+    --_border: transparent;
+  }
+
+  .rbui-card[data-variant="filled-outlined"] {
+    --_bg: var(--rbui-sys-color-neutral-fill-quiet);
+  }
+
+  .rbui-card[data-variant="plain"] {
+    --_space: 0;
+    --_bg: transparent;
+    --_border: transparent;
+  }
+
+  /* ---------- 클릭 가능한 카드: 링크가 카드 전체를 덮고, 상태는 카드 테두리로 보인다 ---------- */
+  .rbui-card-link {
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+  }
+
+  /* 버튼으로 쓸 때 브라우저 기본 모양을 지운다. */
+  button.rbui-card-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .rbui-card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .rbui-card-link:focus-visible {
+    outline: none;
+  }
+
+  .rbui-card:has(.rbui-card-link):hover {
+    border-color: color-mix(
+      in oklab,
+      var(--_border),
+      var(--rbui-sys-color-text-normal) var(--rbui-sys-color-mix-border-hover)
+    );
+  }
+
+  .rbui-card:has(.rbui-card-link:focus-visible) {
+    outline: var(--rbui-sys-focus-ring);
+    outline-offset: var(--rbui-sys-focus-ring-offset);
+  }
+
+  @media (forced-colors: active) {
+    .rbui-card {
+      border-color: CanvasText;
+    }
+  }
+}

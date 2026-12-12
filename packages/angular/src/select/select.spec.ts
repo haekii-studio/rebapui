@@ -1,0 +1,22 @@
+import { Component } from "@angular/core";
+import { TestBed } from "@angular/core/testing";
+import { RbuiSelect } from "./select";
+
+@Component({
+  imports: [RbuiSelect],
+  template: `<select rbuiSelect size="s" variant="filled" aria-label="상태">
+    <option value="todo">할 일</option>
+  </select>`,
+})
+class Host {}
+
+describe("RbuiSelect", () => {
+  it("원래 select에 디자인 시스템 클래스와 data 속성을 단다", async () => {
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const select = (fixture.nativeElement as HTMLElement).querySelector("select")!;
+    expect(select.className).toBe("rbui-select");
+    expect(select.dataset["size"]).toBe("s");
+    expect(select.dataset["variant"]).toBe("filled");
+  });
+});

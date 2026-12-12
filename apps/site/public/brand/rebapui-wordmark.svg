@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 112">
+  <path fill="currentColor" fill-rule="evenodd" transform="translate(6 6)" d="M 10 0 H 43 C 68 0 80 13 80 34 C 80 49 73 59 60 63 L 79 88 Q 87 100 73 100 H 56 Q 51 100 47 94 L 30 70 V 91 Q 30 100 21 100 H 10 Q 0 100 0 90 V 10 Q 0 0 10 0 Z M 30 26 V 42 H 46 Q 55 42 55 34 Q 55 26 46 26 Z" />
+  <path fill="currentColor" fill-rule="evenodd" transform="translate(92 6)" d="M 11 0 H 56 Q 66 0 66 10 V 17 Q 66 27 56 27 H 30 V 37 H 50 Q 60 37 60 47 V 51 Q 60 61 50 61 H 30 V 73 H 56 Q 66 73 66 83 V 90 Q 66 100 56 100 H 11 Q 0 100 0 89 V 11 Q 0 0 11 0 Z" />
+  <path fill="currentColor" fill-rule="evenodd" transform="translate(164 6)" d="M 10 0 H 43 C 65 0 77 10 77 28 Q 77 42 66 48 C 76 53 81 61 81 73 C 81 91 68 100 44 100 H 10 Q 0 100 0 90 V 10 Q 0 0 10 0 Z M 30 24 V 39 H 44 Q 52 39 52 31.5 Q 52 24 44 24 Z M 30 61 V 77 H 46 Q 55 77 55 69 Q 55 61 46 61 Z" />
+  <path fill="currentColor" fill-rule="evenodd" transform="translate(249 6)" d="M 0 90 V 41 C 0 14 14 0 40 0 C 66 0 80 14 80 41 V 90 Q 80 100 70 100 H 59 Q 50 100 50 90 V 73 H 30 V 90 Q 30 100 21 100 H 10 Q 0 100 0 90 Z M 30 49 H 50 V 40 Q 50 27 40 27 Q 30 27 30 40 Z" />
+  <path fill="currentColor" fill-rule="evenodd" transform="translate(335 6)" d="M 10 0 H 42 C 66 0 79 13 79 35 C 79 57 65 70 42 70 H 30 V 90 Q 30 100 20 100 H 10 Q 0 100 0 90 V 10 Q 0 0 10 0 Z M 30 26 V 44 H 43 Q 53 44 53 35 Q 53 26 43 26 Z" />
+  <path fill="currentColor" fill-rule="evenodd" transform="translate(418 6)" d="M 10 0 H 20 Q 30 0 30 10 V 59 Q 30 73 40 73 Q 50 73 50 59 V 10 Q 50 0 60 0 H 70 Q 80 0 80 10 V 60 C 80 87 66 100 40 100 C 14 100 0 87 0 60 V 10 Q 0 0 10 0 Z" />
+  <path fill="currentColor" fill-rule="evenodd" transform="translate(504 6)" d="M 10 0 H 20 Q 30 0 30 10 V 90 Q 30 100 20 100 H 10 Q 0 100 0 90 V 10 Q 0 0 10 0 Z" />
+</svg>

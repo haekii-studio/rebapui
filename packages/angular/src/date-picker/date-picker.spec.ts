@@ -1,0 +1,292 @@
+import { Component, signal, ViewEncapsulation } from "@angular/core";
+import { TestBed } from "@angular/core/testing";
+import { By } from "@angular/platform-browser";
+import axe from "axe-core";
+import { userEvent } from "vitest/browser";
+import { formatter, parseIso, toIso, today } from "@rebapui/core/date";
+import { configureIcons, resetIcons } from "@rebapui/core/icons";
+import { RbuiDatePicker } from "./date-picker";
+
+// 팝업은 화면에 고정해 띄우므로(strategy: fixed) 스크롤로 끌어올 수 없다. 실제 크기로 그려 화면 안에 놓이게 디자인 시스템 CSS를 불러온다.
+// 운영체제 다크 설정에 따라 대비 검사가 흔들리지 않게 컬러 스킴을 라이트로 고정한다.
+@Component({
+  imports: [RbuiDatePicker],
+  encapsulation: ViewEncapsulation.None,
+  styles: `
+    @import "@rebapui/angular/styles.css";
+  `,
+  template: `
+    <main data-rbui-color-scheme="light">
+      <button type="button" class="outside">바깥</button>
+      <div
+        rbuiDatePicker
+        label="마감일"
+        name="due"
+        size="s"
+        variant="filled"
+        material="frost"
+        [min]="min()"
+        [max]="max()"
+        [invalid]="invalid()"
+        [disabled]="disabled()"
+        [(value)]="value"
+      ></div>
+    </main>
+  `,
+})
+class Host {
+  readonly value = signal<string | undefined>("2026-06-15");
+  readonly min = signal<string | undefined>(undefined);
+  readonly max = signal<string | undefined>(undefined);
+  readonly invalid = signal(false);
+  readonly disabled = signal(false);
+}
+
+@Component({
+  imports: [RbuiDatePicker],
+  template: `
+    <main>
+      <div rbuiDatePicker label="회의 날짜" inline name="meeting" [(value)]="value"></div>
+    </main>
+  `,
+})
+class InlineHost {
+  readonly value = signal<string | undefined>("2026-06-15");
+}
+
+@Component({
+  imports: [RbuiDatePicker],
+  template: `
+    <main>
+      <div rbuiDatePicker id="default" label="마감일"></div>
+      <div rbuiDatePicker id="custom" label="시작일" [icon]="icon"></div>
+      <div rbuiDatePicker id="inline" label="회의 날짜" inline></div>
+    </main>
+  `,
+})
+class IconHost {
+  readonly icon = '<svg class="mine" viewBox="0 0 24 24"></svg>';
+}
+
+// 보이는 날짜 글자는 브라우저의 Intl 데이터가 정한다. 같은 형식으로 만들어 비교한다.
+const shown = (iso: string) => formatter("ko-KR").value(parseIso(iso)!);
+
+// 테스트 틀은 이벤트 뒤에 화면을 저절로 다시 그리지 않으므로 직접 그린다.
+const settle = async (fixture: { detectChanges(): void; whenStable(): Promise<unknown> }) => {
+  await new Promise((resolve) => setTimeout(resolve, 30));
+  fixture.detectChanges();
+  await fixture.whenStable();
+};
+
+async function setup<T>(type: new () => T) {
+  const fixture = TestBed.createComponent(type);
+  await settle(fixture);
+  const element = fixture.nativeElement as HTMLElement;
+  document.body.append(element);
+  const query = <E extends Element>(selector: string) => element.querySelector<E>(selector);
+  return {
+    fixture,
+    element,
+    trigger: () => query<HTMLButtonElement>(".rbui-date-picker-trigger")!,
+    popup: () => query<HTMLElement>(".rbui-date-picker-popup")!,
+    title: () => query<HTMLElement>(".rbui-date-picker-title")!,
+    day: (iso: string) => query<HTMLButtonElement>(`.rbui-date-picker-day[data-date="${iso}"]`)!,
+    focusedDate: () => (document.activeElement as HTMLElement | null)?.dataset["date"],
+  };
+}
+
+describe("RbuiDatePicker", () => {
+  it("웹 컴포넌트와 같은 마크업으로 고른 날짜를 보이고 팝업 연결을 갖는다", async () => {
+    const { element, trigger, popup } = await setup(Host);
+    const root = element.querySelector<HTMLElement>(".rbui-date-picker")!;
+    expect(root.dataset["size"]).toBe("s");
+    expect(root.dataset["variant"]).toBe("filled");
+    expect(element.querySelector(".rbui-date-picker-value")!.textContent?.trim()).toBe(
+      shown("2026-06-15"),
+    );
+    expect(trigger().getAttribute("aria-label")).toBe(`마감일, ${shown("2026-06-15")}`);
+    expect(trigger().getAttribute("aria-haspopup")).toBe("dialog");
+    expect(trigger().getAttribute("aria-expanded")).toBe("false");
+    expect(trigger().getAttribute("aria-controls")).toBe(popup().id);
+    expect(popup().hidden).toBe(true);
+    expect(popup().dataset["material"]).toBe("frost");
+    expect(element.querySelector<HTMLInputElement>('input[type="hidden"]')!.value).toBe(
+      "2026-06-15",
+    );
+  });
+
+  it("누르면 팝업이 열려 고른 날짜에 초점이 가고, 날짜를 누르면 값이 바뀌고 닫힌다", async () => {
+    const { fixture, element, trigger, popup, title, day, focusedDate } = await setup(Host);
+    await userEvent.click(trigger());
+    await settle(fixture);
+    expect(trigger().getAttribute("aria-expanded")).toBe("true");
+    expect(popup().hidden).toBe(false);
+    expect(title().textContent?.trim()).toBe("2026년 6월");
+    expect(focusedDate()).toBe("2026-06-15");
+    expect(popup().getAttribute("role")).toBe("dialog");
+    expect(popup().hasAttribute("aria-labelledby")).toBe(false);
+    // 팝업 위치는 기계가 Floating UI로 계산해 틀에 넣는다.
+    expect(
+      element.querySelector<HTMLElement>(".rbui-date-picker-positioner")!.style.position,
+    ).not.toBe("");
+    expect(day("2026-06-15").parentElement!.getAttribute("aria-selected")).toBe("true");
+    expect((await axe.run(element)).violations).toEqual([]);
+
+    await userEvent.click(day("2026-06-20"));
+    await settle(fixture);
+    expect(fixture.componentInstance.value()).toBe("2026-06-20");
+    expect(popup().hidden).toBe(true);
+    expect(document.activeElement).toBe(trigger());
+  });
+
+  it("값이 없으면 오늘에 초점이 가고 오늘을 aria-current로 알린다", async () => {
+    const { fixture, trigger, day, focusedDate } = await setup(Host);
+    fixture.componentInstance.value.set(undefined);
+    await settle(fixture);
+    await userEvent.click(trigger());
+    await settle(fixture);
+    const now = toIso(today());
+    expect(focusedDate()).toBe(now);
+    expect(day(now).getAttribute("aria-current")).toBe("date");
+  });
+
+  it("방향키·Home·End·PageUp·PageDown으로 초점을 옮기고 Enter로 고른다", async () => {
+    const { fixture, trigger, title, focusedDate } = await setup(Host);
+    trigger().focus();
+    await userEvent.keyboard("{ArrowDown}");
+    await settle(fixture);
+    expect(focusedDate()).toBe("2026-06-15");
+    const press = async (keys: string, expected: string) => {
+      await userEvent.keyboard(keys);
+      await settle(fixture);
+      expect(focusedDate()).toBe(expected);
+    };
+    await press("{ArrowRight}", "2026-06-16");
+    await press("{ArrowLeft}{ArrowLeft}", "2026-06-14");
+    await press("{ArrowDown}", "2026-06-21");
+    await press("{ArrowUp}", "2026-06-14");
+    await press("{End}", "2026-06-20");
+    await press("{Home}", "2026-06-14");
+    await press("{PageDown}", "2026-07-14");
+    expect(title().textContent?.trim()).toBe("2026년 7월");
+    await press("{PageUp}{PageUp}", "2026-05-14");
+    await press("{Shift>}{PageDown}{/Shift}", "2027-05-14");
+    await userEvent.keyboard("{Enter}");
+    await settle(fixture);
+    expect(fixture.componentInstance.value()).toBe("2027-05-14");
+    expect(document.activeElement).toBe(trigger());
+  });
+
+  it("Esc는 고르지 않고 닫고, 바깥을 누르면 닫힌다", async () => {
+    const { fixture, element, trigger, popup } = await setup(Host);
+    await userEvent.click(trigger());
+    await settle(fixture);
+    await userEvent.keyboard("{ArrowRight}{Escape}");
+    await settle(fixture);
+    expect(popup().hidden).toBe(true);
+    expect(fixture.componentInstance.value()).toBe("2026-06-15");
+    expect(document.activeElement).toBe(trigger());
+
+    await userEvent.click(trigger());
+    await settle(fixture);
+    expect(popup().hidden).toBe(false);
+    await userEvent.click(element.querySelector<HTMLButtonElement>(".outside")!);
+    await settle(fixture);
+    expect(popup().hidden).toBe(true);
+  });
+
+  it("min·max 밖의 날짜는 막고, 키보드 초점도 범위 안에 둔다", async () => {
+    const { fixture, trigger, day, focusedDate } = await setup(Host);
+    fixture.componentInstance.min.set("2026-06-10");
+    fixture.componentInstance.max.set("2026-06-20");
+    await settle(fixture);
+    await userEvent.click(trigger());
+    await settle(fixture);
+    expect(day("2026-06-09").disabled).toBe(true);
+    expect(day("2026-06-21").disabled).toBe(true);
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}");
+    await settle(fixture);
+    expect(focusedDate()).toBe("2026-06-20");
+    await userEvent.keyboard("{PageUp}");
+    await settle(fixture);
+    expect(focusedDate()).toBe("2026-06-10");
+    day("2026-06-21").click();
+    await settle(fixture);
+    expect(fixture.componentInstance.value()).toBe("2026-06-15");
+  });
+
+  it("오류 상태는 여는 칸에 aria-invalid를 주고, 비활성은 열리지 않는다", async () => {
+    const { fixture, trigger, popup } = await setup(Host);
+    fixture.componentInstance.invalid.set(true);
+    await settle(fixture);
+    expect(trigger().getAttribute("aria-invalid")).toBe("true");
+    fixture.componentInstance.disabled.set(true);
+    await settle(fixture);
+    expect(trigger().disabled).toBe(true);
+    trigger().click();
+    await settle(fixture);
+    expect(popup().hidden).toBe(true);
+  });
+
+  it("인라인 달력은 여는 칸 없이 바로 그리고 날짜를 누르면 값이 바뀐다", async () => {
+    const { fixture, element, day, title } = await setup(InlineHost);
+    const root = element.querySelector<HTMLElement>(".rbui-date-picker")!;
+    expect(root.hasAttribute("data-inline")).toBe(true);
+    expect(element.querySelector(".rbui-date-picker-trigger")).toBeNull();
+    expect(element.querySelector(".rbui-date-picker-calendar")!.getAttribute("aria-label")).toBe(
+      "회의 날짜",
+    );
+    await userEvent.click(day("2026-06-18"));
+    await settle(fixture);
+    expect(fixture.componentInstance.value()).toBe("2026-06-18");
+    await userEvent.click(day("2026-07-01"));
+    await settle(fixture);
+    expect(title().textContent?.trim()).toBe("2026년 7월");
+    expect((await axe.run(element)).violations).toEqual([]);
+  });
+
+  it("show()·hide()로 열고 닫고, Esc가 감싼 요소로 올라가지 않는다", async () => {
+    const { fixture, element, popup, focusedDate } = await setup(Host);
+    const escapes: KeyboardEvent[] = [];
+    element.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") escapes.push(event);
+    });
+    const picker = fixture.debugElement.query(By.directive(RbuiDatePicker))
+      .componentInstance as RbuiDatePicker;
+    picker.show();
+    await settle(fixture);
+    expect(popup().hidden).toBe(false);
+    expect(focusedDate()).toBe("2026-06-15");
+    await userEvent.keyboard("{Escape}");
+    await settle(fixture);
+    expect(popup().hidden).toBe(true);
+    expect(escapes).toEqual([]);
+    picker.show();
+    await settle(fixture);
+    picker.hide();
+    await settle(fixture);
+    expect(popup().hidden).toBe(true);
+  });
+
+  it("기본 달력·꺾쇠 아이콘을 그리고, icon으로 달력 아이콘을 바꾸며, 전역 아이콘 설정을 따른다", async () => {
+    const { element, fixture } = await setup(IconHost);
+    const icon = () => element.querySelector<HTMLElement>("#default .rbui-date-picker-icon")!;
+    expect(icon().localName).toBe("span");
+    expect(icon().getAttribute("aria-hidden")).toBe("true");
+    expect(icon().querySelector("svg")).not.toBeNull();
+    const custom = element.querySelector<HTMLElement>("#custom .rbui-date-picker-icon")!;
+    expect(custom.querySelectorAll("svg")).toHaveLength(1);
+    expect(custom.querySelector("svg.mine")).not.toBeNull();
+    const navs = element.querySelectorAll<HTMLElement>("#inline .rbui-date-picker-nav");
+    expect(navs).toHaveLength(2);
+    for (const nav of navs) expect(nav.querySelector("svg[data-flip-rtl]")).not.toBeNull();
+
+    configureIcons({ calendar: '<svg class="custom-calendar" viewBox="0 0 24 24"></svg>' });
+    await settle(fixture);
+    expect(icon().querySelector("svg.custom-calendar")).not.toBeNull();
+    resetIcons();
+    await settle(fixture);
+    expect(icon().querySelector(".custom-calendar")).toBeNull();
+    fixture.destroy();
+  });
+});

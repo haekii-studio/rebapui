@@ -1,0 +1,12 @@
+packages:
+  - "apps/site"
+  # 사이트 컴포넌트 문서가 iframe으로 띄우는 Angular 견본 앱. 빌드 결과는 apps/site/public/preview/angular에 둔다.
+  - "apps/preview-angular"
+  - "packages/*"
+
+catalog:
+  "@astrojs/check": "^0.9.12"
+  astro: "^7.4.14"
+  typescript: "^6.0.2"
+overrides:
+  minimatch@>=7.0.0 <11.0.1: ">=11.0.1"

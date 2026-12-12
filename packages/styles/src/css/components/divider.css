@@ -1,0 +1,120 @@
+/*
+ * divider · 구분선. 영역이나 목록 묶음을 가늘게 나누는 선이다.
+ * 여백만으로 묶음이 드러나면 선을 긋지 않는다. 면 전체를 묶어야 하면 카드를 쓴다.
+ *
+ * 들어가는 레이어: components
+ *
+ *   <hr class="rbui-divider" />
+ *
+ *   <div class="rbui-divider" role="separator" aria-orientation="vertical" data-orientation="vertical"></div>
+ *
+ *   <div class="rbui-divider" role="separator"><span>또는</span></div>
+ *
+ * 속성
+ *   data-orientation   horizontal(기본) · vertical   선 방향
+ *   data-variant       solid(기본) · dashed · dotted · wavy   선 모양
+ *
+ * 가로선은 담는 칸 폭을 채운다. 세로선은 flex 줄 안에서 줄 높이만큼 늘어나고, 그 밖에서는 글자 한 줄 높이다.
+ * 가로선 안에 글자를 넣으면 글자 양옆으로 선이 이어진다. 선 위아래 여백은 쓰는 쪽이 margin으로 준다.
+ * 선 모양은 선 색으로 칠한 면을 mask로 오려 낸다. 그래서 파선·점선·물결도 테마 색·다크 모드·강제 색 모드를 그대로 따른다.
+ *
+ * 접근성
+ *   - 내용 묶음을 나누는 선은 hr이나 role="separator"로 두어 스크린 리더가 경계를 알린다.
+ *   - 꾸밈으로만 긋는 선은 hr에 aria-hidden="true", div에 role="none"을 주어 읽히지 않게 한다.
+ *   - 세로선은 aria-orientation="vertical"을 함께 준다.
+ */
+@layer components {
+  .rbui-divider {
+    --_line: var(--rbui-sys-color-surface-border);
+    --_thickness: var(--rbui-sys-border-width-s);
+    /* 선 모양이 채우는 자리. 굵기(가로선의 높이·세로선의 폭)와 가로·세로 오림 그림. 실선은 오리지 않는다. */
+    --_weight: var(--_thickness);
+    --_mask-x: none;
+    --_mask-y: none;
+  }
+
+  /* hr은 브라우저 기본 테두리·여백을 지우고 면 색으로 선을 그린다. */
+  hr.rbui-divider,
+  :not(hr).rbui-divider:empty:not([data-orientation="vertical"]) {
+    display: block;
+    flex: none;
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--_weight);
+    margin: 0;
+    border: 0;
+    background: var(--_line);
+    mask: var(--_mask-x);
+  }
+
+  /* 글자를 담은 가로선. 글자 양옆을 선으로 잇는다. flex 줄·가운데 맞춤 격자 안에서도 칸 폭을 채워 선이 사라지지 않는다. */
+  :not(hr).rbui-divider:not(:empty):not([data-orientation="vertical"]) {
+    display: flex;
+    align-items: center;
+    gap: var(--rbui-sys-space-s);
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    color: var(--rbui-sys-color-text-quiet);
+    font-size: var(--rbui-sys-font-size-xs);
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  :not(hr).rbui-divider:not(:empty):not([data-orientation="vertical"])::before,
+  :not(hr).rbui-divider:not(:empty):not([data-orientation="vertical"])::after {
+    content: "";
+    flex: 1;
+    height: var(--_weight);
+    background: var(--_line);
+    mask: var(--_mask-x);
+  }
+
+  .rbui-divider[data-orientation="vertical"] {
+    display: inline-block;
+    flex: none;
+    align-self: stretch;
+    box-sizing: border-box;
+    width: var(--_weight);
+    min-height: 1em;
+    margin: 0;
+    border: 0;
+    background: var(--_line);
+    mask: var(--_mask-y);
+    vertical-align: middle;
+  }
+
+  /* ---------- 선 모양 ---------- */
+  /* 파선. 6px 선과 4px 틈을 번갈아 둔다. */
+  .rbui-divider[data-variant="dashed"] {
+    --_mask-x: repeating-linear-gradient(to right, #000 0 0.375rem, transparent 0 0.625rem);
+    --_mask-y: repeating-linear-gradient(to bottom, #000 0 0.375rem, transparent 0 0.625rem);
+  }
+
+  /* 점선. 둥근 점이 보이도록 굵기를 2px 이상으로 두고, 점 지름의 2.5배 간격으로 찍는다. */
+  .rbui-divider[data-variant="dotted"] {
+    --_weight: max(2px, calc(var(--_thickness) * 2));
+    --_mask-x: radial-gradient(circle closest-side, #000 85%, transparent) 0 50% /
+      calc(var(--_weight) * 2.5) 100% repeat-x;
+    --_mask-y: radial-gradient(circle closest-side, #000 85%, transparent) 50% 0 / 100%
+      calc(var(--_weight) * 2.5) repeat-y;
+  }
+
+  /* 물결. 한 주기 12px인 사인 곡선을 이어 붙인다. 곡선이 위아래로 흔들릴 자리만큼 굵기를 6px로 둔다. */
+  .rbui-divider[data-variant="wavy"] {
+    --_weight: 6px;
+    --_mask-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 12 6'%3E%3Cpath d='M0 3 Q3 0.75 6 3 T12 3' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E")
+      0 50% / 12px 6px repeat-x;
+    --_mask-y: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='12' viewBox='0 0 6 12'%3E%3Cpath d='M3 0 Q0.75 3 3 6 T3 12' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E")
+      50% 0 / 6px 12px repeat-y;
+  }
+
+  /* 강제 색 모드(고대비)는 면 색을 지우므로, 선만 시스템 글자색으로 그대로 칠한다. */
+  @media (forced-colors: active) {
+    .rbui-divider {
+      --_line: CanvasText;
+
+      forced-color-adjust: none;
+    }
+  }
+}

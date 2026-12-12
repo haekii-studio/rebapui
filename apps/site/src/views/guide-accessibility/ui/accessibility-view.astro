@@ -1,0 +1,335 @@
+---
+import { POINTER_FACTORS } from "@/shared/lib/design-tokens";
+import { CodeBlock, DocArticle, DocFigure } from "@/shared/ui";
+
+// 터치 배수는 원본 CSS(scale.css)에서 읽는다.
+const COARSE = POINTER_FACTORS.get("coarse") ?? "";
+
+const NATIVE = [
+  {
+    need: "모달 창",
+    feature: "<dialog> · showModal()",
+    gain: "초점 가두기, 뒤 화면 비활성, Esc로 닫기, 닫은 뒤 초점 되돌리기",
+  },
+  {
+    need: "떠 있는 면",
+    feature: "[popover]",
+    gain: "맨 위 레이어에 놓기, 바깥을 누르거나 Esc로 닫기",
+  },
+  {
+    need: "여는 버튼 연결",
+    feature: "command · commandfor",
+    gain: "스크립트 없이 버튼이 창과 떠 있는 면을 열고 닫음",
+  },
+  {
+    need: "고르기 목록",
+    feature: "<select>",
+    gain: "키보드 이동, 스크린 리더 읽기, 폼 제출, 기기 기본 선택 화면",
+  },
+];
+
+const WIDGET_TRAITS = [
+  {
+    title: "키보드",
+    text: "방향키 이동, 글자로 찾기, Home·End, Esc 닫기가 정해진 규칙대로 움직입니다.",
+  },
+  {
+    title: "초점",
+    text: "열면 알맞은 항목으로 초점이 가고, 닫으면 연 버튼으로 돌아옵니다.",
+  },
+  {
+    title: "ARIA",
+    text: "역할, 펼침 상태, 지금 고른 항목, 이름과 설명 연결을 상태가 바뀔 때마다 맞춥니다.",
+  },
+  {
+    title: "구현이 달라도 같음",
+    text: "웹 컴포넌트·리액트·앵귤러가 같은 상태 기계를 써서, 어느 구현을 골라도 같은 동작입니다.",
+  },
+];
+
+const CONTRAST = [
+  { gap: "40", ratio: "3:1", use: "큰 글자, 아이콘, 입력 칸처럼 선으로 알아보는 조작 요소의 경계" },
+  {
+    gap: "50",
+    ratio: "4.5:1",
+    use: "본문 글자. 같은 세기의 면과 그 위 글자는 늘 이만큼 떨어집니다",
+  },
+];
+
+const PREFERENCES = [
+  {
+    setting: "움직임 줄이기",
+    query: "prefers-reduced-motion: reduce",
+    response: "열고 닫는 움직임과 페이지 전환을 줄이고, 필요한 변화는 투명도로만 보입니다.",
+  },
+  {
+    setting: "강제 색 모드",
+    query: "forced-colors: active",
+    response: "테두리와 초점 고리를 시스템 색으로 그리고, 반투명 재질을 불투명한 면으로 돌립니다.",
+  },
+  {
+    setting: "투명도 줄이기 · 대비 높이기",
+    query: "prefers-reduced-transparency · prefers-contrast",
+    response: "간유리·유리 재질을 불투명한 면으로 돌려 뒤 배경이 글자를 흐리지 않게 합니다.",
+  },
+  {
+    setting: "컬러 스킴",
+    query: "prefers-color-scheme",
+    response: "컬러 스킴 속성을 두지 않으면 운영체제의 라이트·다크 설정을 따릅니다.",
+  },
+];
+
+const POINTER_SNIPPET = `<!-- 생략하면 기기의 입력 방식을 따릅니다 -->
+<html data-rbui-pointer="coarse">  <!-- 터치 크기로 고정 -->
+<html data-rbui-pointer="fine">    <!-- 마우스 크기로 고정 -->`;
+---
+
+<DocArticle eyebrow="시작하기" title="접근성 · 적응형">
+  <Fragment slot="lead">
+    어떤 기기나 보조 기술, 사용자 설정으로 열어도 화면이 자연스럽게 동작하도록 설계했습니다.
+    브라우저가 기본으로 잘 처리하는 기능은 그대로 쓰고, 필요한 상호작용과 대비 규칙만 일관되게
+    덧붙입니다.
+  </Fragment>
+  <DocFigure
+    slot="header"
+    src="/docs/adaptive-craft.webp"
+    alt="키보드 방향키와 마우스 포인터, 초점 고리가 하나의 화면 틀을 가리키는 선 그림"
+    art="drawing"
+    eager
+  />
+
+  <section aria-labelledby="native">
+    <p class="section-index" aria-hidden="true">
+      01
+    </p>
+    <h2 id="native">표준 HTML 먼저</h2>
+    <p>
+      창, 떠 있는 면, 고르기 목록처럼 브라우저가 기본으로 주는 요소가 있으면 그것을 씁니다. 초점과
+      키보드, 스크린 리더 연결을 브라우저가 맡으므로 스크립트가 늦거나 실패해도 기본 동작이
+      남습니다.
+    </p>
+    <div class="a11y-table">
+      <div class="rbui-table-scroll" role="region" tabindex="0" aria-labelledby="native">
+        <table class="rbui-table" data-size="s">
+          <thead>
+            <tr>
+              <th scope="col">필요한 것</th>
+              <th scope="col">쓰는 표준 기능</th>
+              <th scope="col">브라우저가 맡는 일</th>
+            </tr>
+          </thead>
+          <tbody>
+            {NATIVE.map((row) => (
+              <tr>
+                <th scope="row">{row.need}</th>
+                <td>
+                  <code>{row.feature}</code>
+                </td>
+                <td>{row.gain}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="widgets">
+    <p class="section-index" aria-hidden="true">
+      02
+    </p>
+    <h2 id="widgets">복합 위젯의 일관된 동작</h2>
+    <p>
+      콤보박스, 드롭다운 메뉴, 툴팁, 탭처럼 브라우저 기본 요소만으로 부족한 컴포넌트는 WAI-ARIA
+      패턴에 맞춘 공통 동작을 씁니다. 웹 컴포넌트, 리액트, 앵귤러 어느 쪽을 골라도 키보드와 초점
+      흐름이 같습니다.
+    </p>
+    <ul class="doc-cards">
+      {WIDGET_TRAITS.map((trait) => (
+        <li class="doc-card">
+          <h3>{trait.title}</h3>
+          <p>{trait.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="contrast">
+    <p class="section-index" aria-hidden="true">
+      03
+    </p>
+    <h2 id="contrast">명도 번호로 지키는 대비</h2>
+    <p>
+      팔레트 색 번호는 실제 명도라서, 번호 차이만 보면 대비를 알 수 있습니다. 시스템 색은 이
+      규칙으로 짝을 지어 두었으므로 테마가 색을 바꿔도 대비가 유지됩니다. 자세한 칸 구성은
+      <a href="/tokens/color/">색</a> 문서에 있습니다.
+    </p>
+    <ul class="contrast-list">
+      {CONTRAST.map((rule) => (
+        <li class="contrast-card">
+          <p class="contrast-gap">
+            <span>명도 차이</span>
+            <strong>{rule.gap}</strong>
+          </p>
+          <p class="contrast-ratio">{rule.ratio}</p>
+          <p class="contrast-use">{rule.use}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="pointer">
+    <p class="section-index" aria-hidden="true">
+      04
+    </p>
+    <h2 id="pointer">입력 방식에 맞추기</h2>
+    <p>
+      손가락으로만 누르는 기기에서는 버튼·입력 칸·체크박스 같은 조작 요소가 자동으로 커집니다. 입력
+      칸 글자도 브라우저가 화면을 확대하지 않는 크기 아래로 내려가지 않습니다. 마우스와 터치 중
+      하나로 고정해 미리 볼 수도 있습니다.
+    </p>
+    <ul class="doc-cards">
+      <li class="doc-card">
+        <h3>마우스</h3>
+        <p>정밀한 포인터가 있으면 기본 크기 그대로 촘촘하게 둡니다.</p>
+      </li>
+      <li class="doc-card">
+        <h3>터치</h3>
+        <p>
+          조작 요소 크기에 <code>×{COARSE}</code>를 곱하고, 입력 칸 글자를 16px 아래로 줄이지
+          않습니다.
+        </p>
+      </li>
+    </ul>
+    <CodeBlock code={POINTER_SNIPPET} lang="html" />
+    <p class="note">
+      곱해지는 순서는 <a href="/tokens/scale/">배율</a> 문서에 있습니다.
+    </p>
+  </section>
+
+  <section aria-labelledby="preferences">
+    <p class="section-index" aria-hidden="true">
+      05
+    </p>
+    <h2 id="preferences">사용자 환경 설정 존중</h2>
+    <p>
+      운영체제와 브라우저에서 설정한 접근성 옵션을 자동으로 따릅니다. 별도 코드 없이도 스타일이
+      설정을 읽어 움직임과 투명도를 조절합니다.
+    </p>
+    <div class="a11y-table">
+      <div class="rbui-table-scroll" role="region" tabindex="0" aria-labelledby="preferences">
+        <table class="rbui-table" data-size="s">
+          <thead>
+            <tr>
+              <th scope="col">설정</th>
+              <th scope="col">미디어 쿼리</th>
+              <th scope="col">반응</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PREFERENCES.map((row) => (
+              <tr>
+                <th scope="row">{row.setting}</th>
+                <td>
+                  <code>{row.query}</code>
+                </td>
+                <td>{row.response}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</DocArticle>
+
+<style>
+  .a11y-table {
+    min-width: 0;
+    overflow: hidden;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: var(--rbui-sys-radius-l);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: var(--rbui-sys-color-surface-raised);
+  }
+
+  .a11y-table .rbui-table-scroll {
+    border-radius: 0;
+  }
+
+  .a11y-table :is(th, td) {
+    vertical-align: top;
+  }
+
+  .a11y-table thead th {
+    background: var(--rbui-sys-color-neutral-fill-quiet);
+  }
+
+  .a11y-table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .a11y-table tbody th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .a11y-table code {
+    font-family: var(--rbui-sys-font-family-code);
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+
+  .contrast-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contrast-card {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1.125rem 1.25rem;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-brand-border-quiet);
+    border-radius: var(--rbui-sys-radius-l);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: var(--rbui-sys-color-brand-fill-quiet);
+    color: var(--rbui-sys-color-brand-on-quiet);
+  }
+
+  .contrast-card p {
+    margin: 0;
+  }
+
+  .contrast-gap {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .contrast-gap strong {
+    font-size: 1.75rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+
+  .contrast-ratio {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .contrast-use {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  a {
+    color: var(--rbui-sys-color-text-link);
+  }
+</style>

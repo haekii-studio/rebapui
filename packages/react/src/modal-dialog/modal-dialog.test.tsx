@@ -1,0 +1,40 @@
+import "@rebapui/styles/css";
+import { describe, expect, it } from "vitest";
+import { userEvent } from "vitest/browser";
+import { render } from "vitest-browser-react";
+import { AlertDialog } from "../alert-dialog/alert-dialog";
+import { ModalDialog } from "./modal-dialog";
+
+describe("ModalDialog", () => {
+  it("모달 dialog로 열리고 Esc로 닫힌다", async () => {
+    const { container } = await render(
+      <ModalDialog id="rename" size="s" label="이름 바꾸기">
+        <h2>이름 바꾸기</h2>
+      </ModalDialog>,
+    );
+    const dialog = container.querySelector("dialog")!;
+    expect(dialog.className).toBe("rbui-modal-dialog");
+    expect(dialog.dataset.size).toBe("s");
+    expect(dialog.getAttribute("closedby")).toBe("any");
+    dialog.showModal();
+    expect(dialog.matches(":modal")).toBe(true);
+    await userEvent.keyboard("{Escape}");
+    expect(dialog.open).toBe(false);
+  });
+});
+
+describe("AlertDialog", () => {
+  it("alertdialog 역할과 설명 연결을 주고 가림막으로는 닫히지 않게 한다", async () => {
+    const { container } = await render(
+      <AlertDialog id="delete" label="프로젝트 삭제" describedBy="delete-body">
+        <h2>프로젝트를 삭제할까요?</h2>
+        <p id="delete-body">삭제한 프로젝트는 되돌릴 수 없습니다.</p>
+      </AlertDialog>,
+    );
+    const dialog = container.querySelector("dialog")!;
+    expect(dialog.className).toBe("rbui-alert-dialog");
+    expect(dialog.getAttribute("role")).toBe("alertdialog");
+    expect(dialog.getAttribute("closedby")).toBe("closerequest");
+    expect(dialog.getAttribute("aria-describedby")).toBe("delete-body");
+  });
+});

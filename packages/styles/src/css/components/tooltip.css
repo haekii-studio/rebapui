@@ -1,0 +1,75 @@
+/*
+ * tooltip · 툴팁. 마우스를 올리거나 키보드 초점이 가면 요소 위에 잠깐 뜨는 짧은 설명이다.
+ * 아이콘 전용 버튼처럼 글자가 없는 요소가 무엇을 하는지 알려 줄 때 쓴다. 눌러야 하는 내용은 담지 않는다.
+ *
+ * 들어가는 레이어: components
+ *
+ *   <button type="button" aria-label="이름 바꾸기" aria-describedby="rename-tip">…</button>
+ *   <div id="rename-tip" class="rbui-tooltip" role="tooltip" popover="manual">이름 바꾸기</div>
+ *
+ * 위치
+ *   동작을 붙이는 쪽이 위치를 계산해 positioner(.rbui-tooltip-positioner)에 넣거나,
+ *   면을 popover로 띄우고 여는 요소를 anchor로 이어 CSS anchor positioning에 맡긴다.
+ *   기본은 요소 위이고, 화면 밖으로 나가면 아래로 뒤집는다.
+ *
+ * 접근성
+ *   - role="tooltip"을 주고 여는 요소의 aria-describedby로 잇는다.
+ *   - 초점이 가면 바로, 마우스를 올리면 잠시 뒤 뜨고, Esc로 닫힌다. 툴팁 안에는 초점이 들어가지 않는다.
+ *
+ * 바탕과 글자색을 뒤집어 어느 면 위에서도 떠 보이게 한다. 테마의 입체감과 상관없이 그림자를 두지 않는다.
+ */
+@layer components {
+  .rbui-tooltip-positioner {
+    z-index: 60;
+  }
+
+  .rbui-tooltip {
+    box-sizing: border-box;
+    max-width: min(calc(16rem * var(--rbui-sys-scale)), calc(100vw - 1rem));
+    margin: 0;
+    padding: calc(0.375rem * var(--rbui-sys-scale)) calc(0.625rem * var(--rbui-sys-scale));
+    border: 0;
+    border-radius: var(--rbui-sys-radius-m);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: var(--rbui-sys-color-text-normal);
+    color: var(--rbui-sys-color-surface-default);
+    font-size: calc(0.75rem * var(--rbui-sys-scale));
+    line-height: 1.4;
+    text-wrap: pretty;
+    pointer-events: none;
+  }
+
+  .rbui-tooltip[hidden] {
+    display: none;
+  }
+
+  /* popover로 띄울 때. 여는 요소(position-anchor)의 위에 두고, 자리가 없으면 아래로 뒤집는다. */
+  .rbui-tooltip[popover] {
+    position-area: block-start;
+    position-try-fallbacks: flip-block;
+    inset: auto;
+    margin: calc(0.375rem * var(--rbui-sys-scale)) 0;
+    overflow: visible;
+    opacity: 0;
+    transition:
+      opacity var(--rbui-sys-transition-fast) var(--rbui-sys-transition-easing),
+      overlay var(--rbui-sys-transition-fast) allow-discrete,
+      display var(--rbui-sys-transition-fast) allow-discrete;
+  }
+
+  .rbui-tooltip[popover]:popover-open {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .rbui-tooltip[popover]:popover-open {
+      opacity: 0;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .rbui-tooltip {
+      border: 1px solid CanvasText;
+    }
+  }
+}

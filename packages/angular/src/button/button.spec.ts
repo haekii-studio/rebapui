@@ -1,0 +1,60 @@
+import { Component } from "@angular/core";
+import { TestBed } from "@angular/core/testing";
+import axe from "axe-core";
+import { RbuiButton } from "./button";
+
+@Component({
+  imports: [RbuiButton],
+  template: `
+    <button rbuiButton color="danger" variant="filled" size="s" material="frost">삭제</button>
+    <button rbuiButton withCaret loading aria-label="검색">
+      <svg aria-hidden="true"></svg>
+    </button>
+    <button rbuiButton disabled>저장</button>
+    <a rbuiButton href="/docs" disabled>문서</a>
+  `,
+})
+class Host {}
+
+const render = async () => {
+  const fixture = TestBed.createComponent(Host);
+  await fixture.whenStable();
+  return fixture.nativeElement as HTMLElement;
+};
+
+describe("RbuiButton", () => {
+  it("웹 컴포넌트와 같은 클래스와 data 속성을 단다", async () => {
+    const button = (await render()).querySelector("button")!;
+    expect(button.className).toBe("rbui-button");
+    expect(button.dataset["color"]).toBe("danger");
+    expect(button.dataset["variant"]).toBe("filled");
+    expect(button.dataset["size"]).toBe("s");
+    expect(button.dataset["material"]).toBe("frost");
+    expect(button.hasAttribute("data-icon-only")).toBe(false);
+    expect(button.type).toBe("button");
+  });
+
+  it("켜고 끄는 속성은 값 없는 data 속성으로 단다", async () => {
+    const button = (await render()).querySelectorAll("button")[1];
+    expect(button.dataset["withCaret"]).toBe("");
+    expect(button.dataset["loading"]).toBe("");
+    expect(button.getAttribute("aria-busy")).toBe("true");
+    // 아이콘만 들어 있어 스스로 아이콘 전용이 된다.
+    expect(button.dataset["iconOnly"]).toBe("");
+  });
+
+  it("button 비활성은 disabled, 링크 비활성은 aria-disabled로 알리고 이동을 막는다", async () => {
+    const host = await render();
+    expect(host.querySelectorAll("button")[2].disabled).toBe(true);
+    const link = host.querySelector("a")!;
+    expect(link.getAttribute("aria-disabled")).toBe("true");
+    const click = new MouseEvent("click", { cancelable: true });
+    link.dispatchEvent(click);
+    expect(click.defaultPrevented).toBe(true);
+  });
+
+  it("접근성 규칙을 어기지 않는다", async () => {
+    const result = await axe.run(await render());
+    expect(result.violations).toEqual([]);
+  });
+});

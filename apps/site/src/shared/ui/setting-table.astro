@@ -1,0 +1,85 @@
+---
+// 테마가 적는 설정값(--rbui-thm-*)을 테마별 값으로 보여 주는 표. 이름과 값은 디자인 시스템 원본에서 읽는다.
+// 표는 디자인 시스템의 table을 그대로 쓰고, 카드 테두리는 컴포넌트 문서의 API 표와 맞춘다.
+import { THEMES } from "@/shared/lib/design-tokens";
+
+interface Props {
+  /** 보여 줄 설정값 이름(예: radius). */
+  names: string[];
+}
+
+const { names } = Astro.props;
+---
+
+<div class="setting-table">
+  <div class="rbui-table-scroll" role="region" tabindex="0" aria-label="테마 설정값">
+    <table class="rbui-table">
+      <thead>
+        <tr>
+          <th scope="col">설정값</th>
+          {THEMES.map((theme) => (
+            <th scope="col">{theme.value}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {names.map((name) => (
+          <tr>
+            <th scope="row">
+              <code>--rbui-thm-{name}</code>
+            </th>
+            {THEMES.map((theme) => (
+              <td>
+                <code>{theme.settings.get(name) ?? "—"}</code>
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  /* 칸 이름과 값이 길어 좁은 화면에서는 안쪽 스크롤 상자만 가로로 스크롤한다. */
+  .setting-table {
+    min-width: 0;
+    overflow: hidden;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: var(--rbui-sys-radius-l);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: var(--rbui-sys-color-surface-raised);
+  }
+
+  /* 카드가 바깥 모서리를 맡으므로 스크롤 상자는 모서리를 깎지 않는다. */
+  .rbui-table-scroll {
+    border-radius: 0;
+  }
+
+  .rbui-table :is(th, td) {
+    vertical-align: top;
+  }
+
+  .rbui-table thead th {
+    background: var(--rbui-sys-color-neutral-fill-quiet);
+  }
+
+  /* 마지막 행 아래 선은 카드 테두리와 겹치므로 지운다. */
+  .rbui-table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .rbui-table tbody th {
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  code {
+    font-family: var(--rbui-sys-font-family-code);
+  }
+
+  td code {
+    color: var(--rbui-sys-color-text-quiet);
+  }
+</style>

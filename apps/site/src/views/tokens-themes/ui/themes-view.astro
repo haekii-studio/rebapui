@@ -1,0 +1,256 @@
+---
+import stylesPackage from "@rebapui/styles/package.json";
+import { THEME } from "@/shared/config/theme";
+import { THEMES } from "@/shared/lib/design-tokens";
+import { CodeBlock, DocArticle } from "@/shared/ui";
+
+// 테마 목록과 설정값은 모두 테마 파일(themes/*.css)에서 읽는다. 여기에 테마 이름을 옮겨 적지 않는다.
+const STYLES = stylesPackage.name;
+const labelOf = (value: string) =>
+  THEME.options.find((option) => option.value === value)?.label ?? value;
+const BUILT_IN = "default";
+const OPTIONAL = THEMES.filter((theme) => theme.value !== BUILT_IN);
+const EXAMPLE = OPTIONAL[0]?.value ?? BUILT_IN;
+const DEFAULT_SETTINGS = THEMES.find((theme) => theme.value === BUILT_IN)?.settings ?? new Map();
+
+const LOAD_SNIPPET = `/* 프레임워크 패키지에서 바로 불러올 때(예: @rebapui/react) */
+@import "@rebapui/react/styles.css";
+${OPTIONAL.map((theme) => `@import "@rebapui/react/themes/${theme.value}.css";`).join("\n")}
+
+/* 스타일 패키지만 단독으로 쓸 때 */
+@import "${STYLES}/css";
+${OPTIONAL.map((theme) => `@import "${STYLES}/themes/${theme.value}.css";`).join("\n")}`;
+const SCOPE_SNIPPET = `<!-- 페이지 전체 -->
+<html data-rbui-theme="${EXAMPLE}">
+
+<!-- 한 영역만. 안쪽은 그 테마의 색·모양·크기로 다시 풀립니다 -->
+<aside data-rbui-theme="${BUILT_IN}">…</aside>`;
+const NEW_THEME_SNIPPET = `/* my-theme.css: 기본 테마의 설정값 전체를 옮겨 적고 바꿀 값만 고칩니다 */
+@layer theme {
+  :root[data-rbui-theme="my"],
+  [data-rbui-theme="my"] {
+${[...DEFAULT_SETTINGS].map(([name, value]) => `    --rbui-thm-${name}: ${value};`).join("\n")}
+  }
+}`;
+---
+
+<DocArticle eyebrow="디자인 토큰" title="테마와 프리셋">
+  <Fragment slot="lead">
+    테마는 색·모양·크기·효과 설정값을 한 묶음으로 정한 것입니다. 기본 테마가 처음부터 걸려 있고,
+    다른 테마는 파일을 더해 페이지 전체나 한 영역에 겁니다.
+  </Fragment>
+
+  <section aria-labelledby="structure">
+    <p class="section-index" aria-hidden="true">
+      01
+    </p>
+    <h2 id="structure">테마 구조</h2>
+    <p>
+      기본 테마는 별도 속성 없이 바로 적용됩니다. 다른 테마가 필요할 때만 해당 테마 파일을 추가로
+      불러와 페이지 전체나 특정 영역에 지정하면 됩니다. 테마를 중첩해도 바깥 테마 값이 안쪽으로
+      섞이지 않습니다.
+    </p>
+    <div class="theme-table">
+      <div class="rbui-table-scroll" role="region" tabindex="0" aria-labelledby="structure">
+        <table class="rbui-table" data-size="s">
+          <thead>
+            <tr>
+              <th scope="col">테마</th>
+              <th scope="col">속성 값</th>
+              <th scope="col">불러오기</th>
+            </tr>
+          </thead>
+          <tbody>
+            {THEMES.map((theme) => (
+              <tr>
+                <th scope="row">{labelOf(theme.value)}</th>
+                <td>
+                  <code>{theme.value}</code>
+                </td>
+                <td>
+                  {theme.value === BUILT_IN ? (
+                    "기본 번들에 포함"
+                  ) : (
+                    <code>
+                      {STYLES}/themes/{theme.value}.css
+                    </code>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <CodeBlock code={LOAD_SNIPPET} lang="css" />
+  </section>
+
+  <section aria-labelledby="scope">
+    <p class="section-index" aria-hidden="true">
+      02
+    </p>
+    <h2 id="scope">전체와 영역 전환</h2>
+    <p>
+      테마 속성은 페이지 맨 위에 붙이면 전체에, 안쪽 요소에 붙이면 그 영역에만 걸립니다. 영역
+      안에서는 시스템 토큰이 그 테마로 다시 계산되어, 같은 컴포넌트가 바로 그 테마의 모습이 됩니다.
+    </p>
+    <CodeBlock code={SCOPE_SNIPPET} lang="html" />
+  </section>
+
+  <section aria-labelledby="compare">
+    <p class="section-index" aria-hidden="true">
+      03
+    </p>
+    <h2 id="compare">테마 비교</h2>
+    <p>
+      같은 마크업에 테마만 다르게 적용한 예시입니다. 상단 보기 설정에서 다크 모드로 바꿔 비교해
+      보세요.
+    </p>
+    <div class="compare-grid">
+      {THEMES.map((theme) => (
+        <div class="theme-sample" data-rbui-theme={theme.value}>
+          <p class="sample-name">
+            {labelOf(theme.value)} <code>{theme.value}</code>
+          </p>
+          <article class="rbui-card">
+            <h3 slot="header">3분기 일정 정리</h3>
+            <p>마감이 가까운 문서와 담당자를 한곳에 모았습니다.</p>
+            <div class="sample-badges">
+              <span class="rbui-badge" data-color="success">
+                진행 중
+              </span>
+              <span class="rbui-badge">문서 12</span>
+            </div>
+            <label class="sample-field">
+              <span>담당자</span>
+              <input
+                class="rbui-text-field"
+                name={`owner-${theme.value}`}
+                placeholder="이름으로 찾기"
+              />
+            </label>
+            <div slot="footer" class="sample-actions">
+              <button type="button" class="rbui-button" data-variant="outlined">
+                취소
+              </button>
+              <button type="button" class="rbui-button" data-color="brand">
+                저장
+              </button>
+            </div>
+          </article>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="new-theme">
+    <p class="section-index" aria-hidden="true">
+      04
+    </p>
+    <h2 id="new-theme">새 테마 만들기</h2>
+    <p>
+      기본 테마 설정값에서 원하는 항목만 고쳐 나만의 테마 CSS를 만들 수 있습니다. 색상 각도와
+      진하기만 바꾸면 명도 단계와 라이트·다크 대비가 자동으로 맞춰집니다.
+    </p>
+    <p>
+      코드를 직접 적기 전에 <a href="/customize/">커스터마이징 작업대</a>에서
+      색·모서리·그림자·재질을 눈으로 조정한 뒤, 완성된 CSS를 복사해 바로 프로젝트에 넣을 수
+      있습니다.
+    </p>
+    <CodeBlock code={NEW_THEME_SNIPPET} lang="css" />
+  </section>
+</DocArticle>
+
+<style>
+  .theme-table {
+    min-width: 0;
+    overflow: hidden;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: var(--rbui-sys-radius-l);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: var(--rbui-sys-color-surface-raised);
+  }
+
+  .theme-table .rbui-table-scroll {
+    border-radius: 0;
+  }
+
+  .theme-table thead th {
+    background: var(--rbui-sys-color-neutral-fill-quiet);
+  }
+
+  .theme-table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .theme-table tbody th {
+    font-weight: 400;
+  }
+
+  .theme-table code,
+  .sample-name code {
+    font-family: var(--rbui-sys-font-family-code);
+    font-size: 0.8125rem;
+  }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1rem;
+  }
+
+  /* 영역 테마의 바탕과 글자색을 그 영역에서 다시 칠한다. */
+  .theme-sample {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    padding: 1.25rem;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: var(--rbui-sys-radius-l);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: var(--rbui-sys-color-surface-default);
+    color: var(--rbui-sys-color-text-normal);
+    font-family: var(--rbui-sys-font-family-body);
+  }
+
+  .sample-name {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .sample-name code {
+    margin-inline-start: 0.25rem;
+    font-weight: 400;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .theme-sample h3,
+  .theme-sample p {
+    margin: 0;
+  }
+
+  .sample-badges,
+  .sample-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .sample-actions {
+    justify-content: flex-end;
+  }
+
+  .sample-field {
+    display: grid;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  a {
+    color: var(--rbui-sys-color-text-link);
+  }
+</style>

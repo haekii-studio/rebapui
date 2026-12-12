@@ -1,0 +1,411 @@
+---
+import { ApiTable, SANDBOXES, type ComponentGuide, type Impl } from "@/entities/catalog";
+import { REVIEW_LABELS, reviewStatus } from "@/shared/config/components";
+import { brandSvg, iconSvg } from "@/shared/lib/icon-svg";
+import { Icon } from "@/shared/ui";
+import ImplChoice from "./impl-choice.astro";
+import SandboxViewer from "./sandbox-viewer.astro";
+
+// 컴포넌트 문서 한 장의 공통 틀. 머리 → 미리보기(단일 샌드박스) → 쓰임 → 접근성 → API 순서로 그린다.
+// 구현(웹 컴포넌트·리액트·앵귤러)은 머리에서 고르고, 고른 구현의 무대·코드와 API만 보인다.
+// 샌드박스는 장면(기본·변형·상태·활용)을 카드 하나에서 탭으로 고르고, 예시 반전·전체화면 도구를 자기 툴바에 둔다.
+// 전체화면일 때는 머리가 가려지므로 샌드박스 맨 위에 같은 구현 고르기를 하나 더 보인다(ADR 0045).
+
+interface ImplInfo {
+  /** 웹 컴포넌트는 태그, React는 컴포넌트, Angular는 디렉티브 클래스 이름. api.json에서 찾는 열쇠다. */
+  name: string;
+}
+
+interface Props {
+  guide: ComponentGuide & { slug: keyof typeof SANDBOXES };
+  impls: Record<Impl, ImplInfo>;
+}
+
+const IMPLS = [
+  // 웹 컴포넌트는 표준 HTML이라 로고 대신 HTML 기호(</>)를 둔다.
+  { value: "wc", logo: iconSvg("code") },
+  { value: "react", logo: brandSvg("react") },
+  { value: "angular", logo: brandSvg("angular") },
+] as const;
+
+const { guide, impls } = Astro.props;
+const shortName = guide.name.replace(/\(.*\)$/, "");
+const status = reviewStatus(guide.slug);
+---
+
+<article class="component-doc">
+  <header class="doc-header">
+    <div class="doc-top">
+      <p class="eyebrow">
+        컴포넌트
+        <span
+          class="rbui-badge review"
+          data-size="s"
+          data-color={status === "verified" ? "brand" : undefined}
+          data-variant={status === "verified" ? "filled-outlined" : "outlined"}
+        >
+          {REVIEW_LABELS[status]}
+        </span>
+      </p>
+    </div>
+    <h1>{guide.name}</h1>
+    <p class="lead">{guide.summary}</p>
+    {/* 구현 고르기. 샌드박스 무대와 코드, API 표가 모두 고른 구현을 따르고, 오른쪽에 고른 구현의 로고를 둔다.
+        예시 반전 버튼은 전체화면에서도 누를 수 있게 샌드박스 툴바에 있다. */}
+    <div class="impl-bar">
+      <ImplChoice />
+      <div class="impl-bar-end">
+        {IMPLS.map((impl) => (
+          <svg
+            class="impl-logo"
+            data-impl-panel={impl.value}
+            viewBox={impl.logo.viewBox}
+            aria-hidden="true"
+            set:html={impl.logo.body}
+          />
+        ))}
+      </div>
+    </div>
+  </header>
+
+  <SandboxViewer slug={guide.slug} name={shortName} />
+
+  <section aria-labelledby="usage">
+    <h2 id="usage">쓰임</h2>
+    {/* 쓰임은 디자인 시스템 콜아웃으로 담는다. 쓸 때·쓰지 않을 때는 나란히, 대신 쓸 것은 한 줄 전체다. */}
+    <div class="pair">
+      <div class="rbui-callout usage" data-color="success">
+        <span class="usage-icon" slot="icon" aria-hidden="true">
+          <Icon name="check" />
+        </span>
+        <h3>쓸 때</h3>
+        <ul>
+          {guide.whenToUse.map((text) => (
+            <li>{text}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="rbui-callout usage" data-color="danger">
+        <span class="usage-icon" slot="icon" aria-hidden="true">
+          <Icon name="close" />
+        </span>
+        <h3>쓰지 않을 때</h3>
+        <ul>
+          {guide.whenNotToUse.map((text) => (
+            <li>{text}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div class="rbui-callout usage" data-color="neutral">
+      <span class="usage-icon" slot="icon" aria-hidden="true">
+        <Icon name="arrows-horizontal" />
+      </span>
+      <h3>대신 쓸 것</h3>
+      <dl class="alternatives">
+        {guide.alternatives.map((alternative) => (
+          <div>
+            <dt>{alternative.name}</dt>
+            <dd>{alternative.reason}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="accessibility">
+    <h2 id="accessibility">접근성</h2>
+    <div class="pair">
+      <div class="rbui-card a11y-card">
+        <h3 slot="header" class="card-title">
+          <span class="rbui-badge card-mark" aria-hidden="true">
+            <Icon name="accessibility" />
+          </span>
+          알아 둘 것
+        </h3>
+        <ul class="rows">
+          {guide.accessibility.map((text) => (
+            <li>{text}</li>
+          ))}
+        </ul>
+      </div>
+      {/* 스피너처럼 조작할 것이 없는 컴포넌트는 키보드 칸을 두지 않는다. */}
+      {guide.keyboard.length > 0 && (
+        <div class="rbui-card a11y-card">
+          <h3 slot="header" class="card-title">
+            <span class="rbui-badge card-mark" aria-hidden="true">
+              <Icon name="keyboard" />
+            </span>
+            키보드
+          </h3>
+          <dl class="rows keys">
+            {guide.keyboard.map((row) => (
+              <div>
+                <dt>
+                  {row.keys.split(" · ").map((key) => (
+                    <kbd>{key}</kbd>
+                  ))}
+                </dt>
+                <dd>{row.action}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section aria-labelledby="api">
+    <h2 id="api">API</h2>
+    {IMPLS.map((impl) => (
+      <div class="api-panel" data-impl-panel={impl.value}>
+        <ApiTable impl={impl.value} name={impls[impl.value].name} />
+      </div>
+    ))}
+  </section>
+</article>
+
+<style>
+  /* 넓은 자식(코드·표·탭)이 와도 그리드 트랙이 화면 밖으로 늘어나지 않게 트랙을 0까지 줄 수 있게 둔다. */
+  .component-doc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    min-width: 0;
+  }
+
+  .doc-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .doc-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  /* 사용자 확인 상태(디자인 시스템 배지). 확인됨만 강조색이고, 나머지는 테두리 배지다. */
+  .review {
+    margin-inline-start: 0.5rem;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .lead {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  /*
+   * 구현 고르기(밑줄 탭)를 담는 줄. 탭 목록은 자기 선을 긋지 않고, 이 줄이 바닥에 가는 선을 안쪽 그림자로 그어
+   * 고른 탭의 밑줄과 같은 높이에서 오른쪽 끝까지 잇는다. 탭이 줄에서 가장 높아 탭 바닥이 줄 바닥에 닿는다.
+   */
+  .impl-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-width: 0;
+    margin-top: 0.5rem;
+    box-shadow: inset 0 calc(var(--rbui-sys-border-width-s) * -1) 0
+      var(--rbui-sys-color-surface-border);
+  }
+
+  .impl-bar-end {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .impl-logo {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    /* 브랜드 로고는 채움, HTML 기호(자체 아이콘)는 선으로 그려서 둘 다 같은 흐린 색을 준다. */
+    color: var(--rbui-sys-color-text-quiet);
+    fill: currentColor;
+  }
+
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  /* 쓰임 콜아웃의 아이콘은 그 색의 동그란 면 안에 둔다. 접근성 카드의 표지와 같은 크기이고, 제목 줄 가운데에 맞춘다. */
+  .usage {
+    align-items: center;
+  }
+
+  .usage-icon {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: 0;
+    border-radius: var(--rbui-sys-radius-pill);
+    background: var(--rbui-sys-color-fill-normal);
+    color: var(--rbui-sys-color-on-normal);
+  }
+
+  .usage-icon :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* 쓰임 콜아웃 안의 목록. 콜아웃이 제목과 목록 사이 간격을 정하므로 항목 사이만 띄운다. */
+  .usage li + li {
+    margin-top: 0.375rem;
+  }
+
+  .usage .alternatives {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .usage dd {
+    color: inherit;
+  }
+
+  /* 접근성은 살펴보기 카드와 같은 테두리 면(카드)에 담아 페이지 위아래의 무게를 맞춘다. */
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: 1rem;
+  }
+
+  /* 디자인 시스템 카드. 안쪽 줄 목록이 카드 폭을 보고 쌓이도록 컨테이너로 둔다. */
+  .a11y-card {
+    container-type: inline-size;
+  }
+
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  /* 접근성 카드 제목 앞 동그란 표지(디자인 시스템 배지). 쓰임 콜아웃의 아이콘과 같은 크기로 맞춘다. */
+  .card-mark {
+    padding: 0;
+    font-size: 1rem;
+  }
+
+  .card-mark :global(svg) {
+    width: 1em;
+    height: 1em;
+  }
+
+  /* 항목을 구분선으로 나눈 줄 목록. 글머리표 대신 줄 간격과 선으로 읽힌다. */
+  .rows {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    line-height: 1.6;
+  }
+
+  .rows > * {
+    margin: 0;
+    padding-block: 0.625rem;
+    border-top: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+  }
+
+  .rows > :first-child {
+    padding-top: 0.25rem;
+    border-top: 0;
+  }
+
+  /* 이름(또는 키)과 설명을 한 줄에 나란히 두고, 좁으면 위아래로 쌓는다. */
+  .alternatives > div,
+  .keys > div {
+    display: grid;
+    grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+  }
+
+  @container (max-width: 28rem) {
+    .alternatives > div,
+    .keys > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .keys dt {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    align-items: start;
+  }
+
+  kbd {
+    display: inline-block;
+    min-width: 1.5rem;
+    padding: 0.0625rem 0.4375rem;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-bottom-width: 2px;
+    border-radius: var(--rbui-sys-radius-s);
+    background: var(--rbui-sys-color-neutral-fill-quiet);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .api-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  /* 고른 구현의 미리보기와 API만 보인다. 아무것도 고르지 않았으면 웹 컴포넌트다. */
+  :global(:root:not([data-site-impl])) [data-impl-panel]:not([data-impl-panel="wc"]),
+  :global(:root[data-site-impl="react"]) [data-impl-panel]:not([data-impl-panel="react"]),
+  :global(:root[data-site-impl="angular"]) [data-impl-panel]:not([data-impl-panel="angular"]) {
+    display: none;
+  }
+</style>

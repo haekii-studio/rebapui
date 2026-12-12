@@ -1,0 +1,160 @@
+/*
+ * checkbox · 체크박스. 여러 항목 중 원하는 만큼 고르거나, 동의처럼 하나를 켜고 끄는 상자다.
+ * 켜는 즉시 설정이 바뀌면 스위치를, 여럿 중 하나만 고르면 라디오 그룹을 쓴다.
+ *
+ * 들어가는 레이어: components
+ *
+ *   <label><input type="checkbox" class="rbui-checkbox" name="notify" /> 알림 받기</label>
+ *   <label><input type="checkbox" class="rbui-checkbox" data-size="s" checked /> 매주 요약</label>
+ *
+ * 속성
+ *   data-size        xs · s · m(기본) · l · xl
+ *   :checked         선택됨
+ *   :indeterminate   일부 선택(하위 항목 중 몇 개만 골랐을 때). 스크립트의 indeterminate 속성으로 정한다
+ *   :disabled        비활성
+ *   [aria-invalid="true"]  오류 상태(필수 동의를 하지 않음 등)
+ *
+ * 접근성
+ *   - 진짜 체크박스라 Space로 켜고 끄기·폼 제출을 브라우저가 맡는다.
+ *   - 상자를 label로 감싸거나 label for로 이어, 글자를 눌러도 켜지고 이름이 붙게 한다.
+ *   - 상자 테두리는 바탕과 3:1 이상 대비가 나도록 폼 컨트롤 선 색(텍스트 필드와 같음)으로 그린다. 구분선 색으로는 상자가 안 보인다.
+ *
+ * 상자를 감싼 label은 상자와 글자를 한 줄에 놓는다(:where로 우선순위 없이 둔다).
+ */
+@layer components {
+  :where(label:has(.rbui-checkbox)) {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(0.5rem * var(--rbui-sys-scale-selector));
+    cursor: pointer;
+  }
+
+  .rbui-checkbox {
+    --_size: 1rem;
+    --_border: var(--rbui-sys-color-neutral-border-loud);
+
+    display: inline-grid;
+    place-content: center;
+    flex: none;
+    box-sizing: border-box;
+    width: calc(var(--_size) * var(--rbui-sys-scale-selector));
+    height: calc(var(--_size) * var(--rbui-sys-scale-selector));
+    margin: 0;
+    border: max(1px, calc(var(--rbui-sys-border-width-s) * 1.5)) var(--rbui-sys-border-style)
+      var(--_border);
+    border-radius: var(--rbui-sys-radius-selector);
+    corner-shape: var(--rbui-sys-corner-selector);
+    background-color: var(--rbui-sys-color-surface-default);
+    background-image: var(--rbui-sys-noise-image, none);
+    background-blend-mode: soft-light;
+    color: var(--rbui-sys-color-brand-on-loud);
+    cursor: pointer;
+    appearance: none;
+    transition:
+      background-color var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing),
+      border-color var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing);
+  }
+
+  /* 표시(체크·가로줄)는 글자색으로 칠한 면을 모양대로 오려 그린다. 그림 파일 없이 색이 테마를 따른다. */
+  .rbui-checkbox::before {
+    content: "";
+    width: calc(var(--_size) * 0.65 * var(--rbui-sys-scale-selector));
+    height: calc(var(--_size) * 0.65 * var(--rbui-sys-scale-selector));
+    background: currentColor;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    scale: 0;
+    transition: scale var(--rbui-sys-transition-fast) var(--rbui-sys-transition-easing);
+  }
+
+  .rbui-checkbox:checked,
+  .rbui-checkbox:indeterminate {
+    border-color: var(--rbui-sys-color-brand-fill-loud);
+    background-color: var(--rbui-sys-color-brand-fill-loud);
+  }
+
+  .rbui-checkbox:checked::before {
+    scale: 1;
+  }
+
+  .rbui-checkbox:indeterminate::before {
+    height: calc(var(--_size) * 0.12 * var(--rbui-sys-scale-selector));
+    clip-path: none;
+    scale: 1;
+  }
+
+  .rbui-checkbox:hover:not(:disabled, :checked, :indeterminate) {
+    border-color: color-mix(
+      in oklab,
+      var(--_border),
+      var(--rbui-sys-color-text-normal) var(--rbui-sys-color-mix-border-hover)
+    );
+  }
+
+  .rbui-checkbox:focus-visible {
+    outline: var(--rbui-sys-focus-ring);
+    outline-offset: var(--rbui-sys-focus-ring-offset);
+  }
+
+  .rbui-checkbox[aria-invalid="true"]:not(:checked, :disabled) {
+    --_border: var(--rbui-sys-color-danger-border-loud);
+  }
+
+  .rbui-checkbox:disabled {
+    border-color: var(--rbui-sys-color-disabled-border);
+    background-color: var(--rbui-sys-color-disabled-fill);
+    cursor: not-allowed;
+  }
+
+  .rbui-checkbox:disabled:is(:checked, :indeterminate) {
+    border-color: var(--rbui-sys-color-disabled-text);
+    background-color: var(--rbui-sys-color-disabled-text);
+    color: var(--rbui-sys-color-surface-default);
+  }
+
+  :where(label:has(.rbui-checkbox:disabled)) {
+    color: var(--rbui-sys-color-disabled-text);
+    cursor: not-allowed;
+  }
+
+  /* ---------- 크기 ---------- */
+  .rbui-checkbox[data-size="xs"] {
+    --_size: 0.75rem;
+  }
+
+  .rbui-checkbox[data-size="s"] {
+    --_size: 0.875rem;
+  }
+
+  .rbui-checkbox[data-size="l"] {
+    --_size: 1.25rem;
+  }
+
+  .rbui-checkbox[data-size="xl"] {
+    --_size: 1.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rbui-checkbox::before {
+      transition: none;
+    }
+  }
+
+  /* 강제 색 모드(고대비)에서는 칠한 면이 사라지므로 표시를 시스템 글자색으로 그린다. */
+  @media (forced-colors: active) {
+    .rbui-checkbox {
+      border-color: CanvasText;
+    }
+
+    .rbui-checkbox::before {
+      background: CanvasText;
+    }
+
+    .rbui-checkbox:disabled {
+      border-color: GrayText;
+    }
+
+    .rbui-checkbox:disabled::before {
+      background: GrayText;
+    }
+  }
+}

@@ -1,0 +1,137 @@
+@import "@rebapui/styles/css";
+@import "@rebapui/styles/themes/slate.css";
+
+/* 사이트 바탕. 디자인 시스템은 토큰만 주고 문서 바탕은 쓰는 쪽이 정한다. */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /*
+   * 스크롤바 자리를 늘 비워 둬서, 스크롤이 있는 페이지와 없는 페이지를 오갈 때 화면이 옆으로 밀리지 않는다.
+   * 바탕은 html에도 칠해, 문서가 짧거나 전환 중에도 테마 바탕색이 화면 전체에 보이게 한다.
+   */
+  html {
+    scrollbar-gutter: stable;
+    background: var(--rbui-sys-color-surface-default);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--rbui-sys-color-surface-default);
+    color: var(--rbui-sys-color-text-normal);
+    font-family: var(--rbui-sys-font-family-body);
+    line-height: 1.5;
+    /* 한국어는 낱말(어절) 중간에서 줄을 바꾸지 않는다. */
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--rbui-sys-font-family-heading);
+  }
+
+  code,
+  kbd,
+  pre {
+    font-family: var(--rbui-sys-font-family-code);
+  }
+
+  /* 문단 마지막 줄에 낱말 하나만 남지 않게 줄바꿈을 고른다. */
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  /* 목차 링크로 이동했을 때 제목이 고정 헤더 밑에 가리지 않게 한다. */
+  h2[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  :focus-visible {
+    outline: var(--rbui-sys-focus-ring);
+    outline-offset: var(--rbui-sys-focus-ring-offset);
+  }
+
+  /*
+   * 얇은 스크롤바. 손잡이만 옅게 칠하고 길은 비운다.
+   * ::-webkit-scrollbar를 지원하는 브라우저는 그것으로 폭과 모양을 정하고, 지원하지 않으면 표준 속성
+   * (scrollbar-width·scrollbar-color)으로 얇게만 한다. 두 방식을 다 아는 브라우저는 표준 속성이 있으면
+   * ::-webkit-scrollbar를 무시하므로 @supports로 둘을 나눠 둔다.
+   */
+  ::-webkit-scrollbar {
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background: color-mix(in oklch, var(--rbui-sys-color-text-normal) 22%, transparent) padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklch, var(--rbui-sys-color-text-normal) 40%, transparent);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in oklch, var(--rbui-sys-color-text-normal) 22%, transparent)
+        transparent;
+    }
+  }
+}
+
+/*
+ * 사이트 안 페이지 이동(ClientRouter). 헤더와 사이드바는 같은 요소를 그대로 두고(site-shell의 transition:persist),
+ * 본문(site-main)만 짧게 겹쳐 바꾼다. 다른 갈래로 넘어가 사이드바 목록이 바뀔 때만 사이드바도 겹쳐 바뀐다.
+ * 같은 갈래 안에서는 사이드바 앞뒤 그림이 같아 겹쳐도 달라 보이지 않는다.
+ * 움직임 줄이기에서는 ClientRouter의 기본 스타일이 모든 전환 애니메이션을 끈다.
+ */
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(site-main),
+::view-transition-new(site-main),
+::view-transition-old(site-sidebar),
+::view-transition-new(site-sidebar) {
+  animation-duration: 150ms;
+  animation-timing-function: ease-out;
+}
+
+/* 본문 상자는 스크롤 위치가 달라도 미끄러지지 않고 새 자리에서 바로 겹쳐 바뀐다. */
+::view-transition-group(site-main) {
+  animation: none;
+}
+
+/* 남아 있는 헤더와 진행 막대는 앞뒤 그림을 겹치지 않고 새 그림만 그대로 보인다. */
+::view-transition-group(site-header),
+::view-transition-new(site-header),
+::view-transition-group(route-pending-bar),
+::view-transition-new(route-pending-bar) {
+  animation: none;
+}
+
+::view-transition-old(site-header),
+::view-transition-old(route-pending-bar) {
+  display: none;
+}
+
+/*
+ * 전환 그림을 찍는 동안 메뉴·탭의 색 전환을 끈다. 끄지 않으면 앞 페이지에서 강조가 풀리던 중간 색이
+ * 새 그림에 찍혀, 이전 메뉴가 잠깐 다시 번쩍인다. 이 선택자를 모르는 브라우저는 이 규칙만 건너뛴다.
+ */
+:active-view-transition :is(header a, aside a, [role="tab"]) {
+  transition-duration: 0ms !important;
+}

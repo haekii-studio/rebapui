@@ -1,0 +1,239 @@
+---
+// 재질(뒤가 비치는 정도)과 입체감(그림자 유무), 테마별 그림자 진하기를 한 그림에 둔다.
+// 그림자 진하기 칸은 각 테마 이름을 data-rbui-theme으로 걸어, 그 테마의 실제 그림자 색으로 그린다.
+import { THEMES } from "@/shared/lib/design-tokens";
+import { DocDiagram } from "@/shared/ui";
+
+const CARD_W = 128;
+const CARD_H = 88;
+const CARD_Y = 44;
+const MATERIALS = [
+  { value: "solid", label: "불투명", x: 24 },
+  { value: "frost", label: "간유리", x: 176 },
+  { value: "glass", label: "맑은 유리", x: 328 },
+];
+// 테마 칸은 테마 수에 맞춰 폭을 나눈다.
+const SHADOW_GAP = 40;
+const SHADOW_W = (432 - SHADOW_GAP * (THEMES.length - 1)) / THEMES.length;
+const SHADOWS = THEMES.map((theme, index) => ({
+  theme: theme.value,
+  strength: theme.settings.get("shadow-strength") ?? "",
+  x: 24 + index * (SHADOW_W + SHADOW_GAP),
+}));
+---
+
+<DocDiagram>
+  <svg
+    viewBox="0 0 480 404"
+    role="img"
+    aria-label={`재질과 입체감 그림. 같은 무늬 배경 위에 불투명한 solid, 뒤가 흐리게 비치는 frost, 맑게 비치는 glass 면이 놓여 있습니다. 아래에는 그림자로 떠 보이는 raised와 테두리만 있는 flat 면, 그리고 테마별 그림자 진하기(${SHADOWS.map((s) => `${s.theme} ${s.strength}`).join(", ")})를 비교합니다.`}
+  >
+    <defs>
+      <clipPath id="mat-panel">
+        <rect x="0" y="24" width="480" height="144" rx="12"></rect>
+      </clipPath>
+      {MATERIALS.map((material) => (
+        <clipPath id={`mat-clip-${material.value}`}>
+          <rect x={material.x} y={CARD_Y} width={CARD_W} height={CARD_H} rx="12" />
+        </clipPath>
+      ))}
+      <filter id="mat-blur-frost" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur stdDeviation="4"></feGaussianBlur>
+      </filter>
+      <filter id="mat-blur-glass" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur stdDeviation="7"></feGaussianBlur>
+      </filter>
+      <filter id="mat-shadow" x="-20%" y="-30%" width="140%" height="180%">
+        <feGaussianBlur stdDeviation="6"></feGaussianBlur>
+      </filter>
+      <linearGradient id="mat-sheen" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" style="stop-color: white; stop-opacity: 0.45"></stop>
+        <stop offset="0.55" style="stop-color: white; stop-opacity: 0"></stop>
+      </linearGradient>
+      <g id="mat-bg">
+        <rect
+          x="0"
+          y="24"
+          width="480"
+          height="144"
+          style="fill: var(--rbui-sys-color-surface-default)"
+        ></rect>
+        <circle
+          cx="120"
+          cy="70"
+          r="58"
+          style="fill: var(--rbui-sys-color-warning-fill-loud)"
+        ></circle>
+        <circle
+          cx="360"
+          cy="140"
+          r="64"
+          style="fill: var(--rbui-sys-color-brand-fill-loud)"
+        ></circle>
+        <circle
+          cx="250"
+          cy="40"
+          r="34"
+          style="fill: var(--rbui-sys-color-success-fill-loud)"
+        ></circle>
+        {Array.from({ length: 13 }, (_, index) => (
+          <line
+            x1={-60 + index * 44}
+            y1="168"
+            x2={20 + index * 44}
+            y2="24"
+            style="stroke: var(--rbui-sys-color-text-normal); stroke-width: 6; stroke-opacity: 0.35"
+          />
+        ))}
+      </g>
+    </defs>
+
+    <text class="dg-quiet" x="0" y="14">
+      재질 · 뒤 배경이 비치는 정도
+    </text>
+    <g clip-path="url(#mat-panel)">
+      <use href="#mat-bg"></use>
+    </g>
+    <rect class="dg-line" x="0" y="24" width="480" height="144" rx="12"></rect>
+
+    <!-- solid: 불투명 -->
+    <rect
+      class="dg-surface"
+      x={MATERIALS[0].x}
+      y={CARD_Y}
+      width={CARD_W}
+      height={CARD_H}
+      rx="12"
+    ></rect>
+
+    <!-- frost: 흐린 배경 + 66% 면 -->
+    <g clip-path="url(#mat-clip-frost)">
+      <use href="#mat-bg" filter="url(#mat-blur-frost)"></use>
+      <rect
+        x={MATERIALS[1].x}
+        y={CARD_Y}
+        width={CARD_W}
+        height={CARD_H}
+        style="fill: var(--rbui-sys-color-surface-raised); fill-opacity: 0.66"
+      ></rect>
+    </g>
+    <rect
+      x={MATERIALS[1].x}
+      y={CARD_Y}
+      width={CARD_W}
+      height={CARD_H}
+      rx="12"
+      style="fill: none; stroke: var(--rbui-sys-color-surface-border); stroke-width: 1.5"
+    ></rect>
+
+    <!-- glass: 더 흐리고 더 비치는 면 + 대각선 광택 + 안쪽 림 -->
+    <g clip-path="url(#mat-clip-glass)">
+      <use href="#mat-bg" filter="url(#mat-blur-glass)"></use>
+      <rect
+        x={MATERIALS[2].x}
+        y={CARD_Y}
+        width={CARD_W}
+        height={CARD_H}
+        style="fill: var(--rbui-sys-color-surface-raised); fill-opacity: 0.42"
+      ></rect>
+      <rect
+        x={MATERIALS[2].x}
+        y={CARD_Y}
+        width={CARD_W}
+        height={CARD_H}
+        style="fill: url(#mat-sheen)"
+      ></rect>
+    </g>
+    <rect
+      x={MATERIALS[2].x + 1}
+      y={CARD_Y + 1}
+      width={CARD_W - 2}
+      height={CARD_H - 2}
+      rx="11"
+      style="fill: none; stroke: white; stroke-opacity: 0.55; stroke-width: 1.5"
+    ></rect>
+
+    {MATERIALS.map((material) => (
+      <g>
+        <text
+          class="dg-title dg-mono"
+          x={material.x + CARD_W / 2}
+          y={CARD_Y + 40}
+          text-anchor="middle"
+        >
+          {material.value}
+        </text>
+        <text class="dg-text" x={material.x + CARD_W / 2} y={CARD_Y + 62} text-anchor="middle">
+          {material.label}
+        </text>
+      </g>
+    ))}
+
+    <text class="dg-quiet" x="0" y="204">
+      입체감 · 떠 있는 면
+    </text>
+    <rect
+      x="24"
+      y="226"
+      width="196"
+      height="56"
+      rx="12"
+      filter="url(#mat-shadow)"
+      style="fill: var(--rbui-sys-color-shadow)"
+    ></rect>
+    <rect
+      class="dg-surface"
+      x="24"
+      y="218"
+      width="196"
+      height="56"
+      rx="12"
+      style="stroke: none"
+    ></rect>
+    <text class="dg-title dg-mono" x="122" y="242" text-anchor="middle">
+      raised
+    </text>
+    <text class="dg-quiet" x="122" y="262" text-anchor="middle">
+      그림자로 띄움
+    </text>
+    <rect class="dg-surface" x="260" y="218" width="196" height="56" rx="12"></rect>
+    <text class="dg-title dg-mono" x="358" y="242" text-anchor="middle">
+      flat
+    </text>
+    <text class="dg-quiet" x="358" y="262" text-anchor="middle">
+      테두리만 둠
+    </text>
+
+    <text class="dg-quiet" x="0" y="314">
+      그림자 진하기 · 테마마다
+    </text>
+    {SHADOWS.map((shadow) => (
+      <g data-rbui-theme={shadow.theme}>
+        <rect
+          x={shadow.x}
+          y="336"
+          width={SHADOW_W}
+          height="56"
+          rx="12"
+          filter="url(#mat-shadow)"
+          style="fill: var(--rbui-sys-color-shadow)"
+        />
+        <rect
+          class="dg-surface"
+          x={shadow.x}
+          y="328"
+          width={SHADOW_W}
+          height="56"
+          rx="12"
+          style="stroke: none"
+        />
+        <text class="dg-title" x={shadow.x + SHADOW_W / 2} y="352" text-anchor="middle">
+          {shadow.theme}
+        </text>
+        <text class="dg-code" x={shadow.x + SHADOW_W / 2} y="371" text-anchor="middle">
+          shadow-strength {shadow.strength}
+        </text>
+      </g>
+    ))}
+  </svg>
+</DocDiagram>

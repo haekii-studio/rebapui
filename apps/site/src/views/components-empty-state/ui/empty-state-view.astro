@@ -1,0 +1,230 @@
+---
+import {
+  EMPTY_STATE_ASSETS,
+  EMPTY_STATE_KIND_META,
+  EMPTY_STATE_KINDS,
+  EMPTY_STATE_STYLE_META,
+  EMPTY_STATE_STYLES,
+} from "@rebapui/assets/empty-state";
+import { EMPTY_STATE_GUIDE } from "@/entities/catalog";
+import { emptyStateAssetUrl } from "@/shared/lib/empty-state-art";
+import { CodeBlock } from "@/shared/ui";
+import { ComponentDoc } from "@/widgets/component-doc";
+
+// 빈 상태 문서. 틀과 예시는 공통 위젯이 그리고, 그 아래에 @rebapui/assets의 일러스트 45장을 스타일별로 늘어놓는다.
+const IMPLS = {
+  wc: { name: "rbui-empty-state" },
+  react: { name: "EmptyState" },
+  angular: { name: "RbuiEmptyState" },
+};
+
+// 스타일 → 상태 → 종류 1·2·3 순서로 묶는다. 칸마다 실제 컴포넌트 CSS를 써서 다크 모드 반전·픽셀 결이 그대로 보인다.
+const PANELS = EMPTY_STATE_STYLES.map((style) => ({
+  style,
+  meta: EMPTY_STATE_STYLE_META[style],
+  rows: EMPTY_STATE_KINDS.map((kind) => ({
+    kind,
+    title: EMPTY_STATE_KIND_META[kind].title,
+    items: EMPTY_STATE_ASSETS.filter((asset) => asset.style === style && asset.kind === kind).map(
+      (asset) => ({ ...asset, src: emptyStateAssetUrl(asset) }),
+    ),
+  })),
+}));
+
+const USAGE = `// 그림은 파일 단위로 가져온다. 쓰는 그림만 번들에 실린다.
+import searchArt from "@rebapui/assets/empty-state/drawing/search-01.webp";
+
+// 목록·경로·시드 고르기는 그림 없이 글자만 싣는다.
+import {
+  EMPTY_STATE_ASSETS,
+  emptyStateAssetSpecifier,
+  pickEmptyStateVariant,
+} from "@rebapui/assets/empty-state";
+
+const variant = pickEmptyStateVariant("projects"); // 1 | 2 | 3, 같은 시드는 늘 같다
+emptyStateAssetSpecifier("modern-3d", "not-found", variant);
+// → "@rebapui/assets/empty-state/modern-3d/not-found-0N.webp"`;
+
+const RECOLOR = `import { renderDrawingRecolorFilterSvg } from "@rebapui/assets/empty-state";
+
+// 드로잉 그림의 선과 포인트 색을 따로 바꾼다. 필터 SVG를 문서에 한 번 넣고 그림에 건다.
+document.body.insertAdjacentHTML(
+  "beforeend",
+  renderDrawingRecolorFilterSvg("project-ink", "#1f2937", "#0f766e"),
+);
+
+/* CSS: .rbui-empty-state [data-art="drawing"] img { filter: url(#project-ink); } */`;
+---
+
+<ComponentDoc guide={{ ...EMPTY_STATE_GUIDE, slug: "empty-state" }} impls={IMPLS} />
+
+<section class="asset-gallery" aria-labelledby="empty-state-assets">
+  <h2 id="empty-state-assets">일러스트 자산</h2>
+  <p class="lead">
+    선택 패키지 <code>@rebapui/assets</code>가 세 아트 스타일 × 다섯 상태 × 세 종류, 모두 45장의
+    투명 바탕 WebP(640×427)를 냅니다. 핵심 패키지에는 그림이 들어 있지 않고, 쓰는 화면에 필요한
+    그림만 파일 단위로 가져옵니다.
+  </p>
+  <CodeBlock code={USAGE} lang="ts" />
+
+  <fieldset class="style-switch">
+    <legend class="visually-hidden">아트 스타일</legend>
+    <div class="rbui-segmented-control" data-size="s">
+      {PANELS.map((panel, index) => (
+        <label>
+          <input type="radio" name="empty-state-art" value={panel.style} checked={index === 0} />
+          {panel.meta.name}
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  {PANELS.map((panel) => (
+    <div class="style-panel" data-style={panel.style}>
+      <p class="style-note">{panel.meta.description}</p>
+      {panel.rows.map((row) => (
+        <div class="kind-row">
+          <h3>
+            {row.title} <code>{row.kind}</code>
+          </h3>
+          <ul class="art-grid">
+            {row.items.map((item) => (
+              <li>
+                <figure class="rbui-empty-state art-tile" data-size="s">
+                  <div slot="illustration" data-art={item.style}>
+                    <img src={item.src} alt="" width="640" height="427" loading="lazy" />
+                  </div>
+                  <figcaption>
+                    <span>
+                      {item.variant}. {item.scene}
+                    </span>
+                    <code>{item.specifier}</code>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  ))}
+
+  <h3 class="recolor-title">드로잉 두 색 바꾸기</h3>
+  <p class="lead">
+    드로잉은 검은 선과 코발트 포인트 한 곳만 쓰므로, 다크 모드에서는 컴포넌트 CSS가 선을 밝게 뒤집고
+    포인트 색조는 그대로 둡니다. 브랜드 색에 맞추려면 SVG <code>feColorMatrix</code> 필터로 선과
+    포인트 색을 따로 바꿉니다.
+  </p>
+  <CodeBlock code={RECOLOR} lang="ts" />
+</section>
+
+<style>
+  .asset-gallery {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .asset-gallery > h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .lead,
+  .style-note {
+    margin: 0;
+    max-width: 72ch;
+    color: var(--rbui-sys-color-text-quiet);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  .lead code,
+  .kind-row h3 code,
+  .art-tile code {
+    font-family: var(--rbui-sys-font-family-code);
+  }
+
+  .style-switch {
+    margin: 0.5rem 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  /* 고른 스타일의 칸만 보인다. 스크립트 없이 라디오 상태로 가른다. */
+  .asset-gallery:has(input[value="drawing"]:checked) .style-panel:not([data-style="drawing"]),
+  .asset-gallery:has(input[value="modern-3d"]:checked) .style-panel:not([data-style="modern-3d"]),
+  .asset-gallery:has(input[value="pixel-8bit"]:checked)
+    .style-panel:not([data-style="pixel-8bit"]) {
+    display: none;
+  }
+
+  .style-panel {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .kind-row {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .kind-row h3,
+  .recolor-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .kind-row h3 code {
+    margin-inline-start: 0.25rem;
+    color: var(--rbui-sys-color-text-quiet);
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+
+  .art-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* 칸은 빈 상태 CSS를 그대로 쓰고, 문서 카드처럼 테두리와 바탕만 덧입힌다. */
+  .art-tile {
+    height: 100%;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: var(--rbui-sys-radius-l);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: var(--rbui-sys-color-surface-raised);
+  }
+
+  .art-tile figcaption {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.8125rem;
+  }
+
+  .art-tile code {
+    color: var(--rbui-sys-color-text-quiet);
+    font-size: 0.6875rem;
+    overflow-wrap: anywhere;
+  }
+
+  .recolor-title {
+    margin-top: 1rem;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

@@ -1,0 +1,240 @@
+/*
+ * toast · 토스트. 저장·삭제처럼 방금 한 동작의 결과를 화면 구석에 잠깐 띄웠다가 스스로 사라지는 알림이다.
+ * 꼭 답을 받아야 하면 얼럿 다이얼로그를, 계속 보여야 하는 안내는 본문 안에 둔다.
+ *
+ * 들어가는 레이어: components
+ *
+ *   <section class="rbui-toaster" aria-label="알림" aria-live="polite" popover="manual">
+ *     <div class="rbui-toast" data-color="success">
+ *       <span class="rbui-toast-icon" aria-hidden="true"><svg>…</svg></span>
+ *       <p class="rbui-toast-title">문서를 저장했습니다</p>
+ *       <p class="rbui-toast-description">방금 고친 내용이 반영되었습니다.</p>
+ *       <button class="rbui-toast-action rbui-button" data-variant="outlined" data-size="s">되돌리기</button>
+ *       <button class="rbui-toast-close" aria-label="알림 닫기"><svg>…</svg></button>
+ *     </div>
+ *   </section>
+ *
+ * 토스트는 알림판(.rbui-toaster) 안에 쌓인다. 알림판은 화면 아래 끝 쪽에 붙고, 새 토스트가 아래에 온다.
+ * 알림판은 비어 있어도 처음부터 띄워 둔다. 알림 영역이 미리 있어야 첫 토스트도 스크린 리더가 읽는다.
+ * 비어 있을 때는 높이가 없고, 토스트 밖은 누르기가 뒤 화면으로 지나간다. 띄우고 지우기·자동으로 닫히기는 동작을 붙이는 쪽이 맡는다.
+ *
+ * 속성
+ *   data-color      neutral(기본) · brand · success · warning · danger   결과의 성격. 실패처럼 바로잡아야 할 결과는 danger
+ *   data-material   solid · frost · glass   면의 재질. 생략하면 테마 재질을 따른다
+ *
+ * 아이콘: 제목 앞 아이콘(.rbui-toast-icon)을 두면 첫 열에 놓이고 글은 그 옆 열에 쌓인다.
+ * 닫기 버튼이 비어 있으면 아이콘 대신 CSS로 그린 × 표시가 보인다.
+ *
+ * 접근성
+ *   - 아이콘은 꾸밈이라 aria-hidden="true"로 둔다. 성격은 제목 글로도 밝힌다.
+ *   - 알림판에 aria-live="polite"를 주어 스크린 리더가 하던 일을 끊지 않고 읽게 한다. 위험(danger) 토스트는 role="alert"로 바로 읽힌다.
+ *   - 마우스를 올리거나 초점이 들어가 있는 동안에는 스스로 닫히지 않게 한다(동작을 붙이는 쪽).
+ *   - 닫기 버튼에는 aria-label로 이름을 준다. 되돌리기 같은 동작은 토스트가 사라져도 다른 길로 할 수 있게 한다.
+ *
+ * 면은 테마의 입체감(--rbui-sys-depth)을 따른다. raised면 그림자로 띄우고, flat이면 테두리만 둔다.
+ * 나타날 때 아래에서 살짝 올라오고, 닫힐 때(data-state="closed") 지워지기 전까지 아래로 살짝 내려가며 사라진다.
+ * 움직임 줄이기 설정에서는 투명도만 바꾼다.
+ */
+@layer components {
+  .rbui-toaster {
+    position: fixed;
+    inset: auto calc(1rem * var(--rbui-sys-scale)) calc(1rem * var(--rbui-sys-scale)) auto;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    gap: calc(0.5rem * var(--rbui-sys-scale));
+    box-sizing: border-box;
+    width: min(calc(22rem * var(--rbui-sys-scale)), calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow: visible;
+    list-style: none;
+    pointer-events: none;
+  }
+
+  .rbui-toaster[popover]:not(:popover-open) {
+    display: none;
+  }
+
+  .rbui-toaster:dir(rtl) {
+    inset: auto auto calc(1rem * var(--rbui-sys-scale)) calc(1rem * var(--rbui-sys-scale));
+  }
+
+  .rbui-toast {
+    --_bg: var(--rbui-sys-color-surface-raised);
+    --_fg: var(--rbui-sys-color-text-normal);
+    --_muted: var(--rbui-sys-color-text-quiet);
+    --_border: var(--rbui-sys-color-surface-border);
+    --_shadow: var(--rbui-sys-shadow-m);
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    column-gap: calc(0.75rem * var(--rbui-sys-scale));
+    row-gap: calc(0.25rem * var(--rbui-sys-scale));
+    box-sizing: border-box;
+    padding: calc(0.875rem * var(--rbui-sys-scale)) calc(1rem * var(--rbui-sys-scale));
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style) var(--_border);
+    border-radius: var(--rbui-sys-radius-box);
+    corner-shape: var(--rbui-sys-corner-box);
+    background-color: var(--_bg);
+    color: var(--_fg);
+    font-size: calc(0.875rem * var(--rbui-sys-scale));
+    line-height: 1.5;
+    pointer-events: auto;
+    box-shadow: var(--_shadow);
+    transition:
+      opacity var(--rbui-sys-transition-slow) var(--rbui-sys-transition-easing),
+      translate var(--rbui-sys-transition-slow) var(--rbui-sys-transition-easing);
+  }
+
+  @starting-style {
+    .rbui-toast {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+
+  /* 닫힌 토스트는 지워지기 전 잠깐 남는 동안 사라지는 움직임만 보이고 누르기를 받지 않는다. */
+  .rbui-toast[data-state="closed"] {
+    opacity: 0;
+    translate: 0 0.5rem;
+    pointer-events: none;
+  }
+
+  /* 중립이 아닌 색은 그 색의 보통 면으로 채운다. 색 묶음은 data-color가 바꿔 끼운다(시스템 토큰). */
+  .rbui-toast[data-color]:not([data-color="neutral"]) {
+    --_bg: var(--rbui-sys-color-fill-normal);
+    --_fg: var(--rbui-sys-color-on-normal);
+    --_muted: var(--rbui-sys-color-on-normal);
+    --_border: transparent;
+  }
+
+  @container style(--rbui-sys-depth: flat) {
+    .rbui-toast {
+      --_shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  /* 제목은 구현에 따라 p나 h2로 그려진다. 어느 쪽이든 같은 크기로 둔다. */
+  .rbui-toast-title {
+    grid-column: 1;
+    margin: 0;
+    font-size: inherit;
+    font-weight: 600;
+  }
+
+  .rbui-toast-description {
+    grid-column: 1;
+    margin: 0;
+    color: var(--_muted);
+    text-wrap: pretty;
+  }
+
+  .rbui-toast-action {
+    grid-column: 1;
+    justify-self: start;
+    margin-top: calc(0.25rem * var(--rbui-sys-scale));
+  }
+
+  /* ---------- 제목 앞 아이콘: 아이콘 · 글 · 닫기 세 열 ---------- */
+  .rbui-toast:has(> .rbui-toast-icon) {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  /* 아이콘은 첫 줄 높이 가운데에 맞춘다(줄 높이 1.5em). */
+  .rbui-toast-icon {
+    grid-column: 1;
+    grid-row: 1;
+    display: block;
+    width: calc(1.125rem * var(--rbui-sys-scale));
+    height: calc(1.125rem * var(--rbui-sys-scale));
+    margin-top: calc((1.5em - 1.125rem * var(--rbui-sys-scale)) / 2);
+  }
+
+  .rbui-toast-icon > :where(svg, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .rbui-toast:has(> .rbui-toast-icon)
+    > :is(.rbui-toast-title, .rbui-toast-description, .rbui-toast-action) {
+    grid-column: 2;
+  }
+
+  .rbui-toast:has(> .rbui-toast-icon) > .rbui-toast-close {
+    grid-column: 3;
+  }
+
+  .rbui-toast-close {
+    grid-column: 2;
+    grid-row: 1;
+    display: inline-grid;
+    place-items: center;
+    width: calc(1.5rem * var(--rbui-sys-scale));
+    height: calc(1.5rem * var(--rbui-sys-scale));
+    margin: calc(-0.125rem * var(--rbui-sys-scale)) calc(-0.375rem * var(--rbui-sys-scale)) 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--rbui-sys-radius-s);
+    background: none;
+    color: var(--_muted);
+    cursor: pointer;
+  }
+
+  .rbui-toast-close > svg {
+    display: block;
+    width: 0.9375rem;
+    height: 0.9375rem;
+  }
+
+  /* 비어 있으면 닫기 표시(×). 아이콘 묶음에 기대지 않도록 모양만 마스크로 그리고 색은 글자색을 따른다. */
+  .rbui-toast-close:empty::before {
+    content: "";
+    width: 0.875rem;
+    height: 0.875rem;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  .rbui-toast-close:hover {
+    background: color-mix(in oklch, var(--_fg) 8%, transparent);
+    color: var(--_fg);
+  }
+
+  .rbui-toast-close:focus-visible {
+    outline: var(--rbui-sys-focus-ring);
+    outline-offset: var(--rbui-sys-focus-ring-offset);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @starting-style {
+      .rbui-toast {
+        translate: 0;
+      }
+    }
+
+    .rbui-toast[data-state="closed"] {
+      translate: 0;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .rbui-toast {
+      border-color: CanvasText;
+    }
+
+    .rbui-toast-close {
+      color: ButtonText;
+    }
+
+    .rbui-toast-close:empty::before {
+      background: ButtonText;
+    }
+  }
+}

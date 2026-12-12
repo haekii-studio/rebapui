@@ -1,0 +1,83 @@
+import "@rebapui/styles/css";
+import axe from "axe-core";
+import { describe, expect, it } from "vitest";
+import { render } from "vitest-browser-react";
+import { Button } from "../button/button";
+import { EmptyState } from "./empty-state";
+
+const ART =
+  "data:image/svg+xml," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="427"><rect width="640" height="427" fill="#888"/></svg>',
+  );
+
+const violations = async (container: HTMLElement) =>
+  (await axe.run(container)).violations.map((violation) => violation.id);
+
+describe("EmptyState", () => {
+  it("웹 컴포넌트와 같은 마크업을 그리고 접근성 규칙 위반이 없다", async () => {
+    const { container } = await render(
+      <main>
+        <EmptyState
+          size="l"
+          art="drawing"
+          illustration={<img src={ART} alt="" />}
+          title="아직 프로젝트가 없습니다"
+          description="첫 프로젝트를 만들어 팀과 일정을 정리해 보세요."
+          actions={
+            <>
+              <Button color="brand">새 프로젝트</Button>
+              <Button variant="outlined">가져오기</Button>
+            </>
+          }
+        />
+      </main>,
+    );
+    const box = container.querySelector<HTMLElement>(".rbui-empty-state")!;
+    expect(box.dataset.size).toBe("l");
+    expect([...box.children].map((child) => child.getAttribute("slot") ?? child.className)).toEqual(
+      ["illustration", "rbui-empty-state-title", "rbui-empty-state-description", "actions"],
+    );
+    const slot = box.querySelector<HTMLElement>('[slot="illustration"]')!;
+    expect(slot.dataset.art).toBe("drawing");
+    expect(getComputedStyle(box).flexDirection).toBe("column");
+    expect(getComputedStyle(box.querySelector(".rbui-empty-state-title")!).fontWeight).toBe("600");
+    const image = slot.querySelector("img")!;
+    await image.decode();
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    expect(image.getBoundingClientRect().width).toBeCloseTo(16 * rem, 0);
+    expect(box.querySelectorAll('[slot="actions"] button')).toHaveLength(2);
+    expect(await violations(container)).toEqual([]);
+  });
+
+  it("그림 없이 children으로 제목 단계를 직접 두어도 된다", async () => {
+    const { container } = await render(
+      <main>
+        <EmptyState size="s">
+          <h2>알림이 없습니다</h2>
+          <p>새 소식이 오면 여기에 모입니다.</p>
+        </EmptyState>
+      </main>,
+    );
+    const box = container.querySelector<HTMLElement>(".rbui-empty-state")!;
+    expect(box.querySelector('[slot="illustration"]')).toBeNull();
+    expect(box.querySelector('[slot="actions"]')).toBeNull();
+    expect(box.children).toHaveLength(2);
+    expect(getComputedStyle(box.querySelector("h2")!).fontWeight).toBe("600");
+    expect(await violations(container)).toEqual([]);
+  });
+
+  it("픽셀아트 그림은 픽셀 결을 지킨다", async () => {
+    const { container } = await render(
+      <main>
+        <EmptyState
+          art="pixel-8bit"
+          illustration={<img src={ART} alt="" />}
+          title="페이지를 찾을 수 없습니다"
+        />
+      </main>,
+    );
+    expect(getComputedStyle(container.querySelector("img")!).imageRendering).toBe("pixelated");
+    expect(await violations(container)).toEqual([]);
+  });
+});

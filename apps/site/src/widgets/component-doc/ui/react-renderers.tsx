@@ -1,0 +1,786 @@
+import {
+  AlertDialog,
+  Avatar,
+  AvatarGroup,
+  Badge,
+  BottomSheet,
+  Breadcrumb,
+  Button,
+  Callout,
+  Card,
+  Checkbox,
+  Combobox,
+  DatePicker,
+  Divider,
+  Drawer,
+  DropdownMenu,
+  EmptyState,
+  Field,
+  FieldGroup,
+  ModalDialog,
+  Popover,
+  ProgressBar,
+  RadioGroup,
+  SegmentedControl,
+  Select,
+  SidebarNavigation,
+  SidebarNavigationItem,
+  type SidebarNavigationItemData,
+  Skeleton,
+  Spinner,
+  Switch,
+  Table,
+  TableSortButton,
+  Tabs,
+  TextField,
+  Textarea,
+  Tooltip,
+} from "@rebapui/react";
+import type { ReactNode } from "react";
+import {
+  ALERT_DIALOG_TEXT,
+  AVATAR_BROKEN,
+  AVATAR_GROUP_LABEL,
+  AVATAR_PEOPLE,
+  AVATAR_PHOTO,
+  badgeText,
+  breadcrumbEntries,
+  SIDEBAR_NAVIGATION_TEXT,
+  sidebarNavigationData,
+  type SidebarNavigationLink,
+  type SidebarNavigationValues,
+  TABLE_TEXT,
+  tableData,
+  tabsData,
+  type TabsValues,
+  type BreadcrumbValues,
+  type TableValues,
+  DIVIDER_TEXT,
+  FIELD_OPTIONS,
+  fieldItems,
+  TEXTAREA_TEXT,
+  type AvatarValues,
+  type FieldItem,
+  type FieldValues,
+  type TextareaValues,
+  type BadgeValues,
+  type DividerValues,
+  BOTTOM_SHEET_TEXT,
+  bottomSheetOptions,
+  CALLOUT_TEXT,
+  CARD_MEDIA_STYLE,
+  CARD_TEXT,
+  COMBOBOX_OPTIONS,
+  DATE_PICKER_TEXT,
+  datePickerRange,
+  type DatePickerValues,
+  emptyStateArtPath,
+  emptyStateText,
+  type EmptyStateValues,
+  MENU_ITEMS,
+  MODAL_DIALOG_TEXT,
+  progressValue,
+  skeletonWidth,
+  POPOVER_BODY,
+  RADIO_OPTIONS,
+  SEGMENT_SETS,
+  SELECT_OPTIONS,
+  type AlertDialogValues,
+  type BottomSheetValues,
+  type ButtonValues,
+  type CalloutValues,
+  type CardValues,
+  type DropdownMenuValues,
+  type ModalDialogValues,
+  type CheckboxValues,
+  type RadioGroupValues,
+  type SwitchValues,
+  type ComboboxValues,
+  type DrawerValues,
+  type PopoverValues,
+  type SegmentedControlValues,
+  type SelectValues,
+  type TextFieldValues,
+  type TooltipValues,
+  type SpinnerValues,
+  type ProgressBarValues,
+  type SkeletonValues,
+  type ToastValues,
+  type Values,
+} from "@/entities/catalog/client";
+import { emptyStateArtUrl } from "@/shared/lib/empty-state-art";
+import { Svg, ToastTriggerButton, type ExampleIcons } from "./react-stage-parts";
+
+export interface ReactContext {
+  prefix: string;
+  icons: ExampleIcons;
+  link: string;
+}
+
+// React 예시가 값 하나를 React 어댑터로 그리는 방법. 컴포넌트 이름(slug)마다 하나씩 둔다.
+export const RENDERERS: Record<string, (values: Values, context: ReactContext) => ReactNode> = {
+  button(values, { icons, link }) {
+    const item = values as unknown as ButtonValues;
+    return (
+      <Button
+        color={item.color}
+        variant={item.variant}
+        size={item.size}
+        material={item.material}
+        loading={item.loading}
+        withCaret={item.withCaret}
+        disabled={item.disabled}
+        href={item.link ? link : undefined}
+        aria-label={item.iconOnly ? item.text : undefined}
+        style={item.fullWidth ? { width: "100%" } : undefined}
+        start={item.icon && !item.iconOnly ? <Svg icon={icons.leading} /> : undefined}
+      >
+        {item.iconOnly ? <Svg icon={icons.only} /> : item.text}
+      </Button>
+    );
+  },
+
+  "segmented-control"(values) {
+    const item = values as unknown as SegmentedControlValues;
+    const set = SEGMENT_SETS[item.set];
+    return (
+      <SegmentedControl
+        key={item.set}
+        label={set.label}
+        options={[...set.options]}
+        size={item.size}
+        style={item.fullWidth ? { width: "100%" } : undefined}
+        disabled={item.disabled}
+      />
+    );
+  },
+
+  select(values) {
+    const item = values as unknown as SelectValues;
+    return (
+      <Select
+        variant={item.variant}
+        size={item.size}
+        disabled={item.disabled}
+        name="status"
+        aria-label="상태"
+      >
+        {SELECT_OPTIONS.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </Select>
+    );
+  },
+
+  combobox(values) {
+    const item = values as unknown as ComboboxValues;
+    return (
+      <Combobox
+        label="담당자"
+        placeholder="이름으로 찾기"
+        name="owner"
+        options={[...COMBOBOX_OPTIONS]}
+        variant={item.variant}
+        size={item.size}
+        disabled={item.disabled}
+      />
+    );
+  },
+
+  popover(values, { prefix }) {
+    const item = values as unknown as PopoverValues;
+    const id = `${prefix}-popover`;
+    return (
+      <>
+        <Button variant="filled" popoverTarget={id}>
+          {item.trigger}
+        </Button>
+        <Popover id={id} label={item.trigger} material={item.material || undefined}>
+          <p>{POPOVER_BODY}</p>
+        </Popover>
+      </>
+    );
+  },
+
+  drawer(values, { prefix }) {
+    const item = values as unknown as DrawerValues;
+    const id = `${prefix}-drawer`;
+    return (
+      <>
+        <Button variant="filled" {...{ command: "show-modal", commandfor: id }}>
+          필터
+        </Button>
+        <Drawer
+          id={id}
+          placement={item.placement}
+          material={item.material || undefined}
+          label="필터"
+        >
+          <h2>필터</h2>
+          <Button {...{ command: "close", commandfor: id }}>닫기</Button>
+        </Drawer>
+      </>
+    );
+  },
+
+  "bottom-sheet"(values, { prefix }) {
+    const item = values as unknown as BottomSheetValues;
+    const T = BOTTOM_SHEET_TEXT;
+    const id = `${prefix}-sheet`;
+    const close = { command: "close", commandfor: id };
+    // 뒤 화면을 함께 쓰는 시트는 command로 열 수 없어 버튼이 show()를 부른다.
+    const open = item.nonModal
+      ? {
+          onClick: () => (document.getElementById(id) as HTMLDialogElement | null)?.show(),
+        }
+      : { command: "show-modal", commandfor: id };
+    return (
+      <>
+        <Button variant="filled" {...open}>
+          {T.trigger}
+        </Button>
+        <BottomSheet
+          id={id}
+          backdrop={item.backdrop !== "dimmed" ? item.backdrop : undefined}
+          material={item.material || undefined}
+          nonModal={item.nonModal}
+          label={T.title}
+        >
+          <h2>{T.title}</h2>
+          <p>{T.body}</p>
+          {bottomSheetOptions(item).map((option) => (
+            <Button key={option} variant="plain" style={{ width: "100%" }} {...close}>
+              {option}
+            </Button>
+          ))}
+        </BottomSheet>
+      </>
+    );
+  },
+
+  "modal-dialog"(values, { prefix }) {
+    const item = values as unknown as ModalDialogValues;
+    const T = MODAL_DIALOG_TEXT;
+    const id = `${prefix}-modal`;
+    const close = { command: "close", commandfor: id };
+    return (
+      <>
+        <Button variant="filled" {...{ command: "show-modal", commandfor: id }}>
+          {T.trigger}
+        </Button>
+        <ModalDialog id={id} size={item.size} material={item.material || undefined} label={T.title}>
+          <h2>{T.title}</h2>
+          <p>{T.body}</p>
+          <TextField name="name" aria-label={T.field} defaultValue={T.value} />
+          <footer>
+            <Button variant="outlined" {...close}>
+              취소
+            </Button>
+            <Button {...close}>저장</Button>
+          </footer>
+        </ModalDialog>
+      </>
+    );
+  },
+
+  "alert-dialog"(values, { prefix }) {
+    const item = values as unknown as AlertDialogValues;
+    const T = ALERT_DIALOG_TEXT;
+    const id = `${prefix}-alert`;
+    const bodyId = `${prefix}-alert-body`;
+    const close = { command: "close", commandfor: id };
+    return (
+      <>
+        <Button color="danger" variant="filled" {...{ command: "show-modal", commandfor: id }}>
+          {T.trigger}
+        </Button>
+        <AlertDialog
+          id={id}
+          material={item.material || undefined}
+          label={T.label}
+          describedBy={bodyId}
+        >
+          <h2>{T.title}</h2>
+          <p id={bodyId}>{T.body}</p>
+          <footer>
+            <Button variant="outlined" {...close}>
+              취소
+            </Button>
+            <Button color="danger" {...close}>
+              {T.confirm}
+            </Button>
+          </footer>
+        </AlertDialog>
+      </>
+    );
+  },
+
+  "dropdown-menu"(values) {
+    const item = values as unknown as DropdownMenuValues;
+    return (
+      <DropdownMenu
+        label="작업"
+        items={[...MENU_ITEMS]}
+        variant={item.variant}
+        size={item.size}
+        material={item.material || undefined}
+      />
+    );
+  },
+
+  tooltip(values, { icons }) {
+    const item = values as unknown as TooltipValues;
+    return (
+      <Tooltip content={item.text}>
+        <Button variant="filled" aria-label={item.text}>
+          <Svg icon={icons.only} />
+        </Button>
+      </Tooltip>
+    );
+  },
+
+  spinner(values) {
+    const item = values as unknown as SpinnerValues;
+    return <Spinner size={item.size} label={item.label} />;
+  },
+
+  "progress-bar"(values) {
+    const item = values as unknown as ProgressBarValues;
+    return (
+      // 막대는 줄 폭을 채우므로, 미리보기 가운데에서도 보이게 폭을 준다.
+      <div style={{ width: "16rem" }}>
+        <ProgressBar value={progressValue(item.progress)} label="파일 올리는 중" />
+      </div>
+    );
+  },
+
+  callout(values, { icons }) {
+    const item = values as unknown as CalloutValues;
+    const text = CALLOUT_TEXT[item.color];
+    return (
+      <Callout
+        color={item.color}
+        variant={item.variant}
+        size={item.size}
+        icon={item.withoutIcon ? undefined : <Svg icon={icons.note} />}
+        hideIcon={item.withoutIcon}
+      >
+        <strong>{text.title}</strong>
+        <p>{text.body}</p>
+      </Callout>
+    );
+  },
+
+  "empty-state"(values, { icons }) {
+    const item = values as unknown as EmptyStateValues;
+    const text = emptyStateText(item);
+    const path = emptyStateArtPath(item);
+    const primary = item.withoutAction ? null : <Button color="brand">{text.action}</Button>;
+    const secondary = item.secondary ? <Button variant="outlined">{text.secondary}</Button> : null;
+    return (
+      <EmptyState
+        size={item.size}
+        art={path && item.art !== "none" ? item.art : undefined}
+        illustration={
+          path ? (
+            <img src={emptyStateArtUrl(path)} alt="" />
+          ) : item.icon ? (
+            <Svg icon={icons.inbox} />
+          ) : undefined
+        }
+        title={text.title}
+        description={text.description}
+        actions={
+          primary || secondary ? (
+            <>
+              {primary}
+              {secondary}
+            </>
+          ) : undefined
+        }
+      />
+    );
+  },
+
+  card(values, { link }) {
+    const item = values as unknown as CardValues;
+    const T = CARD_TEXT;
+    // 미디어 자리 모양은 세 미리보기가 같은 CSS 글을 쓰므로, React style 객체로 옮긴다.
+    const media = Object.fromEntries(
+      CARD_MEDIA_STYLE.split(";").map((rule) => {
+        const [name, value] = rule.split(":").map((part) => part.trim());
+        return [name, value];
+      }),
+    );
+    return (
+      <Card
+        variant={item.variant}
+        size={item.size}
+        material={item.material}
+        media={item.media ? <div style={media} /> : undefined}
+        header={
+          item.link ? (
+            <a className="rbui-card-link" href={link}>
+              {T.title}
+            </a>
+          ) : (
+            T.title
+          )
+        }
+        footer={item.footer ? T.footer : undefined}
+      >
+        <p>{T.body}</p>
+      </Card>
+    );
+  },
+
+  skeleton(values) {
+    const item = values as unknown as SkeletonValues;
+    return <Skeleton shape={item.shape} width={skeletonWidth(item.shape)} />;
+  },
+
+  badge(values, { icons }) {
+    const item = values as unknown as BadgeValues;
+    return (
+      <Badge
+        color={item.color}
+        variant={item.variant}
+        size={item.size}
+        shape={item.shape}
+        start={item.icon ? <Svg icon={icons.note} /> : undefined}
+      >
+        {badgeText(item)}
+      </Badge>
+    );
+  },
+
+  divider(values) {
+    const item = values as unknown as DividerValues;
+    if (item.orientation !== "vertical")
+      return (
+        <Divider orientation={item.orientation} variant={item.variant}>
+          {item.label ? <span>{DIVIDER_TEXT.label}</span> : undefined}
+        </Divider>
+      );
+    // 세로선은 나누는 양옆 글과 함께 한 줄에 놓는다.
+    const [before, after] = DIVIDER_TEXT.sides;
+    return (
+      <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+        <span>{before}</span>
+        <Divider orientation="vertical" variant={item.variant} />
+        <span>{after}</span>
+      </div>
+    );
+  },
+
+  avatar(values) {
+    const item = values as unknown as AvatarValues;
+    const avatar = (name: string, photo: boolean) => (
+      <Avatar
+        key={name}
+        name={name}
+        src={photo ? (item.broken ? AVATAR_BROKEN : AVATAR_PHOTO) : undefined}
+        color={item.color}
+        size={item.size}
+        shape={item.shape}
+      />
+    );
+    if (!item.group) return avatar(AVATAR_PEOPLE[0], item.photo);
+    return (
+      <AvatarGroup label={AVATAR_GROUP_LABEL}>
+        {AVATAR_PEOPLE.map((name) => avatar(name, false))}
+      </AvatarGroup>
+    );
+  },
+
+  toast(values) {
+    return <ToastTriggerButton item={values as unknown as ToastValues} />;
+  },
+
+  "date-picker"(values) {
+    const item = values as unknown as DatePickerValues;
+    return (
+      <DatePicker
+        key={item.value}
+        label={DATE_PICKER_TEXT.label}
+        name={DATE_PICKER_TEXT.name}
+        placeholder={DATE_PICKER_TEXT.placeholder}
+        defaultValue={item.value || null}
+        {...datePickerRange(item)}
+        variant={item.variant}
+        size={item.size}
+        material={item.material || undefined}
+        inline={item.inline}
+        invalid={item.invalid}
+        disabled={item.disabled}
+      />
+    );
+  },
+
+  "text-field"(values) {
+    const item = values as unknown as TextFieldValues;
+    return (
+      <TextField
+        key={item.value}
+        name="title"
+        aria-label="제목"
+        placeholder={item.placeholder || undefined}
+        defaultValue={item.value}
+        variant={item.variant}
+        size={item.size}
+        invalid={item.invalid}
+        readOnly={item.readOnly}
+        disabled={item.disabled}
+      />
+    );
+  },
+
+  textarea(values) {
+    const item = values as unknown as TextareaValues;
+    return (
+      <Textarea
+        key={item.value}
+        name={TEXTAREA_TEXT.name}
+        aria-label={TEXTAREA_TEXT.label}
+        placeholder={item.placeholder || undefined}
+        defaultValue={item.value}
+        variant={item.variant}
+        size={item.size}
+        resize={item.resize}
+        invalid={item.invalid}
+        readOnly={item.readOnly}
+        disabled={item.disabled}
+      />
+    );
+  },
+
+  field(values) {
+    const item = values as unknown as FieldValues;
+    const control = (field: FieldItem) => {
+      if (field.control === "select")
+        return (
+          <Select name={field.name}>
+            {FIELD_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </Select>
+        );
+      if (field.control === "textarea") return <Textarea name={field.name} />;
+      return <TextField name={field.name} placeholder={field.placeholder} />;
+    };
+    const fields = fieldItems(item).map((field) => (
+      <Field
+        key={field.control}
+        label={field.label}
+        description={field.description}
+        error={field.error}
+        required={field.required}
+        disabled={field.disabled}
+        orientation={field.orientation}
+      >
+        {control(field)}
+      </Field>
+    ));
+    if (!item.group) return fields[0];
+    return <FieldGroup>{fields}</FieldGroup>;
+  },
+
+  "sidebar-navigation"(values, { icons }) {
+    const item = values as unknown as SidebarNavigationValues;
+    const data = sidebarNavigationData(item);
+    const toItem = (link: SidebarNavigationLink): SidebarNavigationItemData => ({
+      label: link.label,
+      href: link.href,
+      icon: link.icon ? <Svg icon={icons[link.icon]} /> : undefined,
+      badge: link.badge,
+      current: link.current,
+      disabled: link.disabled,
+      items: link.items?.map(toItem),
+    });
+    const footer = data.footer;
+    // 미리보기에서는 사이드바를 담는 칸의 폭을 준다. 실제 화면에서는 쓰는 쪽 배치가 정한다.
+    return (
+      <div style={{ width: SIDEBAR_NAVIGATION_TEXT.width, maxWidth: "100%" }}>
+        <SidebarNavigation
+          size={item.size}
+          collapsed={item.collapsed}
+          header={data.header ?? undefined}
+          footer={
+            footer ? (
+              <ul className="rbui-sidebar-navigation-list">
+                <SidebarNavigationItem
+                  href={footer.href}
+                  icon={footer.icon ? <Svg icon={icons[footer.icon]} /> : undefined}
+                >
+                  {footer.label}
+                </SidebarNavigationItem>
+              </ul>
+            ) : undefined
+          }
+          groups={data.groups.map((group) => ({
+            label: group.heading ?? undefined,
+            collapsible: group.collapsible,
+            items: group.items.map(toItem),
+          }))}
+        />
+      </div>
+    );
+  },
+
+  tabs(values, { icons }) {
+    const item = values as unknown as TabsValues;
+    const data = tabsData(item);
+    return (
+      <Tabs
+        label={data.label}
+        defaultValue={data.value}
+        variant={item.variant}
+        size={item.size}
+        orientation={item.orientation}
+        items={data.tabs.map((tab) => ({
+          value: tab.value,
+          label: tab.label,
+          icon: tab.icon ? <Svg icon={icons[tab.icon]} /> : undefined,
+          badge: tab.badge ? (
+            <Badge size="s" color="brand">
+              {tab.badge}
+            </Badge>
+          ) : undefined,
+          disabled: tab.disabled,
+          content: tab.content,
+        }))}
+      />
+    );
+  },
+
+  breadcrumb(values) {
+    const item = values as unknown as BreadcrumbValues;
+    return (
+      <Breadcrumb
+        size={item.size}
+        items={breadcrumbEntries(item).map((entry) => ({ label: entry.label, href: entry.href }))}
+      />
+    );
+  },
+
+  table(values) {
+    const item = values as unknown as TableValues;
+    const data = tableData(item);
+    const align = (index: number) => (data.columns[index].align === "end" ? "end" : undefined);
+    return (
+      <Table
+        size={item.size}
+        striped={item.striped}
+        stickyHeader={item.stickyHeader}
+        scrollProps={
+          item.stickyHeader
+            ? {
+                style: { maxHeight: TABLE_TEXT.scrollHeight },
+                tabIndex: 0,
+                role: "region",
+                "aria-label": TABLE_TEXT.caption,
+              }
+            : undefined
+        }
+      >
+        {data.caption && <caption>{data.caption}</caption>}
+        <thead>
+          <tr>
+            {data.columns.map((column, index) => (
+              <th
+                key={column.key}
+                scope="col"
+                aria-sort={data.sorted === column.key ? "ascending" : undefined}
+                data-align={align(index)}
+              >
+                {data.sortable.includes(column.key) ? (
+                  <TableSortButton>{column.label}</TableSortButton>
+                ) : (
+                  column.label
+                )}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {data.rows.map((row) => (
+            <tr key={row.cells[0]} data-selected={row.selected ? "" : undefined}>
+              {row.cells.map((text, index) => (
+                <td key={data.columns[index].key} data-align={align(index)}>
+                  {text}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+        {data.footer && (
+          <tfoot>
+            <tr>
+              {data.footer.map((text, index) =>
+                index === 0 ? (
+                  <th key={data.columns[index].key} scope="row">
+                    {text}
+                  </th>
+                ) : (
+                  <td key={data.columns[index].key} data-align={align(index)}>
+                    {text}
+                  </td>
+                ),
+              )}
+            </tr>
+          </tfoot>
+        )}
+      </Table>
+    );
+  },
+
+  checkbox(values) {
+    const item = values as unknown as CheckboxValues;
+    return (
+      <label key={`${item.checked}`}>
+        <Checkbox
+          name="notify"
+          size={item.size}
+          indeterminate={item.indeterminate}
+          invalid={item.invalid}
+          defaultChecked={item.checked}
+          disabled={item.disabled}
+        />
+        {item.text}
+      </label>
+    );
+  },
+
+  switch(values) {
+    const item = values as unknown as SwitchValues;
+    return (
+      <label key={`${item.checked}`}>
+        <Switch
+          name="alerts"
+          size={item.size}
+          defaultChecked={item.checked}
+          disabled={item.disabled}
+        />
+        {item.text}
+      </label>
+    );
+  },
+
+  "radio-group"(values) {
+    const item = values as unknown as RadioGroupValues;
+    return (
+      <RadioGroup
+        label="공개 범위"
+        options={[...RADIO_OPTIONS]}
+        defaultValue="team"
+        size={item.size}
+        orientation={item.orientation}
+        disabled={item.disabled}
+      />
+    );
+  },
+};

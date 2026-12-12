@@ -1,0 +1,769 @@
+<main class="stage">
+  <div
+    class="stage-items"
+    [attr.data-single]="items().length === 1 ? '' : null"
+    [attr.data-divided]="divided() ?? null"
+  >
+    @for (item of items(); track $index; let index = $index, last = $last) {
+      <div class="stage-item" [attr.data-full]="item.values.fullWidth ? '' : null">
+        @let values = item.values;
+        @switch (component) {
+          @case ("button") {
+            @if (values.link) {
+              <a
+                rbuiButton
+                [href]="link"
+                [color]="values.color"
+                [variant]="values.variant"
+                [size]="values.size"
+                [material]="values.material"
+                [withCaret]="values.withCaret"
+                [disabled]="values.disabled"
+                [style.width]="values.fullWidth ? '100%' : null"
+              >
+                {{ values.text }}
+              </a>
+            } @else {
+              <button
+                rbuiButton
+                [color]="values.color"
+                [variant]="values.variant"
+                [size]="values.size"
+                [material]="values.material"
+                [loading]="values.loading"
+                [withCaret]="values.withCaret"
+                [disabled]="values.disabled"
+                [style.width]="values.fullWidth ? '100%' : null"
+                [attr.aria-label]="values.iconOnly ? values.text : null"
+              >
+                @if (values.iconOnly) {
+                  <svg
+                    aria-hidden="true"
+                    width="1em"
+                    height="1em"
+                    [attr.viewBox]="icons.only.viewBox"
+                    [innerHTML]="icons.only.body"
+                  ></svg>
+                } @else {
+                  @if (values.icon) {
+                    <svg
+                      slot="start"
+                      aria-hidden="true"
+                      width="1em"
+                      height="1em"
+                      [attr.viewBox]="icons.leading.viewBox"
+                      [innerHTML]="icons.leading.body"
+                    ></svg>
+                  }
+                  {{ values.text }}
+                }
+              </button>
+            }
+          }
+          @case ("segmented-control") {
+            @let set = sets[values.set === "period" ? "period" : "view"];
+            <rbui-segmented-control
+              [label]="set.label"
+              [options]="[...set.options]"
+              [size]="values.size"
+              [style.width]="values.fullWidth ? '100%' : null"
+              [disabled]="values.disabled"
+            />
+          }
+          @case ("select") {
+            <select
+              rbuiSelect
+              name="status"
+              aria-label="상태"
+              [variant]="values.variant"
+              [size]="values.size"
+              [disabled]="values.disabled"
+            >
+              @for (option of selectOptions; track option.value) {
+                <option [value]="option.value">{{ option.label }}</option>
+              }
+            </select>
+          }
+          @case ("combobox") {
+            <rbui-combobox
+              label="담당자"
+              placeholder="이름으로 찾기"
+              name="owner"
+              [options]="comboboxOptions"
+              [variant]="values.variant"
+              [size]="values.size"
+              [disabled]="values.disabled"
+            />
+          }
+          @case ("popover") {
+            @let id = "view-options-" + index;
+            <button
+              rbuiButton
+              variant="filled"
+              [attr.popovertarget]="id"
+              [attr.data-open-on-render]="values.open ? '' : null"
+            >
+              {{ values.trigger }}
+            </button>
+            <div
+              rbuiPopover
+              [id]="id"
+              [label]="values.trigger"
+              [material]="values.material || undefined"
+            >
+              <p>{{ popoverBody }}</p>
+            </div>
+          }
+          @case ("date-picker") {
+            @let range = datePickerRange(values);
+            <div
+              rbuiDatePicker
+              [label]="datePickerText.label"
+              [name]="datePickerText.name"
+              [placeholder]="datePickerText.placeholder"
+              [value]="values.value || undefined"
+              [min]="range.min"
+              [max]="range.max"
+              [variant]="values.variant"
+              [size]="values.size"
+              [material]="values.material || undefined"
+              [inline]="values.inline"
+              [invalid]="values.invalid"
+              [disabled]="values.disabled"
+            ></div>
+          }
+          @case ("text-field") {
+            <input
+              rbuiTextField
+              name="title"
+              aria-label="제목"
+              [attr.placeholder]="values.placeholder || null"
+              [value]="values.value"
+              [variant]="values.variant"
+              [size]="values.size"
+              [invalid]="values.invalid"
+              [readOnly]="values.readOnly"
+              [disabled]="values.disabled"
+            />
+          }
+          @case ("textarea") {
+            <textarea
+              rbuiTextarea
+              [name]="textareaText.name"
+              [attr.aria-label]="textareaText.label"
+              [attr.placeholder]="values.placeholder || null"
+              [value]="values.value"
+              [variant]="values.variant"
+              [size]="values.size"
+              [resize]="values.resize"
+              [invalid]="values.invalid"
+              [readOnly]="values.readOnly"
+              [disabled]="values.disabled"
+            ></textarea>
+          }
+          @case ("field") {
+            @if (values.group) {
+              <div rbuiFieldGroup>
+                @for (field of fieldItems(values); track field.control) {
+                  <ng-container *ngTemplateOutlet="fieldTemplate; context: { $implicit: field }" />
+                }
+              </div>
+            } @else {
+              <ng-container
+                *ngTemplateOutlet="fieldTemplate; context: { $implicit: fieldItems(values)[0] }"
+              />
+            }
+          }
+          @case ("checkbox") {
+            <label>
+              <input
+                type="checkbox"
+                rbuiCheckbox
+                name="notify"
+                [size]="values.size"
+                [indeterminate]="values.indeterminate"
+                [invalid]="values.invalid"
+                [checked]="values.checked"
+                [disabled]="values.disabled"
+              />
+              {{ values.text }}
+            </label>
+          }
+          @case ("switch") {
+            <label>
+              <input
+                type="checkbox"
+                rbuiSwitch
+                name="alerts"
+                [size]="values.size"
+                [checked]="values.checked"
+                [disabled]="values.disabled"
+              />
+              {{ values.text }}
+            </label>
+          }
+          @case ("radio-group") {
+            <rbui-radio-group
+              label="공개 범위"
+              value="team"
+              [options]="radioOptions"
+              [size]="values.size"
+              [orientation]="values.orientation"
+              [disabled]="values.disabled"
+            />
+          }
+          @case ("drawer") {
+            @let id =
+              drawerId(
+                values.material ? values.placement + "-" + values.material : values.placement,
+                spread()
+              );
+            <button rbuiButton variant="filled" command="show-modal" [attr.commandfor]="id">
+              필터
+            </button>
+            <dialog
+              rbuiDrawer
+              [id]="id"
+              [placement]="values.placement"
+              [material]="values.material || undefined"
+              label="필터"
+              [attr.data-open-on-render]="values.open ? '' : null"
+            >
+              <h2>필터</h2>
+              <button rbuiButton command="close" [attr.commandfor]="id">닫기</button>
+            </dialog>
+          }
+          @case ("bottom-sheet") {
+            @let t = dialogText(sheetText, spread(), index);
+            @if (values.nonModal) {
+              <button rbuiButton variant="filled" (click)="openSheet(t.id)">
+                {{ t.trigger }}
+              </button>
+            } @else {
+              <button rbuiButton variant="filled" command="show-modal" [attr.commandfor]="t.id">
+                {{ t.trigger }}
+              </button>
+            }
+            <dialog
+              rbuiBottomSheet
+              [id]="t.id"
+              [backdrop]="values.backdrop !== 'dimmed' ? values.backdrop : undefined"
+              [material]="values.material || undefined"
+              [nonModal]="values.nonModal"
+              [label]="t.title"
+              [attr.data-non-modal]="values.nonModal ? '' : null"
+              [attr.data-open-on-render]="values.open ? '' : null"
+            >
+              <h2>{{ t.title }}</h2>
+              <p>{{ t.body }}</p>
+              @for (option of values.long ? t.longOptions : t.options; track option) {
+                <button
+                  rbuiButton
+                  variant="plain"
+                  style="width: 100%"
+                  command="close"
+                  [attr.commandfor]="t.id"
+                >
+                  {{ option }}
+                </button>
+              }
+            </dialog>
+          }
+          @case ("dropdown-menu") {
+            <rbui-dropdown-menu
+              label="작업"
+              [items]="menuItems"
+              [material]="values.material || undefined"
+              [variant]="values.variant"
+              [size]="values.size"
+              [attr.data-open-on-render]="values.open ? '' : null"
+            />
+          }
+          @case ("tooltip") {
+            <button
+              rbuiButton
+              variant="filled"
+              [attr.aria-label]="values.text"
+              [rbuiTooltip]="values.text"
+              data-open-by="focus"
+              [attr.data-open-on-render]="values.open ? '' : null"
+            >
+              <svg
+                aria-hidden="true"
+                width="1em"
+                height="1em"
+                [attr.viewBox]="icons.only.viewBox"
+                [innerHTML]="icons.only.body"
+              ></svg>
+            </button>
+          }
+          @case ("spinner") {
+            <span rbuiSpinner [size]="values.size" [label]="values.label"></span>
+          }
+          @case ("progress-bar") {
+            <!-- 막대는 줄 폭을 채우므로, 미리보기 가운데에서도 보이게 폭을 준다. -->
+            <div style="width: 16rem">
+              <progress
+                rbuiProgressBar
+                max="100"
+                [attr.value]="progressValue(values.progress) ?? null"
+                label="파일 올리는 중"
+              ></progress>
+            </div>
+          }
+          @case ("callout") {
+            @let text = calloutText[values.color];
+            <div
+              rbuiCallout
+              [color]="values.color"
+              [variant]="values.variant"
+              [size]="values.size"
+              [hideIcon]="values.withoutIcon"
+            >
+              @if (!values.withoutIcon) {
+                <svg
+                  slot="icon"
+                  aria-hidden="true"
+                  [attr.viewBox]="icons.note.viewBox"
+                  [innerHTML]="icons.note.body"
+                ></svg>
+              }
+              <strong>{{ text.title }}</strong>
+              <p>{{ text.body }}</p>
+            </div>
+          }
+          @case ("empty-state") {
+            @let text = emptyStateText(values);
+            @let art = emptyStateArt(values);
+            <div rbuiEmptyState [size]="values.size">
+              @if (art) {
+                <div slot="illustration" [attr.data-art]="values.art">
+                  <img [src]="art" alt="" />
+                </div>
+              } @else if (values.icon) {
+                <svg
+                  slot="illustration"
+                  aria-hidden="true"
+                  [attr.viewBox]="emptyStateIcon.viewBox"
+                  [innerHTML]="emptyStateIcon.body"
+                ></svg>
+              }
+              <h3>{{ text.title }}</h3>
+              <p>{{ text.description }}</p>
+              @if (!values.withoutAction || values.secondary) {
+                <div slot="actions">
+                  @if (!values.withoutAction) {
+                    <button rbuiButton color="brand">{{ text.action }}</button>
+                  }
+                  @if (values.secondary) {
+                    <button rbuiButton variant="outlined">{{ text.secondary }}</button>
+                  }
+                </div>
+              }
+            </div>
+          }
+          @case ("card") {
+            <article
+              rbuiCard
+              [variant]="values.variant"
+              [size]="values.size"
+              [material]="values.material"
+            >
+              @if (values.media) {
+                <div slot="media" [attr.style]="cardMediaStyle"></div>
+              }
+              <h3 slot="header">
+                @if (values.link) {
+                  <a class="rbui-card-link" [href]="link">{{ cardText.title }}</a>
+                } @else {
+                  {{ cardText.title }}
+                }
+              </h3>
+              <p>{{ cardText.body }}</p>
+              @if (values.footer) {
+                <div slot="footer">{{ cardText.footer }}</div>
+              }
+            </article>
+          }
+          @case ("skeleton") {
+            <div rbuiSkeleton [shape]="values.shape" [width]="skeletonWidth(values.shape)"></div>
+          }
+          @case ("badge") {
+            <span
+              rbuiBadge
+              [color]="values.color"
+              [variant]="values.variant"
+              [size]="values.size"
+              [shape]="values.shape"
+            >
+              @if (values.icon) {
+                <svg
+                  slot="start"
+                  aria-hidden="true"
+                  [attr.viewBox]="icons.note.viewBox"
+                  [innerHTML]="icons.note.body"
+                ></svg>
+              }
+              {{ badgeText(values) }}
+            </span>
+          }
+          @case ("divider") {
+            @if (values.orientation === "vertical") {
+              <!-- 세로선은 나누는 양옆 글과 함께 한 줄에 놓는다. -->
+              <div [attr.style]="dividerText.rowStyle">
+                <span>{{ dividerText.sides[0] }}</span>
+                <div rbuiDivider orientation="vertical" [variant]="values.variant"></div>
+                <span>{{ dividerText.sides[1] }}</span>
+              </div>
+            } @else if (values.label) {
+              <div rbuiDivider [orientation]="values.orientation" [variant]="values.variant">
+                <span>{{ dividerText.label }}</span>
+              </div>
+            } @else {
+              <hr rbuiDivider [orientation]="values.orientation" [variant]="values.variant" />
+            }
+          }
+          @case ("sidebar-navigation") {
+            @let nav = sidebarNavigationData(values);
+            <!-- 미리보기에서는 사이드바를 담는 칸의 폭을 준다. 실제 화면에서는 쓰는 쪽 배치가 정한다. -->
+            <div [style.width]="sidebarNavigationText.width" style="max-width: 100%">
+              <nav rbuiSidebarNavigation [size]="values.size" [collapsed]="values.collapsed">
+                @if (nav.header) {
+                  <div class="rbui-sidebar-navigation-header">{{ nav.header }}</div>
+                }
+                <div class="rbui-sidebar-navigation-body">
+                  @for (group of nav.groups; track group.id) {
+                    @if (!group.heading) {
+                      <div class="rbui-sidebar-navigation-group">
+                        <ng-container
+                          *ngTemplateOutlet="sidebarList; context: { $implicit: group.items }"
+                        />
+                      </div>
+                    } @else if (group.collapsible) {
+                      <details class="rbui-sidebar-navigation-group" open>
+                        <summary class="rbui-sidebar-navigation-heading">
+                          {{ group.heading }}
+                        </summary>
+                        <ng-container
+                          *ngTemplateOutlet="sidebarList; context: { $implicit: group.items }"
+                        />
+                      </details>
+                    } @else {
+                      <section
+                        class="rbui-sidebar-navigation-group"
+                        [attr.aria-labelledby]="'nav-' + index + '-' + group.id"
+                      >
+                        <h2
+                          [id]="'nav-' + index + '-' + group.id"
+                          class="rbui-sidebar-navigation-heading"
+                        >
+                          {{ group.heading }}
+                        </h2>
+                        <ng-container
+                          *ngTemplateOutlet="sidebarList; context: { $implicit: group.items }"
+                        />
+                      </section>
+                    }
+                  }
+                </div>
+                @if (nav.footer) {
+                  <div class="rbui-sidebar-navigation-footer">
+                    <ng-container
+                      *ngTemplateOutlet="sidebarList; context: { $implicit: [nav.footer] }"
+                    />
+                  </div>
+                }
+              </nav>
+            </div>
+          }
+          @case ("tabs") {
+            @let tabs = tabsData(values);
+            <div
+              rbuiTabs
+              [label]="tabs.label"
+              [value]="tabs.value"
+              [variant]="values.variant"
+              [size]="values.size"
+              [orientation]="values.orientation"
+            >
+              <div rbuiTabsList>
+                @for (tab of tabs.tabs; track tab.value) {
+                  <button rbuiTabsTab [value]="tab.value" [disabled]="!!tab.disabled">
+                    @if (tab.icon) {
+                      <svg
+                        aria-hidden="true"
+                        width="1em"
+                        height="1em"
+                        [attr.viewBox]="tabIcons[tab.icon].viewBox"
+                        [innerHTML]="tabIcons[tab.icon].body"
+                      ></svg>
+                    }
+                    {{ tab.label }}
+                    @if (tab.badge) {
+                      <span rbuiBadge size="s" color="brand">{{ tab.badge }}</span>
+                    }
+                  </button>
+                }
+              </div>
+              @for (tab of tabs.tabs; track tab.value) {
+                @if (tab.content) {
+                  <div rbuiTabsPanel [value]="tab.value">{{ tab.content }}</div>
+                }
+              }
+            </div>
+          }
+          @case ("breadcrumb") {
+            @let entries = breadcrumbEntries(values);
+            <nav rbuiBreadcrumb [size]="values.size">
+              <ol>
+                @for (entry of entries; track entry.label; let last = $last) {
+                  <li>
+                    @if (entry.href) {
+                      <a [href]="entry.href">{{ entry.label }}</a>
+                    } @else {
+                      <span [attr.aria-current]="last ? 'page' : null">{{ entry.label }}</span>
+                    }
+                  </li>
+                }
+              </ol>
+            </nav>
+          }
+          @case ("table") {
+            @let data = tableData(values);
+            <!-- 머리 줄 고정 예시는 상자 높이를 줄여 상자 안에서 스크롤하고, 키보드로도 스크롤하게 한다. -->
+            <div
+              class="rbui-table-scroll"
+              [style.max-height]="values.stickyHeader ? tableText.scrollHeight : null"
+              [attr.tabindex]="values.stickyHeader ? 0 : null"
+              [attr.role]="values.stickyHeader ? 'region' : null"
+              [attr.aria-label]="values.stickyHeader ? tableText.caption : null"
+            >
+              <table
+                rbuiTable
+                [size]="values.size"
+                [striped]="values.striped"
+                [stickyHeader]="values.stickyHeader"
+              >
+                @if (data.caption) {
+                  <caption>
+                    {{
+                      data.caption
+                    }}
+                  </caption>
+                }
+                <thead>
+                  <tr>
+                    @for (column of data.columns; track column.key) {
+                      <th
+                        scope="col"
+                        [attr.aria-sort]="data.sorted === column.key ? 'ascending' : null"
+                        [attr.data-align]="column.align ?? null"
+                      >
+                        @if (data.sortable.includes(column.key)) {
+                          <button type="button" class="rbui-table-sort">{{ column.label }}</button>
+                        } @else {
+                          {{ column.label }}
+                        }
+                      </th>
+                    }
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (row of data.rows; track row.cells[0]) {
+                    <tr [attr.data-selected]="row.selected ? '' : null">
+                      @for (text of row.cells; track $index) {
+                        <td [attr.data-align]="data.columns[$index].align ?? null">{{ text }}</td>
+                      }
+                    </tr>
+                  }
+                </tbody>
+                @if (data.footer) {
+                  <tfoot>
+                    <tr>
+                      @for (text of data.footer; track $index) {
+                        @if ($first) {
+                          <th scope="row">{{ text }}</th>
+                        } @else {
+                          <td [attr.data-align]="data.columns[$index].align ?? null">{{ text }}</td>
+                        }
+                      }
+                    </tr>
+                  </tfoot>
+                }
+              </table>
+            </div>
+          }
+          @case ("avatar") {
+            @if (values.group) {
+              <div rbuiAvatarGroup [label]="avatarGroupLabel">
+                @for (name of avatarPeople; track name) {
+                  <span
+                    rbuiAvatar
+                    [name]="name"
+                    [color]="values.color"
+                    [size]="values.size"
+                    [shape]="values.shape"
+                  ></span>
+                }
+              </div>
+            } @else {
+              <span
+                rbuiAvatar
+                [src]="values.photo ? (values.broken ? avatarBroken : avatarPhoto) : undefined"
+                [name]="avatarPeople[0]"
+                [color]="values.color"
+                [size]="values.size"
+                [shape]="values.shape"
+              ></span>
+            }
+          }
+          @case ("toast") {
+            <button
+              rbuiButton
+              variant="filled"
+              (click)="showToast(values)"
+              [attr.data-open-on-render]="values.open ? '' : null"
+            >
+              {{ toastText(values.color).trigger }}
+            </button>
+            <rbui-toaster />
+          }
+          @case ("modal-dialog") {
+            @let t = dialogText(modalText, spread(), index);
+            <button rbuiButton variant="filled" command="show-modal" [attr.commandfor]="t.id">
+              {{ t.trigger }}
+            </button>
+            <dialog
+              rbuiModalDialog
+              [id]="t.id"
+              [size]="values.size"
+              [material]="values.material || undefined"
+              [label]="t.title"
+              [attr.data-open-on-render]="values.open ? '' : null"
+            >
+              <h2>{{ t.title }}</h2>
+              <p>{{ t.body }}</p>
+              <input rbuiTextField name="name" [attr.aria-label]="t.field" [value]="t.value" />
+              <footer>
+                <button rbuiButton variant="outlined" command="close" [attr.commandfor]="t.id">
+                  취소
+                </button>
+                <button rbuiButton command="close" [attr.commandfor]="t.id">저장</button>
+              </footer>
+            </dialog>
+          }
+          @case ("alert-dialog") {
+            @let t = dialogText(alertText, spread(), index);
+            <button
+              rbuiButton
+              color="danger"
+              variant="filled"
+              command="show-modal"
+              [attr.commandfor]="t.id"
+            >
+              {{ t.trigger }}
+            </button>
+            <dialog
+              rbuiAlertDialog
+              [id]="t.id"
+              [label]="t.label"
+              [describedBy]="t.bodyId"
+              [material]="values.material || undefined"
+              [attr.data-open-on-render]="values.open ? '' : null"
+            >
+              <h2>{{ t.title }}</h2>
+              <p [id]="t.bodyId">{{ t.body }}</p>
+              <footer>
+                <button rbuiButton variant="outlined" command="close" [attr.commandfor]="t.id">
+                  취소
+                </button>
+                <button rbuiButton color="danger" command="close" [attr.commandfor]="t.id">
+                  {{ t.confirm }}
+                </button>
+              </footer>
+            </dialog>
+          }
+        }
+        @if (item.caption) {
+          <!-- prettier-ignore -->
+          <small class="stage-caption">{{ item.caption.text }}@if (item.caption.code) {(<code>{{ item.caption.code }}</code>)}</small>
+        }
+      </div>
+      <!-- 비교 장면의 견본 사이 구분선. 웹 컴포넌트·React 무대와 같은 마크업이다. -->
+      @if (!last) {
+        @if (divided() === "horizontal") {
+          <hr class="rbui-divider" />
+        } @else if (divided() === "vertical") {
+          <div
+            class="rbui-divider"
+            role="separator"
+            aria-orientation="vertical"
+            data-orientation="vertical"
+          ></div>
+        }
+      }
+    }
+  </div>
+</main>
+
+<!-- 폼 필드 하나. 묶음이면 입력 칸 종류마다 되풀이한다. -->
+<ng-template #fieldTemplate let-field>
+  <div
+    rbuiField
+    [label]="field.label"
+    [description]="field.description"
+    [error]="field.error"
+    [required]="field.required"
+    [disabled]="field.disabled"
+    [orientation]="field.orientation"
+  >
+    @switch (field.control) {
+      @case ("select") {
+        <select rbuiSelect [name]="field.name">
+          @for (option of fieldOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+          }
+        </select>
+      }
+      @case ("textarea") {
+        <textarea rbuiTextarea [name]="field.name"></textarea>
+      }
+      @default {
+        <input rbuiTextField [name]="field.name" [attr.placeholder]="field.placeholder ?? null" />
+      }
+    }
+  </div>
+</ng-template>
+
+<!-- 사이드바 목록. 하위 메뉴가 있으면 같은 틀을 다시 그린다. -->
+<ng-template #sidebarList let-links>
+  <ul class="rbui-sidebar-navigation-list">
+    @for (link of links; track link.href) {
+      <li>
+        <a
+          class="rbui-sidebar-navigation-item"
+          [attr.href]="link.disabled ? null : link.href"
+          [attr.role]="link.disabled ? 'link' : null"
+          [attr.aria-disabled]="link.disabled ? 'true' : null"
+          [attr.aria-current]="link.current ? 'page' : null"
+        >
+          @if (link.icon) {
+            <svg
+              class="rbui-sidebar-navigation-icon"
+              aria-hidden="true"
+              [attr.viewBox]="sidebarIcons[link.icon].viewBox"
+              [innerHTML]="sidebarIcons[link.icon].body"
+            ></svg>
+          }
+          <span class="rbui-sidebar-navigation-label">{{ link.label }}</span>
+          @if (link.badge) {
+            <span class="rbui-sidebar-navigation-badge">{{ link.badge }}</span>
+          }
+        </a>
+        @if (link.items) {
+          <ng-container *ngTemplateOutlet="sidebarList; context: { $implicit: link.items }" />
+        }
+      </li>
+    }
+  </ul>
+</ng-template>

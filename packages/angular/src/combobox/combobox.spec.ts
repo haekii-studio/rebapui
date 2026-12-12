@@ -1,0 +1,85 @@
+import { Component, signal } from "@angular/core";
+import { TestBed } from "@angular/core/testing";
+import { userEvent } from "vitest/browser";
+import { RbuiCombobox } from "./combobox";
+
+@Component({
+  imports: [RbuiCombobox],
+  template: `<rbui-combobox
+    label="담당자"
+    name="owner"
+    size="s"
+    [options]="options"
+    [(value)]="value"
+  />`,
+})
+class Host {
+  readonly options = [
+    { value: "kim", label: "김하늘" },
+    { value: "lee", label: "이바다" },
+    { value: "park", label: "박구름" },
+  ];
+  readonly value = signal<string | undefined>(undefined);
+}
+
+// 테스트 틀은 이벤트 뒤에 화면을 저절로 다시 그리지 않으므로 직접 그린다.
+const settle = async (fixture: { detectChanges(): void; whenStable(): Promise<unknown> }) => {
+  await new Promise((resolve) => setTimeout(resolve, 30));
+  fixture.detectChanges();
+  await fixture.whenStable();
+};
+
+describe("RbuiCombobox", () => {
+  it("웹 컴포넌트와 같은 마크업과 이름을 갖고, 여는 버튼으로 목록이 열린다", async () => {
+    const fixture = TestBed.createComponent(Host);
+    await settle(fixture);
+    const element = fixture.nativeElement as HTMLElement;
+    document.body.append(element);
+    const input = element.querySelector<HTMLInputElement>(".rbui-combobox-input")!;
+    const trigger = element.querySelector<HTMLButtonElement>(".rbui-combobox-trigger")!;
+    expect(element.querySelector<HTMLElement>(".rbui-combobox")!.dataset["size"]).toBe("s");
+    expect(input.getAttribute("role")).toBe("combobox");
+    expect(input.getAttribute("aria-label")).toBe("담당자");
+    expect(input.hasAttribute("aria-labelledby")).toBe(false);
+    expect(trigger.getAttribute("aria-label")).toBe("목록 열기");
+    expect(trigger.dataset["state"]).toBe("closed");
+    await userEvent.click(trigger);
+    await settle(fixture);
+    expect(trigger.dataset["state"]).toBe("open");
+    expect(input.getAttribute("aria-expanded")).toBe("true");
+    expect(trigger.getAttribute("aria-label")).toBe("목록 닫기");
+    expect(element.querySelectorAll(".rbui-combobox-item").length).toBe(3);
+    // 목록 위치는 기계가 Floating UI로 계산해 틀에 넣는다.
+    const positioner = element.querySelector<HTMLElement>(".rbui-combobox-positioner")!;
+    expect(positioner.style.position).not.toBe("");
+    expect(element.querySelector<HTMLElement>(".rbui-combobox-content")!.hidden).toBe(false);
+  });
+
+  it("입력하면 목록이 좁혀지고, 고르면 값이 바뀌어 입력에 이름이 보인다", async () => {
+    const fixture = TestBed.createComponent(Host);
+    await settle(fixture);
+    const element = fixture.nativeElement as HTMLElement;
+    document.body.append(element);
+    const input = element.querySelector<HTMLInputElement>(".rbui-combobox-input")!;
+    await userEvent.click(input);
+    await userEvent.keyboard("바다");
+    await settle(fixture);
+    const items = [...element.querySelectorAll<HTMLElement>(".rbui-combobox-item")];
+    expect(items.map((item) => item.textContent?.trim())).toEqual(["이바다"]);
+    await userEvent.click(items[0]);
+    await settle(fixture);
+    expect(fixture.componentInstance.value()).toBe("lee");
+    expect(input.value).toBe("이바다");
+    expect(element.querySelector<HTMLInputElement>('input[type="hidden"]')!.value).toBe("lee");
+  });
+
+  it("바깥에서 값을 바꾸면 입력에 그 이름이 보인다", async () => {
+    const fixture = TestBed.createComponent(Host);
+    await settle(fixture);
+    const element = fixture.nativeElement as HTMLElement;
+    document.body.append(element);
+    fixture.componentInstance.value.set("park");
+    await settle(fixture);
+    expect(element.querySelector<HTMLInputElement>(".rbui-combobox-input")!.value).toBe("박구름");
+  });
+});

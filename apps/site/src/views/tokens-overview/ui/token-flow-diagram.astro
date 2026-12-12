@@ -1,0 +1,171 @@
+---
+// 토큰이 흐르는 방향과 전역 속성 축이 닿는 층을 한 그림에 둔다.
+import { DocDiagram } from "@/shared/ui";
+
+const COLS = [0, 128, 256, 384];
+const W = 96;
+const H = 56;
+const COLOR_ROW = [
+  { col: 0, name: "thm", label: "테마 설정값", brand: true },
+  { col: 1, name: "pal", label: "팔레트" },
+  { col: 2, name: "sys", label: "시스템" },
+  { col: 3, name: "cmp", label: "컴포넌트" },
+];
+const SHAPE_ROW = [
+  { col: 0, name: "thm", label: "테마 설정값", brand: true },
+  { col: 2, name: "sys", label: "시스템" },
+  { col: 3, name: "cmp", label: "컴포넌트" },
+];
+const AXES = [
+  { col: 0, name: "theme", label: "테마" },
+  { col: 1, name: "color-scheme", label: "컬러 스킴" },
+  { col: 2, name: "scale", label: "배율" },
+  { col: 3, name: "pointer", label: "입력 방식" },
+];
+const ROW1 = 24;
+const ROW2 = 122;
+const AXIS_Y = 300;
+const cx = (col: number) => COLS[col] + W / 2;
+---
+
+<DocDiagram>
+  <svg
+    viewBox="0 0 480 392"
+    role="img"
+    aria-label="토큰 흐름도. 색은 테마 설정값에서 팔레트, 시스템, 컴포넌트 순서로 흐르고, 모양·글꼴·효과는 테마 설정값에서 시스템, 컴포넌트로 바로 흐릅니다. 아래의 전역 속성 축 중 테마는 테마 설정값 묶음을 바꾸고, 컬러 스킴은 시스템의 라이트·다크 값을 고르고, 배율과 입력 방식은 시스템의 크기 배수에 곱해집니다."
+  >
+    <defs>
+      <marker
+        id="ov-arrow"
+        viewBox="0 0 8 8"
+        refX="7"
+        refY="4"
+        markerWidth="8"
+        markerHeight="8"
+        markerUnits="userSpaceOnUse"
+        orient="auto-start-reverse"
+      >
+        <path class="dg-head" d="M0 0 L8 4 L0 8 z"></path>
+      </marker>
+    </defs>
+
+    <text class="dg-quiet" x="0" y="14">
+      색
+    </text>
+    {COLOR_ROW.map((box) => (
+      <g>
+        <rect
+          class={box.brand ? "dg-brand" : "dg-surface"}
+          x={COLS[box.col]}
+          y={ROW1}
+          width={W}
+          height={H}
+          rx="10"
+        />
+        <text
+          class:list={["dg-title dg-mono", box.brand && "dg-on-brand"]}
+          x={cx(box.col)}
+          y={ROW1 + 24}
+          text-anchor="middle"
+        >
+          {box.name}
+        </text>
+        <text class="dg-quiet" x={cx(box.col)} y={ROW1 + 43} text-anchor="middle">
+          {box.label}
+        </text>
+      </g>
+    ))}
+    {[0, 1, 2].map((col) => (
+      <path
+        class="dg-line"
+        d={`M${COLS[col] + W + 4} ${ROW1 + H / 2} H${COLS[col + 1] - 4}`}
+        marker-end="url(#ov-arrow)"
+      />
+    ))}
+
+    <text class="dg-quiet" x="0" y="112">
+      모양 · 글꼴 · 효과
+    </text>
+    {SHAPE_ROW.map((box) => (
+      <g>
+        <rect
+          class={box.brand ? "dg-brand" : "dg-surface"}
+          x={COLS[box.col]}
+          y={ROW2}
+          width={W}
+          height={H}
+          rx="10"
+        />
+        <text
+          class:list={["dg-title dg-mono", box.brand && "dg-on-brand"]}
+          x={cx(box.col)}
+          y={ROW2 + 24}
+          text-anchor="middle"
+        >
+          {box.name}
+        </text>
+        <text class="dg-quiet" x={cx(box.col)} y={ROW2 + 43} text-anchor="middle">
+          {box.label}
+        </text>
+      </g>
+    ))}
+    <path
+      class="dg-line dg-dash"
+      d={`M${W + 4} ${ROW2 + H / 2} H${COLS[2] - 4}`}
+      marker-end="url(#ov-arrow)"
+    ></path>
+    <text class="dg-quiet" x={COLS[1] + W / 2} y={ROW2 + H / 2 - 8} text-anchor="middle">
+      바로 읽음
+    </text>
+    <path
+      class="dg-line"
+      d={`M${COLS[2] + W + 4} ${ROW2 + H / 2} H${COLS[3] - 4}`}
+      marker-end="url(#ov-arrow)"
+    ></path>
+
+    <path
+      class="dg-line"
+      d={`M${cx(0)} ${AXIS_Y - 4} V${ROW2 + H + 6}`}
+      marker-end="url(#ov-arrow)"
+    ></path>
+    <text class="dg-quiet" x={cx(0) + 8} y="258">
+      묶음 교체
+    </text>
+    <path
+      class="dg-line"
+      d={`M${cx(1)} ${AXIS_Y - 4} V250 H${cx(2) - 18} V${ROW2 + H + 6}`}
+      marker-end="url(#ov-arrow)"
+    ></path>
+    <text class="dg-quiet" x={(cx(1) + cx(2)) / 2 - 12} y="244" text-anchor="middle">
+      라이트·다크 고름
+    </text>
+    <path
+      class="dg-line"
+      d={`M${cx(2)} ${AXIS_Y - 4} V${ROW2 + H + 6}`}
+      marker-end="url(#ov-arrow)"
+    ></path>
+    <path
+      class="dg-line"
+      d={`M${cx(3)} ${AXIS_Y - 4} V250 H${cx(2) + 18} V${ROW2 + H + 6}`}
+      marker-end="url(#ov-arrow)"
+    ></path>
+    <text class="dg-quiet" x={(cx(2) + cx(3)) / 2 + 6} y="244" text-anchor="middle">
+      크기 배수 곱함
+    </text>
+
+    {AXES.map((axis) => (
+      <g>
+        <rect class="dg-lowered" x={COLS[axis.col]} y={AXIS_Y} width={W} height="64" rx="10" />
+        <text class="dg-text" x={cx(axis.col)} y={AXIS_Y + 26} text-anchor="middle">
+          {axis.label}
+        </text>
+        <text class="dg-code" x={cx(axis.col)} y={AXIS_Y + 46} text-anchor="middle">
+          {axis.name}
+        </text>
+      </g>
+    ))}
+    <text class="dg-quiet" x="0" y={AXIS_Y + 88}>
+      전역 속성 축 · 페이지나 영역에 겹쳐 겁니다
+    </text>
+  </svg>
+</DocDiagram>

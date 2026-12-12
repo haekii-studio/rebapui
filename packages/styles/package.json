@@ -1,0 +1,44 @@
+{
+  "name": "@rebapui/styles",
+  "version": "0.1.0",
+  "description": "rebapui 디자인 시스템의 일반 CSS(토큰·테마·컴포넌트 스타일). dist/rbui.css 한 파일로 배포하고, 기본 테마 밖의 테마는 dist/themes/에 따로 둔다.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    "./css": "./src/css/index.css",
+    "./themes/*.css": "./src/css/themes/*.css",
+    "./contract": {
+      "types": "./dist/contract.d.ts",
+      "default": "./dist/contract.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "style": "dist/rbui.css",
+  "jsdelivr": "dist/rbui.css",
+  "unpkg": "dist/rbui.css",
+  "sideEffects": [
+    "*.css"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      "./css": "./dist/rbui.css",
+      "./themes/*.css": "./dist/themes/*.css",
+      "./contract": {
+        "types": "./dist/contract.d.ts",
+        "default": "./dist/contract.js"
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/contract.mjs",
+    "prepublishOnly": "pnpm build"
+  },
+  "devDependencies": {
+    "lightningcss": "1.33.0"
+  }
+}

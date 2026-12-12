@@ -1,0 +1,49 @@
+// 미리보기에 놓인 얼럿 다이얼로그 예시를 구현마다 옮겨 쓸 코드로 바꾼다. 여는 버튼과 창을 함께 적는다.
+// 취소 버튼을 앞에 두어, 열 때 처음 초점이 취소에 가게 한다.
+import type { Values } from "../../model/sandbox";
+import type { Impl } from "../../model/types";
+import { ALERT_DIALOG_TEXT as T, type AlertDialogValues } from "./sandbox";
+
+function block(item: AlertDialogValues, impl: Impl) {
+  const open = `command="show-modal" commandfor="${T.id}"`;
+  const close = `command="close" commandfor="${T.id}"`;
+  const material = item.material ? ` material="${item.material}"` : "";
+  if (impl === "wc")
+    return [
+      `<rbui-button color="danger" variant="filled" ${open}>${T.trigger}</rbui-button>`,
+      `<rbui-alert-dialog id="${T.id}"${material} label="${T.label}">`,
+      `  <h2>${T.title}</h2>`,
+      `  <p>${T.body}</p>`,
+      `  <footer>`,
+      `    <rbui-button variant="outlined" ${close}>취소</rbui-button>`,
+      `    <rbui-button color="danger" ${close}>${T.confirm}</rbui-button>`,
+      `  </footer>`,
+      `</rbui-alert-dialog>`,
+    ].join("\n");
+  if (impl === "react")
+    return [
+      `<Button color="danger" variant="filled" ${open}>${T.trigger}</Button>`,
+      `<AlertDialog id="${T.id}"${material} label="${T.label}" describedBy="${T.bodyId}">`,
+      `  <h2>${T.title}</h2>`,
+      `  <p id="${T.bodyId}">${T.body}</p>`,
+      `  <footer>`,
+      `    <Button variant="outlined" ${close}>취소</Button>`,
+      `    <Button color="danger" ${close}>${T.confirm}</Button>`,
+      `  </footer>`,
+      `</AlertDialog>`,
+    ].join("\n");
+  return [
+    `<button rbuiButton color="danger" variant="filled" ${open}>${T.trigger}</button>`,
+    `<dialog rbuiAlertDialog id="${T.id}"${material} label="${T.label}" describedBy="${T.bodyId}">`,
+    `  <h2>${T.title}</h2>`,
+    `  <p id="${T.bodyId}">${T.body}</p>`,
+    `  <footer>`,
+    `    <button rbuiButton variant="outlined" ${close}>취소</button>`,
+    `    <button rbuiButton color="danger" ${close}>${T.confirm}</button>`,
+    `  </footer>`,
+    `</dialog>`,
+  ].join("\n");
+}
+
+export const alertDialogCode = (items: Values[], impl: Impl) =>
+  items.map((item) => block(item as unknown as AlertDialogValues, impl)).join("\n\n");

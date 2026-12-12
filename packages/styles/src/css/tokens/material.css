@@ -1,0 +1,420 @@
+/*
+ * material · 면의 재질.
+ *
+ * 1) 테마 재질(--rbui-sys-material: solid · frost · glass)
+ *    떠 있는 면(모달·얼럿 다이얼로그·드로어·바텀 시트·팝오버·드롭다운 메뉴·콤보박스 목록·셀렉트 목록·날짜 선택기 팝업·중립 토스트)만
+ *    조상 스타일 쿼리(@container style)로 자동 추종한다. 반전 단색인 툴팁은 가독성을 위해 제외한다.
+ *
+ * 2) 컴포넌트 개별 덮어쓰기(data-material="solid | frost | glass")
+ *    바닥에 놓인 카드·버튼(plain·accent·비활성 제외)은 기본이 solid이고 data-material을 준 그 한 면만 재질을 입힌다.
+ *    떠 있는 면에도 data-material을 주면 테마 재질보다 우선해 그 요소만 덮어쓴다.
+ *    background-color·backdrop-filter·box-shadow는 상속되지 않으므로 안쪽 자식 면으로 번지지 않는다.
+ *
+ * 3) 재질별 물성 차이
+ *    solid  불투명 기본 면
+ *    frost  은은하게 번지는 간유리(중간 흐림 + 옅은 윗면 하이라이트)
+ *    glass  맑게 비치며 빛이 맺히는 유리(높은 투명도 + 강한 채도·흐림 + 대각선 광택 + 안쪽 림 라이트)
+ *
+ * 4) 접근성·미지원 환경 폴백
+ *    투명도 줄이기·대비 높이기·강제 색 모드에서는 모두 불투명(solid)과 필터 없음으로 되돌린다.
+ *    backdrop-filter를 지원하지 않는 브라우저에서는 흐림에 기대는 frost·glass도 불투명으로 되돌린다.
+ */
+@layer components {
+  /* ---------- 1. 떠 있는 면의 테마 재질 자동 추종 ---------- */
+  @container style(--rbui-sys-material: frost) {
+    :is(
+      .rbui-popover,
+      .rbui-modal-dialog,
+      .rbui-alert-dialog,
+      .rbui-drawer,
+      .rbui-bottom-sheet,
+      .rbui-dropdown-menu-content,
+      .rbui-combobox-content,
+      .rbui-date-picker-popup
+    ):not([data-material]),
+    .rbui-toast:not([data-material]):not([data-color]:not([data-color="neutral"])) {
+      background-color: light-dark(
+        color-mix(in oklch, var(--_bg) 66%, transparent),
+        color-mix(in oklch, var(--_bg) 60%, transparent)
+      );
+      border-color: light-dark(
+        color-mix(in oklch, var(--_border, var(--rbui-sys-color-surface-border)) 72%, oklch(1 0 0)),
+        oklch(1 0 0 / 16%)
+      );
+      box-shadow:
+        inset 0 1px 0 0 light-dark(oklch(1 0 0 / 60%), oklch(1 0 0 / 14%)),
+        var(--_shadow, 0 0 0 0 transparent);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      backdrop-filter: blur(14px) saturate(140%);
+    }
+  }
+
+  @container style(--rbui-sys-material: glass) {
+    :is(
+      .rbui-popover,
+      .rbui-modal-dialog,
+      .rbui-alert-dialog,
+      .rbui-drawer,
+      .rbui-bottom-sheet,
+      .rbui-dropdown-menu-content,
+      .rbui-combobox-content,
+      .rbui-date-picker-popup
+    ):not([data-material]),
+    .rbui-toast:not([data-material]):not([data-color]:not([data-color="neutral"])) {
+      background-color: light-dark(
+        color-mix(in oklch, var(--_bg) 46%, transparent),
+        color-mix(in oklch, var(--_bg) 38%, transparent)
+      );
+      background-image: linear-gradient(
+        155deg,
+        light-dark(oklch(1 0 0 / 42%), oklch(1 0 0 / 14%)) 0%,
+        transparent 52%,
+        light-dark(oklch(1 0 0 / 12%), oklch(1 0 0 / 4%)) 100%
+      );
+      border-color: light-dark(
+        color-mix(in oklch, var(--rbui-sys-color-text-normal) 14%, transparent),
+        oklch(1 0 0 / 24%)
+      );
+      box-shadow:
+        inset 0 1px 0 0 light-dark(oklch(1 0 0 / 90%), oklch(1 0 0 / 34%)),
+        inset 0 -1px 0 0 light-dark(oklch(1 0 0 / 35%), oklch(1 0 0 / 10%)),
+        inset 0 0 0 1px light-dark(oklch(1 0 0 / 45%), oklch(1 0 0 / 10%)),
+        var(--_shadow, 0 0 0 0 transparent);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      backdrop-filter: blur(24px) saturate(190%);
+    }
+  }
+
+  @supports (appearance: base-select) {
+    @container style(--rbui-sys-material: frost) {
+      .rbui-select::picker(select) {
+        background-color: light-dark(
+          color-mix(in oklch, var(--rbui-sys-color-surface-raised) 66%, transparent),
+          color-mix(in oklch, var(--rbui-sys-color-surface-raised) 60%, transparent)
+        );
+        border-color: light-dark(
+          color-mix(in oklch, var(--rbui-sys-color-surface-border) 72%, oklch(1 0 0)),
+          oklch(1 0 0 / 16%)
+        );
+        box-shadow:
+          inset 0 1px 0 0 light-dark(oklch(1 0 0 / 60%), oklch(1 0 0 / 14%)),
+          var(--rbui-sys-shadow-m);
+        -webkit-backdrop-filter: blur(14px) saturate(140%);
+        backdrop-filter: blur(14px) saturate(140%);
+      }
+    }
+
+    @container style(--rbui-sys-material: glass) {
+      .rbui-select::picker(select) {
+        background-color: light-dark(
+          color-mix(in oklch, var(--rbui-sys-color-surface-raised) 46%, transparent),
+          color-mix(in oklch, var(--rbui-sys-color-surface-raised) 38%, transparent)
+        );
+        background-image: linear-gradient(
+          155deg,
+          light-dark(oklch(1 0 0 / 42%), oklch(1 0 0 / 14%)) 0%,
+          transparent 52%,
+          light-dark(oklch(1 0 0 / 12%), oklch(1 0 0 / 4%)) 100%
+        );
+        border-color: light-dark(
+          color-mix(in oklch, var(--rbui-sys-color-text-normal) 14%, transparent),
+          oklch(1 0 0 / 24%)
+        );
+        box-shadow:
+          inset 0 1px 0 0 light-dark(oklch(1 0 0 / 90%), oklch(1 0 0 / 34%)),
+          inset 0 -1px 0 0 light-dark(oklch(1 0 0 / 35%), oklch(1 0 0 / 10%)),
+          inset 0 0 0 1px light-dark(oklch(1 0 0 / 45%), oklch(1 0 0 / 10%)),
+          var(--rbui-sys-shadow-m);
+        -webkit-backdrop-filter: blur(24px) saturate(190%);
+        backdrop-filter: blur(24px) saturate(190%);
+      }
+    }
+  }
+
+  /* ---------- 2. 컴포넌트 개별 덮어쓰기(data-material) ---------- */
+  /* 테두리 버튼은 기본 --_bg가 transparent이므로 반투명 재질을 줄 때만 연한 면 색을 바탕 재료로 쓴다. */
+  .rbui-button[data-variant="outlined"]:not(:disabled, [aria-disabled="true"])[data-material]:not(
+      [data-material="solid"]
+    ) {
+    --_bg: var(--rbui-sys-color-fill-quiet);
+  }
+
+  /* 테두리가 없던 연한 채움 카드·색 토스트도 반투명 재질에서는 가장자리가 흐려지지 않게 경계선을 둔다. */
+  .rbui-card[data-variant="filled"][data-material]:not([data-material="solid"]) {
+    --_border: var(--rbui-sys-color-surface-border);
+  }
+
+  .rbui-toast[data-color]:not([data-color="neutral"])[data-material]:not([data-material="solid"]) {
+    --_border: var(--rbui-sys-color-border-normal);
+  }
+
+  :is(
+    .rbui-popover,
+    .rbui-modal-dialog,
+    .rbui-alert-dialog,
+    .rbui-drawer,
+    .rbui-bottom-sheet,
+    .rbui-dropdown-menu-content,
+    .rbui-combobox-content,
+    .rbui-date-picker-popup,
+    .rbui-toast,
+    .rbui-card:not([data-variant="plain"]):not([data-variant="accent"]),
+    .rbui-button:is(
+        [data-variant="filled"],
+        [data-variant="outlined"],
+        [data-variant="filled-outlined"]
+      ):not(:disabled, [aria-disabled="true"])
+  )[data-material="solid"] {
+    background-color: var(--_bg);
+    border-color: var(--_border);
+    box-shadow: var(--_shadow, none);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  :is(
+    .rbui-popover,
+    .rbui-modal-dialog,
+    .rbui-alert-dialog,
+    .rbui-drawer,
+    .rbui-bottom-sheet,
+    .rbui-dropdown-menu-content,
+    .rbui-combobox-content,
+    .rbui-date-picker-popup,
+    .rbui-toast,
+    .rbui-card:not([data-variant="plain"]):not([data-variant="accent"]),
+    .rbui-button:is(
+        [data-variant="filled"],
+        [data-variant="outlined"],
+        [data-variant="filled-outlined"]
+      ):not(:disabled, [aria-disabled="true"])
+  )[data-material="frost"] {
+    background-color: light-dark(
+      color-mix(in oklch, var(--_bg) 66%, transparent),
+      color-mix(in oklch, var(--_bg) 60%, transparent)
+    );
+    border-color: light-dark(
+      color-mix(in oklch, var(--_border, var(--rbui-sys-color-surface-border)) 72%, oklch(1 0 0)),
+      oklch(1 0 0 / 16%)
+    );
+    box-shadow:
+      inset 0 1px 0 0 light-dark(oklch(1 0 0 / 60%), oklch(1 0 0 / 14%)),
+      var(--_shadow, 0 0 0 0 transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  :is(
+    .rbui-popover,
+    .rbui-modal-dialog,
+    .rbui-alert-dialog,
+    .rbui-drawer,
+    .rbui-bottom-sheet,
+    .rbui-dropdown-menu-content,
+    .rbui-combobox-content,
+    .rbui-date-picker-popup,
+    .rbui-toast,
+    .rbui-card:not([data-variant="plain"]):not([data-variant="accent"]),
+    .rbui-button:is(
+        [data-variant="filled"],
+        [data-variant="outlined"],
+        [data-variant="filled-outlined"]
+      ):not(:disabled, [aria-disabled="true"])
+  )[data-material="glass"] {
+    background-color: light-dark(
+      color-mix(in oklch, var(--_bg) 46%, transparent),
+      color-mix(in oklch, var(--_bg) 38%, transparent)
+    );
+    border-color: light-dark(
+      color-mix(in oklch, var(--rbui-sys-color-text-normal) 14%, transparent),
+      oklch(1 0 0 / 24%)
+    );
+    box-shadow:
+      inset 0 1px 0 0 light-dark(oklch(1 0 0 / 90%), oklch(1 0 0 / 34%)),
+      inset 0 -1px 0 0 light-dark(oklch(1 0 0 / 35%), oklch(1 0 0 / 10%)),
+      inset 0 0 0 1px light-dark(oklch(1 0 0 / 45%), oklch(1 0 0 / 10%)),
+      var(--_shadow, 0 0 0 0 transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(190%);
+    backdrop-filter: blur(24px) saturate(190%);
+  }
+
+  /* glass 대각선 표면 광택. 버튼은 호버·눌림 덧칠과 노이즈 층을 함께 유지한다. */
+  :is(
+    .rbui-popover,
+    .rbui-modal-dialog,
+    .rbui-alert-dialog,
+    .rbui-drawer,
+    .rbui-bottom-sheet,
+    .rbui-dropdown-menu-content,
+    .rbui-combobox-content,
+    .rbui-date-picker-popup,
+    .rbui-toast,
+    .rbui-card:not([data-variant="plain"]):not([data-variant="accent"])
+  )[data-material="glass"] {
+    /* 채움 카드의 노이즈 겹을 광택 아래에 남긴다. 노이즈가 없는 요소에서는 none이라 광택만 남는다. */
+    background-image:
+      linear-gradient(
+        155deg,
+        light-dark(oklch(1 0 0 / 42%), oklch(1 0 0 / 14%)) 0%,
+        transparent 52%,
+        light-dark(oklch(1 0 0 / 12%), oklch(1 0 0 / 4%)) 100%
+      ),
+      var(--rbui-sys-noise-image, none);
+    background-blend-mode: normal, soft-light;
+  }
+
+  .rbui-button:is(
+      [data-variant="filled"],
+      [data-variant="outlined"],
+      [data-variant="filled-outlined"]
+    ):not(:disabled, [aria-disabled="true"])[data-material="glass"] {
+    background-image:
+      linear-gradient(var(--_layer, transparent), var(--_layer, transparent)),
+      linear-gradient(
+        160deg,
+        light-dark(oklch(1 0 0 / 42%), oklch(1 0 0 / 14%)) 0%,
+        transparent 55%
+      ),
+      var(--rbui-sys-noise-image, none);
+    background-blend-mode: normal, normal, soft-light;
+  }
+
+  /* ---------- 3. 미지원 브라우저 · 접근성 폴백(solid 복귀) ---------- */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .rbui-button[data-variant="outlined"]:is([data-material="frost"], [data-material="glass"]) {
+      --_bg: transparent;
+    }
+
+    :is(
+      .rbui-popover,
+      .rbui-modal-dialog,
+      .rbui-alert-dialog,
+      .rbui-drawer,
+      .rbui-bottom-sheet,
+      .rbui-dropdown-menu-content,
+      .rbui-combobox-content,
+      .rbui-date-picker-popup,
+      .rbui-toast,
+      .rbui-card:not([data-variant="plain"]):not([data-variant="accent"]),
+      .rbui-button:is(
+          [data-variant="filled"],
+          [data-variant="outlined"],
+          [data-variant="filled-outlined"]
+        ):not(:disabled, [aria-disabled="true"])
+    ) {
+      background-color: var(--_bg);
+      border-color: var(--_border);
+      box-shadow: var(--_shadow, none);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    :is(
+      .rbui-popover,
+      .rbui-modal-dialog,
+      .rbui-alert-dialog,
+      .rbui-drawer,
+      .rbui-bottom-sheet,
+      .rbui-dropdown-menu-content,
+      .rbui-combobox-content,
+      .rbui-date-picker-popup,
+      .rbui-toast,
+      .rbui-card:not([data-variant="plain"]):not([data-variant="accent"])
+    ) {
+      /* 광택을 걷고, 채움 카드의 노이즈 겹만 남긴다. */
+      background-image: var(--rbui-sys-noise-image, none);
+      background-blend-mode: soft-light;
+    }
+
+    .rbui-button:is(
+        [data-variant="filled"],
+        [data-variant="outlined"],
+        [data-variant="filled-outlined"]
+      ):not(:disabled, [aria-disabled="true"]) {
+      background-image:
+        linear-gradient(var(--_layer, transparent), var(--_layer, transparent)),
+        var(--rbui-sys-noise-image, none);
+      background-blend-mode: normal, soft-light;
+    }
+
+    @supports (appearance: base-select) {
+      .rbui-select::picker(select) {
+        background-color: var(--rbui-sys-color-surface-raised);
+        background-image: none;
+        border-color: var(--rbui-sys-color-surface-border);
+        box-shadow: var(--rbui-sys-shadow-m);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+    .rbui-button[data-variant="outlined"][data-material] {
+      --_bg: transparent;
+    }
+
+    :is(
+      .rbui-popover,
+      .rbui-modal-dialog,
+      .rbui-alert-dialog,
+      .rbui-drawer,
+      .rbui-bottom-sheet,
+      .rbui-dropdown-menu-content,
+      .rbui-combobox-content,
+      .rbui-date-picker-popup,
+      .rbui-toast,
+      .rbui-card:not([data-variant="plain"]):not([data-variant="accent"]),
+      .rbui-button:is(
+          [data-variant="filled"],
+          [data-variant="outlined"],
+          [data-variant="filled-outlined"]
+        ):not(:disabled, [aria-disabled="true"])
+    ) {
+      background-color: var(--_bg);
+      border-color: var(--_border);
+      box-shadow: var(--_shadow, none);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    :is(
+      .rbui-popover,
+      .rbui-modal-dialog,
+      .rbui-alert-dialog,
+      .rbui-drawer,
+      .rbui-bottom-sheet,
+      .rbui-dropdown-menu-content,
+      .rbui-combobox-content,
+      .rbui-date-picker-popup,
+      .rbui-toast,
+      .rbui-card:not([data-variant="plain"]):not([data-variant="accent"])
+    ) {
+      /* 광택을 걷고, 채움 카드의 노이즈 겹만 남긴다. */
+      background-image: var(--rbui-sys-noise-image, none);
+      background-blend-mode: soft-light;
+    }
+
+    .rbui-button:is(
+        [data-variant="filled"],
+        [data-variant="outlined"],
+        [data-variant="filled-outlined"]
+      ):not(:disabled, [aria-disabled="true"]) {
+      background-image:
+        linear-gradient(var(--_layer, transparent), var(--_layer, transparent)),
+        var(--rbui-sys-noise-image, none);
+      background-blend-mode: normal, soft-light;
+    }
+
+    @supports (appearance: base-select) {
+      .rbui-select::picker(select) {
+        background-color: var(--rbui-sys-color-surface-raised);
+        background-image: none;
+        border-color: var(--rbui-sys-color-surface-border);
+        box-shadow: var(--rbui-sys-shadow-m);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+    }
+  }
+}

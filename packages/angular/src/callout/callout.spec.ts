@@ -1,0 +1,120 @@
+import { Component, signal } from "@angular/core";
+import { TestBed } from "@angular/core/testing";
+import { configureIcons, resetIcons } from "@rebapui/core/icons";
+import type { Contract } from "@rebapui/styles/contract";
+import { RbuiCallout } from "./callout";
+
+@Component({
+  imports: [RbuiCallout],
+  template: `
+    <div rbuiCallout color="success" variant="plain" size="xs">
+      <strong>보고서를 보냈습니다</strong>
+    </div>
+  `,
+})
+class Host {}
+
+@Component({
+  imports: [RbuiCallout],
+  template: `
+    <div rbuiCallout id="auto" [color]="color()" [hideIcon]="hidden()">
+      <strong>자동</strong>
+    </div>
+    <div rbuiCallout id="custom" color="danger">
+      <svg slot="icon" class="mine" aria-hidden="true"></svg>
+      <strong>직접</strong>
+    </div>
+    <div rbuiCallout id="later" color="warning">
+      @if (custom()) {
+        <svg slot="icon" class="later" aria-hidden="true"></svg>
+      }
+      <strong>나중</strong>
+    </div>
+  `,
+})
+class IconHost {
+  readonly color = signal<Contract["callout"]["color"] | undefined>(undefined);
+  readonly hidden = signal(false);
+  readonly custom = signal(false);
+}
+
+const settle = async (fixture: { detectChanges(): void; whenStable(): Promise<unknown> }) => {
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  fixture.detectChanges();
+  await fixture.whenStable();
+};
+
+describe("RbuiCallout", () => {
+  it("원래 div를 웹 컴포넌트와 같은 마크업으로 만든다", async () => {
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const box = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>("div")!;
+    expect(box.className).toBe("rbui-callout");
+    expect(box.dataset["color"]).toBe("success");
+    expect(box.dataset["variant"]).toBe("plain");
+    expect(box.dataset["size"]).toBe("xs");
+    expect(box.querySelector("strong")!.textContent).toBe("보고서를 보냈습니다");
+  });
+
+  it("색에 맞는 기본 아이콘을 맨 앞에 넣고, neutral·hideIcon이면 뺀다", async () => {
+    const fixture = TestBed.createComponent(IconHost);
+    await settle(fixture);
+    const element = fixture.nativeElement as HTMLElement;
+    const auto = element.querySelector<HTMLElement>("#auto")!;
+    const icon = () => auto.querySelector(":scope > [data-rbui-default-icon]");
+    expect(auto.firstElementChild).toBe(icon());
+    expect(icon()!.getAttribute("slot")).toBe("icon");
+    expect(icon()!.getAttribute("aria-hidden")).toBe("true");
+    expect(icon()!.querySelector("svg")).not.toBeNull();
+    const info = icon()!.innerHTML;
+
+    fixture.componentInstance.color.set("success");
+    await settle(fixture);
+    expect(auto.querySelectorAll("[data-rbui-default-icon]")).toHaveLength(1);
+    expect(icon()!.innerHTML).not.toBe(info);
+
+    fixture.componentInstance.color.set("neutral");
+    await settle(fixture);
+    expect(icon()).toBeNull();
+
+    fixture.componentInstance.color.set("brand");
+    fixture.componentInstance.hidden.set(true);
+    await settle(fixture);
+    expect(icon()).toBeNull();
+    expect(auto.querySelector("strong")!.textContent).toBe("자동");
+    fixture.destroy();
+  });
+
+  it("직접 넣은 slot=icon이 있으면 기본 아이콘을 넣지 않고, 나중에 들어와도 기본 아이콘을 뺀다", async () => {
+    const fixture = TestBed.createComponent(IconHost);
+    await settle(fixture);
+    const element = fixture.nativeElement as HTMLElement;
+    const custom = element.querySelector<HTMLElement>("#custom")!;
+    expect(custom.querySelector("[data-rbui-default-icon]")).toBeNull();
+    expect(custom.querySelectorAll('[slot="icon"]')).toHaveLength(1);
+
+    const later = element.querySelector<HTMLElement>("#later")!;
+    expect(later.querySelector("[data-rbui-default-icon]")).not.toBeNull();
+    fixture.componentInstance.custom.set(true);
+    await settle(fixture);
+    await vi.waitFor(() => expect(later.querySelector("[data-rbui-default-icon]")).toBeNull());
+    expect(later.querySelectorAll('[slot="icon"]')).toHaveLength(1);
+    fixture.componentInstance.custom.set(false);
+    await settle(fixture);
+    await vi.waitFor(() => expect(later.querySelector("[data-rbui-default-icon]")).not.toBeNull());
+    fixture.destroy();
+  });
+
+  it("전역 아이콘 설정을 바꾸면 기본 아이콘이 바뀐다", async () => {
+    const fixture = TestBed.createComponent(IconHost);
+    await settle(fixture);
+    const auto = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>("#auto")!;
+    configureIcons({ info: '<svg class="custom-info" viewBox="0 0 24 24"></svg>' });
+    await settle(fixture);
+    expect(auto.querySelector("[data-rbui-default-icon] svg.custom-info")).not.toBeNull();
+    resetIcons();
+    await settle(fixture);
+    expect(auto.querySelector(".custom-info")).toBeNull();
+    fixture.destroy();
+  });
+});

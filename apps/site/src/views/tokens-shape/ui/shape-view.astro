@@ -1,0 +1,158 @@
+---
+import { refsIn, SETTING_NAMES, SYSTEM_TOKENS } from "@/shared/lib/design-tokens";
+import { DocPager, SettingTable } from "@/shared/ui";
+
+// 모양 토큰은 원본 CSS에서 읽는다. 둥글기는 견본으로, 나머지(곡선·입체감)는 목록으로 보여 준다.
+const isShape = (name: string) =>
+  /^(radius|corner|scale|border-width|border-strength|shadow-strength|depth|noise|material)/.test(
+    name,
+  );
+const RADII = SYSTEM_TOKENS.filter((token) => token.name.startsWith("radius-"));
+const OTHERS = SYSTEM_TOKENS.filter(
+  (token) => token.name.startsWith("corner-") || ["depth", "material"].includes(token.name),
+);
+const SETTINGS = SETTING_NAMES.filter(isShape);
+---
+
+<article class="token-doc">
+  <header class="doc-header">
+    <p class="eyebrow">디자인 토큰</p>
+    <h1>모양</h1>
+    <p class="lead">
+      모서리 둥글기와 곡선 모양(원호 기반 둥근 모서리·스쿼클), 면의 입체감·그림자 진하기와 재질,
+      조작 요소 테두리 진하기를 다루는 토큰입니다. 값은 테마 설정값에서 나옵니다.
+    </p>
+  </header>
+
+  <section aria-labelledby="sys-shape">
+    <h2 id="sys-shape">시스템 모양</h2>
+    <p class="section-lead">
+      화면과 컴포넌트가 직접 참조하는 의미 모양 토큰입니다. 스쿼클 곡선을 지원하지 않는
+      브라우저에서는 일반 둥근 모서리(원호 곡선)로 보이며, 입체감에 따라 컴포넌트의 그림자와 선택
+      표현이 함께 바뀝니다.
+    </p>
+    <ul class="radius-grid specimen">
+      {RADII.map((token) => (
+        <li>
+          <span class="radius-box" style={`border-radius: var(--rbui-sys-${token.name})`} />
+          <code class="token-name">--rbui-sys-{token.name}</code>
+          <span class="token-refs">{refsIn(token.value).join(" · ")}</span>
+        </li>
+      ))}
+    </ul>
+    <ul class="token-list">
+      {OTHERS.map((token) => (
+        <li>
+          <code class="token-name">--rbui-sys-{token.name}</code>
+          <span class="token-refs">{refsIn(token.value).join(" · ")}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="ref-shape">
+    <h2 id="ref-shape">테마 설정값</h2>
+    <p class="section-lead">
+      테마 파일이 적는 설정값입니다. 둥글기·곡선·크기 배율은 컴포넌트 묶음(박스·필드·선택 요소)마다
+      따로 적습니다. 모양은 팔레트를 거치지 않고 시스템이 이 값을 바로 읽습니다.
+    </p>
+    <SettingTable names={SETTINGS} />
+  </section>
+  <DocPager />
+</article>
+
+<style>
+  .token-doc {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .doc-header {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .lead,
+  .section-lead {
+    margin: 0;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .lead {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .specimen {
+    padding: 1.5rem;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: var(--rbui-sys-radius-l);
+    corner-shape: var(--rbui-sys-corner-box);
+  }
+
+  .token-name {
+    font-size: 0.8125rem;
+  }
+
+  .token-refs {
+    font-size: 0.75rem;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .radius-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: 1.5rem 1rem;
+    margin: 0;
+    list-style: none;
+  }
+
+  .radius-grid li,
+  .token-list li {
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .radius-box {
+    width: 4.5rem;
+    height: 4.5rem;
+    border: 2px solid var(--rbui-sys-color-text-quiet);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: var(--rbui-sys-color-neutral-fill-quiet);
+  }
+
+  .token-list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

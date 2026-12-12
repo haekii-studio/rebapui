@@ -1,0 +1,165 @@
+---
+// 문서 다이어그램 틀. 안쪽 인라인 SVG는 viewBox로 폭에 맞춰 줄고 늘며, 칠과 글꼴은 아래 클래스로 시스템 토큰을 읽어
+// 컬러 스킴·테마가 바뀌면 함께 바뀐다. SVG에는 role="img"와 aria-label을 주고, 그림이 말하는 내용은 설명 글로도 적는다.
+//
+//   면   dg-surface(떠 있는 면) · dg-lowered(들어간 면) · dg-brand(브랜드 연한 면) · dg-brand-loud(브랜드 진한 면)
+//   선   dg-line(흐린 선) · dg-line-brand(브랜드 선) · dg-dash(점선) · dg-head(화살촉)
+//   글자 dg-title · dg-text · dg-quiet · dg-code · dg-on-brand · dg-on-loud (dg-mono는 글꼴만 코드 글꼴로)
+interface Props {
+  caption?: string;
+  /** 그림 최대 폭. 세로로 긴 그림은 좁게 둔다. */
+  maxWidth?: string;
+}
+
+const { caption, maxWidth = "40rem" } = Astro.props;
+---
+
+<figure class="doc-diagram" style={`--_max: ${maxWidth}`}>
+  <div class="canvas">
+    <slot />
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .doc-diagram {
+    display: grid;
+    gap: 0.625rem;
+    width: 100%;
+    margin: 0;
+  }
+
+  .canvas {
+    display: grid;
+    justify-items: center;
+    padding: clamp(0.75rem, 3vw, 1.5rem);
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: var(--rbui-sys-radius-l);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: var(--rbui-sys-color-surface-lowered);
+  }
+
+  /* 폰 폭에서는 여백을 줄여 그림을 조금이라도 크게 보인다. */
+  @media (max-width: 30rem) {
+    .canvas {
+      padding: 0.5rem;
+    }
+  }
+
+  .canvas :global(svg) {
+    display: block;
+    width: 100%;
+    max-width: var(--_max);
+    height: auto;
+    overflow: visible;
+    font-family: var(--rbui-sys-font-family-body);
+  }
+
+  .canvas :global(.dg-surface) {
+    fill: var(--rbui-sys-color-surface-raised);
+    stroke: var(--rbui-sys-color-surface-border);
+    stroke-width: 1.5;
+  }
+
+  .canvas :global(.dg-lowered) {
+    fill: var(--rbui-sys-color-surface-default);
+    stroke: var(--rbui-sys-color-surface-border);
+    stroke-width: 1.5;
+  }
+
+  .canvas :global(.dg-brand) {
+    fill: var(--rbui-sys-color-brand-fill-quiet);
+    stroke: var(--rbui-sys-color-brand-border-normal);
+    stroke-width: 1.5;
+  }
+
+  .canvas :global(.dg-brand-loud) {
+    fill: var(--rbui-sys-color-brand-fill-loud);
+    stroke: none;
+  }
+
+  .canvas :global(.dg-line) {
+    fill: none;
+    stroke: var(--rbui-sys-color-text-quiet);
+    stroke-width: 1.5;
+  }
+
+  .canvas :global(.dg-line-brand) {
+    fill: none;
+    stroke: var(--rbui-sys-color-brand-border-normal);
+    stroke-width: 1.5;
+  }
+
+  .canvas :global(.dg-dash) {
+    stroke-dasharray: 4 4;
+  }
+
+  .canvas :global(.dg-head) {
+    fill: var(--rbui-sys-color-text-quiet);
+  }
+
+  .canvas :global(:is(.dg-title, .dg-text, .dg-quiet, .dg-code, .dg-on-brand, .dg-on-loud)) {
+    stroke: none;
+  }
+
+  .canvas :global(.dg-title) {
+    fill: var(--rbui-sys-color-text-normal);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .canvas :global(.dg-text) {
+    fill: var(--rbui-sys-color-text-normal);
+    font-size: 14px;
+  }
+
+  .canvas :global(.dg-quiet) {
+    fill: var(--rbui-sys-color-text-quiet);
+    font-size: 13px;
+  }
+
+  .canvas :global(.dg-code) {
+    fill: var(--rbui-sys-color-text-quiet);
+    font-family: var(--rbui-sys-font-family-code);
+    font-size: 12px;
+  }
+
+  .canvas :global(.dg-mono) {
+    font-family: var(--rbui-sys-font-family-code);
+  }
+
+  .canvas :global(.dg-on-brand) {
+    fill: var(--rbui-sys-color-brand-on-quiet);
+  }
+
+  .canvas :global(.dg-on-loud) {
+    fill: var(--rbui-sys-color-brand-on-loud);
+  }
+
+  /* 강제 색 모드에서는 면을 비우고 선과 글자를 시스템 색으로 그린다. */
+  @media (forced-colors: active) {
+    .canvas :global(:is(.dg-surface, .dg-lowered, .dg-brand, .dg-brand-loud)) {
+      fill: Canvas;
+      stroke: CanvasText;
+    }
+
+    .canvas :global(:is(.dg-line, .dg-line-brand)) {
+      stroke: CanvasText;
+    }
+
+    .canvas :global(.dg-head) {
+      fill: CanvasText;
+    }
+
+    .canvas :global(:is(.dg-title, .dg-text, .dg-quiet, .dg-code, .dg-on-brand, .dg-on-loud)) {
+      fill: CanvasText;
+    }
+  }
+
+  figcaption {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+</style>

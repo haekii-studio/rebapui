@@ -1,0 +1,30 @@
+import type { ComponentGuide } from "../../model/types";
+
+// 스위치의 쓰임 안내.
+export const SWITCH_GUIDE: ComponentGuide = {
+  slug: "switch",
+  name: "스위치(Switch)",
+  summary:
+    "알림이나 자동 저장처럼 켜는 즉시 반영되는 설정 하나를 켜고 끌 때 씁니다. 저장 버튼을 누르지 않아도 바로 적용됩니다.",
+  whenToUse: [
+    "켜는 즉시 반영되는 설정 하나를 바꿀 때",
+    "설정 화면에서 기능을 켜고 끄는 항목을 나열할 때",
+  ],
+  whenNotToUse: [
+    "저장·제출해야 반영되는 폼 항목일 때. 체크박스를 씁니다.",
+    "켬/끔이 아니라 여러 값 중 하나를 고를 때. 세그먼트 컨트롤이나 라디오 그룹을 씁니다.",
+  ],
+  alternatives: [
+    { name: "체크박스", reason: "폼과 함께 제출하는 켬/끔이나 여러 항목 고르기" },
+    { name: "세그먼트 컨트롤", reason: "짧은 선택지 중 하나를 고를 때" },
+  ],
+  accessibility: [
+    "진짜 체크박스에 스위치 역할을 붙여 스크린 리더가 켜짐·꺼짐으로 읽습니다.",
+    "스위치와 글자를 label로 묶어 이름을 줍니다. 글자에는 켰을 때의 상태를 적습니다(예: 알림).",
+    "켬은 손잡이 위치와 길 색을 함께 바꿔 색에만 기대지 않습니다.",
+  ],
+  keyboard: [
+    { keys: "Tab", action: "스위치로 초점을 옮깁니다" },
+    { keys: "Space", action: "켜고 끕니다" },
+  ],
+};

@@ -1,0 +1,13 @@
+---
+import { SWITCH_GUIDE } from "@/entities/catalog";
+import { ComponentDoc } from "@/widgets/component-doc";
+
+// 스위치 문서. 틀과 샌드박스는 공통 위젯이 그리고, 여기서는 쓰임과 구현별 쓰는 모양만 넘긴다.
+const IMPLS = {
+  wc: { name: "rbui-switch" },
+  react: { name: "Switch" },
+  angular: { name: "RbuiSwitch" },
+};
+---
+
+<ComponentDoc guide={{ ...SWITCH_GUIDE, slug: "switch" }} impls={IMPLS} />

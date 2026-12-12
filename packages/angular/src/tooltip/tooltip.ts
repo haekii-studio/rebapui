@@ -1,0 +1,63 @@
+import { DestroyRef, Directive, effect, ElementRef, inject, input } from "@angular/core";
+import { connect, machine, TOOLTIP_DEFAULTS } from "@rebapui/core/tooltip";
+import { createZagMachine, spreadAttrs } from "../shared/zag";
+
+let nextId = 0;
+
+/**
+ * 툴팁. 버튼·링크처럼 초점을 받는 원래 요소에 붙여, 마우스를 올리거나 키보드 초점이 가면 그 위에 짧은 설명을 띄운다.
+ * 설명 면(.rbui-tooltip)과 위치 잡는 틀(.rbui-tooltip-positioner)을 요소 바로 뒤에 만들어 두고,
+ * 열고 닫기·지연·위치 계산(Floating UI)·aria-describedby 연결은 `@rebapui/core`의 Zag.js 툴팁 기계가 맡는다.
+ * 웹 컴포넌트·React와 같은 기계와 같은 마크업이다.
+ *
+ * @example
+ * ```html
+ * <button rbuiButton aria-label="이름 바꾸기" rbuiTooltip="이름 바꾸기">…</button>
+ * ```
+ */
+@Directive({
+  selector: "[rbuiTooltip]",
+  exportAs: "rbuiTooltip",
+})
+export class RbuiTooltip {
+  /** 띄울 설명 */
+  readonly rbuiTooltip = input.required<string>();
+
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly positioner = document.createElement("div");
+  private readonly tip = document.createElement("div");
+  private readonly machineId = `rbui-tooltip-${++nextId}`;
+
+  private readonly api = createZagMachine(
+    machine,
+    (service, normalize) => connect(service, normalize),
+    () => ({ ...TOOLTIP_DEFAULTS, id: this.machineId }),
+  ).api;
+
+  constructor() {
+    this.positioner.className = "rbui-tooltip-positioner";
+    this.tip.className = "rbui-tooltip";
+    this.tip.hidden = true;
+    this.positioner.append(this.tip);
+    this.host.after(this.positioner);
+    effect(() => {
+      this.tip.textContent = this.rbuiTooltip();
+      // 처음 만들 때 요소가 아직 문서에 붙기 전이었으면, 붙은 뒤에 설명 면을 요소 바로 뒤에 둔다.
+      if (this.positioner.parentNode !== this.host.parentNode) this.host.after(this.positioner);
+    });
+    spreadAttrs(this.host, () => this.api()?.getTriggerProps());
+    spreadAttrs(this.positioner, () => this.api()?.getPositionerProps());
+    spreadAttrs(this.tip, () => this.api()?.getContentProps());
+    inject(DestroyRef).onDestroy(() => this.positioner.remove());
+  }
+
+  /** 설명을 띄운다. */
+  show() {
+    this.api()?.setOpen(true);
+  }
+
+  /** 설명을 걷는다. */
+  hide() {
+    this.api()?.setOpen(false);
+  }
+}

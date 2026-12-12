@@ -1,0 +1,137 @@
+/*
+ * avatar · 아바타. 사람이나 대상을 사진이나 이니셜로 작게 보여 준다.
+ * 상태나 개수를 알리는 표지는 배지를, 내용을 담은 큰 그림은 카드의 미디어 자리를 쓴다.
+ *
+ * 들어가는 레이어: components
+ *
+ *   <span class="rbui-avatar"><img src="…" alt="김지현" /></span>
+ *
+ *   <span class="rbui-avatar" role="img" aria-label="김지현">
+ *     <span class="rbui-avatar-fallback" aria-hidden="true">김지</span>
+ *   </span>
+ *
+ *   <div class="rbui-avatar-group" role="group" aria-label="참여자">
+ *     <span class="rbui-avatar">…</span>
+ *     <span class="rbui-avatar">…</span>
+ *   </div>
+ *
+ * 속성
+ *   data-color   neutral(기본) · brand · success · warning · danger   이니셜 바탕색
+ *   data-size    xs · s · m(기본) · l · xl
+ *   data-shape   circle(기본) · rounded   원형 · 둥근 사각형
+ *
+ * 사진은 칸을 꽉 채우도록 잘라 보인다. 사진이 없거나 불러오지 못하면 이니셜(.rbui-avatar-fallback)을 대신 둔다.
+ * 묶음(.rbui-avatar-group) 안의 아바타는 조금씩 겹치고, 바탕색 테두리로 서로 떨어져 보인다.
+ *
+ * 접근성
+ *   - 사진에는 사람 이름을 alt로 준다. 옆에 이름 글이 함께 있으면 alt="" 로 두어 두 번 읽히지 않게 한다.
+ *   - 이니셜만 보일 때는 겉에 role="img"와 aria-label로 이름을 주고, 이니셜 글자는 aria-hidden으로 둔다.
+ *   - 묶음에는 role="group"과 무엇의 묶음인지 aria-label을 준다.
+ */
+@layer components {
+  /* data-color가 없으면 중립 색이다. 색 있는 면 안에 놓여도 바깥 색을 물려받지 않게 쓰는 칸을 채운다. */
+  .rbui-avatar:not([data-color]) {
+    --rbui-sys-color-fill-normal: var(--rbui-sys-color-neutral-fill-normal);
+    --rbui-sys-color-on-normal: var(--rbui-sys-color-neutral-on-normal);
+  }
+
+  .rbui-avatar {
+    --_size: 2rem;
+
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: calc(var(--_size) * var(--rbui-sys-scale));
+    height: calc(var(--_size) * var(--rbui-sys-scale));
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--rbui-sys-radius-circle);
+    corner-shape: round;
+    background: var(--rbui-sys-color-fill-normal);
+    color: var(--rbui-sys-color-on-normal);
+    /* 이니셜은 칸 크기에 비례한다. 두 글자가 원 안에 넉넉히 들어가는 비율이다. */
+    font-size: calc(var(--_size) * var(--rbui-sys-scale) * 0.4);
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: middle;
+    user-select: none;
+  }
+
+  /* 사진 위에도 보이는 옅은 안쪽 경계선. 사진 바탕이 면 색과 같아도 칸의 윤곽이 남는다. */
+  .rbui-avatar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    corner-shape: inherit;
+    box-shadow: inset 0 0 0 var(--rbui-sys-border-width-s)
+      color-mix(in oklch, var(--rbui-sys-color-text-normal) 10%, transparent);
+    pointer-events: none;
+  }
+
+  .rbui-avatar > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .rbui-avatar-fallback {
+    display: block;
+  }
+
+  /* ---------- 모양 ---------- */
+  .rbui-avatar[data-shape="rounded"] {
+    border-radius: var(--rbui-sys-radius-m);
+    corner-shape: var(--rbui-sys-corner-box);
+  }
+
+  /* ---------- 크기 ---------- */
+  .rbui-avatar[data-size="xs"] {
+    --_size: 1.25rem;
+  }
+
+  .rbui-avatar[data-size="s"] {
+    --_size: 1.5rem;
+  }
+
+  .rbui-avatar[data-size="l"] {
+    --_size: 2.5rem;
+  }
+
+  .rbui-avatar[data-size="xl"] {
+    --_size: 3.5rem;
+  }
+
+  /* ---------- 묶음 ---------- */
+
+  /*
+   * 아바타마다 왼쪽으로 겹칠 만큼 당기고, 묶음 앞쪽은 같은 만큼 비워 첫 아바타가 밖으로 나가지 않게 한다.
+   * 웹 컴포넌트 태그가 아바타를 감싸도 같은 규칙이 닿도록 자식 순서(:first-child)에 기대지 않는다.
+   */
+  .rbui-avatar-group {
+    --_overlap: var(--rbui-sys-space-xs);
+
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    padding-inline-start: var(--_overlap);
+    vertical-align: middle;
+  }
+
+  .rbui-avatar-group .rbui-avatar {
+    margin-inline-start: calc(var(--_overlap) * -1);
+    box-shadow: 0 0 0 var(--rbui-sys-border-width-m) var(--rbui-sys-color-surface-default);
+  }
+
+  /* 강제 색 모드(고대비)에서는 면 색이 사라지므로 테두리로 칸을 남긴다. */
+  @media (forced-colors: active) {
+    .rbui-avatar {
+      border: var(--rbui-sys-border-width-s) solid CanvasText;
+    }
+  }
+}

@@ -1,0 +1,13 @@
+---
+import { TEXT_FIELD_GUIDE } from "@/entities/catalog";
+import { ComponentDoc } from "@/widgets/component-doc";
+
+// 텍스트 필드 문서. 틀과 샌드박스는 공통 위젯이 그리고, 여기서는 쓰임과 구현별 쓰는 모양만 넘긴다.
+const IMPLS = {
+  wc: { name: "rbui-text-field" },
+  react: { name: "TextField" },
+  angular: { name: "RbuiTextField" },
+};
+---
+
+<ComponentDoc guide={{ ...TEXT_FIELD_GUIDE, slug: "text-field" }} impls={IMPLS} />

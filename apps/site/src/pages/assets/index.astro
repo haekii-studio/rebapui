@@ -1,0 +1,20 @@
+---
+// 에셋 갈래의 첫 주소. 사이드바 첫 문서인 개요로 보낸다.
+const href = "/assets/overview/";
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={href} />
+    <meta http-equiv="refresh" content={`0; url=${href}`} />
+    <title>에셋 개요로 이동</title>
+  </head>
+  <body>
+    <p>
+      <a href={href}>에셋 개요로 이동합니다.</a>
+    </p>
+  </body>
+</html>

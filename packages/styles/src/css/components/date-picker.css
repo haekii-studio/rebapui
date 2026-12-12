@@ -1,0 +1,446 @@
+/*
+ * date-picker · 날짜 선택기. 달력에서 날짜 하나를 고르는 입력 칸이다. 인라인 달력으로도 쓴다.
+ * 날짜를 외워 적는 편이 빠른 생년월일 같은 값은 텍스트 필드를 쓰고, 기간처럼 두 날짜를 고르면 날짜 두 개를 나란히 둔다.
+ *
+ * 들어가는 레이어: components
+ *
+ *   <div class="rbui-date-picker">
+ *     <button type="button" class="rbui-date-picker-trigger" aria-haspopup="dialog" aria-expanded="false">
+ *       <span class="rbui-date-picker-value">2026년 6월 15일 (월)</span>
+ *       <span class="rbui-date-picker-icon" aria-hidden="true"><svg>…</svg></span>
+ *     </button>
+ *     <div class="rbui-date-picker-positioner">
+ *       <div class="rbui-date-picker-popup" role="dialog" aria-label="날짜 선택">
+ *         <div class="rbui-date-picker-calendar">
+ *           <div class="rbui-date-picker-header">
+ *             <button class="rbui-date-picker-nav" data-direction="prev" aria-label="이전 달"><svg>…</svg></button>
+ *             <div class="rbui-date-picker-title" aria-live="polite">2026년 6월</div>
+ *             <button class="rbui-date-picker-nav" data-direction="next" aria-label="다음 달"><svg>…</svg></button>
+ *           </div>
+ *           <table class="rbui-date-picker-grid" role="grid">
+ *             <thead><tr><th abbr="일요일">일</th>…</tr></thead>
+ *             <tbody><tr><td><button class="rbui-date-picker-day">
+ *               <span aria-hidden="true">1</span><span class="rbui-date-picker-day-label">2026년 6월 1일 월요일</span>
+ *             </button></td>…</tr></tbody>
+ *           </table>
+ *         </div>
+ *       </div>
+ *     </div>
+ *   </div>
+ *
+ * 속성
+ *   data-variant   outlined(기본) · filled   여는 칸의 스타일
+ *   data-size      xs · s · m(기본) · l · xl   여는 칸의 크기
+ *   data-material  solid · frost · glass   달력 팝업 면의 재질. 생략하면 테마 재질을 따른다
+ *
+ * 인라인 달력은 .rbui-date-picker에 data-inline을 붙이고 여는 칸과 팝업 없이 달력(.rbui-date-picker-calendar)을 바로 둔다.
+ * 바텀 시트·팝오버·폼 본문에 그대로 끼워 넣을 때 쓴다.
+ *
+ * 날짜 칸의 상태는 동작을 붙이는 쪽이 속성으로 알린다.
+ *   [data-outside]                  표시한 달 밖의 날짜(흐리게)
+ *   [aria-current="date"]           오늘(테두리 고리와 굵은 글자)
+ *   td[aria-selected="true"]        고른 날짜. 날짜 칸(td)에 두고 안의 버튼을 칠한다
+ *   :disabled                       고를 수 없는 날짜(범위 밖)
+ *
+ * 위치: 팝업 위치는 동작을 붙이는 쪽이 positioner에 계산해 넣는다. 아래 공간이 모자라면 위로 뒤집는다.
+ * 폭: 여는 칸은 담는 칸의 폭을 채운다. 좁히려면 감싸는 칸이나 .rbui-date-picker에 CSS로 width를 준다.
+ * 아이콘: 달력 아이콘(.rbui-date-picker-icon)은 svg에 바로 달거나 감싼 요소에 단다. 이전·다음 달 버튼이 비어 있으면
+ * 아이콘 대신 CSS로 그린 꺾쇠가 보인다.
+ *
+ * 접근성
+ *   - 여는 칸에는 무엇을 고르는지 이름(라벨이나 aria-label)을 준다. 고른 날짜는 칸 안의 글로 함께 읽힌다.
+ *   - 달력은 표(role="grid")로 두고, 방향키·Home·End·PageUp·PageDown으로 날짜 사이를 옮긴다. 초점이 가는 날짜 하나만 Tab으로 닿는다.
+ *   - 날짜 버튼에는 연·월·일·요일을 모두 담은 이름(.rbui-date-picker-day-label)을 둔다. 숫자만으로는 어느 달인지 알 수 없다.
+ *   - 오류 상태는 aria-invalid="true"로 알리고, 무엇이 틀렸는지 글로 함께 적는다.
+ *
+ * 생김새·크기·스타일은 여는 칸이 텍스트 필드·셀렉트·콤보박스와 같다. 한 폼 안에서 칸들이 같은 높이로 줄을 맞춘다.
+ * 팝업 면은 테마의 입체감(--rbui-sys-depth)을 따른다.
+ */
+@layer components {
+  .rbui-date-picker {
+    /* 스타일이 채우는 자리. outlined가 기본이다. */
+    --_bg: var(--rbui-sys-color-surface-default);
+    --_border: var(--rbui-sys-color-neutral-border-loud);
+
+    /* 크기. m을 기본으로 두고 data-size가 바꾼다. */
+    --_height: 2.5rem;
+    --_padding-x: var(--rbui-sys-space-s);
+    --_font-size: var(--rbui-sys-font-size-s);
+
+    /* 날짜 칸 한 변. 터치 기기에서는 입력 방식 배수만큼 커진다. */
+    --_day: calc(2.125rem * var(--rbui-sys-scale) * var(--rbui-sys-scale-pointer));
+
+    position: relative;
+    display: inline-block;
+    box-sizing: border-box;
+    width: 100%;
+    color: var(--rbui-sys-color-text-normal);
+  }
+
+  .rbui-date-picker[data-inline] {
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  /* ---------- 스타일 ---------- */
+  .rbui-date-picker[data-variant="filled"] {
+    --_bg: var(--rbui-sys-color-neutral-fill-quiet);
+    --_border: var(--rbui-sys-color-surface-border);
+  }
+
+  /* ---------- 크기 ---------- */
+  .rbui-date-picker[data-size="xs"] {
+    --_height: 1.75rem;
+    --_padding-x: var(--rbui-sys-space-xs);
+    --_font-size: var(--rbui-sys-font-size-xs);
+  }
+
+  .rbui-date-picker[data-size="s"] {
+    --_height: 2rem;
+    --_padding-x: calc(0.625rem * var(--rbui-sys-scale-space));
+    --_font-size: calc(0.8125rem * var(--rbui-sys-scale-font-size));
+  }
+
+  .rbui-date-picker[data-size="l"] {
+    --_height: 3rem;
+    --_padding-x: var(--rbui-sys-space-m);
+    --_font-size: var(--rbui-sys-font-size-m);
+  }
+
+  .rbui-date-picker[data-size="xl"] {
+    --_height: 3.5rem;
+    --_padding-x: calc(1.25rem * var(--rbui-sys-scale-space));
+    --_font-size: var(--rbui-sys-font-size-l);
+  }
+
+  /* ---------- 여는 칸: 텍스트 필드와 같은 상자 ---------- */
+  .rbui-date-picker-trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--rbui-sys-space-xs);
+    box-sizing: border-box;
+    width: 100%;
+    height: calc(var(--_height) * var(--rbui-sys-scale-field));
+    margin: 0;
+    padding: 0 var(--_padding-x);
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style) var(--_border);
+    border-radius: var(--rbui-sys-radius-field);
+    corner-shape: var(--rbui-sys-corner-field);
+    background: var(--_bg);
+    background-image: var(--rbui-sys-noise-image, none);
+    background-blend-mode: soft-light;
+    color: var(--rbui-sys-color-text-normal);
+    font: inherit;
+    font-size: max(var(--rbui-sys-font-size-input-min), var(--_font-size));
+    text-align: start;
+    cursor: pointer;
+    transition: border-color var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing);
+  }
+
+  .rbui-date-picker-trigger:hover:not(:disabled) {
+    border-color: color-mix(
+      in oklab,
+      var(--_border),
+      var(--rbui-sys-color-text-normal) var(--rbui-sys-color-mix-border-hover)
+    );
+  }
+
+  .rbui-date-picker-trigger:focus-visible {
+    outline: var(--rbui-sys-focus-ring);
+    outline-offset: var(--rbui-sys-focus-ring-offset);
+  }
+
+  /* 오류 상태는 테두리와 초점 고리를 위험 색으로 바꾼다. 무엇이 틀렸는지는 쓰는 쪽이 글로 함께 알린다. */
+  .rbui-date-picker-trigger[aria-invalid="true"] {
+    --_border: var(--rbui-sys-color-danger-border-loud);
+  }
+
+  .rbui-date-picker-trigger[aria-invalid="true"]:focus-visible {
+    outline-color: var(--rbui-sys-color-danger-border-loud);
+  }
+
+  .rbui-date-picker-trigger:disabled {
+    --_bg: var(--rbui-sys-color-disabled-fill);
+    --_border: var(--rbui-sys-color-disabled-border);
+    color: var(--rbui-sys-color-disabled-text);
+    cursor: not-allowed;
+  }
+
+  .rbui-date-picker-value {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rbui-date-picker-value[data-placeholder] {
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .rbui-date-picker-trigger:disabled .rbui-date-picker-value {
+    color: var(--rbui-sys-color-disabled-text);
+  }
+
+  /* 달력 아이콘. svg에 바로 달거나 감싼 요소에 달아도 같은 크기다. 선·채움은 아이콘 자신의 것을 쓴다. */
+  .rbui-date-picker-icon {
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .rbui-date-picker-icon > :where(svg, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .rbui-date-picker-trigger:disabled .rbui-date-picker-icon {
+    color: var(--rbui-sys-color-disabled-text);
+  }
+
+  /* ---------- 팝업: 떠 있는 면 ---------- */
+  .rbui-date-picker-positioner {
+    z-index: 50;
+  }
+
+  .rbui-date-picker-popup {
+    --_bg: var(--rbui-sys-color-surface-raised);
+    --_border: var(--rbui-sys-color-surface-border);
+    --_shadow: var(--rbui-sys-shadow-m);
+
+    box-sizing: border-box;
+    width: max-content;
+    padding: var(--rbui-sys-space-s);
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style) var(--_border);
+    border-radius: var(--rbui-sys-radius-box);
+    corner-shape: var(--rbui-sys-corner-box);
+    background-color: var(--_bg);
+    color: var(--rbui-sys-color-text-normal);
+    box-shadow: var(--_shadow);
+  }
+
+  .rbui-date-picker-popup[hidden] {
+    display: none;
+  }
+
+  /* 인라인 달력은 팝업 없이 스스로 테두리 카드가 된다. 재질은 입히지 않는다. */
+  .rbui-date-picker[data-inline] .rbui-date-picker-calendar {
+    box-sizing: border-box;
+    padding: var(--rbui-sys-space-s);
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: var(--rbui-sys-radius-box);
+    corner-shape: var(--rbui-sys-corner-box);
+    background-color: var(--rbui-sys-color-surface-raised);
+  }
+
+  @container style(--rbui-sys-depth: flat) {
+    .rbui-date-picker-popup {
+      --_shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  /* ---------- 달력 머리: 이전 달 · 제목 · 다음 달 ---------- */
+  .rbui-date-picker-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--rbui-sys-space-2xs);
+    margin-bottom: var(--rbui-sys-space-xs);
+  }
+
+  .rbui-date-picker-title {
+    font-size: var(--rbui-sys-font-size-s);
+    font-weight: 600;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rbui-date-picker-nav {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: var(--_day);
+    height: var(--_day);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--rbui-sys-radius-s);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: transparent;
+    color: var(--rbui-sys-color-text-quiet);
+    cursor: pointer;
+  }
+
+  /* 아이콘을 넣은 버튼은 그 아이콘을 쓴다. RTL 뒤집기는 아이콘의 data-flip-rtl이 맡는다. */
+  .rbui-date-picker-nav > svg {
+    display: block;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* 비어 있으면 글자색으로 그린 꺾쇠. 이전 달은 왼쪽, 다음 달은 오른쪽을 가리킨다(글 방향을 따른다). */
+  .rbui-date-picker-nav:empty::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: max(1px, calc(var(--rbui-sys-border-width-s) * 1.5)) var(--rbui-sys-border-style)
+      currentColor;
+    border-bottom: max(1px, calc(var(--rbui-sys-border-width-s) * 1.5)) var(--rbui-sys-border-style)
+      currentColor;
+    rotate: -45deg;
+    translate: -15% 0;
+  }
+
+  .rbui-date-picker-nav[data-direction="prev"]:empty::before {
+    rotate: 135deg;
+    translate: 15% 0;
+  }
+
+  .rbui-date-picker-nav:empty:dir(rtl)::before {
+    rotate: 135deg;
+  }
+
+  .rbui-date-picker-nav[data-direction="prev"]:empty:dir(rtl)::before {
+    rotate: -45deg;
+  }
+
+  .rbui-date-picker-nav:hover:not(:disabled) {
+    background: var(--rbui-sys-color-neutral-fill-quiet);
+    color: var(--rbui-sys-color-text-normal);
+  }
+
+  .rbui-date-picker-nav:focus-visible {
+    outline: var(--rbui-sys-focus-ring);
+    outline-offset: calc(var(--rbui-sys-focus-ring-width) * -1);
+  }
+
+  .rbui-date-picker-nav:disabled {
+    color: var(--rbui-sys-color-disabled-text);
+    cursor: not-allowed;
+  }
+
+  /* ---------- 날짜 표 ---------- */
+  .rbui-date-picker-grid {
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin: 0;
+  }
+
+  .rbui-date-picker-grid th {
+    width: var(--_day);
+    height: calc(var(--_day) * 0.75);
+    padding: 0;
+    color: var(--rbui-sys-color-text-quiet);
+    font-size: var(--rbui-sys-font-size-xs);
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .rbui-date-picker-grid td {
+    padding: 1px;
+    text-align: center;
+  }
+
+  .rbui-date-picker-day {
+    --_layer: transparent;
+
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: var(--_day);
+    height: var(--_day);
+    margin: 0;
+    padding: 0;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style) transparent;
+    border-radius: var(--rbui-sys-radius-s);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: transparent;
+    background-image: linear-gradient(var(--_layer), var(--_layer));
+    color: var(--rbui-sys-color-text-normal);
+    font: inherit;
+    font-size: var(--rbui-sys-font-size-s);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+
+  /* 날짜 버튼의 이름(연·월·일·요일). 화면에서만 숨겨 숫자만 보이고, 스크린 리더는 이 글을 읽는다. */
+  .rbui-date-picker-day-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .rbui-date-picker-day:hover:not(:disabled) {
+    --_layer: color-mix(in oklch, currentColor var(--rbui-sys-color-mix-hover), transparent);
+  }
+
+  .rbui-date-picker-day:active:not(:disabled) {
+    --_layer: color-mix(in oklch, currentColor var(--rbui-sys-color-mix-active), transparent);
+  }
+
+  .rbui-date-picker-day:focus-visible {
+    outline: var(--rbui-sys-focus-ring);
+    outline-offset: var(--rbui-sys-focus-ring-offset);
+  }
+
+  .rbui-date-picker-day[data-outside] {
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .rbui-date-picker-day[aria-current="date"] {
+    border-color: var(--rbui-sys-color-border-loud);
+    font-weight: 600;
+  }
+
+  [aria-selected="true"] > .rbui-date-picker-day {
+    border-color: transparent;
+    background-color: var(--rbui-sys-color-brand-fill-loud);
+    color: var(--rbui-sys-color-brand-on-loud);
+    font-weight: 600;
+  }
+
+  .rbui-date-picker-day:disabled {
+    --_layer: transparent;
+    color: var(--rbui-sys-color-disabled-text);
+    cursor: not-allowed;
+  }
+
+  @media (forced-colors: active) {
+    .rbui-date-picker-trigger {
+      border-color: ButtonText;
+    }
+
+    .rbui-date-picker-trigger[aria-invalid="true"] {
+      border-width: var(--rbui-sys-border-width-m);
+    }
+
+    .rbui-date-picker-trigger:disabled {
+      border-color: GrayText;
+      color: GrayText;
+    }
+
+    .rbui-date-picker-day[aria-current="date"] {
+      outline: 1px solid CanvasText;
+    }
+
+    [aria-selected="true"] > .rbui-date-picker-day {
+      background-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+
+    .rbui-date-picker-day:disabled {
+      color: GrayText;
+    }
+  }
+}

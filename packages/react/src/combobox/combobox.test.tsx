@@ -1,0 +1,63 @@
+import "@rebapui/styles/css";
+import axe from "axe-core";
+import { describe, expect, it, vi } from "vitest";
+import { userEvent } from "vitest/browser";
+import { render } from "vitest-browser-react";
+import { Combobox } from "./combobox";
+
+const OPTIONS = [
+  { value: "kim", label: "김하늘" },
+  { value: "lee", label: "이바다" },
+  { value: "park", label: "박구름" },
+  { value: "choi", label: "최노을", disabled: true },
+];
+
+const settle = () => new Promise((resolve) => setTimeout(resolve, 50));
+
+describe("Combobox", () => {
+  it("웹 컴포넌트와 같은 마크업과 이름을 갖는다", async () => {
+    const { container } = await render(
+      <Combobox options={OPTIONS} label="담당자" placeholder="이름으로 찾기" size="s" />,
+    );
+    const root = container.querySelector<HTMLElement>(".rbui-combobox")!;
+    const input = container.querySelector<HTMLInputElement>(".rbui-combobox-input")!;
+    expect(root.dataset.size).toBe("s");
+    expect(input.getAttribute("role")).toBe("combobox");
+    expect(input.getAttribute("aria-label")).toBe("담당자");
+    expect(container.querySelector(".rbui-combobox-trigger")!.getAttribute("data-state")).toBe(
+      "closed",
+    );
+  });
+
+  it("입력하면 목록이 좁혀지고, 고르면 값을 알리며 고른 항목을 checked로 표시한다", async () => {
+    const onValueChange = vi.fn();
+    const { container } = await render(
+      <Combobox options={OPTIONS} label="담당자" onValueChange={onValueChange} />,
+    );
+    const input = container.querySelector<HTMLInputElement>(".rbui-combobox-input")!;
+    await userEvent.click(input);
+    await userEvent.keyboard("바다");
+    await settle();
+    const items = () => [...container.querySelectorAll<HTMLElement>(".rbui-combobox-item")];
+    expect(items().map((item) => item.textContent)).toEqual(["이바다"]);
+    expect(container.querySelector(".rbui-combobox-trigger")!.getAttribute("data-state")).toBe(
+      "open",
+    );
+    await userEvent.click(items()[0]);
+    expect(onValueChange).toHaveBeenCalledWith("lee");
+    expect(input.value).toBe("이바다");
+    await userEvent.click(container.querySelector(".rbui-combobox-trigger")!);
+    await settle();
+    const checked = items().find((item) => item.dataset.state === "checked");
+    expect(checked?.textContent).toBe("이바다");
+  });
+
+  it("목록 안에 크기 변수를 물려받도록 뿌리 요소 안에 그린다", async () => {
+    const { container } = await render(<Combobox options={OPTIONS} label="담당자" />);
+    await userEvent.click(container.querySelector(".rbui-combobox-trigger")!);
+    await settle();
+    const content = container.querySelector(".rbui-combobox-content")!;
+    expect(content.closest(".rbui-combobox")).not.toBeNull();
+    expect((await axe.run(container)).violations).toEqual([]);
+  });
+});

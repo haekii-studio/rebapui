@@ -1,0 +1,169 @@
+---
+import AdaptersPlate from "./layers-illustration-adapters.svg";
+import BasePlate from "./layers-illustration-base.svg";
+import ResultPlate from "./layers-illustration.svg";
+
+// 아래부터 쌓는 판. 디자인 시스템 팔레트 → 프레임워크 어댑터 → 만들어진 화면.
+const PLATES = [BasePlate, AdaptersPlate, ResultPlate];
+---
+
+<section class="home">
+  <div class="intro">
+    <h1>
+      <span class="wordmark" role="img" aria-label="rebapui"></span>
+      <span class="title">하나의 CSS, 어느 환경이나 같은 디자인</span>
+    </h1>
+    <p>
+      표준 CSS를 공통 기반으로 삼고, 바로 쓰는 웹 컴포넌트와 각 프레임워크에 맞춘 어댑터를 함께
+      제공합니다. 제공된 어댑터를 쓰거나 가이드 스킬로 직접 만들어 관리할 수 있어, 가벼운
+      프로토타입과 실제 서비스가 같은 디자인을 공유합니다.
+    </p>
+    <!-- 버튼 컴포넌트가 생기면 .rbui-button으로 바꾼다. -->
+    <a class="cta" href="/guide/introduction/">
+      둘러보기
+    </a>
+  </div>
+
+  <!-- 정면으로 그린 SVG 판을 CSS로 기울여 쌓는다. 그림 안에 원근은 없다. -->
+  <figure class="art" aria-hidden="true">
+    <div class="stack">
+      {PLATES.map((Plate, index) => (
+        <div class="plate" style={`--level: ${index}`}>
+          <Plate />
+        </div>
+      ))}
+    </div>
+  </figure>
+</section>
+
+<style>
+  .home {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+    padding-block: 2rem;
+  }
+
+  .intro {
+    display: grid;
+    justify-items: start;
+    gap: 1.5rem;
+  }
+
+  h1 {
+    width: 100%;
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+  }
+
+  /* 워드마크를 마스크로 칠해 글자색(테마)을 따른다. 비율은 SVG viewBox(540×112)와 같다. */
+  .wordmark {
+    width: min(22rem, 100%);
+    aspect-ratio: 540 / 112;
+    background: currentColor;
+    mask: url("/brand/rebapui-wordmark.svg") left center / contain no-repeat;
+  }
+
+  .title {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+    font-weight: 600;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 36rem;
+    margin: 0;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .cta {
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--rbui-sys-radius-pill);
+    background: var(--rbui-sys-color-brand-fill-loud);
+    color: var(--rbui-sys-color-brand-on-loud);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .art {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 34rem;
+    aspect-ratio: 1;
+    margin: 0 auto;
+    container-type: inline-size;
+  }
+
+  /* 판 묶음을 눕혀 비스듬히 돌린다. 원근(perspective) 없이 평행 투영이라 판 모양이 일그러지지 않는다. */
+  .stack {
+    position: relative;
+    width: 78%;
+    aspect-ratio: 512 / 384;
+    transform: translateY(26%) rotateX(56deg) rotateZ(-38deg);
+    transform-style: preserve-3d;
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 각 판은 불투명한 바탕을 깔고 층마다 위로 띄운다. 모서리는 SVG 테두리(24/512)와 맞춘다. */
+  .plate {
+    position: absolute;
+    inset: 0;
+    border-radius: 4.7%/6.25%;
+    background: var(--rbui-sys-color-surface-default);
+    box-shadow: 0 0 0 1px var(--rbui-sys-color-surface-border);
+    transform: translateZ(calc(var(--level) * 17cqi));
+    /* 위층일수록 조금 늦게 움직여 판이 차례로 벌어지는 느낌을 준다. */
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--level) * 60ms);
+    /*
+     * 처음 열릴 때 판이 바닥에서 차례로 떠오른다. 마우스를 올려 두는 효과는 마우스가 있는 기기에서만
+     * 켜지므로, 터치 기기에서도 층이 쌓이는 모습이 보이게 한다. backwards라 끝난 뒤에는 원래 값으로
+     * 돌아가 마우스를 올렸을 때의 전환을 막지 않는다.
+     */
+    animation: plate-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(150ms + var(--level) * 140ms);
+  }
+
+  @keyframes plate-rise {
+    from {
+      transform: translateZ(0);
+      opacity: 0;
+    }
+  }
+
+  /*
+   * 마우스를 올리면 판 사이가 벌어지고 묶음이 살짝 세워져 층이 하나씩 드러난다.
+   * (hover: hover)로 가두지 않는다. 마우스가 있어도 그 조건을 false로 알리는 브라우저가 있어 효과가 아예 꺼졌다.
+   * 터치 기기에서는 누르면 같은 모습이 된다.
+   */
+  .art:hover .stack {
+    transform: translateY(30%) rotateX(50deg) rotateZ(-32deg);
+  }
+
+  .art:hover .plate {
+    transform: translateZ(calc(var(--level) * 25cqi));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stack,
+    .plate {
+      transition: none;
+      animation: none;
+    }
+  }
+
+  .plate :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (min-width: 64rem) {
+    .home {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      min-height: calc(100dvh - 10rem);
+    }
+  }
+</style>

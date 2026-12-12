@@ -1,0 +1,849 @@
+// 웹 컴포넌트 예시가 값 하나를 <rbui-*> 태그로 그리는 방법. 컴포넌트 이름(slug)마다 하나씩 둔다.
+// 한 문서에 여러 절과 구현이 함께 놓이므로 DOM id는 모두 호출자가 준 prefix를 붙인다.
+import {
+  ALERT_DIALOG_TEXT,
+  AVATAR_BROKEN,
+  AVATAR_GROUP_LABEL,
+  AVATAR_PEOPLE,
+  AVATAR_PHOTO,
+  badgeText,
+  breadcrumbEntries,
+  SIDEBAR_NAVIGATION_TEXT,
+  sidebarNavigationData,
+  type SidebarNavigationLink,
+  type SidebarNavigationValues,
+  TABLE_TEXT,
+  tableData,
+  tabsData,
+  type TabsValues,
+  type BreadcrumbValues,
+  type TableValues,
+  DIVIDER_TEXT,
+  FIELD_OPTIONS,
+  fieldItems,
+  TEXTAREA_TEXT,
+  type AvatarValues,
+  type FieldItem,
+  type FieldValues,
+  type TextareaValues,
+  type BadgeValues,
+  type DividerValues,
+  BOTTOM_SHEET_TEXT,
+  bottomSheetOptions,
+  CALLOUT_TEXT,
+  CARD_MEDIA_STYLE,
+  CARD_TEXT,
+  COMBOBOX_OPTIONS,
+  DATE_PICKER_TEXT,
+  datePickerRange,
+  type DatePickerValues,
+  emptyStateArtPath,
+  emptyStateText,
+  type EmptyStateValues,
+  MENU_ITEMS,
+  MODAL_DIALOG_TEXT,
+  progressValue,
+  skeletonWidth,
+  toastOptions,
+  toastText,
+  POPOVER_BODY,
+  RADIO_OPTIONS,
+  SEGMENT_SETS,
+  SELECT_OPTIONS,
+  type AlertDialogValues,
+  type BottomSheetValues,
+  type ButtonValues,
+  type CalloutValues,
+  type CardValues,
+  type DropdownMenuValues,
+  type ModalDialogValues,
+  type CheckboxValues,
+  type RadioGroupValues,
+  type SwitchValues,
+  type ComboboxValues,
+  type DrawerValues,
+  type PopoverValues,
+  type SegmentedControlValues,
+  type SelectValues,
+  type TextFieldValues,
+  type TooltipValues,
+  type SpinnerValues,
+  type ProgressBarValues,
+  type SkeletonValues,
+  type ToastValues,
+  type Values,
+} from "@/entities/catalog/client";
+import { emptyStateArtUrl } from "@/shared/lib/empty-state-art";
+
+type ToasterElement = HTMLElement & { show(options: ReturnType<typeof toastOptions>): string };
+
+export interface WcContext {
+  prefix: string;
+  icon: (role: string) => string;
+  link: string;
+  toaster?: () => ToasterElement;
+}
+
+const element = (tag: string, attributes: Record<string, string | boolean | undefined>) => {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes)) {
+    if (value === true) node.setAttribute(name, "");
+    else if (typeof value === "string") node.setAttribute(name, value);
+  }
+  return node;
+};
+
+const fragment = (...nodes: Node[]) => {
+  const wrapper = document.createElement("div");
+  wrapper.style.display = "contents";
+  wrapper.append(...nodes);
+  return wrapper;
+};
+
+/** 창 아래 푸터. 취소를 앞에 두어 열 때 처음 초점이 취소에 간다. */
+const dialogFooter = (id: string, confirm: HTMLElement, label: string) => {
+  const footer = document.createElement("footer");
+  const cancel = element("rbui-button", {
+    variant: "outlined",
+    command: "close",
+    commandfor: id,
+  });
+  cancel.append("취소");
+  confirm.append(label);
+  footer.append(cancel, confirm);
+  return footer;
+};
+
+export const RENDERERS: Record<string, (values: Values, context: WcContext) => Node> = {
+  button(values, { icon, link }) {
+    const item = values as unknown as ButtonValues;
+    const node = element("rbui-button", {
+      color: item.color,
+      variant: item.variant,
+      size: item.size,
+      material: item.material,
+      loading: item.loading,
+      "with-caret": item.withCaret,
+      disabled: item.disabled,
+      href: item.link ? link : undefined,
+      label: item.iconOnly ? item.text : undefined,
+      // 줄 폭은 속성이 아니라 CSS로 준다. 태그에 준 폭을 안쪽 버튼이 이어받는다.
+      style: item.fullWidth ? "width: 100%" : undefined,
+    });
+    if (item.iconOnly) {
+      node.innerHTML = icon("only");
+      return node;
+    }
+    if (item.icon) {
+      node.innerHTML = icon("leading");
+      node.firstElementChild?.setAttribute("slot", "start");
+    }
+    node.append(item.text);
+    return node;
+  },
+
+  "segmented-control"(values) {
+    const item = values as unknown as SegmentedControlValues;
+    const set = SEGMENT_SETS[item.set];
+    const node = element("rbui-segmented-control", {
+      label: set.label,
+      size: item.size,
+      // 줄 폭은 속성이 아니라 CSS로 준다. 태그에 준 폭을 안쪽 묶음이 이어받는다.
+      style: item.fullWidth ? "width: 100%" : undefined,
+      disabled: item.disabled,
+    });
+    for (const option of set.options) node.append(new Option(option.label, option.value));
+    return node;
+  },
+
+  select(values) {
+    const item = values as unknown as SelectValues;
+    const node = element("rbui-select", {
+      variant: item.variant,
+      size: item.size,
+    });
+    const select = element("select", {
+      name: "status",
+      "aria-label": "상태",
+      disabled: item.disabled,
+    });
+    for (const option of SELECT_OPTIONS) select.append(new Option(option.label, option.value));
+    node.append(select);
+    return node;
+  },
+
+  combobox(values, { prefix }) {
+    const item = values as unknown as ComboboxValues;
+    const listId = `${prefix}-owner-options`;
+    const node = element("rbui-combobox", {
+      variant: item.variant,
+      size: item.size,
+      disabled: item.disabled,
+    });
+    const input = element("input", {
+      list: listId,
+      name: "owner",
+      "aria-label": "담당자",
+      placeholder: "이름으로 찾기",
+    });
+    const datalist = element("datalist", { id: listId });
+    for (const option of COMBOBOX_OPTIONS) {
+      const optionNode = new Option(option.label, option.value);
+      optionNode.disabled = Boolean(option.disabled);
+      datalist.append(optionNode);
+    }
+    node.append(input, datalist);
+    return node;
+  },
+
+  popover(values, { prefix }) {
+    const item = values as unknown as PopoverValues;
+    const id = `${prefix}-popover`;
+    const trigger = element("rbui-button", { variant: "filled", popovertarget: id });
+    trigger.append(item.trigger);
+    const panel = element("rbui-popover", {
+      id,
+      label: item.trigger,
+      material: item.material || undefined,
+    });
+    panel.append(Object.assign(document.createElement("p"), { textContent: POPOVER_BODY }));
+    return fragment(trigger, panel);
+  },
+
+  drawer(values, { prefix }) {
+    const item = values as unknown as DrawerValues;
+    const id = `${prefix}-drawer`;
+    const trigger = element("rbui-button", {
+      variant: "filled",
+      command: "show-modal",
+      commandfor: id,
+    });
+    trigger.append("필터");
+    const panel = element("rbui-drawer", {
+      id,
+      placement: item.placement,
+      material: item.material || undefined,
+      label: "필터",
+    });
+    const close = element("rbui-button", { command: "close", commandfor: id });
+    close.append("닫기");
+    panel.append(Object.assign(document.createElement("h2"), { textContent: "필터" }), close);
+    return fragment(trigger, panel);
+  },
+
+  "bottom-sheet"(values, { prefix }) {
+    const item = values as unknown as BottomSheetValues;
+    const T = BOTTOM_SHEET_TEXT;
+    const id = `${prefix}-sheet`;
+    const trigger = element("rbui-button", {
+      variant: "filled",
+      command: item.nonModal ? undefined : "show-modal",
+      commandfor: item.nonModal ? undefined : id,
+    });
+    trigger.append(T.trigger);
+    const panel = element("rbui-bottom-sheet", {
+      id,
+      backdrop: item.backdrop !== "dimmed" ? item.backdrop : undefined,
+      material: item.material || undefined,
+      "non-modal": item.nonModal,
+      label: T.title,
+    }) as HTMLElement & { show(): void };
+    const close = { command: "close", commandfor: id };
+    panel.append(
+      Object.assign(document.createElement("h2"), { textContent: T.title }),
+      Object.assign(document.createElement("p"), { textContent: T.body }),
+    );
+    for (const option of bottomSheetOptions(item)) {
+      const button = element("rbui-button", { variant: "plain", style: "width: 100%", ...close });
+      button.append(option);
+      panel.append(button);
+    }
+    // 뒤 화면을 함께 쓰는 시트는 command로 열 수 없어 버튼이 show()를 부른다.
+    if (item.nonModal) trigger.addEventListener("click", () => panel.show());
+    return fragment(trigger, panel);
+  },
+
+  "modal-dialog"(values, { prefix }) {
+    const item = values as unknown as ModalDialogValues;
+    const T = MODAL_DIALOG_TEXT;
+    const id = `${prefix}-modal`;
+    const trigger = element("rbui-button", {
+      variant: "filled",
+      command: "show-modal",
+      commandfor: id,
+    });
+    trigger.append(T.trigger);
+    const panel = element("rbui-modal-dialog", {
+      id,
+      size: item.size,
+      material: item.material || undefined,
+      label: T.title,
+    });
+    const field = document.createElement("rbui-text-field");
+    const input = element("input", { name: "name", "aria-label": T.field }) as HTMLInputElement;
+    input.value = T.value;
+    field.append(input);
+    panel.append(
+      Object.assign(document.createElement("h2"), { textContent: T.title }),
+      Object.assign(document.createElement("p"), { textContent: T.body }),
+      field,
+      dialogFooter(id, element("rbui-button", { command: "close", commandfor: id }), "저장"),
+    );
+    return fragment(trigger, panel);
+  },
+
+  "alert-dialog"(values, { prefix }) {
+    const item = values as unknown as AlertDialogValues;
+    const T = ALERT_DIALOG_TEXT;
+    const id = `${prefix}-alert`;
+    const trigger = element("rbui-button", {
+      color: "danger",
+      variant: "filled",
+      command: "show-modal",
+      commandfor: id,
+    });
+    trigger.append(T.trigger);
+    const panel = element("rbui-alert-dialog", {
+      id,
+      material: item.material || undefined,
+      label: T.label,
+    });
+    const confirm = element("rbui-button", {
+      color: "danger",
+      command: "close",
+      commandfor: id,
+    });
+    panel.append(
+      Object.assign(document.createElement("h2"), { textContent: T.title }),
+      Object.assign(document.createElement("p"), { textContent: T.body }),
+      dialogFooter(id, confirm, T.confirm),
+    );
+    return fragment(trigger, panel);
+  },
+
+  "dropdown-menu"(values) {
+    const item = values as unknown as DropdownMenuValues;
+    const node = element("rbui-dropdown-menu", {
+      label: "작업",
+      variant: item.variant,
+      size: item.size,
+      material: item.material || undefined,
+    });
+    for (const entry of MENU_ITEMS) {
+      if (entry === "separator") {
+        node.append(document.createElement("hr"));
+        continue;
+      }
+      const option = element("option", {
+        value: entry.value,
+        disabled: entry.disabled,
+        "data-color": entry.color,
+      });
+      option.append(entry.label);
+      node.append(option);
+    }
+    return node;
+  },
+
+  tooltip(values, { icon }) {
+    const item = values as unknown as TooltipValues;
+    const node = element("rbui-tooltip", { content: item.text });
+    const button = element("rbui-button", {
+      variant: "filled",
+      label: item.text,
+    });
+    button.innerHTML = icon("only");
+    node.append(button);
+    return node;
+  },
+
+  spinner(values) {
+    const item = values as unknown as SpinnerValues;
+    return element("rbui-spinner", { size: item.size, label: item.label });
+  },
+
+  "progress-bar"(values) {
+    const item = values as unknown as ProgressBarValues;
+    const value = progressValue(item.progress);
+    const node = element("rbui-progress-bar", {
+      value: value === undefined ? undefined : String(value),
+      label: "파일 올리는 중",
+    });
+    // 막대는 줄 폭을 채우므로, 미리보기 가운데에서도 보이게 폭을 준다.
+    const box = document.createElement("div");
+    box.style.width = "16rem";
+    box.append(node);
+    return box;
+  },
+
+  callout(values, { icon }) {
+    const item = values as unknown as CalloutValues;
+    const text = CALLOUT_TEXT[item.color];
+    const node = element("rbui-callout", {
+      color: item.color,
+      variant: item.variant,
+      size: item.size,
+    });
+    if (item.withoutIcon) node.setAttribute("hide-icon", "");
+    else {
+      node.innerHTML = icon("note");
+      node.firstElementChild?.setAttribute("slot", "icon");
+    }
+    node.append(
+      Object.assign(document.createElement("strong"), { textContent: text.title }),
+      Object.assign(document.createElement("p"), { textContent: text.body }),
+    );
+    return node;
+  },
+
+  "empty-state"(values, { icon }) {
+    const item = values as unknown as EmptyStateValues;
+    const text = emptyStateText(item);
+    const path = emptyStateArtPath(item);
+    const node = element("rbui-empty-state", { size: item.size });
+    if (path) {
+      const slot = element("div", { slot: "illustration", "data-art": item.art });
+      slot.append(element("img", { src: emptyStateArtUrl(path), alt: "" }));
+      node.append(slot);
+    } else if (item.icon) {
+      node.innerHTML = icon("inbox");
+      node.firstElementChild?.setAttribute("slot", "illustration");
+    }
+    node.append(
+      Object.assign(document.createElement("h3"), { textContent: text.title }),
+      Object.assign(document.createElement("p"), { textContent: text.description }),
+    );
+    const buttons: HTMLElement[] = [];
+    if (!item.withoutAction) {
+      const primary = element("rbui-button", { color: "brand" });
+      primary.append(text.action);
+      buttons.push(primary);
+    }
+    if (item.secondary) {
+      const secondary = element("rbui-button", { variant: "outlined" });
+      secondary.append(text.secondary);
+      buttons.push(secondary);
+    }
+    if (buttons.length > 0) {
+      const actions = element("div", { slot: "actions" });
+      actions.append(...buttons);
+      node.append(actions);
+    }
+    return node;
+  },
+
+  card(values) {
+    const item = values as unknown as CardValues;
+    const T = CARD_TEXT;
+    const node = element("rbui-card", {
+      variant: item.variant,
+      size: item.size,
+      material: item.material,
+    });
+    if (item.media) node.append(element("div", { slot: "media", style: CARD_MEDIA_STYLE }));
+    const header = element("h3", { slot: "header" });
+    if (item.link) {
+      const link = element("a", { class: "rbui-card-link", href: T.href });
+      link.textContent = T.title;
+      header.append(link);
+    } else header.textContent = T.title;
+    node.append(header, Object.assign(document.createElement("p"), { textContent: T.body }));
+    if (item.footer) {
+      const footer = element("div", { slot: "footer" });
+      footer.textContent = T.footer;
+      node.append(footer);
+    }
+    return node;
+  },
+
+  skeleton(values) {
+    const item = values as unknown as SkeletonValues;
+    return element("rbui-skeleton", { shape: item.shape, width: skeletonWidth(item.shape) });
+  },
+
+  badge(values, { icon }) {
+    const item = values as unknown as BadgeValues;
+    const node = element("rbui-badge", {
+      color: item.color,
+      variant: item.variant,
+      size: item.size,
+      shape: item.shape,
+    });
+    if (item.icon) {
+      node.innerHTML = icon("note");
+      node.firstElementChild?.setAttribute("slot", "start");
+    }
+    node.append(badgeText(item));
+    return node;
+  },
+
+  divider(values) {
+    const item = values as unknown as DividerValues;
+    const vertical = item.orientation === "vertical";
+    const node = element("rbui-divider", {
+      orientation: item.orientation,
+      variant: item.variant,
+    });
+    if (!vertical && item.label)
+      node.append(
+        Object.assign(document.createElement("span"), { textContent: DIVIDER_TEXT.label }),
+      );
+    if (!vertical) return node;
+    // 세로선은 나누는 양옆 글과 함께 한 줄에 놓는다.
+    const [before, after] = DIVIDER_TEXT.sides;
+    const row = element("div", { style: DIVIDER_TEXT.rowStyle });
+    row.append(
+      Object.assign(document.createElement("span"), { textContent: before }),
+      node,
+      Object.assign(document.createElement("span"), { textContent: after }),
+    );
+    return row;
+  },
+
+  avatar(values) {
+    const item = values as unknown as AvatarValues;
+    const avatar = (name: string, photo: boolean) =>
+      element("rbui-avatar", {
+        name,
+        src: photo ? (item.broken ? AVATAR_BROKEN : AVATAR_PHOTO) : undefined,
+        color: item.color,
+        size: item.size,
+        shape: item.shape,
+      });
+    if (!item.group) return avatar(AVATAR_PEOPLE[0], item.photo);
+    const group = element("rbui-avatar-group", { label: AVATAR_GROUP_LABEL });
+    group.append(...AVATAR_PEOPLE.map((name) => avatar(name, false)));
+    return group;
+  },
+
+  toast(values, { toaster }) {
+    const item = values as unknown as ToastValues;
+    const trigger = element("rbui-button", { variant: "filled" });
+    trigger.append(toastText(item.color).trigger);
+    if (toaster) {
+      trigger.addEventListener("click", () => toaster().show(toastOptions(item)));
+      return trigger;
+    }
+    const localToaster = element("rbui-toaster", {}) as ToasterElement;
+    trigger.addEventListener("click", () => localToaster.show(toastOptions(item)));
+    return fragment(trigger, localToaster);
+  },
+
+  "date-picker"(values) {
+    const item = values as unknown as DatePickerValues;
+    const range = datePickerRange(item);
+    return element("rbui-date-picker", {
+      label: DATE_PICKER_TEXT.label,
+      name: DATE_PICKER_TEXT.name,
+      placeholder: DATE_PICKER_TEXT.placeholder,
+      value: item.value || undefined,
+      min: range.min,
+      max: range.max,
+      variant: item.variant,
+      size: item.size,
+      material: item.material || undefined,
+      inline: item.inline,
+      invalid: item.invalid,
+      disabled: item.disabled,
+    });
+  },
+
+  "text-field"(values) {
+    const item = values as unknown as TextFieldValues;
+    const node = element("rbui-text-field", {
+      variant: item.variant,
+      size: item.size,
+      invalid: item.invalid,
+    });
+    const input = element("input", {
+      name: "title",
+      "aria-label": "제목",
+      placeholder: item.placeholder || undefined,
+      readonly: item.readOnly,
+      disabled: item.disabled,
+    }) as HTMLInputElement;
+    input.value = item.value;
+    node.append(input);
+    return node;
+  },
+
+  textarea(values) {
+    const item = values as unknown as TextareaValues;
+    const node = element("rbui-textarea", {
+      variant: item.variant,
+      size: item.size,
+      resize: item.resize,
+      invalid: item.invalid,
+    });
+    const textarea = element("textarea", {
+      name: TEXTAREA_TEXT.name,
+      "aria-label": TEXTAREA_TEXT.label,
+      placeholder: item.placeholder || undefined,
+      readonly: item.readOnly,
+      disabled: item.disabled,
+    }) as HTMLTextAreaElement;
+    textarea.value = item.value;
+    node.append(textarea);
+    return node;
+  },
+
+  field(values) {
+    const item = values as unknown as FieldValues;
+    const control = (field: FieldItem) => {
+      if (field.control === "select") {
+        const select = element("select", { name: field.name });
+        for (const option of FIELD_OPTIONS) select.append(new Option(option.label, option.value));
+        const host = element("rbui-select", {});
+        host.append(select);
+        return host;
+      }
+      const textarea = field.control === "textarea";
+      const host = element(textarea ? "rbui-textarea" : "rbui-text-field", {});
+      host.append(
+        element(textarea ? "textarea" : "input", {
+          name: field.name,
+          placeholder: field.placeholder,
+        }),
+      );
+      return host;
+    };
+    const fields = fieldItems(item).map((field) => {
+      const node = element("rbui-field", {
+        label: field.label,
+        description: field.description,
+        error: field.error,
+        required: field.required,
+        disabled: field.disabled,
+        orientation: field.orientation,
+      });
+      node.append(control(field));
+      return node;
+    });
+    if (!item.group) return fields[0];
+    const group = element("rbui-field-group", {});
+    group.append(...fields);
+    return group;
+  },
+
+  "sidebar-navigation"(values, { icon, prefix }) {
+    const item = values as unknown as SidebarNavigationValues;
+    const data = sidebarNavigationData(item);
+    const list = (links: readonly SidebarNavigationLink[]) => {
+      const ul = element("ul", { class: "rbui-sidebar-navigation-list" });
+      for (const link of links) {
+        const li = document.createElement("li");
+        const anchor = element("a", {
+          class: "rbui-sidebar-navigation-item",
+          href: link.disabled ? undefined : link.href,
+          role: link.disabled ? "link" : undefined,
+          "aria-disabled": link.disabled ? "true" : undefined,
+          "aria-current": link.current ? "page" : undefined,
+        });
+        if (link.icon) {
+          anchor.innerHTML = icon(link.icon);
+          anchor.firstElementChild?.setAttribute("class", "rbui-sidebar-navigation-icon");
+        }
+        const label = element("span", { class: "rbui-sidebar-navigation-label" });
+        label.textContent = link.label;
+        anchor.append(label);
+        if (link.badge) {
+          const badge = element("span", { class: "rbui-sidebar-navigation-badge" });
+          badge.textContent = link.badge;
+          anchor.append(badge);
+        }
+        li.append(anchor);
+        if (link.items) li.append(list(link.items));
+        ul.append(li);
+      }
+      return ul;
+    };
+    const node = element("rbui-sidebar-navigation", {
+      size: item.size,
+      collapsed: item.collapsed,
+    });
+    if (data.header) {
+      const header = element("div", { class: "rbui-sidebar-navigation-header" });
+      header.textContent = data.header;
+      node.append(header);
+    }
+    const body = element("div", { class: "rbui-sidebar-navigation-body" });
+    for (const group of data.groups) {
+      const items = list(group.items);
+      if (!group.heading) {
+        const wrapper = element("div", { class: "rbui-sidebar-navigation-group" });
+        wrapper.append(items);
+        body.append(wrapper);
+      } else if (group.collapsible) {
+        const details = element("details", { class: "rbui-sidebar-navigation-group", open: true });
+        const summary = element("summary", { class: "rbui-sidebar-navigation-heading" });
+        summary.textContent = group.heading;
+        details.append(summary, items);
+        body.append(details);
+      } else {
+        const id = `${prefix}-nav-${group.id}`;
+        const section = element("section", {
+          class: "rbui-sidebar-navigation-group",
+          "aria-labelledby": id,
+        });
+        const heading = element("h2", { id, class: "rbui-sidebar-navigation-heading" });
+        heading.textContent = group.heading;
+        section.append(heading, items);
+        body.append(section);
+      }
+    }
+    node.append(body);
+    if (data.footer) {
+      const footer = element("div", { class: "rbui-sidebar-navigation-footer" });
+      footer.append(list([data.footer]));
+      node.append(footer);
+    }
+    // 미리보기에서는 사이드바를 담는 칸의 폭을 준다. 실제 화면에서는 쓰는 쪽 배치가 정한다.
+    const frame = element("div", {
+      style: `width: ${SIDEBAR_NAVIGATION_TEXT.width}; max-width: 100%`,
+    });
+    frame.append(node);
+    return frame;
+  },
+
+  tabs(values, { icon }) {
+    const item = values as unknown as TabsValues;
+    const data = tabsData(item);
+    const node = element("rbui-tabs", {
+      value: data.value,
+      label: data.label,
+      variant: item.variant,
+      size: item.size,
+      orientation: item.orientation,
+    });
+    for (const tab of data.tabs) {
+      const button = element("button", { slot: "tab", value: tab.value, disabled: tab.disabled });
+      if (tab.icon) button.innerHTML = icon(tab.icon);
+      button.append(tab.label);
+      if (tab.badge) {
+        const badge = element("rbui-badge", { size: "s", color: "brand" });
+        badge.textContent = tab.badge;
+        button.append(badge);
+      }
+      node.append(button);
+    }
+    for (const tab of data.tabs) {
+      if (!tab.content) continue;
+      const panel = element("div", { "data-panel": tab.value });
+      panel.textContent = tab.content;
+      node.append(panel);
+    }
+    return node;
+  },
+
+  breadcrumb(values) {
+    const item = values as unknown as BreadcrumbValues;
+    const node = element("rbui-breadcrumb", { size: item.size });
+    for (const entry of breadcrumbEntries(item)) {
+      const link = entry.href ? element("a", { href: entry.href }) : element("span", {});
+      link.textContent = entry.label;
+      node.append(link);
+    }
+    return node;
+  },
+
+  table(values) {
+    const item = values as unknown as TableValues;
+    const data = tableData(item);
+    const node = element("rbui-table", {
+      size: item.size,
+      striped: item.striped,
+      "sticky-header": item.stickyHeader,
+      // 머리 줄 고정 예시는 상자 높이를 줄여 상자 안에서 스크롤하고, 키보드로도 스크롤하게 한다.
+      style: item.stickyHeader ? `max-height: ${TABLE_TEXT.scrollHeight}` : undefined,
+      tabindex: item.stickyHeader ? "0" : undefined,
+      role: item.stickyHeader ? "region" : undefined,
+      "aria-label": item.stickyHeader ? TABLE_TEXT.caption : undefined,
+    });
+    const cell = (tag: "th" | "td", text: string, end: boolean) => {
+      const node = element(tag, { "data-align": end ? "end" : undefined });
+      node.textContent = text;
+      return node;
+    };
+    const table = document.createElement("table");
+    if (data.caption) table.createCaption().textContent = data.caption;
+    const headRow = table.createTHead().insertRow();
+    for (const column of data.columns) {
+      const th = cell("th", "", column.align === "end");
+      th.setAttribute("scope", "col");
+      if (data.sorted === column.key) th.setAttribute("aria-sort", "ascending");
+      if (data.sortable.includes(column.key)) {
+        const button = element("button", { type: "button", class: "rbui-table-sort" });
+        button.textContent = column.label;
+        th.append(button);
+      } else th.textContent = column.label;
+      headRow.append(th);
+    }
+    const tbody = table.createTBody();
+    for (const row of data.rows) {
+      const tr = tbody.insertRow();
+      tr.toggleAttribute("data-selected", row.selected);
+      row.cells.forEach((text, index) =>
+        tr.append(cell("td", text, data.columns[index].align === "end")),
+      );
+    }
+    if (data.footer) {
+      const tr = table.createTFoot().insertRow();
+      data.footer.forEach((text, index) => {
+        const node = cell(index === 0 ? "th" : "td", text, data.columns[index].align === "end");
+        if (index === 0) node.setAttribute("scope", "row");
+        tr.append(node);
+      });
+    }
+    node.append(table);
+    return node;
+  },
+
+  checkbox(values) {
+    const item = values as unknown as CheckboxValues;
+    const host = element("rbui-checkbox", {
+      size: item.size,
+      indeterminate: item.indeterminate,
+      invalid: item.invalid,
+    });
+    host.append(
+      element("input", {
+        type: "checkbox",
+        name: "notify",
+        checked: item.checked,
+        disabled: item.disabled,
+      }),
+    );
+    const label = document.createElement("label");
+    label.append(host, item.text);
+    return label;
+  },
+
+  switch(values) {
+    const item = values as unknown as SwitchValues;
+    const host = element("rbui-switch", { size: item.size });
+    host.append(
+      element("input", {
+        type: "checkbox",
+        name: "alerts",
+        checked: item.checked,
+        disabled: item.disabled,
+      }),
+    );
+    const label = document.createElement("label");
+    label.append(host, item.text);
+    return label;
+  },
+
+  "radio-group"(values) {
+    const item = values as unknown as RadioGroupValues;
+    const node = element("rbui-radio-group", {
+      label: "공개 범위",
+      size: item.size,
+      orientation: item.orientation,
+      disabled: item.disabled,
+    });
+    for (const [index, option] of RADIO_OPTIONS.entries())
+      node.append(new Option(option.label, option.value, false, index === 1));
+    return node;
+  },
+};

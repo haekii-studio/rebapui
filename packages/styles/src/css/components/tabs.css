@@ -1,0 +1,282 @@
+/*
+ * tabs · 탭. 같은 화면 안에서 여러 보기나 패널을 오가는 전환 목록이다.
+ * 고른 탭의 패널만 보이고 나머지는 숨긴다. 패널 없이 탭 목록만 두어 아래 내용의 보기를 바꾸는 데도 쓴다.
+ * 다른 화면으로 이동하는 주요 메뉴에는 사이드바나 링크를, 고른 값을 폼으로 보내는 선택에는 라디오를 쓴다.
+ *
+ * 들어가는 레이어: components
+ *
+ *   <div class="rbui-tabs">
+ *     <div class="rbui-tabs-list" role="tablist" aria-label="문서 보기">
+ *       <button type="button" class="rbui-tabs-tab" role="tab" id="t-1"
+ *               aria-selected="true" aria-controls="p-1" tabindex="0">개요</button>
+ *       <button type="button" class="rbui-tabs-tab" role="tab" id="t-2"
+ *               aria-selected="false" aria-controls="p-2" tabindex="-1">활동</button>
+ *     </div>
+ *     <div class="rbui-tabs-panel" role="tabpanel" id="p-1" aria-labelledby="t-1" tabindex="0">…</div>
+ *     <div class="rbui-tabs-panel" role="tabpanel" id="p-2" aria-labelledby="t-2" tabindex="0" hidden>…</div>
+ *   </div>
+ *
+ * 속성
+ *   data-variant      plain(기본) · filled          스타일. plain은 밑줄, filled는 연한 채움 칸
+ *   data-size         s · m(기본) · l               탭 높이와 글자 크기 단계
+ *   data-orientation  horizontal(기본) · vertical   탭 목록 방향. vertical은 목록을 패널 왼쪽 열에 세운다
+ *
+ * 탭 안에는 글자 앞에 아이콘(svg)을, 글자 뒤에 개수 배지를 둘 수 있다. 아이콘은 글자 크기(1em)를 따른다.
+ * 비활성 탭은 button이면 disabled, 아니면 aria-disabled="true"를 준다.
+ * 가로 목록은 탭이 넘치면 스크롤바 없이 가로로 넘긴다. 초점 고리는 목록에 잘리지 않도록 탭 안쪽에 그린다.
+ * 고른 탭은 굵기(font-weight)를 바꾸지 않고 글자색 그림자로 획만 두껍게 보인다. 글자 폭이 그대로라 탭을 골라도 옆 탭이 밀리지 않는다.
+ *
+ * 접근성
+ *   - 목록에 role="tablist"와 aria-label을, 탭에 role="tab"과 aria-selected를, 패널에 role="tabpanel"을 준다.
+ *   - 탭은 aria-controls로 패널을, 패널은 aria-labelledby로 탭을 가리킨다. 패널이 없는 탭 목록은 aria-controls를 뺀다.
+ *   - 고른 탭만 tabindex="0"이고 나머지는 -1이다. 방향키·Home·End로 탭 사이를 옮기는 일은 스크립트가 맡는다.
+ *   - 세로 목록은 aria-orientation="vertical"을 준다. 방향키도 위아래로 바뀐다.
+ *   - 고른 탭은 막대나 면에 더해 글자 획을 두껍게 보여 색에만 기대지 않는다. 강제 색 모드에서는 막대·테두리를 시스템 강조색으로 그린다.
+ *   - 패널 안에 초점 갈 요소가 없으면 패널에 tabindex="0"을 주어 Tab으로 내용에 닿게 한다.
+ */
+@layer components {
+  .rbui-tabs {
+    /* 크기가 채우는 자리. 탭 높이는 입력 방식 배수를 곱해 터치 기기에서 커진다. */
+    --_height: 2.5rem;
+    --_padding-x: var(--rbui-sys-space-m);
+    --_font-size: var(--rbui-sys-font-size-s);
+    --_gap: var(--rbui-sys-space-xs);
+    --_line: var(--rbui-sys-border-width-s);
+    --_bar: var(--rbui-sys-border-width-m);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--rbui-sys-space-m);
+    box-sizing: border-box;
+    min-width: 0;
+    color: var(--rbui-sys-color-text-normal);
+  }
+
+  .rbui-tabs-list {
+    display: flex;
+    box-sizing: border-box;
+    min-width: 0;
+    /* 탭이 넘치면 스크롤바 없이 가로로 넘긴다. 손가락·트랙패드·방향키로 넘어간 탭이 보인다. */
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-inline: contain;
+  }
+
+  .rbui-tabs-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rbui-tabs-tab {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--_gap);
+    box-sizing: border-box;
+    height: calc(var(--_height) * var(--rbui-sys-scale-field));
+    margin: 0;
+    padding: 0 var(--_padding-x);
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style) transparent;
+    border-radius: var(--rbui-sys-radius-s);
+    background: none;
+    background-image: var(--rbui-sys-noise-image, none);
+    background-blend-mode: soft-light;
+    color: var(--rbui-sys-color-text-quiet);
+    font: inherit;
+    font-size: var(--_font-size);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing),
+      color var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing);
+  }
+
+  .rbui-tabs-tab > svg {
+    flex: none;
+    width: 1em;
+    height: 1em;
+  }
+
+  .rbui-tabs-tab:hover {
+    color: var(--rbui-sys-color-text-normal);
+  }
+
+  /*
+   * 굵기를 500에서 600으로 바꾸면 가변 글꼴은 글자 폭이 넓어져 옆 탭이 1~2px 흔들린다.
+   * 굵기는 그대로 두고 글자색 그림자를 좌우로 아주 조금 겹쳐 획만 두껍게 보인다. 그림자는 배치 폭에 들어가지 않는다.
+   */
+  .rbui-tabs-tab[aria-selected="true"] {
+    color: var(--rbui-sys-color-text-normal);
+    text-shadow:
+      0.015em 0 0 currentColor,
+      -0.015em 0 0 currentColor;
+  }
+
+  /* 목록이 스크롤 상자라 바깥으로 나간 고리는 잘린다. 탭 안쪽에 그린다. */
+  .rbui-tabs-tab:focus-visible {
+    outline: var(--rbui-sys-focus-ring);
+    outline-offset: calc(var(--rbui-sys-focus-ring-width) * -1);
+  }
+
+  .rbui-tabs-panel {
+    box-sizing: border-box;
+    min-width: 0;
+    border-radius: var(--rbui-sys-radius-s);
+  }
+
+  .rbui-tabs-panel:focus-visible {
+    outline: var(--rbui-sys-focus-ring);
+    outline-offset: var(--rbui-sys-focus-ring-offset);
+  }
+
+  .rbui-tabs-panel[hidden] {
+    display: none;
+  }
+
+  /* ---------- 스타일: plain(밑줄) ---------- */
+  /* 목록 아래 가는 선은 안쪽 그림자로 그린다. 테두리는 스크롤 상자 밖이라 고른 탭의 막대가 그 위에 겹치지 못한다. */
+  .rbui-tabs:not([data-variant="filled"]) > .rbui-tabs-list {
+    box-shadow: inset 0 calc(var(--_line) * -1) 0 var(--rbui-sys-color-surface-border);
+  }
+
+  .rbui-tabs:not([data-variant="filled"]) > .rbui-tabs-list > .rbui-tabs-tab {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .rbui-tabs:not([data-variant="filled"]) > .rbui-tabs-list > .rbui-tabs-tab::after {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: calc(var(--rbui-sys-border-width-s) * -1);
+    height: var(--_bar);
+    background-color: transparent;
+    content: "";
+    transition: background-color var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing);
+  }
+
+  .rbui-tabs:not([data-variant="filled"])
+    > .rbui-tabs-list
+    > .rbui-tabs-tab[aria-selected="true"]::after {
+    background-color: var(--rbui-sys-color-text-normal);
+  }
+
+  /* ---------- 스타일: filled(연한 채움 칸) ---------- */
+  .rbui-tabs[data-variant="filled"] > .rbui-tabs-list {
+    gap: var(--rbui-sys-space-2xs);
+  }
+
+  .rbui-tabs[data-variant="filled"] > .rbui-tabs-list > .rbui-tabs-tab {
+    border-radius: var(--rbui-sys-radius-field);
+    corner-shape: var(--rbui-sys-corner-field);
+  }
+
+  .rbui-tabs[data-variant="filled"] > .rbui-tabs-list > .rbui-tabs-tab:hover {
+    background-color: var(--rbui-sys-color-fill-quiet);
+  }
+
+  .rbui-tabs[data-variant="filled"] > .rbui-tabs-list > .rbui-tabs-tab[aria-selected="true"] {
+    background-color: var(--rbui-sys-color-fill-normal);
+    /* 같은 세기의 면 위 글자색을 짝으로 쓴다. 조상에 색을 걸어 면 색이 바뀌어도 대비가 남는다. */
+    color: var(--rbui-sys-color-on-normal);
+  }
+
+  /* ---------- 크기 ---------- */
+  .rbui-tabs[data-size="s"] {
+    --_height: 2rem;
+    --_padding-x: var(--rbui-sys-space-s);
+    --_font-size: calc(0.8125rem * var(--rbui-sys-scale-font-size));
+    --_gap: calc(0.375rem * var(--rbui-sys-scale-space));
+  }
+
+  .rbui-tabs[data-size="l"] {
+    --_height: 3rem;
+    --_padding-x: var(--rbui-sys-space-l);
+    --_font-size: var(--rbui-sys-font-size-m);
+    --_gap: var(--rbui-sys-space-s);
+  }
+
+  /* ---------- 방향: vertical ---------- */
+  .rbui-tabs[data-orientation="vertical"] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--rbui-sys-space-l);
+    align-items: start;
+  }
+
+  .rbui-tabs[data-orientation="vertical"] > .rbui-tabs-list {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .rbui-tabs[data-orientation="vertical"] > .rbui-tabs-list > .rbui-tabs-tab {
+    justify-content: flex-start;
+    width: 100%;
+    text-align: start;
+  }
+
+  /* 세로 밑줄 탭은 선을 목록 끝 쪽(글 방향 기준)에 세우고 고른 탭의 막대를 그 위에 겹친다. */
+  .rbui-tabs[data-orientation="vertical"]:not([data-variant="filled"]) > .rbui-tabs-list {
+    border-inline-end: var(--_line) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    box-shadow: none;
+  }
+
+  .rbui-tabs[data-orientation="vertical"]:not([data-variant="filled"])
+    > .rbui-tabs-list
+    > .rbui-tabs-tab {
+    border-radius: var(--rbui-sys-radius-s);
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .rbui-tabs[data-orientation="vertical"]:not([data-variant="filled"])
+    > .rbui-tabs-list
+    > .rbui-tabs-tab::after {
+    inset-block: 0;
+    inset-inline: auto calc((var(--_line) + var(--rbui-sys-border-width-s)) * -1);
+    width: var(--_bar);
+    height: auto;
+  }
+
+  /* ---------- 비활성 ---------- */
+  .rbui-tabs-tab:disabled,
+  .rbui-tabs-tab[aria-disabled="true"],
+  .rbui-tabs[data-variant="filled"] > .rbui-tabs-list > .rbui-tabs-tab:disabled:hover,
+  .rbui-tabs[data-variant="filled"] > .rbui-tabs-list > .rbui-tabs-tab[aria-disabled="true"]:hover {
+    background-color: transparent;
+    color: var(--rbui-sys-color-disabled-text);
+    cursor: not-allowed;
+  }
+
+  /* 강제 색 모드(고대비)에서는 면과 그림자가 사라지므로 고른 탭을 선과 시스템 강조색으로 남긴다. */
+  @media (forced-colors: active) {
+    .rbui-tabs:not([data-variant="filled"]) > .rbui-tabs-list {
+      border-block-end: 1px solid CanvasText;
+    }
+
+    .rbui-tabs[data-orientation="vertical"]:not([data-variant="filled"]) > .rbui-tabs-list {
+      border-block-end: 0;
+      border-inline-end-color: CanvasText;
+    }
+
+    .rbui-tabs-tab[aria-selected="true"]::after {
+      background-color: Highlight;
+      forced-color-adjust: none;
+    }
+
+    .rbui-tabs[data-variant="filled"] > .rbui-tabs-list > .rbui-tabs-tab[aria-selected="true"] {
+      border-color: Highlight;
+    }
+
+    .rbui-tabs-tab:disabled,
+    .rbui-tabs-tab[aria-disabled="true"] {
+      color: GrayText;
+    }
+  }
+}

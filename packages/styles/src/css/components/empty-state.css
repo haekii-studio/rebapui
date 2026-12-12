@@ -1,0 +1,197 @@
+/*
+ * empty-state · 빈 상태. 보여 줄 내용이 없을 때 그 자리에 이유와 다음 행동을 안내한다.
+ * 아직 만든 항목이 없을 때, 검색·필터 결과가 없을 때, 페이지를 찾지 못했거나 불러오지 못했을 때,
+ * 분할 보기에서 아직 아무것도 고르지 않았을 때 쓴다. 잠깐 기다리면 채워질 자리는 스켈레톤을 쓴다.
+ *
+ * 들어가는 레이어: components
+ *
+ *   <div class="rbui-empty-state">
+ *     <div slot="illustration" data-art="drawing"><img src="…/empty-01.webp" alt="" /></div>
+ *     <h2>아직 프로젝트가 없습니다</h2>
+ *     <p>첫 프로젝트를 만들어 팀과 일정을 정리해 보세요.</p>
+ *     <div slot="actions"><button class="rbui-button" data-color="brand">새 프로젝트</button></div>
+ *   </div>
+ *
+ * 속성
+ *   data-size    s · m(기본) · l
+ *
+ * 그림 자리(slot="illustration")는 고를 수 있다. 일러스트 이미지(img)나 아이콘(svg)을 넣고, 넣지 않으면 글만 놓인다.
+ * 그림 자리의 data-art는 일러스트 스타일이다.
+ *   drawing     펜 선 라인 아트. 다크 컬러 스킴에서 선을 밝게 뒤집고 포인트 색조는 그대로 둔다
+ *   modern-3d   3D 디오라마. 그대로 보인다
+ *   pixel-8bit  픽셀아트. 키워도 픽셀 결이 뭉개지지 않게 보인다
+ * 아이콘은 흐린 바탕을 깐 정사각 배지에 조용한 색으로 놓인다.
+ * 제목은 h1~h6·strong·.rbui-empty-state-title, 설명은 p·.rbui-empty-state-description이다.
+ * 동작 버튼은 slot="actions" 묶음에 넣으면 가운데에 줄지어 놓이고, 좁으면 다음 줄로 넘어간다.
+ *
+ * 드로잉 그림의 색을 바꾸려면 쓰는 쪽 CSS에서 그림에 filter를 직접 준다(utilities 레이어나 레이어 밖이면 이긴다).
+ *
+ * 접근성
+ *   - 일러스트는 꾸밈이라 alt=""로 두고, 상황은 제목과 설명 글로 알린다.
+ *   - 제목 단계(h2·h3 등)는 놓이는 화면의 제목 흐름에 맞춘다.
+ *   - 검색처럼 조작 뒤에 새로 나타나면 감싸는 영역에 role="status"를 두어 결과가 없음을 읽게 한다.
+ *
+ * 크기는 여백·간격·글자 크기와 그림의 최대 폭(s 8rem · m 12.5rem · l 16rem)을 함께 바꾼다.
+ */
+@layer components {
+  .rbui-empty-state {
+    /* 크기. m을 기본으로 두고 data-size가 바꾼다. */
+    --_art-width: 12.5rem;
+    --_icon: 3rem;
+    --_gap: var(--rbui-sys-space-s);
+    --_padding-block: var(--rbui-sys-space-xl);
+    --_padding-inline: var(--rbui-sys-space-l);
+    --_title-size: var(--rbui-sys-font-size-l);
+    --_text-size: var(--rbui-sys-font-size-s);
+    /* 드로잉 그림에 거는 필터. 다크 컬러 스킴 규칙이 바꿔 끼운다. */
+    --_art-filter: none;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--_gap);
+    box-sizing: border-box;
+    margin: 0;
+    padding: var(--_padding-block) var(--_padding-inline);
+    color: var(--rbui-sys-color-text-normal);
+    font-size: var(--_text-size);
+    line-height: 1.55;
+    text-align: center;
+  }
+
+  .rbui-empty-state > * {
+    margin: 0;
+  }
+
+  /* ---------- 그림 자리 ---------- */
+  .rbui-empty-state > [slot="illustration"] {
+    display: flex;
+    justify-content: center;
+    max-width: 100%;
+    /* 그림과 제목 사이는 글 사이보다 조금 더 띄운다. */
+    margin-block-end: calc(var(--_gap) * 0.5);
+  }
+
+  .rbui-empty-state > [slot="illustration"] img,
+  .rbui-empty-state > img[slot="illustration"] {
+    display: block;
+    width: var(--_art-width);
+    max-width: 100%;
+    height: auto;
+  }
+
+  .rbui-empty-state > [slot="illustration"][data-art="pixel-8bit"] img,
+  .rbui-empty-state > img[slot="illustration"][data-art="pixel-8bit"] {
+    /* pixelated를 모르는 옛 브라우저는 crisp-edges로 받는다. */
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+  }
+
+  .rbui-empty-state > [slot="illustration"][data-art="drawing"] img,
+  .rbui-empty-state > img[slot="illustration"][data-art="drawing"] {
+    filter: var(--_art-filter);
+  }
+
+  /* 아이콘은 흐린 바탕의 정사각 배지에 놓는다. 그림 자리 자신이 svg여도 같다. */
+  .rbui-empty-state > [slot="illustration"] > svg,
+  .rbui-empty-state > svg[slot="illustration"] {
+    box-sizing: border-box;
+    width: var(--_icon);
+    height: var(--_icon);
+    padding: calc(var(--_icon) * 0.25);
+    border-radius: var(--rbui-sys-radius-box);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: var(--rbui-sys-color-neutral-fill-quiet);
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  /* ---------- 글과 동작 ---------- */
+  .rbui-empty-state > :is(h1, h2, h3, h4, h5, h6, strong, .rbui-empty-state-title) {
+    color: var(--rbui-sys-color-text-normal);
+    font-size: var(--_title-size);
+    font-weight: 600;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  .rbui-empty-state > p:not(.rbui-empty-state-title),
+  .rbui-empty-state-description {
+    max-width: 34ch;
+    color: var(--rbui-sys-color-text-quiet);
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+
+  .rbui-empty-state > [slot="actions"] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--rbui-sys-space-xs);
+    margin-top: var(--rbui-sys-space-xs);
+  }
+
+  /* ---------- 크기 ---------- */
+  .rbui-empty-state[data-size="s"] {
+    --_art-width: 8rem;
+    --_icon: 2.5rem;
+    --_gap: var(--rbui-sys-space-xs);
+    --_padding-block: var(--rbui-sys-space-l);
+    --_padding-inline: var(--rbui-sys-space-m);
+    --_title-size: var(--rbui-sys-font-size-m);
+    --_text-size: var(--rbui-sys-font-size-xs);
+  }
+
+  .rbui-empty-state[data-size="l"] {
+    --_art-width: 16rem;
+    --_icon: 3.5rem;
+    --_gap: var(--rbui-sys-space-m);
+    --_padding-block: calc(var(--rbui-sys-space-xl) * 1.5);
+    --_padding-inline: var(--rbui-sys-space-xl);
+    --_title-size: var(--rbui-sys-font-size-xl);
+    --_text-size: var(--rbui-sys-font-size-m);
+  }
+
+  /*
+   * ---------- 다크 컬러 스킴의 드로잉 ----------
+   * 펜 선은 검정이라 어두운 바탕에서 묻힌다. 밝기를 뒤집고 색상을 반 바퀴 돌려 선은 밝게, 포인트는 같은 색조로 둔다.
+   * 색 값은 light-dark()로 고르지만 필터는 고를 수 없어, 컬러 스킴 속성과 운영체제 설정을 선택자로 읽는다.
+   * 선택자는 :where()로 우선순위를 같게 맞추고, 가까운 조상의 컬러 스킴이 이기도록 안쪽 영역을 다루는 규칙을 뒤에 둔다.
+   */
+  @media (prefers-color-scheme: dark) {
+    :where(:root:not([data-rbui-color-scheme="light"])) .rbui-empty-state {
+      --_art-filter: invert(0.92) hue-rotate(180deg);
+    }
+
+    :where(:root:not([data-rbui-color-scheme="light"]) [data-rbui-color-scheme="light"])
+      .rbui-empty-state {
+      --_art-filter: none;
+    }
+  }
+
+  :where([data-rbui-color-scheme="dark"]) .rbui-empty-state {
+    --_art-filter: invert(0.92) hue-rotate(180deg);
+  }
+
+  :where([data-rbui-color-scheme="dark"] [data-rbui-color-scheme="light"]) .rbui-empty-state {
+    --_art-filter: none;
+  }
+
+  :where([data-rbui-color-scheme="light"] [data-rbui-color-scheme="dark"]) .rbui-empty-state {
+    --_art-filter: invert(0.92) hue-rotate(180deg);
+  }
+
+  /* 강제 색 모드(고대비)에서는 배지 바탕이 사라지므로 테두리로 아이콘 자리를 남긴다. */
+  @media (forced-colors: active) {
+    .rbui-empty-state > [slot="illustration"] > svg,
+    .rbui-empty-state > svg[slot="illustration"] {
+      border: var(--rbui-sys-border-width-s) solid CanvasText;
+      color: CanvasText;
+    }
+
+    .rbui-empty-state > p:not(.rbui-empty-state-title),
+    .rbui-empty-state-description {
+      color: CanvasText;
+    }
+  }
+}

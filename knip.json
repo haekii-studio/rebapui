@@ -1,0 +1,30 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": ["scripts/*.mjs"]
+    },
+    "apps/site": {
+      "entry": ["src/pages/**/*.astro"],
+      "ignoreDependencies": ["@haekii/app-preview-angular"]
+    },
+    "packages/styles": {
+      "entry": ["scripts/*.mjs"]
+    },
+    "packages/assets": {
+      "entry": ["src/**/*.test.ts"]
+    },
+    "packages/core": {
+      "entry": ["src/**/*.test.ts"]
+    },
+    "packages/web-components": {
+      "entry": ["src/**/*.test.ts"]
+    },
+    "packages/react": {
+      "entry": ["scripts/*.mjs", "src/**/*.test.tsx"]
+    },
+    "packages/angular": {
+      "entry": ["scripts/*.mjs", "src/**/*.spec.ts"]
+    }
+  }
+}

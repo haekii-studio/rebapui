@@ -1,0 +1,146 @@
+// 미리보기에 놓인 사이드바 예시를 구현마다 옮겨 쓸 코드로 바꾼다.
+import type { Values } from "../../model/sandbox";
+import type { Impl } from "../../model/types";
+import {
+  sidebarNavigationData,
+  type SidebarNavigationLink,
+  type SidebarNavigationValues,
+} from "./sandbox";
+
+const HTML_ICON = '<svg class="rbui-sidebar-navigation-icon" aria-hidden="true">…</svg>';
+const REACT_ICON = "<svg>…</svg>";
+
+const pad = (depth: number) => "  ".repeat(depth);
+
+/** 웹 컴포넌트·Angular의 항목 하나(li). Angular는 라우터 링크로 적는다. */
+function htmlItem(link: SidebarNavigationLink, impl: Impl, depth: number): string[] {
+  const attrs = ['class="rbui-sidebar-navigation-item"'];
+  if (link.disabled) attrs.push('role="link"', 'aria-disabled="true"');
+  else attrs.push(impl === "angular" ? `routerLink="${link.href}"` : `href="${link.href}"`);
+  if (link.current) attrs.push('aria-current="page"');
+  const lines = [
+    `${pad(depth)}<li>`,
+    `${pad(depth + 1)}<a ${attrs.join(" ")}>`,
+    ...(link.icon ? [`${pad(depth + 2)}${HTML_ICON}`] : []),
+    `${pad(depth + 2)}<span class="rbui-sidebar-navigation-label">${link.label}</span>`,
+    ...(link.badge
+      ? [`${pad(depth + 2)}<span class="rbui-sidebar-navigation-badge">${link.badge}</span>`]
+      : []),
+    `${pad(depth + 1)}</a>`,
+  ];
+  if (link.items) lines.push(...htmlList(link.items, impl, depth + 1));
+  lines.push(`${pad(depth)}</li>`);
+  return lines;
+}
+
+function htmlList(links: readonly SidebarNavigationLink[], impl: Impl, depth: number) {
+  return [
+    `${pad(depth)}<ul class="rbui-sidebar-navigation-list">`,
+    ...links.flatMap((link) => htmlItem(link, impl, depth + 1)),
+    `${pad(depth)}</ul>`,
+  ];
+}
+
+function htmlBlock(item: SidebarNavigationValues, impl: Impl, attrs: string) {
+  const data = sidebarNavigationData(item);
+  const body = data.groups.flatMap((group) => {
+    const list = htmlList(group.items, impl, 3);
+    if (!group.heading)
+      return ['    <div class="rbui-sidebar-navigation-group">', ...list, "    </div>"];
+    if (group.collapsible)
+      return [
+        '    <details class="rbui-sidebar-navigation-group" open>',
+        `      <summary class="rbui-sidebar-navigation-heading">${group.heading}</summary>`,
+        ...list,
+        "    </details>",
+      ];
+    return [
+      `    <section class="rbui-sidebar-navigation-group" aria-labelledby="nav-${group.id}">`,
+      `      <h2 id="nav-${group.id}" class="rbui-sidebar-navigation-heading">${group.heading}</h2>`,
+      ...list,
+      "    </section>",
+    ];
+  });
+  const [open, close] =
+    impl === "wc"
+      ? [`<rbui-sidebar-navigation${attrs}>`, "</rbui-sidebar-navigation>"]
+      : [`<nav rbuiSidebarNavigation${attrs}>`, "</nav>"];
+  return [
+    open,
+    ...(data.header ? [`  <div class="rbui-sidebar-navigation-header">${data.header}</div>`] : []),
+    '  <div class="rbui-sidebar-navigation-body">',
+    ...body,
+    "  </div>",
+    ...(data.footer
+      ? [
+          '  <div class="rbui-sidebar-navigation-footer">',
+          ...htmlList([data.footer], impl, 2),
+          "  </div>",
+        ]
+      : []),
+    close,
+  ].join("\n");
+}
+
+/** React 항목 데이터 한 줄(또는 하위 메뉴가 있으면 여러 줄). */
+function reactItem(link: SidebarNavigationLink, depth: number): string[] {
+  const fields = [`label: "${link.label}"`, `href: "${link.href}"`];
+  if (link.icon) fields.push(`icon: ${REACT_ICON}`);
+  if (link.badge) fields.push(`badge: "${link.badge}"`);
+  if (link.current) fields.push("current: true");
+  if (link.disabled) fields.push("disabled: true");
+  if (!link.items) return [`${pad(depth)}{ ${fields.join(", ")} },`];
+  return [
+    `${pad(depth)}{`,
+    ...fields.map((field) => `${pad(depth + 1)}${field},`),
+    `${pad(depth + 1)}items: [`,
+    ...link.items.flatMap((child) => reactItem(child, depth + 2)),
+    `${pad(depth + 1)}],`,
+    `${pad(depth)}},`,
+  ];
+}
+
+function reactBlock(item: SidebarNavigationValues, attrs: string) {
+  const data = sidebarNavigationData(item);
+  const props = attrs
+    ? attrs
+        .trim()
+        .split(" ")
+        .map((attr) => `  ${attr}`)
+    : [];
+  if (data.header) props.push(`  header="${data.header}"`);
+  if (data.footer) {
+    const footer = data.footer;
+    props.push(
+      "  footer={",
+      '    <ul className="rbui-sidebar-navigation-list">',
+      `      <SidebarNavigationItem href="${footer.href}" icon={${REACT_ICON}}>`,
+      `        ${footer.label}`,
+      "      </SidebarNavigationItem>",
+      "    </ul>",
+      "  }",
+    );
+  }
+  const groups = data.groups.flatMap((group) => [
+    "    {",
+    ...(group.heading ? [`      label: "${group.heading}",`] : []),
+    ...(group.collapsible ? ["      collapsible: true,"] : []),
+    "      items: [",
+    ...group.items.flatMap((link) => reactItem(link, 4)),
+    "      ],",
+    "    },",
+  ]);
+  return ["<SidebarNavigation", ...props, "  groups={[", ...groups, "  ]}", "/>"].join("\n");
+}
+
+function block(item: SidebarNavigationValues, impl: Impl, spread: string | null) {
+  // 기본값은 적지 않는다. 다만 펼쳐 비교하는 축은 줄마다 차이가 보이도록 늘 적는다.
+  const parts: string[] = [];
+  if (spread === "size" || item.size !== "m") parts.push(`size="${item.size}"`);
+  if (item.collapsed) parts.push("collapsed");
+  const attrs = parts.length > 0 ? ` ${parts.join(" ")}` : "";
+  return impl === "react" ? reactBlock(item, attrs) : htmlBlock(item, impl, attrs);
+}
+
+export const sidebarNavigationCode = (items: Values[], impl: Impl, spread: string | null) =>
+  items.map((item) => block(item as unknown as SidebarNavigationValues, impl, spread)).join("\n\n");

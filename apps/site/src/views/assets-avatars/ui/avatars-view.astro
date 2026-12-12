@@ -1,0 +1,540 @@
+---
+import {
+  AVATAR_PRESET_STYLES,
+  avatarPresetDataUri,
+  listAvatarPresets,
+  pickAvatar,
+} from "@rebapui/assets/avatars";
+import { CodeBlock, DocArticle, Icon } from "@/shared/ui";
+
+// 프리셋 목록은 모두 @rebapui/assets/avatars에서 읽는다. 스타일 이름만 패키지 머리말의 설명과 맞춰 적는다.
+const STYLE_LABELS: Record<(typeof AVATAR_PRESET_STYLES)[number], string> = {
+  aura: "오로라 그라데이션",
+  pastel: "파스텔 말랑",
+  tile: "컬러 표정 타일",
+};
+const GROUPS = AVATAR_PRESET_STYLES.map((style) => ({
+  style,
+  label: STYLE_LABELS[style],
+  presets: listAvatarPresets(style),
+}));
+const TOTAL = GROUPS.reduce((sum, group) => sum + group.presets.length, 0);
+
+const SEED = "member-01";
+const SEEDED = AVATAR_PRESET_STYLES.map((style) => ({
+  ...pickAvatar(SEED, style),
+  label: STYLE_LABELS[style],
+}));
+
+const SHAPES = [
+  { value: "circle", label: "원형" },
+  { value: "rounded", label: "둥근 사각형" },
+] as const;
+const SIZES = [
+  { value: "m", label: "M" },
+  { value: "l", label: "L" },
+  { value: "xl", label: "XL" },
+] as const;
+
+const USAGE = `import { avatarPresetDataUri, pickAvatar } from "@rebapui/assets/avatars";
+
+// 같은 시드(사용자 ID·이메일 등)는 늘 같은 그림이 됩니다.
+const src = avatarPresetDataUri({ style: "pastel", seed: user.id });
+
+// 순서로 직접 고를 수도 있습니다(0부터 셉니다).
+const teamSrc = avatarPresetDataUri({ style: "tile", index: 3 });
+
+// 이름이나 SVG 문자열이 함께 필요하면 pickAvatar를 씁니다.
+const { name, svg } = pickAvatar(user.id, "aura");`;
+const MARKUP = `<span class="rbui-avatar" data-size="l">
+  <img src="data:image/svg+xml;…" alt="김지현" />
+</span>`;
+---
+
+<DocArticle eyebrow="에셋 · 묶음" title="아바타">
+  <Fragment slot="lead">
+    프로필 사진이 없는 사람이나 팀에 붙이는 기본 아바타 {TOTAL}종입니다. 외부 이미지 요청 없이 SVG로
+    바로 만들고, 사용자 ID 같은 시드를 넘기면 늘 같은 그림을 돌려줍니다.
+  </Fragment>
+
+  <section aria-labelledby="seed">
+    <p class="section-index" aria-hidden="true">
+      01
+    </p>
+    <h2 id="seed">시드 미리보기</h2>
+    <p>시드를 바꿔 보면 스타일마다 어떤 그림이 고정되는지 바로 볼 수 있습니다.</p>
+
+    <div class="seed-panel" data-avatar-seed>
+      <div class="seed-controls">
+        <div class="seed-field">
+          <label for="avatar-seed">시드</label>
+          <input
+            id="avatar-seed"
+            class="rbui-text-field"
+            type="text"
+            value={SEED}
+            placeholder="사용자 ID나 이메일 입력..."
+            autocomplete="off"
+            spellcheck="false"
+            data-seed-input
+          />
+        </div>
+        <fieldset class="option">
+          <legend>모양</legend>
+          <div class="rbui-segmented-control" data-size="m">
+            {SHAPES.map((shape, index) => (
+              <label>
+                <input
+                  type="radio"
+                  name="avatar-shape"
+                  value={shape.value}
+                  checked={index === 0}
+                  data-seed-option="shape"
+                />
+                {shape.label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="option">
+          <legend>크기</legend>
+          <div class="rbui-segmented-control" data-size="m">
+            {SIZES.map((size) => (
+              <label>
+                <input
+                  type="radio"
+                  name="avatar-size"
+                  value={size.value}
+                  checked={size.value === "xl"}
+                  data-seed-option="size"
+                />
+                {size.label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+
+      <ul class="seed-results" aria-live="polite">
+        {SEEDED.map((item) => (
+          <li class="seed-result" data-seed-style={item.style}>
+            <div class="seed-avatar-box">
+              <span class="rbui-avatar" data-size="xl" data-seed-avatar>
+                <img src={item.dataUri} alt={item.name} />
+              </span>
+            </div>
+            <div class="seed-meta">
+              <strong>{item.label}</strong>
+              <span class="seed-name">
+                <span data-seed-name>{item.name}</span> ·{" "}
+                <code>
+                  {item.style} #<span data-seed-index>{item.index}</span>
+                </code>
+              </span>
+            </div>
+            <button
+              type="button"
+              class="rbui-button"
+              data-size="s"
+              data-variant="outlined"
+              data-seed-copy={item.style}
+            >
+              <span slot="start" aria-hidden="true">
+                <Icon name="copy" />
+              </span>
+              <span data-copy-label>코드 복사</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="presets">
+    <p class="section-index" aria-hidden="true">
+      02
+    </p>
+    <h2 id="presets">전체 프리셋</h2>
+    <p>
+      스타일마다 {GROUPS[0].presets.length}종씩 준비되어 있습니다. 원하는 그림을 누르면 해당
+      프리셋을 바로 불러오는 코드가 복사됩니다.
+    </p>
+    <div class="preset-groups" data-avatar-gallery>
+      {GROUPS.map((group) => (
+        <section class="preset-group" aria-labelledby={`avatars-${group.style}`}>
+          <h3 id={`avatars-${group.style}`}>
+            {group.label} <code class="style-code">{group.style}</code>
+          </h3>
+          <ul class="preset-grid">
+            {group.presets.map((preset) => (
+              <li>
+                <button
+                  type="button"
+                  class="preset"
+                  data-preset-style={group.style}
+                  data-preset-index={preset.index}
+                  data-preset-name={preset.name}
+                  aria-label={`${preset.name} 코드 복사`}
+                >
+                  <span class="rbui-avatar" data-size="l">
+                    <img
+                      src={avatarPresetDataUri({ style: group.style, index: preset.index })}
+                      alt=""
+                    />
+                  </span>
+                  <span class="preset-name">{preset.name}</span>
+                  <span class="preset-index">#{preset.index}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+    <rbui-toaster></rbui-toaster>
+  </section>
+
+  <section aria-labelledby="usage">
+    <p class="section-index" aria-hidden="true">
+      03
+    </p>
+    <h2 id="usage">코드에서 쓰기</h2>
+    <p>
+      <code>avatarPresetDataUri</code>는 <code>&lt;img src&gt;</code>에 바로 넣는 data URI를
+      돌려줍니다. 아바타 컴포넌트에 넣으면 원형·둥근 사각형 모양과 크기를 그대로 따릅니다.
+    </p>
+    <CodeBlock code={USAGE} lang="ts" />
+    <CodeBlock code={MARKUP} lang="html" />
+    <p class="note">
+      아바타 옆에 이름 글이 함께 있으면 <code>alt=""</code>로 두어 이름이 두 번 읽히지 않게 합니다.
+    </p>
+  </section>
+</DocArticle>
+
+<script>
+  import { pickAvatar, type AvatarPresetStyle } from "@rebapui/assets/avatars";
+
+  type Toaster = HTMLElement & {
+    show(options: { title: string; description?: string; color?: string }): string;
+  };
+
+  const IMPORT = `import { avatarPresetDataUri } from "@rebapui/assets/avatars";`;
+  const DEFAULT_SEED = "member-01";
+
+  let controller: AbortController | null = null;
+  const timers = new Set<ReturnType<typeof setTimeout>>();
+
+  const copy = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const init = () => {
+    const panel = document.querySelector<HTMLElement>("[data-avatar-seed]:not([data-bound])");
+    const gallery = document.querySelector<HTMLElement>("[data-avatar-gallery]:not([data-bound])");
+    if (!panel || !gallery) return;
+    panel.dataset.bound = "";
+    gallery.dataset.bound = "";
+    controller?.abort();
+    controller = new AbortController();
+    const { signal } = controller;
+
+    const input = panel.querySelector<HTMLInputElement>("[data-seed-input]")!;
+    const results = [...panel.querySelectorAll<HTMLElement>("[data-seed-style]")];
+    const seed = () => input.value.trim() || DEFAULT_SEED;
+
+    const render = () => {
+      for (const result of results) {
+        const picked = pickAvatar(seed(), result.dataset.seedStyle as AvatarPresetStyle);
+        const img = result.querySelector<HTMLImageElement>("[data-seed-avatar] img")!;
+        img.src = picked.dataUri;
+        img.alt = picked.name;
+        result.querySelector("[data-seed-name]")!.textContent = picked.name;
+        result.querySelector("[data-seed-index]")!.textContent = String(picked.index);
+      }
+    };
+
+    input.addEventListener("input", render, { signal });
+
+    panel.addEventListener(
+      "change",
+      (event) => {
+        const option = event.target;
+        if (!(option instanceof HTMLInputElement) || !option.dataset.seedOption) return;
+        const attribute = option.dataset.seedOption === "shape" ? "shape" : "size";
+        for (const avatar of panel.querySelectorAll<HTMLElement>("[data-seed-avatar]"))
+          avatar.dataset[attribute] = option.value;
+      },
+      { signal },
+    );
+
+    for (const button of panel.querySelectorAll<HTMLButtonElement>("[data-seed-copy]")) {
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const label = button.querySelector("[data-copy-label]")!;
+      button.addEventListener(
+        "click",
+        async () => {
+          const style = button.dataset.seedCopy;
+          const code = `${IMPORT}\n\nconst src = avatarPresetDataUri({ style: "${style}", seed: ${JSON.stringify(seed())} });`;
+          if (!(await copy(code))) return;
+          button.dataset.variant = "accent";
+          label.textContent = "복사됨";
+          if (timer) {
+            clearTimeout(timer);
+            timers.delete(timer);
+          }
+          timer = setTimeout(() => {
+            button.dataset.variant = "outlined";
+            label.textContent = "코드 복사";
+          }, 1400);
+          timers.add(timer);
+        },
+        { signal },
+      );
+    }
+
+    gallery.addEventListener(
+      "click",
+      async (event) => {
+        const button = (event.target as Element | null)?.closest<HTMLButtonElement>(
+          "[data-preset-style]",
+        );
+        if (!button) return;
+        const { presetStyle: style, presetIndex: index, presetName: name } = button.dataset;
+        const code = `${IMPORT}\n\nconst src = avatarPresetDataUri({ style: "${style}", index: ${index} });`;
+        if (!(await copy(code))) return;
+        document.querySelector<Toaster>("rbui-toaster")?.show({
+          title: "코드를 복사했습니다",
+          description: `${name} · ${style} #${index}`,
+          color: "success",
+        });
+      },
+      { signal },
+    );
+
+    // 뒤로가기로 돌아와 브라우저가 입력값을 되살렸을 수 있으니 지금 값으로 맞춘다.
+    render();
+  };
+
+  document.addEventListener("astro:page-load", init);
+  document.addEventListener("astro:before-swap", () => {
+    controller?.abort();
+    controller = null;
+    for (const timer of timers) clearTimeout(timer);
+    timers.clear();
+  });
+</script>
+
+<style>
+  .seed-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.25rem;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: var(--rbui-sys-radius-l);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: var(--rbui-sys-color-surface-raised);
+  }
+
+  .seed-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.875rem 1.25rem;
+  }
+
+  .seed-field {
+    display: grid;
+    flex: 1 1 14rem;
+    gap: 0.375rem;
+    min-width: 0;
+  }
+
+  .seed-field label,
+  .option legend {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .option {
+    display: grid;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .option legend {
+    float: left;
+    margin-bottom: 0.375rem;
+    padding: 0;
+  }
+
+  .seed-results {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .seed-result {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.875rem;
+    min-width: 0;
+    padding: 0.75rem;
+    border-radius: var(--rbui-sys-radius-m);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: color-mix(
+      in oklch,
+      var(--rbui-sys-color-text-normal) 3.5%,
+      var(--rbui-sys-color-surface-default)
+    );
+  }
+
+  /* 크기를 바꿔도 줄 높이가 흔들리지 않도록 가장 큰 아바타 자리를 잡아 둔다. */
+  .seed-avatar-box {
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+  }
+
+  .seed-meta {
+    display: grid;
+    gap: 0.25rem;
+    min-width: 0;
+    font-size: 0.875rem;
+  }
+
+  .seed-name {
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .seed-name code,
+  .style-code {
+    font-family: var(--rbui-sys-font-family-code);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .preset-groups {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .preset-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.625rem;
+  }
+
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .preset-grid > li {
+    display: grid;
+    min-width: 0;
+  }
+
+  .preset {
+    display: grid;
+    justify-items: center;
+    gap: 0.375rem;
+    min-width: 0;
+    padding: 0.875rem 0.5rem 0.75rem;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: var(--rbui-sys-radius-l);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: var(--rbui-sys-color-surface-default);
+    color: var(--rbui-sys-color-text-normal);
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 0.12s;
+  }
+
+  .preset:hover {
+    background: color-mix(
+      in oklch,
+      var(--rbui-sys-color-text-normal) 4%,
+      var(--rbui-sys-color-surface-default)
+    );
+  }
+
+  .preset:focus-visible {
+    outline: 2px solid var(--rbui-sys-color-brand-border-loud);
+    outline-offset: 2px;
+  }
+
+  .preset-name {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 0.8125rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .preset-index {
+    font-family: var(--rbui-sys-font-family-code);
+    font-size: 0.6875rem;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .note {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.75;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  @media (max-width: 30rem) {
+    .seed-panel {
+      padding: 1rem;
+    }
+
+    .seed-result {
+      grid-template-columns: 5rem minmax(0, 1fr);
+    }
+
+    .seed-result > button {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .seed-results {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .seed-result {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      text-align: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .preset {
+      transition: none;
+    }
+  }
+</style>

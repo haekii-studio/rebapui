@@ -1,0 +1,43 @@
+# 주간 점검: 보안 취약점 · 의존성 새 버전 · 정적 검사 · 민감 정보 노출을 inbox:audit 이슈 하나로 알린다.
+# AI를 쓰지 않는다. 확인할 것이 없으면 열린 이슈를 닫는다.
+name: Weekly Audit
+on:
+  schedule:
+    - cron: "30 0 * * 1" # UTC. 서울 기준 월요일 09:30
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    env:
+      # pnpm 저장소를 작업 폴더 밖에 둔다. 안에 두면 포맷·린트 검사가 저장소 파일까지 읽는다.
+      npm_config_store_dir: /tmp/pnpm-store
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TITLE: "[주간 점검] 보안 · 의존성 · 정적 검사 결과"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/audit.mjs --out /tmp/audit.json
+      - name: inbox:audit 이슈 갱신
+        run: |
+          set -euo pipefail
+          jq -r .markdown /tmp/audit.json > /tmp/audit.md
+          EXISTING="$(gh issue list --state open --label inbox:audit --json number,title \
+            | jq -r --arg t "$TITLE" '[.[] | select(.title == $t)][0].number // empty')"
+          if [ "$(jq -r .hasFindings /tmp/audit.json)" = "true" ]; then
+            if [ -n "$EXISTING" ]; then
+              gh issue edit "$EXISTING" --body-file /tmp/audit.md
+            else
+              gh issue create --label inbox:audit,needs-triage --title "$TITLE" --body-file /tmp/audit.md
+            fi
+          elif [ -n "$EXISTING" ]; then
+            gh issue close "$EXISTING" --comment "이번 주 점검에서 확인할 항목이 없어 닫습니다."
+          fi

@@ -1,0 +1,43 @@
+import { Directive, input } from "@angular/core";
+import type { Contract } from "@rebapui/styles/contract";
+
+type CardContract = Contract["card"];
+
+/**
+ * 카드. 원래 요소(div·article·li)에 붙여 디자인 시스템 CSS(.rbui-card)의 한 칸으로 만든다.
+ * 안쪽 요소에 slot="media"·"header"·"footer"를 주면 미디어·제목·푸터 자리에 놓이고, 나머지는 본문이다.
+ *
+ * @example
+ * ```html
+ * <article rbuiCard>
+ *   <h3 slot="header"><a class="rbui-card-link" routerLink="/projects/42">주간 회의록</a></h3>
+ *   <p>지난주 결정 사항과 다음 할 일을 정리했습니다.</p>
+ * </article>
+ * ```
+ */
+@Directive({
+  selector: "[rbuiCard]",
+  host: {
+    class: "rbui-card",
+    "[attr.data-variant]": "variant() ?? null",
+    "[attr.data-size]": "size() ?? null",
+    "[attr.data-material]": "material() || null",
+  },
+})
+export class RbuiCard {
+  /**
+   * 스타일
+   * @default "outlined"
+   */
+  readonly variant = input<CardContract["variant"]>();
+  /**
+   * 안쪽 여백 단계
+   * @default "m"
+   */
+  readonly size = input<CardContract["size"]>();
+  /**
+   * 면의 재질(plain · accent 제외)
+   * @default "solid"
+   */
+  readonly material = input<CardContract["material"]>();
+}

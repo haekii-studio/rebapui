@@ -1,0 +1,840 @@
+---
+import {
+  PALETTE_FAMILIES,
+  SYSTEM_COLORS,
+  SYSTEM_USAGE,
+  SETTING_NAMES,
+} from "@/shared/lib/design-tokens";
+import { CodeBlock, DocPager, SettingTable } from "@/shared/ui";
+import ColorMatrixDiagram from "./color-matrix-diagram.astro";
+
+// 색 목록은 모두 디자인 시스템 원본 CSS에서 읽는다(shared/lib/design-tokens). 여기에 이름·값을 옮겨 적지 않는다.
+
+// 시스템 토큰을 원본 주석 단위로 묶는다.
+const SYS_GROUPS = [...new Set(SYSTEM_COLORS.map((token) => token.group))].map((group) => ({
+  group,
+  tokens: SYSTEM_COLORS.filter((token) => token.group === group),
+}));
+
+// 쓰임 중심 절에 놓을 토큰. 쓰는 곳 글은 system.css 머리말("쓰는 곳")에서 읽는다.
+const usage = (name: string) => {
+  const text = SYSTEM_USAGE.get(name);
+  if (!text) throw new Error(`system.css 쓰는 곳 목록에 없는 토큰입니다: ${name}`);
+  return text;
+};
+const SURFACE_TOKENS = [
+  "surface-default",
+  "surface-raised",
+  "surface-lowered",
+  "surface-border",
+  "text-normal",
+  "text-quiet",
+  "text-link",
+  "disabled-fill",
+  "disabled-border",
+  "disabled-text",
+];
+const EFFECT_TOKENS = ["overlay-modal", "shadow", "focus"];
+
+// 의미 색 9칸과 그 칸을 실제로 쓰는 컴포넌트 견본. 견본은 고른 색(data-color)을 따라 바뀐다.
+const COLORS = [
+  { value: "brand", label: "브랜드" },
+  { value: "neutral", label: "중립" },
+  { value: "success", label: "성공" },
+  { value: "warning", label: "경고" },
+  { value: "danger", label: "위험" },
+];
+const callout = (variant: string) =>
+  `<div class="rbui-callout" data-color="brand" data-variant="${variant}" data-size="s" data-follow-color>참고 상자</div>`;
+const button = (variant: string, text: string) =>
+  `<button type="button" class="rbui-button" data-color="brand" data-variant="${variant}" data-size="s" data-follow-color>${text}</button>`;
+const SLOT_GROUPS = [
+  {
+    role: "면 (fill)",
+    slots: [
+      { name: "fill-quiet", specimen: callout("filled") },
+      { name: "fill-normal", specimen: button("filled", "연한 채움") },
+      { name: "fill-loud", specimen: button("accent", "진한 채움") },
+    ],
+  },
+  {
+    role: "선 (border)",
+    slots: [
+      { name: "border-quiet", specimen: callout("filled-outlined") },
+      { name: "border-normal", specimen: button("filled-outlined", "연한 채움 + 테두리") },
+      { name: "border-loud", specimen: button("outlined", "테두리") },
+    ],
+  },
+  {
+    role: "면 위 글자 (on)",
+    slots: [
+      { name: "on-quiet", specimen: button("plain", "플레인") },
+      { name: "on-normal", specimen: button("filled", "연한 채움") },
+      { name: "on-loud", specimen: button("accent", "진한 채움") },
+    ],
+  },
+];
+
+// 색을 바꾸는 예. 브랜드 색상 각도와 진하기 두 줄로 브랜드 계단 11칸이 다시 계산된다.
+const CUSTOMIZE_SNIPPET = [
+  "/* 브랜드 색 바꾸기 (테마 설정값 덮어쓰기) */",
+  ":root {",
+  "  --rbui-thm-brand-hue: 255;",
+  "  --rbui-thm-brand-chroma: 0.16;",
+  "}",
+].join("\n");
+const COLOR_SETTINGS = SETTING_NAMES.filter(
+  (name) => name.endsWith("-hue") || name.endsWith("-chroma"),
+);
+---
+
+<article class="color-doc" data-color-doc>
+  <header class="doc-header">
+    <p class="eyebrow">디자인 토큰</p>
+    <h1>색</h1>
+    <p class="lead">
+      화면에서는 시스템 색 토큰을 쓰고, 팔레트 색 계단은 테마 설정값(색상·진하기)으로 계산되는
+      재료입니다. 보기 설정에서 컬러 스킴을 바꿔 가며 모든 견본이 어떻게 바뀌는지 바로 확인할 수
+      있습니다.
+    </p>
+  </header>
+
+  <section aria-labelledby="sys-surface">
+    <p class="section-index" aria-hidden="true">
+      01
+    </p>
+    <h2 id="sys-surface">바탕면과 글자</h2>
+    <p>
+      화면의 바탕과 글자에 쓰는 색입니다. 어느 컴포넌트든 이 칸을 같은 뜻으로 쓰므로, 견본에서 칸이
+      어디에 놓이는지 보고 고르면 됩니다. 각 줄을 누르면 변수 이름이 복사됩니다.
+    </p>
+    <div class="surface-demo" aria-hidden="true">
+      <p class="demo-text">본문 글자</p>
+      <p class="demo-quiet">
+        도움말처럼 흐린 글자 · <span class="demo-link">링크</span>
+      </p>
+      <div class="demo-panes">
+        <div class="demo-raised">떠 있는 면</div>
+        <div class="demo-lowered">들어간 면</div>
+      </div>
+    </div>
+    <ul class="usage-list">
+      {SURFACE_TOKENS.map((name) => (
+        <li class="usage-row">
+          <button type="button" class="usage-copy" data-copy={`--rbui-sys-color-${name}`}>
+            <span
+              class="swatch"
+              style={`background: var(--rbui-sys-color-${name})`}
+              aria-hidden="true"
+            />
+            <span class="usage-meta">
+              <code class="token-name">--rbui-sys-color-{name}</code>
+              <span class="usage-text">{usage(name)}</span>
+            </span>
+            <span class="copy-hint" aria-live="polite">
+              복사
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="sys-variants">
+    <p class="section-index" aria-hidden="true">
+      02
+    </p>
+    <h2 id="sys-variants">의미 색 9칸</h2>
+    <p>
+      버튼·콜아웃처럼 색(color)을 고르는 컴포넌트는 색 이름이 없는 9칸만 씁니다.
+      <code>data-color</code> 값이 이 칸을 그 색 묶음으로 바꿔 끼우므로, 색을 골라 보면 같은 칸이
+      어떻게 바뀌는지 볼 수 있습니다.
+    </p>
+    <p>
+      9칸은 면·선·면 위 글자를 조용·보통·강함 세기로 나눈 것입니다. 팔레트 번호가 실제 명도라서,
+      번호 차이만으로 대비를 지킵니다. 40 떨어지면 큰 글자와 아이콘에, 50 떨어지면 본문 글자에 쓸 수
+      있습니다.
+    </p>
+    <ColorMatrixDiagram />
+    <fieldset class="variant-picker">
+      <legend>색 고르기</legend>
+      <div class="rbui-segmented-control" data-size="s">
+        {COLORS.map((color) => (
+          <label>
+            <input
+              type="radio"
+              name="variant-board"
+              value={color.value}
+              checked={color.value === "brand"}
+              data-color-choice
+            />
+            {color.label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <div class="variant-board" data-color="brand" data-color-board>
+      {SLOT_GROUPS.map((group) => (
+        <div class="slot-group">
+          <p class="sys-group-title">{group.role}</p>
+          <ul class="usage-list">
+            {group.slots.map(({ name, specimen }) => (
+              <li class="usage-row">
+                <button type="button" class="usage-copy" data-copy={`--rbui-sys-color-${name}`}>
+                  <span
+                    class="swatch"
+                    style={`background: var(--rbui-sys-color-${name})`}
+                    aria-hidden="true"
+                  />
+                  <span class="usage-meta">
+                    <code class="token-name">--rbui-sys-color-{name}</code>
+                    <span class="usage-text">{usage(name)}</span>
+                    <span class="usage-sub">
+                      지금 색: <code data-variant-name={name}>--rbui-sys-color-brand-{name}</code>
+                    </span>
+                  </span>
+                  <span class="copy-hint" aria-live="polite">
+                    복사
+                  </span>
+                </button>
+                <div class="usage-specimen" inert set:html={specimen} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="sys-effects">
+    <p class="section-index" aria-hidden="true">
+      03
+    </p>
+    <h2 id="sys-effects">백드롭·그림자·초점</h2>
+    <p>면을 띄우거나 가리고, 키보드 초점을 알리는 색입니다.</p>
+    <ul class="usage-list">
+      {EFFECT_TOKENS.map((name) => (
+        <li class="usage-row">
+          <button type="button" class="usage-copy" data-copy={`--rbui-sys-color-${name}`}>
+            <span
+              class="swatch"
+              style={`background: var(--rbui-sys-color-${name})`}
+              aria-hidden="true"
+            />
+            <span class="usage-meta">
+              <code class="token-name">--rbui-sys-color-{name}</code>
+              <span class="usage-text">{usage(name)}</span>
+            </span>
+            <span class="copy-hint" aria-live="polite">
+              복사
+            </span>
+          </button>
+          <div class="usage-specimen" aria-hidden="true">
+            <span class={`effect-sample effect-${name}`} />
+          </div>
+        </li>
+      ))}
+    </ul>
+    <details class="all-tokens">
+      <summary>시스템 색 토큰 전체와 연결된 팔레트 칸 보기</summary>
+      <div class="sys-groups">
+        {SYS_GROUPS.map((entry) => (
+          <div class="sys-group">
+            <p class="sys-group-title">{entry.group}</p>
+            <ul class="sys-list">
+              {entry.tokens.map((token) => {
+                const cssVar = `--rbui-sys-color-${token.name}`;
+                return (
+                  <li>
+                    <button type="button" class="token-row" data-copy={cssVar}>
+                      <span
+                        class="swatch"
+                        style={`background: var(${cssVar})`}
+                        aria-hidden="true"
+                      />
+                      <span class="token-meta">
+                        <code class="token-name">{cssVar}</code>
+                        <span class="token-role">
+                          라이트 <code>{token.light}</code> / 다크 <code>{token.dark}</code>
+                        </span>
+                      </span>
+                      <span class="copy-hint" aria-live="polite">
+                        복사
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </details>
+  </section>
+
+  <section aria-labelledby="ref-tokens">
+    <p class="section-index" aria-hidden="true">
+      04
+    </p>
+    <h2 id="ref-tokens">팔레트 색 계단</h2>
+    <p>
+      테마 설정값으로 계산되는 색 칸입니다. 이름 뒤의 숫자는 실제 밝기(oklch 명도 × 100)이고, 채도는
+      설정값(진하기)을 명도 가운데에서 그대로 쓰고 양 끝으로 갈수록 줄입니다. 칸 하나를 손으로
+      다듬고 싶으면 테마 파일에 그 칸을 직접 적습니다.
+    </p>
+
+    <div class="palette-groups">
+      {PALETTE_FAMILIES.map((group) => (
+        <div class="palette-group">
+          <div class="palette-head">
+            <h3>{group.family}</h3>
+          </div>
+          <ul class="swatch-strip">
+            {group.steps.map((step) => {
+              const id = `${group.family}-${step}`;
+              const cssVar = `--rbui-pal-${id}`;
+              return (
+                <li>
+                  <button type="button" class="swatch-card" data-copy={cssVar}>
+                    <span class="swatch-chip">
+                      <span
+                        class="swatch-fill"
+                        style={`background: var(${cssVar})`}
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <span class="swatch-info">
+                      <span class="swatch-top">
+                        <strong class="swatch-step">{step}</strong>
+                        <span class="copy-hint" aria-live="polite">
+                          복사
+                        </span>
+                      </span>
+                      <code class="swatch-var">{id}</code>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="customize">
+    <p class="section-index" aria-hidden="true">
+      05
+    </p>
+    <h2 id="customize">색 커스터마이징</h2>
+    <p>
+      테마 설정값의 색상 각도와 진하기만 바꾸면 계단 전체가 다시 계산되고, 라이트·다크 대비 규칙은
+      시스템 토큰이 그대로 이어받습니다. 아래는 지금 테마의 색 설정값입니다.
+    </p>
+    <SettingTable names={COLOR_SETTINGS} />
+    <CodeBlock code={CUSTOMIZE_SNIPPET} lang="css" />
+  </section>
+
+  <DocPager />
+</article>
+
+<script>
+  // 이 스크립트는 처음 한 번만 돈다. 사이트 안 이동으로 이 페이지에 다시 들어와도 동작하도록,
+  // 페이지 요소에 직접 걸지 않고 문서에 한 번 건 위임 리스너가 이 문서([data-color-doc]) 안의 조작만 받는다.
+
+  // 색 고르기. 9칸 묶음과 견본에 고른 색을 걸고, 지금 색의 변수 이름을 바꿔 적는다.
+  document.addEventListener("change", (event) => {
+    const input = event.target;
+    if (
+      !(input instanceof HTMLInputElement) ||
+      !input.matches("[data-color-doc] [data-color-choice]")
+    )
+      return;
+    const board = input
+      .closest("[data-color-doc]")
+      ?.querySelector<HTMLElement>("[data-color-board]");
+    if (!board) return;
+    board.dataset.color = input.value;
+    for (const specimen of board.querySelectorAll<HTMLElement>("[data-follow-color]"))
+      specimen.dataset.color = input.value;
+    for (const name of board.querySelectorAll<HTMLElement>("[data-variant-name]"))
+      name.textContent = `--rbui-sys-color-${input.value}-${name.dataset.variantName}`;
+  });
+
+  // 토큰 이름 복사.
+  const timers = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>();
+
+  document.addEventListener("click", async (event) => {
+    const button = (event.target as Element | null)?.closest<HTMLButtonElement>(
+      "[data-color-doc] button[data-copy]",
+    );
+    const value = button?.dataset.copy;
+    if (!button || !value) return;
+
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      return;
+    }
+
+    button.dataset.copied = "true";
+    const hint = button.querySelector(".copy-hint");
+    if (hint) hint.textContent = "복사됨";
+
+    clearTimeout(timers.get(button));
+    timers.set(
+      button,
+      setTimeout(() => {
+        delete button.dataset.copied;
+        if (hint) hint.textContent = "복사";
+      }, 1400),
+    );
+  });
+</script>
+
+<style>
+  .color-doc {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .doc-header {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    margin: 0.25rem 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.875rem;
+    padding-top: 2rem;
+    border-top: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+  }
+
+  .section-index {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--rbui-sys-color-text-normal);
+  }
+
+  section p {
+    margin: 0;
+    line-height: 1.75;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  code {
+    font-family: var(--rbui-sys-font-family-code);
+    font-size: 0.875em;
+  }
+
+  p code {
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+    background: color-mix(in oklch, var(--rbui-sys-color-text-normal) 6%, transparent);
+    color: var(--rbui-sys-color-text-normal);
+  }
+
+  /* 바탕면과 글자 견본. 칸이 실제로 어디에 놓이는지 작은 화면으로 보인다. */
+  .surface-demo {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: var(--rbui-sys-radius-l);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: var(--rbui-sys-color-surface-default);
+  }
+
+  .demo-text {
+    margin: 0;
+    font-weight: 600;
+    color: var(--rbui-sys-color-text-normal);
+  }
+
+  .demo-quiet {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .demo-link {
+    color: var(--rbui-sys-color-text-link);
+    text-decoration: underline;
+  }
+
+  .demo-panes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  .demo-raised,
+  .demo-lowered {
+    padding: 0.875rem 1rem;
+    border-radius: var(--rbui-sys-radius-m);
+    corner-shape: var(--rbui-sys-corner-box);
+    font-size: 0.875rem;
+  }
+
+  .demo-raised {
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    background: var(--rbui-sys-color-surface-raised);
+    box-shadow: var(--rbui-sys-shadow-s);
+  }
+
+  .demo-lowered {
+    background: var(--rbui-sys-color-surface-lowered);
+  }
+
+  /* 쓰임 줄. 왼쪽은 눌러 복사하는 토큰 설명, 오른쪽은 그 칸을 쓰는 견본이다. */
+  .usage-list {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .usage-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem 1rem;
+    align-items: center;
+    padding: 0.625rem 0.75rem;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: 0.75rem;
+  }
+
+  @media (min-width: 40rem) {
+    .usage-row:has(.usage-specimen) {
+      grid-template-columns: minmax(0, 1fr) 11rem;
+    }
+  }
+
+  .usage-copy {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .usage-meta {
+    display: grid;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .usage-text {
+    font-size: 0.875rem;
+    color: var(--rbui-sys-color-text-normal);
+  }
+
+  .usage-sub {
+    font-size: 0.75rem;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .usage-specimen {
+    display: grid;
+    justify-items: start;
+  }
+
+  .variant-picker {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .variant-picker legend {
+    margin-bottom: 0.375rem;
+    padding: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .variant-board {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .slot-group {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  /* 백드롭·그림자·초점 견본. */
+  .effect-sample {
+    display: block;
+    width: 6rem;
+    height: 2.25rem;
+    border-radius: var(--rbui-sys-radius-m);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: var(--rbui-sys-color-surface-raised);
+  }
+
+  .effect-overlay-modal {
+    background:
+      linear-gradient(var(--rbui-sys-color-overlay-modal), var(--rbui-sys-color-overlay-modal)),
+      repeating-linear-gradient(
+        45deg,
+        var(--rbui-sys-color-surface-default) 0 6px,
+        var(--rbui-sys-color-neutral-fill-normal) 6px 12px
+      );
+  }
+
+  .effect-shadow {
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    box-shadow: var(--rbui-sys-shadow-m);
+  }
+
+  .effect-focus {
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-neutral-border-loud);
+    outline: var(--rbui-sys-focus-ring);
+    outline-offset: var(--rbui-sys-focus-ring-offset);
+  }
+
+  .all-tokens summary {
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .all-tokens[open] summary {
+    margin-bottom: 1rem;
+  }
+
+  .sys-groups {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .sys-group {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .sys-group-title {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .sys-list {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .token-row {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: 0.75rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .token-row:hover {
+    background: color-mix(in oklch, var(--rbui-sys-color-text-normal) 3%, transparent);
+  }
+
+  .swatch {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: 0.5rem;
+  }
+
+  .token-meta {
+    display: grid;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .token-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--rbui-sys-color-text-normal);
+    overflow-wrap: anywhere;
+  }
+
+  .token-role {
+    font-size: 0.8125rem;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .copy-hint {
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .token-row[data-copied="true"] .copy-hint,
+  .usage-copy[data-copied="true"] .copy-hint {
+    background: var(--rbui-sys-color-brand-fill-loud);
+    color: var(--rbui-sys-color-brand-on-loud);
+  }
+
+  .palette-groups {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .palette-group {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .palette-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.375rem 0.75rem;
+  }
+
+  .swatch-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .swatch-card {
+    display: grid;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.5rem;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: 0.75rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .swatch-card:hover {
+    background: color-mix(in oklch, var(--rbui-sys-color-text-normal) 3%, transparent);
+  }
+
+  .swatch-card[data-copied="true"] {
+    border-color: var(--rbui-sys-color-focus);
+  }
+
+  .swatch-chip {
+    display: block;
+    height: 3.5rem;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  .swatch-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .swatch-info {
+    display: grid;
+    gap: 0.125rem;
+    padding-inline: 0.125rem;
+  }
+
+  .swatch-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .swatch-card[data-copied="true"] .copy-hint {
+    background: var(--rbui-sys-color-brand-fill-loud);
+    color: var(--rbui-sys-color-brand-on-loud);
+  }
+
+  .swatch-step {
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .swatch-var {
+    font-size: 0.75rem;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+</style>

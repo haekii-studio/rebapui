@@ -1,0 +1,51 @@
+import type { Contract } from "@rebapui/styles/contract";
+import type { Ref, TextareaHTMLAttributes } from "react";
+import { useFieldControl } from "../field/field";
+
+type TextareaContract = Contract["textarea"];
+
+/** 텍스트 영역 속성. 이 인터페이스에 직접 적은 속성이 문서 속성 표가 된다. 나머지는 기본 textarea 속성을 그대로 받는다. */
+export interface TextareaProps extends Omit<
+  TextareaHTMLAttributes<HTMLTextAreaElement>,
+  "className"
+> {
+  /**
+   * 스타일
+   * @default "outlined"
+   */
+  variant?: TextareaContract["variant"];
+  /**
+   * 크기
+   * @default "m"
+   */
+  size?: TextareaContract["size"];
+  /**
+   * 크기 조절. auto는 내용에 맞춰 높이가 늘어난다
+   * @default "vertical"
+   */
+  resize?: TextareaContract["resize"];
+  /** 오류 상태(aria-invalid). 무엇이 틀렸는지는 글로 함께 알린다 */
+  invalid?: boolean;
+  /** 바깥에서 더할 클래스 */
+  className?: string;
+  ref?: Ref<HTMLTextAreaElement>;
+}
+
+/**
+ * 텍스트 영역. 웹 컴포넌트와 같이 진짜 `<textarea class="rbui-textarea">`를 그린다.
+ * 입력·폼 제출은 브라우저가, 생김새는 디자인 시스템 CSS가 맡는다. 폭은 담는 칸을 채운다.
+ * 폼 필드(Field) 안에 두면 라벨·도움말·오류 문구와 저절로 이어진다.
+ */
+export function Textarea({ variant, size, resize, invalid, className, ...rest }: TextareaProps) {
+  const field = useFieldControl(rest, invalid);
+  return (
+    <textarea
+      {...rest}
+      {...field}
+      className={className ? `rbui-textarea ${className}` : "rbui-textarea"}
+      data-variant={variant}
+      data-size={size}
+      data-resize={resize}
+    />
+  );
+}

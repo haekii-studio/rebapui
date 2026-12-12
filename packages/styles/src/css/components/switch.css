@@ -1,0 +1,163 @@
+/*
+ * switch · 스위치. 켜는 즉시 반영되는 설정 하나를 켜고 끈다(알림·어두운 화면 등).
+ * 저장 버튼을 눌러야 반영되는 폼 항목이나 여러 항목 고르기에는 체크박스를 쓴다.
+ *
+ * 들어가는 레이어: components
+ *
+ *   <label><input type="checkbox" role="switch" class="rbui-switch" checked /> 알림</label>
+ *
+ * 속성
+ *   data-size        xs · s · m(기본) · l · xl
+ *   :checked         켜짐
+ *   :disabled        비활성
+ *
+ * 접근성
+ *   - 진짜 체크박스에 role="switch"를 붙여 켜짐·꺼짐으로 읽힌다. Space로 켜고 끄기는 브라우저가 맡는다.
+ *   - 스위치를 label로 감싸거나 label for로 이어 이름을 준다.
+ *   - 켜짐은 핸들 위치와 트랙 색을 함께 바꿔 색에만 기대지 않는다.
+ *
+ * 스위치를 감싼 label은 스위치와 글자를 한 줄에 놓는다(:where로 우선순위 없이 둔다).
+ * 켜고 끌 때 핸들이 미끄러진다. 움직임 줄이기 설정에서는 바로 옮긴다.
+ */
+@layer components {
+  :where(label:has(.rbui-switch)) {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(0.5rem * var(--rbui-sys-scale-selector));
+    cursor: pointer;
+  }
+
+  .rbui-switch {
+    --_width: 2.25rem;
+    --_height: 1.25rem;
+    --_gap: 0.1875rem;
+    --_thumb: calc((var(--_height) - var(--_gap) * 2) * var(--rbui-sys-scale-selector));
+
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    width: calc(var(--_width) * var(--rbui-sys-scale-selector));
+    height: calc(var(--_height) * var(--rbui-sys-scale-selector));
+    margin: 0;
+    border: 0;
+    /* 선택 요소 둥글기를 따르되, 스위치는 체크박스보다 커서 4배로 키운다(기본값이면 알약 모양이 된다). */
+    border-radius: calc(var(--rbui-sys-radius-selector) * 4);
+    corner-shape: var(--rbui-sys-corner-selector);
+    background-color: color-mix(
+      in oklch,
+      var(--rbui-sys-color-text-normal) 28%,
+      var(--rbui-sys-color-surface-default)
+    );
+    background-image: var(--rbui-sys-noise-image, none);
+    background-blend-mode: soft-light;
+    cursor: pointer;
+    appearance: none;
+    transition: background-color var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing);
+  }
+
+  /* 핸들. 꺼지면 시작 쪽, 켜지면 끝 쪽에 놓인다(글 방향을 따른다). */
+  .rbui-switch::before {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(var(--_gap) * var(--rbui-sys-scale-selector));
+    inset-inline-start: calc(var(--_gap) * var(--rbui-sys-scale-selector));
+    width: var(--_thumb);
+    height: var(--_thumb);
+    border-radius: calc(var(--rbui-sys-radius-selector) * 4);
+    corner-shape: var(--rbui-sys-corner-selector);
+    background: var(--rbui-sys-color-surface-default);
+    box-shadow: var(--rbui-sys-shadow-s);
+    transition: inset-inline-start var(--rbui-sys-transition-normal)
+      var(--rbui-sys-transition-easing);
+  }
+
+  .rbui-switch:checked {
+    background-color: var(--rbui-sys-color-brand-fill-loud);
+  }
+
+  .rbui-switch:checked::before {
+    inset-inline-start: calc(100% - var(--_thumb) - var(--_gap) * var(--rbui-sys-scale-selector));
+    background: var(--rbui-sys-color-brand-on-loud);
+  }
+
+  .rbui-switch:focus-visible {
+    outline: var(--rbui-sys-focus-ring);
+    outline-offset: var(--rbui-sys-focus-ring-offset);
+  }
+
+  .rbui-switch:disabled {
+    background-color: var(--rbui-sys-color-disabled-fill);
+    box-shadow: inset 0 0 0 var(--rbui-sys-border-width-s) var(--rbui-sys-color-disabled-border);
+    cursor: not-allowed;
+  }
+
+  .rbui-switch:disabled::before {
+    background: var(--rbui-sys-color-disabled-text);
+    box-shadow: none;
+  }
+
+  .rbui-switch:checked:disabled {
+    background-color: var(--rbui-sys-color-disabled-text);
+    box-shadow: none;
+  }
+
+  .rbui-switch:checked:disabled::before {
+    background: var(--rbui-sys-color-surface-default);
+  }
+
+  :where(label:has(.rbui-switch:disabled)) {
+    color: var(--rbui-sys-color-disabled-text);
+    cursor: not-allowed;
+  }
+
+  /* ---------- 크기 ---------- */
+  .rbui-switch[data-size="xs"] {
+    --_width: 1.5rem;
+    --_height: 0.875rem;
+    --_gap: 0.125rem;
+  }
+
+  .rbui-switch[data-size="s"] {
+    --_width: 1.75rem;
+    --_height: 1rem;
+    --_gap: 0.125rem;
+  }
+
+  .rbui-switch[data-size="l"] {
+    --_width: 2.75rem;
+    --_height: 1.5rem;
+    --_gap: 0.1875rem;
+  }
+
+  .rbui-switch[data-size="xl"] {
+    --_width: 3.25rem;
+    --_height: 1.75rem;
+    --_gap: 0.25rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rbui-switch,
+    .rbui-switch::before {
+      transition: none;
+    }
+  }
+
+  /* 강제 색 모드(고대비)에서는 트랙과 핸들 색이 사라지므로 테두리와 시스템 글자색으로 그린다. */
+  @media (forced-colors: active) {
+    .rbui-switch {
+      border: 1px solid CanvasText;
+    }
+
+    .rbui-switch::before {
+      background: CanvasText;
+    }
+
+    .rbui-switch:disabled {
+      border-color: GrayText;
+    }
+
+    .rbui-switch:disabled::before {
+      background: GrayText;
+    }
+  }
+}

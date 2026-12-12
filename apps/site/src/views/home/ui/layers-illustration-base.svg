@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 384">
+  
+  <path fill="currentColor" fill-opacity="0.18" fill-rule="evenodd" d="M 32 8 H 480 Q 504 8 504 32 V 352 Q 504 376 480 376 H 32 Q 8 376 8 352 V 32 Q 8 8 32 8 Z M 32 10 Q 10 10 10 32 V 352 Q 10 374 32 374 H 480 Q 502 374 502 352 V 32 Q 502 10 480 10 Z" />
+  <path fill="currentColor" fill-opacity="1" fill-rule="evenodd" transform="translate(31.74 327) scale(.29)" d="M 10 0 H 43 C 68 0 80 13 80 34 C 80 49 73 59 60 63 L 79 88 Q 87 100 73 100 H 56 Q 51 100 47 94 L 30 70 V 91 Q 30 100 21 100 H 10 Q 0 100 0 90 V 10 Q 0 0 10 0 Z M 30 26 V 42 H 46 Q 55 42 55 34 Q 55 26 46 26 Z" />
+  <path fill="currentColor" fill-opacity="1" fill-rule="evenodd" transform="translate(56.68 327) scale(.29)" d="M 11 0 H 56 Q 66 0 66 10 V 17 Q 66 27 56 27 H 30 V 37 H 50 Q 60 37 60 47 V 51 Q 60 61 50 61 H 30 V 73 H 56 Q 66 73 66 83 V 90 Q 66 100 56 100 H 11 Q 0 100 0 89 V 11 Q 0 0 11 0 Z" />
+  <path fill="currentColor" fill-opacity="1" fill-rule="evenodd" transform="translate(77.56 327) scale(.29)" d="M 10 0 H 43 C 65 0 77 10 77 28 Q 77 42 66 48 C 76 53 81 61 81 73 C 81 91 68 100 44 100 H 10 Q 0 100 0 90 V 10 Q 0 0 10 0 Z M 30 24 V 39 H 44 Q 52 39 52 31.5 Q 52 24 44 24 Z M 30 61 V 77 H 46 Q 55 77 55 69 Q 55 61 46 61 Z" />
+  <path fill="currentColor" fill-opacity="1" fill-rule="evenodd" transform="translate(102.21 327) scale(.29)" d="M 0 90 V 41 C 0 14 14 0 40 0 C 66 0 80 14 80 41 V 90 Q 80 100 70 100 H 59 Q 50 100 50 90 V 73 H 30 V 90 Q 30 100 21 100 H 10 Q 0 100 0 90 Z M 30 49 H 50 V 40 Q 50 27 40 27 Q 30 27 30 40 Z" />
+  <path fill="currentColor" fill-opacity="1" fill-rule="evenodd" transform="translate(127.15 327) scale(.29)" d="M 10 0 H 42 C 66 0 79 13 79 35 C 79 57 65 70 42 70 H 30 V 90 Q 30 100 20 100 H 10 Q 0 100 0 90 V 10 Q 0 0 10 0 Z M 30 26 V 44 H 43 Q 53 44 53 35 Q 53 26 43 26 Z" />
+  <path fill="currentColor" fill-opacity="1" fill-rule="evenodd" transform="translate(151.22 327) scale(.29)" d="M 10 0 H 20 Q 30 0 30 10 V 59 Q 30 73 40 73 Q 50 73 50 59 V 10 Q 50 0 60 0 H 70 Q 80 0 80 10 V 60 C 80 87 66 100 40 100 C 14 100 0 87 0 60 V 10 Q 0 0 10 0 Z" />
+  <path fill="currentColor" fill-opacity="1" fill-rule="evenodd" transform="translate(176.16 327) scale(.29)" d="M 10 0 H 20 Q 30 0 30 10 V 90 Q 30 100 20 100 H 10 Q 0 100 0 90 V 10 Q 0 0 10 0 Z" />
+  <rect fill="currentColor" fill-opacity="0.07" x="352" y="35" width="130" height="24" rx="12" />
+  <rect fill="currentColor" fill-opacity="0.35" x="368" y="44" width="98" height="6" rx="3" />
+  <rect fill="currentColor" fill-opacity="0.12" x="30" y="77" width="452" height="2" rx="0" />
+  <rect fill="#5279e8" fill-opacity="1" x="30" y="101" width="66" height="58" rx="12" />
+  <rect fill="#8b67d5" fill-opacity="1" x="106" y="101" width="66" height="58" rx="12" />
+  <rect fill="#24a4b4" fill-opacity="1" x="182" y="101" width="66" height="58" rx="12" />
+  <rect fill="#54a67a" fill-opacity="1" x="258" y="101" width="66" height="58" rx="12" />
+  <rect fill="#e4a53d" fill-opacity="1" x="334" y="101" width="66" height="58" rx="12" />
+  <rect fill="#df7864" fill-opacity="1" x="410" y="101" width="66" height="58" rx="12" />
+  <rect fill="#5279e8" fill-opacity="0.55" x="30" y="173" width="66" height="58" rx="12" />
+  <rect fill="#8b67d5" fill-opacity="0.55" x="106" y="173" width="66" height="58" rx="12" />
+  <rect fill="#24a4b4" fill-opacity="0.55" x="182" y="173" width="66" height="58" rx="12" />
+  <rect fill="#54a67a" fill-opacity="0.55" x="258" y="173" width="66" height="58" rx="12" />
+  <rect fill="#e4a53d" fill-opacity="0.55" x="334" y="173" width="66" height="58" rx="12" />
+  <rect fill="#df7864" fill-opacity="0.55" x="410" y="173" width="66" height="58" rx="12" />
+  <rect fill="#5279e8" fill-opacity="0.22" x="30" y="245" width="66" height="58" rx="12" />
+  <rect fill="#8b67d5" fill-opacity="0.22" x="106" y="245" width="66" height="58" rx="12" />
+  <rect fill="#24a4b4" fill-opacity="0.22" x="182" y="245" width="66" height="58" rx="12" />
+  <rect fill="#54a67a" fill-opacity="0.22" x="258" y="245" width="66" height="58" rx="12" />
+  <rect fill="#e4a53d" fill-opacity="0.22" x="334" y="245" width="66" height="58" rx="12" />
+  <rect fill="#df7864" fill-opacity="0.22" x="410" y="245" width="66" height="58" rx="12" />
+  <circle fill="#5279e8" fill-opacity="1" cx="290" cy="342" r="5" />
+  <circle fill="#8b67d5" fill-opacity="1" cx="320" cy="342" r="5" />
+  <circle fill="#24a4b4" fill-opacity="1" cx="350" cy="342" r="5" />
+  <circle fill="#54a67a" fill-opacity="1" cx="380" cy="342" r="5" />
+  <circle fill="#e4a53d" fill-opacity="1" cx="410" cy="342" r="5" />
+  <circle fill="#df7864" fill-opacity="1" cx="440" cy="342" r="5" />
+<rect fill="currentColor" fill-opacity=".3" x="30" y="40" width="126" height="8" rx="4" /></svg>

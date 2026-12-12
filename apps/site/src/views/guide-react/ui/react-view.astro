@@ -1,0 +1,217 @@
+---
+import reactPackage from "@rebapui/react/package.json";
+import { CodeBlock, DocArticle } from "@/shared/ui";
+
+// 패키지 이름과 지원하는 리액트 버전 범위는 패키지 설정에서 읽는다.
+const REACT = reactPackage.name;
+const REACT_RANGE = reactPackage.peerDependencies.react;
+
+const INSTALL = `pnpm add ${REACT}`;
+const CSS_IMPORT = `/* src/index.css: 앱 전역 스타일 진입점 */
+@import "${REACT}/styles.css";`;
+const MARKUP = `// 이렇게 쓰면
+<Button variant="outlined" size="s">취소</Button>
+
+// 이 마크업이 그려집니다(웹 컴포넌트·앵귤러와 같은 마크업)
+<button type="button" class="rbui-button" data-variant="outlined" data-size="s">취소</button>`;
+const BASIC = `import { Button, Field, TextField } from "${REACT}";
+
+export function ProjectForm() {
+  return (
+    <form>
+      <Field label="프로젝트 이름" description="팀원에게 보이는 이름입니다." required>
+        <TextField name="title" placeholder="예: 3분기 일정 정리" />
+      </Field>
+      <Button type="submit" color="brand">
+        만들기
+      </Button>
+    </form>
+  );
+}`;
+const DIALOG = `import { useRef } from "react";
+import { Button, ModalDialog, TextField } from "${REACT}";
+
+export function RenameDialog() {
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  return (
+    <>
+      <Button variant="filled" onClick={() => dialog.current?.showModal()}>
+        이름 바꾸기
+      </Button>
+      <ModalDialog id="rename" ref={dialog} label="이름 바꾸기">
+        <h2>이름 바꾸기</h2>
+        <TextField name="name" aria-label="새 이름" defaultValue="주간 회의록" />
+        <footer>
+          <Button variant="outlined" onClick={() => dialog.current?.close()}>
+            취소
+          </Button>
+          <Button onClick={() => dialog.current?.close()}>저장</Button>
+        </footer>
+      </ModalDialog>
+    </>
+  );
+}`;
+const COMBOBOX = `import { useState } from "react";
+import { Combobox, type ComboboxOption } from "${REACT}";
+
+const owners: ComboboxOption[] = [
+  { value: "kim", label: "김하늘" },
+  { value: "lee", label: "이서준" },
+  { value: "park", label: "박지민", disabled: true },
+];
+
+export function OwnerPicker() {
+  const [owner, setOwner] = useState<string | null>(null);
+
+  return (
+    <Combobox
+      label="담당자"
+      placeholder="이름으로 찾기"
+      options={owners}
+      value={owner}
+      onValueChange={setOwner}
+    />
+  );
+}`;
+const TOAST_PROVIDER = `// src/main.tsx: 앱을 한 번 감싼다
+import { ToastProvider } from "${REACT}";
+
+createRoot(document.getElementById("root")!).render(
+  <ToastProvider>
+    <App />
+  </ToastProvider>,
+);`;
+const TOAST_USE = `import { Button, useToast } from "${REACT}";
+
+export function SaveButton() {
+  const toast = useToast();
+
+  return (
+    <Button
+      onClick={() =>
+        toast.show({
+          title: "문서를 저장했습니다",
+          description: "방금 고친 내용이 반영되었습니다.",
+          action: { label: "되돌리기", onClick: () => undo() },
+        })
+      }
+    >
+      저장
+    </Button>
+  );
+}`;
+const PASS_THROUGH = `const input = useRef<HTMLInputElement>(null);
+
+<TextField
+  ref={input}
+  name="email"
+  type="email"
+  autoComplete="email"
+  aria-describedby="email-help"
+  onBlur={(event) => validate(event.currentTarget.value)}
+/>`;
+---
+
+<DocArticle eyebrow="프레임워크" title="리액트 시작하기">
+  <Fragment slot="lead">
+    패키지 하나만 설치해 리액트 컴포넌트와 스타일을 함께 씁니다. 폼 연결, 이벤트, 참조(ref)가 표준
+    리액트 컴포넌트처럼 자연스럽게 동작합니다.
+  </Fragment>
+  {reactPackage.private && (
+    <div slot="header" class="rbui-callout" data-color="warning" data-size="s">
+      <strong>아직 npm에 배포하지 않은 패키지입니다</strong>
+      <p>배포 전까지는 워크스페이스에서 연결해 씁니다.</p>
+    </div>
+  )}
+
+  <section aria-labelledby="install">
+    <p class="section-index" aria-hidden="true">
+      01
+    </p>
+    <h2 id="install">설치</h2>
+    <p>리액트 패키지 하나만 설치하면 스타일과 테마까지 함께 들어옵니다.</p>
+    <CodeBlock code={INSTALL} lang="bash" />
+    <p class="note">
+      지원하는 리액트 버전: <code>{REACT_RANGE}</code>
+    </p>
+  </section>
+
+  <section aria-labelledby="css">
+    <p class="section-index" aria-hidden="true">
+      02
+    </p>
+    <h2 id="css">CSS 불러오기</h2>
+    <p>
+      앱의 전역 스타일 진입점에서 기본 스타일을 한 번 불러옵니다. 추가 테마가 필요할 때도 같은
+      자리에서 이어 불러오면 됩니다.
+    </p>
+    <CodeBlock code={CSS_IMPORT} lang="css" />
+  </section>
+
+  <section aria-labelledby="structure">
+    <p class="section-index" aria-hidden="true">
+      03
+    </p>
+    <h2 id="structure">표준 HTML로 그려지는 컴포넌트</h2>
+    <p>
+      모든 컴포넌트가 표준 HTML 요소로 바로 렌더링됩니다. 별도 래퍼나 닫힌 경계가 없어 폼 제출,
+      키보드 이동, 스타일 조합이 예측대로 동작합니다.
+    </p>
+    <CodeBlock code={MARKUP} lang="tsx" />
+  </section>
+
+  <section aria-labelledby="basic">
+    <p class="section-index" aria-hidden="true">
+      04
+    </p>
+    <h2 id="basic">기본 사용</h2>
+    <p>
+      폼 필드는 안쪽 입력 칸과 라벨·도움말·필수 표시를 자동으로 연결합니다. 컴포넌트별 전체 속성은
+      각 컴포넌트 문서에서 리액트 탭을 선택해 확인할 수 있습니다.
+    </p>
+    <CodeBlock code={BASIC} lang="tsx" />
+    <h3>모달 다이얼로그</h3>
+    <p>
+      브라우저 기본 모달 창을 그대로 씁니다. 참조로 열고 닫으며, 초점 가두기와 Esc 닫기가 자동으로
+      동작합니다.
+    </p>
+    <CodeBlock code={DIALOG} lang="tsx" />
+    <h3>콤보박스</h3>
+    <p>
+      입력하며 목록을 좁혀 고릅니다. 값을 상태로 직접 제어하거나 초기값만 넘겨 비제어 방식으로 쓸 수
+      있습니다.
+    </p>
+    <CodeBlock code={COMBOBOX} lang="tsx" />
+  </section>
+
+  <section aria-labelledby="toast">
+    <p class="section-index" aria-hidden="true">
+      05
+    </p>
+    <h2 id="toast">전역 알림 (토스트)</h2>
+    <p>
+      앱 최상단을 알림 프로바이더로 한 번 감싸 두면, 하위 컴포넌트 어디서나 알림을 띄울 수 있습니다.
+    </p>
+    <CodeBlock code={TOAST_PROVIDER} lang="tsx" />
+    <CodeBlock code={TOAST_USE} lang="tsx" />
+  </section>
+
+  <section aria-labelledby="pass-through">
+    <p class="section-index" aria-hidden="true">
+      06
+    </p>
+    <h2 id="pass-through">표준 속성과 참조 전달</h2>
+    <p>
+      표준 HTML 속성과 이벤트 핸들러, 참조(ref)가 실제 요소에 그대로 전달됩니다. 폼 라이브러리나
+      직접 초점을 제어하는 코드와 바로 결합할 수 있습니다.
+    </p>
+    <CodeBlock code={PASS_THROUGH} lang="tsx" />
+  </section>
+</DocArticle>
+
+<style>
+  .rbui-callout p {
+    margin: 0;
+  }
+</style>

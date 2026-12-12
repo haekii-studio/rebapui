@@ -1,0 +1,316 @@
+---
+// 구현 하나의 속성·이벤트 표. 각 패키지 빌드가 소스에서 뽑은 api.json을 읽는다.
+//   웹 컴포넌트: 요소 명세(JSDoc)와 CSS 머리말 · React: Props 인터페이스 · Angular: 디렉티브 input()
+// 표와 배지는 디자인 시스템의 table·badge를 그대로 쓴다.
+import angularApi from "@rebapui/angular/api.json";
+import reactApi from "@rebapui/react/api.json";
+import wcApi from "@rebapui/web-components/api.json";
+import type { Impl } from "../model/types";
+
+interface Props {
+  impl: Impl;
+  /** 웹 컴포넌트는 태그 이름, React는 컴포넌트 이름, Angular는 디렉티브 클래스 이름. */
+  name: string;
+}
+
+interface Row {
+  name: string;
+  /** 고를 수 있는 값 목록. 값 목록이 아니면 null이고 type을 보인다. */
+  enums: string[] | null;
+  type: string | null;
+  defaultValue: string | null;
+  description: string | null;
+}
+
+interface Table {
+  /** 표 머리에 보이는 구현 식별자(태그·컴포넌트·선택자). */
+  ident: string;
+  props: Row[];
+  events: { name: string; description: string | null }[];
+}
+
+const { impl, name } = Astro.props;
+
+const QUOTED = /^(["'])(.*)\1$/;
+
+/** 형식이 따옴표 문자열 리터럴의 유니온이면 따옴표를 벗긴 값 목록, 아니면 null. */
+function literalUnion(type: string | null): string[] | null {
+  if (!type) return null;
+  const parts = type.split(" | ").map((part) => part.trim());
+  return parts.every((part) => QUOTED.test(part))
+    ? parts.map((part) => part.replace(QUOTED, "$2"))
+    : null;
+}
+
+function tableOf(): Table {
+  if (impl === "wc") {
+    const entry = wcApi.find((item) => item.tag === name);
+    if (!entry) throw new Error(`웹 컴포넌트 api.json에 없는 태그입니다: ${name}`);
+    return {
+      ident: `<${entry.tag}>`,
+      // CSS 머리말은 기본값을 값 목록 안에 "(기본)"으로 적는다. 표에서는 따로 뺀다.
+      props: entry.attributes.map((attribute) => ({
+        name: attribute.name,
+        enums: attribute.values?.split(" · ").map((value) => value.replace("(기본)", "")) ?? null,
+        type: attribute.type,
+        defaultValue: attribute.values?.match(/([\w-]+)\(기본\)/)?.[1] ?? null,
+        description: attribute.description,
+      })),
+      events: entry.events,
+    };
+  }
+  const react = impl === "react" ? reactApi.find((item) => item.name === name) : undefined;
+  const angular = impl === "angular" ? angularApi.find((item) => item.name === name) : undefined;
+  const entry = react ?? angular;
+  if (!entry) throw new Error(`${impl} api.json에 없는 이름입니다: ${name}`);
+  return {
+    ident: react ? `<${react.name} />` : (angular?.selector ?? entry.name),
+    props: entry.props.map((prop) => ({
+      name: prop.name,
+      enums: literalUnion(prop.type),
+      type: prop.type,
+      defaultValue: prop.default?.replace(QUOTED, "$2") ?? null,
+      description: prop.description,
+    })),
+    events: [],
+  };
+}
+
+const { ident, props, events } = tableOf();
+
+// Angular는 output()을 (이름)으로 같은 표에 싣는다. 머리 배지에서 input과 나눠 센다.
+const outputs = impl === "angular" ? props.filter((row) => row.name.startsWith("(")).length : 0;
+const counts =
+  impl === "wc"
+    ? [`속성 ${props.length}`]
+    : impl === "react"
+      ? [`prop ${props.length}`]
+      : [`input ${props.length - outputs}`, ...(outputs > 0 ? [`output ${outputs}`] : [])];
+const nameHeader = impl === "wc" ? "속성" : impl === "react" ? "prop" : "input";
+---
+
+<div class="api">
+  <section class="api-card">
+    <header class="api-head">
+      <code class="api-ident">{ident}</code>
+      <span class="api-counts">
+        {counts.map((count) => (
+          <span class="rbui-badge" data-variant="filled" data-size="s">
+            {count}
+          </span>
+        ))}
+      </span>
+    </header>
+    <div class="rbui-table-scroll" role="region" tabindex="0" aria-label={`${ident} ${nameHeader}`}>
+      <table class="rbui-table">
+        <thead>
+          <tr>
+            <th scope="col">{nameHeader}</th>
+            <th scope="col">값</th>
+            <th scope="col">기본값</th>
+            <th scope="col">설명</th>
+          </tr>
+        </thead>
+        <tbody>
+          {props.map((row) => (
+            <tr>
+              <th scope="row">
+                <code class="api-name">{row.name}</code>
+              </th>
+              <td>
+                {row.enums ? (
+                  <div class="api-values">
+                    {row.enums.map((value) => (
+                      <code
+                        class="rbui-badge api-token"
+                        data-variant="filled"
+                        data-shape="rounded"
+                        data-size="s"
+                      >
+                        {value}
+                      </code>
+                    ))}
+                  </div>
+                ) : row.type ? (
+                  <div class="api-values">
+                    <code
+                      class="rbui-badge api-type"
+                      data-variant="outlined"
+                      data-shape="rounded"
+                      data-size="s"
+                    >
+                      {row.type}
+                    </code>
+                  </div>
+                ) : (
+                  <span class="api-empty">—</span>
+                )}
+              </td>
+              <td>
+                {row.defaultValue ? (
+                  <code
+                    class="rbui-badge api-default"
+                    data-color="brand"
+                    data-variant="filled-outlined"
+                    data-shape="rounded"
+                    data-size="s"
+                  >
+                    {row.defaultValue}
+                  </code>
+                ) : (
+                  <span class="api-empty">—</span>
+                )}
+              </td>
+              <td class="api-desc">{row.description ?? ""}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {events.length > 0 && (
+    <section class="api-card">
+      <header class="api-head">
+        <code class="api-ident">{ident}</code>
+        <span class="api-counts">
+          <span class="rbui-badge" data-variant="filled" data-size="s">
+            이벤트 {events.length}
+          </span>
+        </span>
+      </header>
+      <div class="rbui-table-scroll" role="region" tabindex="0" aria-label={`${ident} 이벤트`}>
+        <table class="rbui-table">
+          <thead>
+            <tr>
+              <th scope="col">이벤트</th>
+              <th scope="col">설명</th>
+            </tr>
+          </thead>
+          <tbody>
+            {events.map((event) => (
+              <tr>
+                <th scope="row">
+                  <code class="api-name">{event.name}</code>
+                </th>
+                <td class="api-desc">{event.description ?? ""}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+</div>
+
+<style>
+  .api {
+    display: grid;
+    gap: var(--rbui-sys-space-m);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* 미리보기·접근성 카드와 같은 테두리 면. 좁은 화면에서는 안쪽 스크롤 상자만 가로로 스크롤한다. */
+  .api-card {
+    min-width: 0;
+    overflow: hidden;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: var(--rbui-sys-radius-l);
+    corner-shape: var(--rbui-sys-corner-box);
+    background: var(--rbui-sys-color-surface-raised);
+  }
+
+  .api-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--rbui-sys-space-xs) var(--rbui-sys-space-s);
+    padding: var(--rbui-sys-space-s) var(--rbui-sys-space-m);
+    border-bottom: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+  }
+
+  .api-ident {
+    min-width: 0;
+    color: var(--rbui-sys-color-text-normal);
+    font-family: var(--rbui-sys-font-family-code);
+    font-size: var(--rbui-sys-font-size-s);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .api-counts {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--rbui-sys-space-2xs);
+  }
+
+  /* 카드가 바깥 모서리를 맡으므로 스크롤 상자는 모서리를 깎지 않는다. */
+  .rbui-table-scroll {
+    border-radius: 0;
+  }
+
+  .rbui-table :is(th, td) {
+    vertical-align: top;
+  }
+
+  .rbui-table thead th {
+    background: var(--rbui-sys-color-neutral-fill-quiet);
+  }
+
+  /* 마지막 행 아래 선은 카드 테두리와 겹치므로 지운다. */
+  .rbui-table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .rbui-table tbody th {
+    white-space: nowrap;
+  }
+
+  .api-name {
+    color: var(--rbui-sys-color-text-normal);
+    font-family: var(--rbui-sys-font-family-code);
+    font-weight: 600;
+  }
+
+  .api-values {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+    min-width: 8rem;
+  }
+
+  .rbui-badge {
+    font-family: var(--rbui-sys-font-family-code);
+  }
+
+  /* 값 이름은 하이픈에서 줄이 갈리지 않게 한 줄로 둔다. */
+  .api-token,
+  .api-default {
+    white-space: nowrap;
+  }
+
+  /* 콜백 시그니처처럼 긴 형식은 띄어쓰기에서만 줄을 바꿔 열이 지나치게 넓어지지 않게 한다. */
+  .api-type {
+    height: auto;
+    min-height: var(--_height);
+    max-width: 20rem;
+    padding-block: 0.25em;
+    line-height: 1.4;
+    white-space: normal;
+    text-align: start;
+    justify-content: flex-start;
+  }
+
+  .api-desc {
+    min-width: 14rem;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .api-empty {
+    color: var(--rbui-sys-color-text-quiet);
+  }
+</style>

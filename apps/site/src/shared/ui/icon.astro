@@ -1,0 +1,16 @@
+---
+import { renderIconSvg, type IconName, type IconVariant } from "@rebapui/assets/icons";
+
+// 사이트 아이콘은 rebapui 자체 Soft Squircle 아이콘(@rebapui/assets/icons)을 쓴다(ADR 0050).
+// 빌드 때 SVG로 펼치므로 브라우저는 아이콘 파일을 따로 받지 않는다.
+// 크기는 감싸는 쪽(예: .rbui-button svg)이나 size로 정하고, 색은 currentColor로 글자색을 따른다.
+interface Props {
+  name: IconName;
+  size?: number | string;
+  variant?: IconVariant;
+}
+
+const { name, size, variant } = Astro.props;
+---
+
+<Fragment set:html={renderIconSvg(name, { size, variant })} />

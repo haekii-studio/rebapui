@@ -1,0 +1,23 @@
+node_modules/
+.pnpm-store/
+dist/
+.astro/
+.vite/
+.tanstack/
+.angular/
+*.tsbuildinfo
+**/routeTree.gen.ts
+.env
+.env.*
+
+# Angular 견본 앱 빌드 결과(apps/preview-angular가 만든다)
+apps/site/public/preview/
+
+# 브라우저 테스트가 실패할 때 남기는 스크린숏
+.vitest/
+
+# 로컬 에이전트·도구 개인 파일
+/.context/
+/CLAUDE.local.md
+.claude/settings.local.json
+**/.impeccable/

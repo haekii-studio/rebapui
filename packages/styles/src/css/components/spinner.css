@@ -1,0 +1,67 @@
+/*
+ * spinner · 스피너. 끝나는 시점을 알 수 없는 짧은 작업을 기다리는 동안 도는 고리다.
+ * 얼마나 남았는지 알면 프로그레스 바를, 화면 모양을 미리 보일 수 있으면 스켈레톤을 쓴다.
+ *
+ * 들어가는 레이어: components
+ *
+ *   <span class="rbui-spinner" role="status" aria-label="불러오는 중"></span>
+ *
+ * 속성
+ *   data-size   s · m(기본) · l   고리 지름
+ *
+ * 접근성
+ *   - role="status"와 aria-label로 스크린 리더에 무엇을 기다리는지 알린다.
+ *   - 움직임 줄이기 설정에서는 돌지 않고 천천히 깜빡인다.
+ *
+ * 고리 색은 글자색을 따라, 버튼 안이나 색 있는 면 위에서도 그대로 보인다.
+ */
+@layer components {
+  .rbui-spinner {
+    --_size: 1.25rem;
+
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    width: calc(var(--_size) * var(--rbui-sys-scale));
+    height: calc(var(--_size) * var(--rbui-sys-scale));
+    border: calc(var(--_size) * var(--rbui-sys-scale) / 8) solid
+      color-mix(in oklch, currentColor 20%, transparent);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    vertical-align: middle;
+    animation: rbui-spinner-turn 0.8s linear infinite;
+  }
+
+  .rbui-spinner[data-size="s"] {
+    --_size: 1rem;
+  }
+
+  .rbui-spinner[data-size="l"] {
+    --_size: 2rem;
+  }
+
+  @keyframes rbui-spinner-turn {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  @keyframes rbui-spinner-pulse {
+    50% {
+      opacity: 0.4;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rbui-spinner {
+      animation: rbui-spinner-pulse 1.6s ease-in-out infinite;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .rbui-spinner {
+      border-color: GrayText;
+      border-top-color: CanvasText;
+    }
+  }
+}

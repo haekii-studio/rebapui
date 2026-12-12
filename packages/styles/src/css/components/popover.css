@@ -1,0 +1,83 @@
+/*
+ * popover · 팝오버. 버튼 옆에 떠서 부가 정보나 간단한 조작을 담는 면이다.
+ * 반드시 답을 받아야 하는 결정에는 쓰지 않는다.
+ *
+ * 들어가는 레이어: components
+ *
+ *   <button type="button" popovertarget="view-options">보기</button>
+ *   <div id="view-options" class="rbui-popover" popover aria-label="보기 옵션">…</div>
+ *
+ * 속성
+ *   data-material   solid · frost · glass   면의 재질. 생략하면 테마 재질을 따른다
+ *
+ * 위치
+ *   여는 버튼(popovertarget·commandfor)을 기준점으로 삼아 그 아래, 버튼의 시작 쪽 가장자리에 맞춘다.
+ *   화면 밖으로 나가면 위나 반대쪽으로 뒤집는다(anchor positioning).
+ *
+ * 접근성
+ *   - popover 속성이 바깥 누르기·Esc 닫기와 여는 버튼의 펼침 상태(aria-expanded)를 브라우저에 맡긴다.
+ *   - 면에는 aria-label이나 aria-labelledby로 이름을 준다.
+ *
+ * 면은 테마의 입체감(--rbui-sys-depth)을 따른다. raised면 그림자로 띄우고, flat이면 그림자 없이
+ * 테두리만 둔다. 이 컴포넌트의 위계는 쓰는 쪽이 고르지 않는다.
+ *
+ * 열고 닫을 때 살짝 내려오며 나타난다. 움직임 줄이기 설정에서는 투명도만 바꾼다.
+ */
+@layer components {
+  .rbui-popover {
+    --_bg: var(--rbui-sys-color-surface-raised);
+    --_border: var(--rbui-sys-color-surface-border);
+    --_shadow: var(--rbui-sys-shadow-m);
+
+    /* 여는 버튼을 기준점으로 쓴다. 브라우저마다 초기값이 달라 직접 적는다. */
+    position-anchor: auto;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline;
+
+    box-sizing: border-box;
+    inset: auto;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    margin: calc(0.25rem * var(--rbui-sys-scale)) 0;
+    padding: calc(1rem * var(--rbui-sys-scale));
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style) var(--_border);
+    border-radius: var(--rbui-sys-radius-box);
+    corner-shape: var(--rbui-sys-corner-box);
+    background-color: var(--_bg);
+    color: var(--rbui-sys-color-text-normal);
+    box-shadow: var(--_shadow);
+
+    opacity: 0;
+    translate: 0 -0.25rem;
+    transition:
+      opacity var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing),
+      translate var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing),
+      overlay var(--rbui-sys-transition-normal) allow-discrete,
+      display var(--rbui-sys-transition-normal) allow-discrete;
+  }
+
+  .rbui-popover:popover-open {
+    opacity: 1;
+    translate: 0;
+  }
+
+  @starting-style {
+    .rbui-popover:popover-open {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+  }
+
+  @container style(--rbui-sys-depth: flat) {
+    .rbui-popover {
+      --_shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rbui-popover,
+    .rbui-popover:popover-open {
+      translate: 0;
+    }
+  }
+}

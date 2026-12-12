@@ -1,0 +1,52 @@
+import { booleanAttribute, Directive, input } from "@angular/core";
+import type { Contract } from "@rebapui/styles/contract";
+
+type SidebarNavigationContract = Contract["sidebarNavigation"];
+
+/**
+ * 사이드바. 원래 nav 요소에 붙여 디자인 시스템 CSS(.rbui-sidebar-navigation)의 왼쪽 메뉴로 만든다.
+ * 안에 머리말·본문·묶음·항목을 .rbui-sidebar-navigation-* 클래스로 그대로 적고, 현재 화면 항목에 aria-current="page"를 준다.
+ * 라우터 링크는 routerLinkActive의 ariaCurrentWhenActive로 현재 위치를 이을 수 있다.
+ *
+ * @example
+ * ```html
+ * <nav rbuiSidebarNavigation>
+ *   <div class="rbui-sidebar-navigation-body">
+ *     <section class="rbui-sidebar-navigation-group" aria-labelledby="nav-work">
+ *       <h2 id="nav-work" class="rbui-sidebar-navigation-heading">업무</h2>
+ *       <ul class="rbui-sidebar-navigation-list">
+ *         <li>
+ *           <a class="rbui-sidebar-navigation-item" routerLink="/schedule"
+ *              routerLinkActive ariaCurrentWhenActive="page">
+ *             <span class="rbui-sidebar-navigation-label">일정</span>
+ *           </a>
+ *         </li>
+ *       </ul>
+ *     </section>
+ *   </div>
+ * </nav>
+ * ```
+ */
+@Directive({
+  selector: "nav[rbuiSidebarNavigation]",
+  host: {
+    class: "rbui-sidebar-navigation",
+    "[attr.aria-label]": "label()",
+    "[attr.data-size]": "size() ?? null",
+    "[attr.data-collapsed]": "collapsed() ? '' : null",
+  },
+})
+export class RbuiSidebarNavigation {
+  /**
+   * 항목 높이와 글자 크기
+   * @default "m"
+   */
+  readonly size = input<SidebarNavigationContract["size"]>();
+  /** 아이콘만 남는 좁은 레일로 접는다. 이름은 화면에서만 숨겨 그대로 읽힌다 */
+  readonly collapsed = input(false, { transform: booleanAttribute });
+  /**
+   * 탐색 영역의 이름(aria-label)
+   * @default "주 메뉴"
+   */
+  readonly label = input("주 메뉴");
+}

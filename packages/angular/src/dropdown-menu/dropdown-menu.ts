@@ -1,0 +1,152 @@
+import { Component, computed, inject, input, output } from "@angular/core";
+import { DomSanitizer, type SafeHtml } from "@angular/platform-browser";
+import { connect, DROPDOWN_MENU_DEFAULTS, machine } from "@rebapui/core/dropdown-menu";
+import type { Contract } from "@rebapui/styles/contract";
+import { createZagMachine, RbuiSpread } from "../shared/zag";
+
+type ButtonContract = Contract["button"];
+
+/** 메뉴 항목 하나. 구분선은 "separator"로 적는다. */
+export interface DropdownMenuItem {
+  value: string;
+  label: string;
+  /** 삭제처럼 되돌리기 어려운 동작이면 "danger" */
+  color?: "danger";
+  disabled?: boolean;
+  /** 항목 앞 아이콘으로 쓸 SVG 문자열. 믿을 수 있는 값만 넘긴다 */
+  icon?: string;
+  /** 항목 뒤에 보일 단축키 안내(예: "⌘S"). 실제 키 연결은 쓰는 쪽이 맡는다 */
+  shortcut?: string;
+}
+
+let nextId = 0;
+
+/**
+ * 드롭다운 메뉴. 버튼을 누르면 펼쳐지는 동작 목록이다. 생김새는 디자인 시스템 CSS(.rbui-dropdown-menu)가,
+ * 열고 닫기·위치 계산·방향키 이동·글자로 찾기·ARIA 연결은 `@rebapui/core`의 Zag.js 메뉴 기계가 맡는다.
+ * 웹 컴포넌트·React와 같은 기계와 같은 마크업이다.
+ *
+ * @example
+ * ```html
+ * <rbui-dropdown-menu label="작업" [items]="actions" (itemSelected)="run($event)" />
+ * ```
+ */
+@Component({
+  selector: "rbui-dropdown-menu",
+  imports: [RbuiSpread],
+  host: { style: "display: contents" },
+  template: `
+    <div class="rbui-dropdown-menu">
+      <button
+        type="button"
+        class="rbui-button"
+        [attr.data-variant]="variant()"
+        [attr.data-size]="size() ?? null"
+        [rbuiSpread]="parts()?.trigger"
+      >
+        {{ label() }}
+      </button>
+      <div class="rbui-dropdown-menu-positioner" [rbuiSpread]="parts()?.positioner">
+        <div
+          class="rbui-dropdown-menu-content"
+          [attr.data-material]="material() || null"
+          hidden
+          [rbuiSpread]="parts()?.content"
+        >
+          @for (entry of items(); track $index) {
+            @if (entry === "separator") {
+              <div class="rbui-dropdown-menu-separator" [rbuiSpread]="parts()?.separator"></div>
+            } @else {
+              <div
+                class="rbui-dropdown-menu-item"
+                [attr.data-value]="entry.value"
+                [attr.data-color]="entry.color ?? null"
+                [rbuiSpread]="parts()?.items?.get(entry.value)"
+              >
+                @if (entry.icon || entry.shortcut) {
+                  @if (entry.icon) {
+                    <span
+                      class="rbui-dropdown-menu-icon"
+                      aria-hidden="true"
+                      [innerHTML]="trust(entry.icon)"
+                    ></span>
+                  }
+                  <span class="rbui-dropdown-menu-label">{{ entry.label }}</span>
+                  @if (entry.shortcut) {
+                    <span class="rbui-dropdown-menu-shortcut">{{ entry.shortcut }}</span>
+                  }
+                } @else {
+                  {{ entry.label }}
+                }
+              </div>
+            }
+          }
+        </div>
+      </div>
+    </div>
+  `,
+})
+export class RbuiDropdownMenu {
+  /** 여는 버튼의 텍스트 */
+  readonly label = input.required<string>();
+  /** 메뉴 항목. 구분선 자리에는 "separator"를 둔다 */
+  readonly items = input.required<(DropdownMenuItem | "separator")[]>();
+  /**
+   * 여는 버튼의 스타일
+   * @default "outlined"
+   */
+  readonly variant = input<ButtonContract["variant"]>("outlined");
+  /**
+   * 여는 버튼의 크기
+   * @default "m"
+   */
+  readonly size = input<ButtonContract["size"]>();
+  /** 메뉴 면의 재질. 생략하면 테마 재질을 따른다 */
+  readonly material = input<Contract["dropdownMenu"]["material"]>();
+  /** 항목을 고를 때. 고른 항목의 값을 보낸다 */
+  readonly itemSelected = output<string>();
+
+  private readonly machineId = `rbui-dropdown-menu-${++nextId}`;
+  private readonly sanitizer = inject(DomSanitizer);
+  /** 쓰는 쪽이 믿고 넘긴 아이콘 SVG는 정화를 건너뛴다. 같은 문자열이면 같은 값을 돌려준다. */
+  private readonly trusted = new Map<string, SafeHtml>();
+
+  private readonly api = createZagMachine(
+    machine,
+    (service, normalize) => connect(service, normalize),
+    () => ({
+      ...DROPDOWN_MENU_DEFAULTS,
+      id: this.machineId,
+      onSelect: ({ value }) => this.itemSelected.emit(value),
+    }),
+  ).api;
+
+  /** 요소마다 입힐 zag 속성. 기계 상태나 항목이 바뀔 때만 다시 만든다. */
+  protected readonly parts = computed(() => {
+    const api = this.api();
+    if (!api) return undefined;
+    const items = new Map<string, ReturnType<typeof api.getItemProps>>();
+    for (const entry of this.items())
+      if (entry !== "separator")
+        items.set(
+          entry.value,
+          api.getItemProps({ value: entry.value, disabled: Boolean(entry.disabled) }),
+        );
+    return {
+      trigger: api.getTriggerProps(),
+      positioner: api.getPositionerProps(),
+      content: api.getContentProps(),
+      separator: api.getSeparatorProps(),
+      items,
+    };
+  });
+
+  protected trust(markup: string): SafeHtml {
+    let html = this.trusted.get(markup);
+    if (!html) {
+      html = this.sanitizer.bypassSecurityTrustHtml(markup);
+      this.trusted.set(markup, html);
+    }
+    return html;
+  }
+}

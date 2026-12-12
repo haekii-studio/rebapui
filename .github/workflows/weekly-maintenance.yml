@@ -1,0 +1,88 @@
+# 주간 정비: patch·보안 갱신과 agent:weekly 이슈를 Gemini CLI가 고치고, 검사를 통과하면 Draft PR로 올린다.
+# 할 일은 docs/agents/maintenance/weekly-maintenance.md가 정한다. 푸시·PR은 AI가 아니라 아래 단계가 맡는다.
+name: Weekly Maintenance
+on:
+  schedule:
+    - cron: "0 2 * * 0" # UTC. 서울 기준 일요일 11:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: read
+
+jobs:
+  maintenance:
+    runs-on: ubuntu-latest
+    env:
+      # pnpm 저장소를 작업 폴더 밖에 둔다. 안에 두면 포맷·린트 검사가 저장소 파일까지 읽는다.
+      npm_config_store_dir: /tmp/pnpm-store
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          # AI 단계가 저장소에 쓸 수 없게 인증 정보를 남기지 않는다. 푸시는 마지막 단계가 토큰을 그 명령에만 넘긴다.
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+
+      # 공개 저장소라 소유자가 쓰고 ready-for-agent·agent:weekly가 함께 붙은 이슈만 넘긴다. AI에게는 토큰을 주지 않는다.
+      - name: 맡긴 이슈 모으기
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue list --state open --label agent:weekly --json number,title,body,author,labels \
+            | jq '[.[] | select(.author.login == "dev-goraebap" and ([.labels[].name] | index("ready-for-agent")))
+                 | {number, title, body}]' > /tmp/agent-issues.json
+          echo "맡긴 이슈 $(jq length /tmp/agent-issues.json)건"
+
+      - name: 브랜치 준비
+        run: |
+          git config user.name "rebapui-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "BRANCH=chore/weekly-maintenance-$(date +%Y%m%d)" >> "$GITHUB_ENV"
+          git checkout -B "chore/weekly-maintenance-$(date +%Y%m%d)"
+
+      - name: Gemini CLI 정비
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "${GEMINI_API_KEY:-}" ]; then
+            echo "::notice::GEMINI_API_KEY 비밀 값이 설정되지 않아 주간 정비를 건너뜁니다."
+            exit 0
+          fi
+          npx -y @google/gemini-cli@0.72.1 --yolo -p "AGENTS.md와 docs/agents/maintenance/README.md를 읽은 뒤 docs/agents/maintenance/weekly-maintenance.md를 그대로 수행한다. 맡긴 이슈 목록은 /tmp/agent-issues.json에 있다."
+
+      - name: 보호 경로 확인과 검사
+        run: |
+          set -euo pipefail
+          rm -rf .gemini
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "chore: 주간 정비"
+          fi
+          CHANGED="$(git diff --name-only origin/main...HEAD)"
+          if echo "$CHANGED" | grep -Eq '^(\.github/|docs/agents/maintenance/|docs/adr/|LICENSE$)'; then
+            echo "$CHANGED"
+            echo "::error::보호 경로를 고쳤습니다."
+            exit 1
+          fi
+          echo "CHANGED_COUNT=$(echo "$CHANGED" | grep -c . || true)" >> "$GITHUB_ENV"
+          if [ "$(echo "$CHANGED" | grep -c . || true)" != "0" ]; then
+            pnpm lint && pnpm format:check && pnpm build && pnpm knip && pnpm typecheck
+          fi
+
+      - name: Draft PR 올리기
+        if: env.CHANGED_COUNT != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c http.extraHeader="Authorization: Basic $AUTH" push --force origin "HEAD:$BRANCH"
+          [ -s /tmp/pr-body.md ] || printf '주간 정비 결과입니다.\n\n브라우저 테스트(`pnpm test`)는 Check 워크플로가 확인합니다.\n' > /tmp/pr-body.md
+          gh pr create --draft --head "$BRANCH" --base main \
+            --title "chore: 주간 정비 ($(date +%Y-%m-%d))" --body-file /tmp/pr-body.md

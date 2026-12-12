@@ -1,0 +1,50 @@
+---
+// 사이트 메뉴. 넓은 화면의 사이드바와 좁은 화면의 드로어가 같은 목록을 디자인 시스템 사이드바로 그린다.
+import type { IconName } from "@rebapui/assets/icons";
+import { Icon } from "@/shared/ui";
+
+interface Props {
+  sections: readonly {
+    group: string;
+    items: readonly { href: string; label: string; icon?: IconName }[];
+  }[];
+  current: string;
+  /** 묶음 제목 id 앞에 붙인다. 사이드바와 드로어가 한 페이지에 함께 있어 id가 겹치지 않게 한다. */
+  idPrefix: string;
+}
+
+const { sections, current, idPrefix } = Astro.props;
+---
+
+<nav class="rbui-sidebar-navigation" aria-label="사이트">
+  <div class="rbui-sidebar-navigation-body">
+    {sections.map((section, index) => {
+      const groupId = `${idPrefix}-nav-group-${index}`;
+      return (
+        <section class="rbui-sidebar-navigation-group" aria-labelledby={groupId}>
+          <h2 id={groupId} class="rbui-sidebar-navigation-heading">
+            {section.group}
+          </h2>
+          <ul class="rbui-sidebar-navigation-list">
+            {section.items.map((item) => (
+              <li>
+                <a
+                  class="rbui-sidebar-navigation-item"
+                  href={item.href}
+                  aria-current={current === item.href ? "page" : undefined}
+                >
+                  {item.icon && (
+                    <span class="rbui-sidebar-navigation-icon" aria-hidden="true">
+                      <Icon name={item.icon} />
+                    </span>
+                  )}
+                  <span class="rbui-sidebar-navigation-label">{item.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    })}
+  </div>
+</nav>

@@ -1,0 +1,42 @@
+import "@rebapui/styles/css";
+import axe from "axe-core";
+import { describe, expect, it, vi } from "vitest";
+import { userEvent } from "vitest/browser";
+import { render } from "vitest-browser-react";
+import { SegmentedControl } from "./segmented-control";
+
+const OPTIONS = [
+  { value: "list", label: "목록" },
+  { value: "card", label: "카드" },
+  { value: "table", label: "표", disabled: true },
+];
+
+describe("SegmentedControl", () => {
+  it("웹 컴포넌트와 같이 라디오 묶음을 그리고 첫 선택지를 고른다", async () => {
+    const { container } = await render(
+      <SegmentedControl options={OPTIONS} label="보기" size="s" />,
+    );
+    const group = container.querySelector<HTMLElement>(".rbui-segmented-control")!;
+    expect(group.getAttribute("role")).toBe("radiogroup");
+    expect(group.getAttribute("aria-label")).toBe("보기");
+    expect(group.dataset.size).toBe("s");
+    const radios = [...container.querySelectorAll<HTMLInputElement>("input[type=radio]")];
+    expect(radios.map((radio) => radio.checked)).toEqual([true, false, false]);
+    expect(radios[2].disabled).toBe(true);
+  });
+
+  it("칸을 누르면 고른 값이 바뀌고 알린다", async () => {
+    const onValueChange = vi.fn();
+    const { container } = await render(
+      <SegmentedControl options={OPTIONS} label="보기" onValueChange={onValueChange} />,
+    );
+    await userEvent.click(container.querySelectorAll("label")[1]);
+    expect(onValueChange).toHaveBeenCalledWith("card");
+    expect(container.querySelectorAll<HTMLInputElement>("input")[1].checked).toBe(true);
+  });
+
+  it("접근성 규칙을 어기지 않는다", async () => {
+    const { container } = await render(<SegmentedControl options={OPTIONS} label="보기" />);
+    expect((await axe.run(container)).violations).toEqual([]);
+  });
+});

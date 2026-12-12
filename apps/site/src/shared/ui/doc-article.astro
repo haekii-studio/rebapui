@@ -1,0 +1,149 @@
+---
+// 문서 한 편의 틀. 머리(묶음 이름·제목·도입 글), 절 사이 구분선과 글 모양, 아래 이전·다음 링크를 한 벌로 맞춘다.
+// 본문은 <section aria-labelledby>마다 <h2 id>로 나누고, 절 번호가 필요하면 <p class="section-index">를 맨 앞에 둔다.
+import DocPager from "./doc-pager.astro";
+
+interface Props {
+  eyebrow: string;
+  title: string;
+}
+
+const { eyebrow, title } = Astro.props;
+---
+
+<article class="doc">
+  <header class="doc-header">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    <p class="lead">
+      <slot name="lead" />
+    </p>
+    <slot name="header" />
+  </header>
+  <slot />
+  <DocPager />
+</article>
+
+<style>
+  .doc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .doc-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    margin: 0.25rem 0 0.5rem;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .doc > :global(section) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.875rem;
+    padding-top: 2rem;
+    border-top: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+  }
+
+  .doc :global(.section-index) {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .doc :global(h2) {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+
+  .doc :global(h3) {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--rbui-sys-color-text-normal);
+  }
+
+  .doc > :global(section > p) {
+    margin: 0;
+    line-height: 1.75;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .doc :global(:is(p, li, td) > code) {
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+    background: color-mix(in oklch, var(--rbui-sys-color-text-normal) 6%, transparent);
+    color: var(--rbui-sys-color-text-normal);
+    font-family: var(--rbui-sys-font-family-code);
+    font-size: 0.875em;
+  }
+
+  /* 카드 격자. 좁으면 한 줄에 하나, 넓으면 둘씩 놓는다. */
+  .doc :global(.doc-cards) {
+    display: grid;
+    gap: 1rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .doc :global(.doc-card) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    align-content: start;
+    min-width: 0;
+    margin: 0;
+    padding: 1.125rem 1.25rem;
+    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
+      var(--rbui-sys-color-surface-border);
+    border-radius: var(--rbui-sys-radius-l);
+    corner-shape: var(--rbui-sys-corner-box);
+  }
+
+  .doc :global(.doc-card p) {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  .doc :global(.note) {
+    font-size: 0.875rem;
+  }
+
+  @media (min-width: 40rem) {
+    .doc :global(.doc-cards) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

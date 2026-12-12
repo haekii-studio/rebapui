@@ -1,0 +1,112 @@
+---
+// 구현(웹 컴포넌트·리액트·앵귤러) 고르기. 디자인 시스템 밑줄 탭(<rbui-tabs>)의 탭 목록만 쓴다.
+// 고른 값은 루트 data-site-impl과 저장소에 두어 다른 페이지에서도 이어지고,
+// 바뀌면 문서에 rbui:impl-change를 알려 예시 무대와 API 표가 따라간다.
+// 한 페이지에 여러 번 놓여도(문서 머리·전체화면 샌드박스 윗줄) 모두 같은 값을 보인다.
+// 밑줄 아래 가는 선은 담는 칸이 긋는다. 칸의 선이 탭 목록 밖까지 이어지도록 탭 목록 자신의 선은 지운다.
+import { IMPL_LABELS } from "../lib/impl-labels";
+
+interface Props {
+  /** 탭 크기. */
+  size?: "s" | "m";
+}
+
+const { size = "m" } = Astro.props;
+const IMPLS = (["wc", "react", "angular"] as const).map((value) => ({
+  value,
+  label: IMPL_LABELS[value],
+}));
+---
+
+<div class="impl-choice">
+  <rbui-tabs variant="plain" size={size} label="구현 선택" data-impl-tabs>
+    {IMPLS.map((impl) => (
+      <button slot="tab" value={impl.value}>
+        {impl.label}
+      </button>
+    ))}
+  </rbui-tabs>
+  <script is:inline>
+    // 첫 그림 전에 기억해 둔 구현을 루트에 적용하고 바로 앞 탭 목록이 그 값을 고르게 해,
+    // 다른 구현의 무대·코드나 밑줄이 잠깐 보이지 않게 한다. 앞서 놓인 고르기가 이미 적용했으면 저장소를 다시 읽지 않는다.
+    // 사이트 안 이동에서는 처음 들어온 한 번만 돌고, 그 뒤로는 아래 스크립트의 astro:before-swap이 같은 일을 한다.
+    {
+      const root = document.documentElement;
+      if (!root.dataset.siteImpl) {
+        try {
+          const saved = localStorage.getItem("rbui-site-impl");
+          if (saved === "react" || saved === "angular") root.dataset.siteImpl = saved;
+        } catch {
+          // 저장소에 접근할 수 없으면 웹 컴포넌트를 보여 준다.
+        }
+      }
+      document.currentScript?.previousElementSibling?.setAttribute(
+        "value",
+        root.dataset.siteImpl ?? "wc",
+      );
+    }
+  </script>
+</div>
+
+<script>
+  type TabsElement = HTMLElement & { value?: string };
+
+  const root = document.documentElement;
+  const STORAGE_KEY = "rbui-site-impl";
+  const allTabs = () => document.querySelectorAll<TabsElement>("[data-impl-tabs]");
+  const current = () => root.dataset.siteImpl ?? "wc";
+
+  // 페이지의 모든 고르기를 지금 구현에 맞춘다. 바꾼 쪽은 이미 그 값이라 건너뛴다.
+  const show = () => {
+    const value = current();
+    for (const tabs of allTabs()) if (tabs.value !== value) tabs.setAttribute("value", value);
+  };
+
+  const choose = (value: string) => {
+    if (value === current()) return;
+    if (value === "wc") delete root.dataset.siteImpl;
+    else root.dataset.siteImpl = value;
+    try {
+      if (value === "wc") localStorage.removeItem(STORAGE_KEY);
+      else localStorage.setItem(STORAGE_KEY, value);
+    } catch {
+      // 저장하지 못해도 이번 화면에는 적용된다.
+    }
+    show();
+    document.dispatchEvent(new Event("rbui:impl-change"));
+  };
+
+  // 이 스크립트는 처음 한 번만 돈다. 사이트 안 이동으로 들어온 페이지의 고르기는 page-load에서 맞추고 연결한다.
+  const init = () => {
+    show();
+    for (const tabs of allTabs()) {
+      if (tabs.dataset.bound) continue;
+      tabs.dataset.bound = "1";
+      tabs.addEventListener("change", (event) => {
+        const value = (event as CustomEvent<{ value?: string }>).detail?.value;
+        if (value) choose(value);
+      });
+    }
+  };
+
+  init();
+  document.addEventListener("astro:page-load", init);
+
+  // 고르기 옆 인라인 스크립트는 같은 내용이라 사이트 안 이동에서 다시 돌지 않는다. 새 문서의 고르기가 바뀌어 들어오는
+  // 순간 웹 컴포넌트로 잠깐 보였다가 바뀌지 않도록, 붙이기 전에 지금 구현 값을 새 문서에 적어 둔다.
+  document.addEventListener("astro:before-swap", (event) => {
+    for (const tabs of event.newDocument.querySelectorAll("[data-impl-tabs]"))
+      tabs.setAttribute("value", current());
+  });
+</script>
+
+<style>
+  /* 담는 칸이 폭을 나눠 줄 수 있게 0까지 줄고, 넘치는 탭은 탭 목록 안에서 가로로 민다. */
+  .impl-choice {
+    min-width: 0;
+  }
+
+  .impl-choice :global(.rbui-tabs-list) {
+    box-shadow: none;
+  }
+</style>

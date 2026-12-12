@@ -1,0 +1,201 @@
+/*
+ * 팔레트 토큰. 테마 설정값으로 색 계단을 계산한다. 값을 직접 적지 않는다.
+ * 시스템 층이 대비 규칙을 세우는 데만 쓰는 중간 재료라, 컴포넌트는 이 층을 읽지 않는다.
+ *
+ *   neutral   99 · 95 · 90 · 80 · 70 · 60 · 50 · 40 · 30 · 20 · 15 · 10 · 05   (99·15는 라이트·다크 바탕)
+ *   brand · success · warning · danger   95 · 90 · 80 · 70 · 60 · 50 · 40 · 30 · 20 · 10 · 05
+ *   focus     70 · 50
+ *
+ * 칸 이름의 숫자가 곧 oklch 명도(L × 100)다. 시스템 규칙은 이 숫자 차이로 대비를 지킨다.
+ * 채도는 설정값(진하기)을 명도 가운데(0.5)에서 그대로 쓰고, 아주 밝거나 어두운 양 끝으로 갈수록
+ * 1 - (2L - 1)² 만큼 줄인다. 그래서 양 끝 칸에서 색이 튀지 않는다. 곱하는 수는 칸마다 미리 계산해 적었다.
+ *
+ * 테마는 이 파일을 고치지 않고 설정값만 바꾼다. 계산된 칸 하나를 손으로 다듬고 싶으면
+ * 테마 파일에 그 칸(--rbui-pal-…)을 직접 적는다. 이 규칙은 :where()라 테마 선택자가 이긴다.
+ *
+ * 선택자에 [data-rbui-theme]을 함께 두는 이유: 변수 안의 var()는 선언한 요소에서 풀린다.
+ * 영역에 다른 테마 설정값을 걸었을 때 그 요소에서 다시 계산해야 안쪽이 그 값을 쓴다.
+ */
+@layer theme {
+  :where(:root, [data-rbui-theme]) {
+    /* neutral */
+    --rbui-pal-neutral-99: oklch(
+      0.99 calc(var(--rbui-thm-neutral-chroma) * 0.04) var(--rbui-thm-neutral-hue)
+    );
+    --rbui-pal-neutral-95: oklch(
+      0.95 calc(var(--rbui-thm-neutral-chroma) * 0.19) var(--rbui-thm-neutral-hue)
+    );
+    --rbui-pal-neutral-90: oklch(
+      0.9 calc(var(--rbui-thm-neutral-chroma) * 0.36) var(--rbui-thm-neutral-hue)
+    );
+    --rbui-pal-neutral-80: oklch(
+      0.8 calc(var(--rbui-thm-neutral-chroma) * 0.64) var(--rbui-thm-neutral-hue)
+    );
+    --rbui-pal-neutral-70: oklch(
+      0.7 calc(var(--rbui-thm-neutral-chroma) * 0.84) var(--rbui-thm-neutral-hue)
+    );
+    --rbui-pal-neutral-60: oklch(
+      0.6 calc(var(--rbui-thm-neutral-chroma) * 0.96) var(--rbui-thm-neutral-hue)
+    );
+    --rbui-pal-neutral-50: oklch(
+      0.5 calc(var(--rbui-thm-neutral-chroma) * 1) var(--rbui-thm-neutral-hue)
+    );
+    --rbui-pal-neutral-40: oklch(
+      0.4 calc(var(--rbui-thm-neutral-chroma) * 0.96) var(--rbui-thm-neutral-hue)
+    );
+    --rbui-pal-neutral-30: oklch(
+      0.3 calc(var(--rbui-thm-neutral-chroma) * 0.84) var(--rbui-thm-neutral-hue)
+    );
+    --rbui-pal-neutral-20: oklch(
+      0.2 calc(var(--rbui-thm-neutral-chroma) * 0.64) var(--rbui-thm-neutral-hue)
+    );
+    --rbui-pal-neutral-15: oklch(
+      0.15 calc(var(--rbui-thm-neutral-chroma) * 0.51) var(--rbui-thm-neutral-hue)
+    );
+    --rbui-pal-neutral-10: oklch(
+      0.1 calc(var(--rbui-thm-neutral-chroma) * 0.36) var(--rbui-thm-neutral-hue)
+    );
+    --rbui-pal-neutral-05: oklch(
+      0.05 calc(var(--rbui-thm-neutral-chroma) * 0.19) var(--rbui-thm-neutral-hue)
+    );
+    /* brand */
+    --rbui-pal-brand-95: oklch(
+      0.95 calc(var(--rbui-thm-brand-chroma) * 0.19) var(--rbui-thm-brand-hue)
+    );
+    --rbui-pal-brand-90: oklch(
+      0.9 calc(var(--rbui-thm-brand-chroma) * 0.36) var(--rbui-thm-brand-hue)
+    );
+    --rbui-pal-brand-80: oklch(
+      0.8 calc(var(--rbui-thm-brand-chroma) * 0.64) var(--rbui-thm-brand-hue)
+    );
+    --rbui-pal-brand-70: oklch(
+      0.7 calc(var(--rbui-thm-brand-chroma) * 0.84) var(--rbui-thm-brand-hue)
+    );
+    --rbui-pal-brand-60: oklch(
+      0.6 calc(var(--rbui-thm-brand-chroma) * 0.96) var(--rbui-thm-brand-hue)
+    );
+    --rbui-pal-brand-50: oklch(
+      0.5 calc(var(--rbui-thm-brand-chroma) * 1) var(--rbui-thm-brand-hue)
+    );
+    --rbui-pal-brand-40: oklch(
+      0.4 calc(var(--rbui-thm-brand-chroma) * 0.96) var(--rbui-thm-brand-hue)
+    );
+    --rbui-pal-brand-30: oklch(
+      0.3 calc(var(--rbui-thm-brand-chroma) * 0.84) var(--rbui-thm-brand-hue)
+    );
+    --rbui-pal-brand-20: oklch(
+      0.2 calc(var(--rbui-thm-brand-chroma) * 0.64) var(--rbui-thm-brand-hue)
+    );
+    --rbui-pal-brand-10: oklch(
+      0.1 calc(var(--rbui-thm-brand-chroma) * 0.36) var(--rbui-thm-brand-hue)
+    );
+    --rbui-pal-brand-05: oklch(
+      0.05 calc(var(--rbui-thm-brand-chroma) * 0.19) var(--rbui-thm-brand-hue)
+    );
+    /* success */
+    --rbui-pal-success-95: oklch(
+      0.95 calc(var(--rbui-thm-status-chroma) * 0.19) var(--rbui-thm-success-hue)
+    );
+    --rbui-pal-success-90: oklch(
+      0.9 calc(var(--rbui-thm-status-chroma) * 0.36) var(--rbui-thm-success-hue)
+    );
+    --rbui-pal-success-80: oklch(
+      0.8 calc(var(--rbui-thm-status-chroma) * 0.64) var(--rbui-thm-success-hue)
+    );
+    --rbui-pal-success-70: oklch(
+      0.7 calc(var(--rbui-thm-status-chroma) * 0.84) var(--rbui-thm-success-hue)
+    );
+    --rbui-pal-success-60: oklch(
+      0.6 calc(var(--rbui-thm-status-chroma) * 0.96) var(--rbui-thm-success-hue)
+    );
+    --rbui-pal-success-50: oklch(
+      0.5 calc(var(--rbui-thm-status-chroma) * 1) var(--rbui-thm-success-hue)
+    );
+    --rbui-pal-success-40: oklch(
+      0.4 calc(var(--rbui-thm-status-chroma) * 0.96) var(--rbui-thm-success-hue)
+    );
+    --rbui-pal-success-30: oklch(
+      0.3 calc(var(--rbui-thm-status-chroma) * 0.84) var(--rbui-thm-success-hue)
+    );
+    --rbui-pal-success-20: oklch(
+      0.2 calc(var(--rbui-thm-status-chroma) * 0.64) var(--rbui-thm-success-hue)
+    );
+    --rbui-pal-success-10: oklch(
+      0.1 calc(var(--rbui-thm-status-chroma) * 0.36) var(--rbui-thm-success-hue)
+    );
+    --rbui-pal-success-05: oklch(
+      0.05 calc(var(--rbui-thm-status-chroma) * 0.19) var(--rbui-thm-success-hue)
+    );
+    /* warning */
+    --rbui-pal-warning-95: oklch(
+      0.95 calc(var(--rbui-thm-status-chroma) * 0.19) var(--rbui-thm-warning-hue)
+    );
+    --rbui-pal-warning-90: oklch(
+      0.9 calc(var(--rbui-thm-status-chroma) * 0.36) var(--rbui-thm-warning-hue)
+    );
+    --rbui-pal-warning-80: oklch(
+      0.8 calc(var(--rbui-thm-status-chroma) * 0.64) var(--rbui-thm-warning-hue)
+    );
+    --rbui-pal-warning-70: oklch(
+      0.7 calc(var(--rbui-thm-status-chroma) * 0.84) var(--rbui-thm-warning-hue)
+    );
+    --rbui-pal-warning-60: oklch(
+      0.6 calc(var(--rbui-thm-status-chroma) * 0.96) var(--rbui-thm-warning-hue)
+    );
+    --rbui-pal-warning-50: oklch(
+      0.5 calc(var(--rbui-thm-status-chroma) * 1) var(--rbui-thm-warning-hue)
+    );
+    --rbui-pal-warning-40: oklch(
+      0.4 calc(var(--rbui-thm-status-chroma) * 0.96) var(--rbui-thm-warning-hue)
+    );
+    --rbui-pal-warning-30: oklch(
+      0.3 calc(var(--rbui-thm-status-chroma) * 0.84) var(--rbui-thm-warning-hue)
+    );
+    --rbui-pal-warning-20: oklch(
+      0.2 calc(var(--rbui-thm-status-chroma) * 0.64) var(--rbui-thm-warning-hue)
+    );
+    --rbui-pal-warning-10: oklch(
+      0.1 calc(var(--rbui-thm-status-chroma) * 0.36) var(--rbui-thm-warning-hue)
+    );
+    --rbui-pal-warning-05: oklch(
+      0.05 calc(var(--rbui-thm-status-chroma) * 0.19) var(--rbui-thm-warning-hue)
+    );
+    /* danger */
+    --rbui-pal-danger-95: oklch(
+      0.95 calc(var(--rbui-thm-status-chroma) * 0.19) var(--rbui-thm-danger-hue)
+    );
+    --rbui-pal-danger-90: oklch(
+      0.9 calc(var(--rbui-thm-status-chroma) * 0.36) var(--rbui-thm-danger-hue)
+    );
+    --rbui-pal-danger-80: oklch(
+      0.8 calc(var(--rbui-thm-status-chroma) * 0.64) var(--rbui-thm-danger-hue)
+    );
+    --rbui-pal-danger-70: oklch(
+      0.7 calc(var(--rbui-thm-status-chroma) * 0.84) var(--rbui-thm-danger-hue)
+    );
+    --rbui-pal-danger-60: oklch(
+      0.6 calc(var(--rbui-thm-status-chroma) * 0.96) var(--rbui-thm-danger-hue)
+    );
+    --rbui-pal-danger-50: oklch(
+      0.5 calc(var(--rbui-thm-status-chroma) * 1) var(--rbui-thm-danger-hue)
+    );
+    --rbui-pal-danger-40: oklch(
+      0.4 calc(var(--rbui-thm-status-chroma) * 0.96) var(--rbui-thm-danger-hue)
+    );
+    --rbui-pal-danger-30: oklch(
+      0.3 calc(var(--rbui-thm-status-chroma) * 0.84) var(--rbui-thm-danger-hue)
+    );
+    --rbui-pal-danger-20: oklch(
+      0.2 calc(var(--rbui-thm-status-chroma) * 0.64) var(--rbui-thm-danger-hue)
+    );
+    --rbui-pal-danger-10: oklch(
+      0.1 calc(var(--rbui-thm-status-chroma) * 0.36) var(--rbui-thm-danger-hue)
+    );
+    --rbui-pal-danger-05: oklch(
+      0.05 calc(var(--rbui-thm-status-chroma) * 0.19) var(--rbui-thm-danger-hue)
+    );
+    /* focus */
+    --rbui-pal-focus-70: oklch(0.7 0.12 var(--rbui-thm-focus-hue));
+    --rbui-pal-focus-50: oklch(0.5 0.11 var(--rbui-thm-focus-hue));
+  }
+}

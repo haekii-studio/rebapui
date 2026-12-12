@@ -1,0 +1,46 @@
+// 서버(.astro)용 공개 API. 브라우저 스크립트는 ./client를 쓴다.
+export type { ComponentGuide, Impl } from "./model/types";
+export { buildExamples } from "./model/examples";
+export { default as ApiTable } from "./ui/api-table.astro";
+export { default as PreviewCard } from "./ui/preview-card.astro";
+export { previewSpan, tileHtml, variantTable } from "./lib/preview";
+export { BUTTON_GUIDE } from "./entries/button/guide";
+export { CHECKBOX_GUIDE } from "./entries/checkbox/guide";
+export { RADIO_GROUP_GUIDE } from "./entries/radio-group/guide";
+export { SWITCH_GUIDE } from "./entries/switch/guide";
+export { COMBOBOX_GUIDE } from "./entries/combobox/guide";
+export { DRAWER_GUIDE } from "./entries/drawer/guide";
+export { BOTTOM_SHEET_GUIDE } from "./entries/bottom-sheet/guide";
+export { POPOVER_GUIDE } from "./entries/popover/guide";
+export { SEGMENTED_CONTROL_GUIDE } from "./entries/segmented-control/guide";
+export { SELECT_GUIDE } from "./entries/select/guide";
+export { MODAL_DIALOG_GUIDE } from "./entries/modal-dialog/guide";
+export { ALERT_DIALOG_GUIDE } from "./entries/alert-dialog/guide";
+export { DROPDOWN_MENU_GUIDE } from "./entries/dropdown-menu/guide";
+export { TOOLTIP_GUIDE } from "./entries/tooltip/guide";
+export { SPINNER_GUIDE } from "./entries/spinner/guide";
+export { PROGRESS_BAR_GUIDE } from "./entries/progress-bar/guide";
+export { SKELETON_GUIDE } from "./entries/skeleton/guide";
+export { TOAST_GUIDE } from "./entries/toast/guide";
+export { TEXT_FIELD_GUIDE } from "./entries/text-field/guide";
+export { CALLOUT_GUIDE } from "./entries/callout/guide";
+export { CARD_GUIDE } from "./entries/card/guide";
+export { BADGE_GUIDE } from "./entries/badge/guide";
+export { DIVIDER_GUIDE } from "./entries/divider/guide";
+export { AVATAR_GUIDE } from "./entries/avatar/guide";
+export { TEXTAREA_GUIDE } from "./entries/textarea/guide";
+export { FIELD_GUIDE } from "./entries/field/guide";
+export { SIDEBAR_NAVIGATION_GUIDE } from "./entries/sidebar-navigation/guide";
+export { BREADCRUMB_GUIDE } from "./entries/breadcrumb/guide";
+export { TABLE_GUIDE } from "./entries/table/guide";
+export { TABS_GUIDE } from "./entries/tabs/guide";
+export { DATE_PICKER_GUIDE } from "./entries/date-picker/guide";
+export { EMPTY_STATE_GUIDE } from "./entries/empty-state/guide";
+export { BUTTON_ICONS, BUTTON_LINK } from "./entries/button/sandbox";
+export {
+  SIDEBAR_NAVIGATION_ICONS,
+  type SidebarNavigationIcon,
+} from "./entries/sidebar-navigation/sandbox";
+export { TABS_ICONS, type TabsIcon } from "./entries/tabs/sandbox";
+export { EMPTY_STATE_ICONS, type EmptyStateIcon } from "./entries/empty-state/sandbox";
+export { SANDBOXES } from "./client";

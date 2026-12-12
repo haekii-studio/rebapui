@@ -1,0 +1,141 @@
+---
+// 컴포넌트 목록은 사이드바와 같은 원천(shared/config/components)에서 읽고, 같은 분류로 묶어 카드 격자로 보인다.
+// 카드 그림 자리에는 그 컴포넌트의 기본 모습(샌드박스 첫 장면)을 놓는다. 넓거나 긴 컴포넌트는 카드가 가로·세로 두 칸을
+// 차지해, 크기가 다른 카드가 빈칸 없이 맞물리는 벤토 격자가 된다.
+import { PreviewCard, previewSpan, type SANDBOXES } from "@/entities/catalog";
+import { CATEGORIES } from "@/shared/config/categories";
+import { COMPONENTS } from "@/shared/config/components";
+
+// 세로 두 칸 카드는 분류의 맨 앞에 둔다. 뒤에 놓이면 앞줄이 이미 차 있어 그 옆에 빈칸이 남는다.
+const GROUPS = CATEGORIES.map((category) => ({
+  category,
+  components: COMPONENTS.filter((component) => component.category === category.id)
+    .map((component) => {
+      const slug = component.href.split("/").filter(Boolean).pop() as keyof typeof SANDBOXES;
+      return { ...component, slug, span: previewSpan(slug) };
+    })
+    .sort((a, b) => Number(b.span === "tall") - Number(a.span === "tall")),
+})).filter((group) => group.components.length > 0);
+---
+
+<article class="overview-doc">
+  <header class="doc-header">
+    <p class="eyebrow">컴포넌트</p>
+    <h1>개요(Overview)</h1>
+    <p class="lead">
+      레바푸이가 제공하는 웹 컴포넌트 목록입니다. 생김새는 공통 CSS가 맡고, 모든 컴포넌트는 설정한
+      테마·컬러 스킴·배율을 그대로 따릅니다.
+    </p>
+  </header>
+
+  {GROUPS.map(({ category, components }) => (
+    <section aria-labelledby={category.id}>
+      <h2 id={category.id}>{category.labelKo}</h2>
+      <p class="section-lead">{category.description}</p>
+      <ul class="card-grid">
+        {components.map((component) => (
+          <li data-span={component.span}>
+            <PreviewCard
+              slug={component.slug}
+              title={component.name}
+              href={component.href}
+              description={component.description}
+              span={component.span}
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</article>
+
+<style>
+  /* 카드 격자의 열 수는 화면 폭이 아니라 본문 폭으로 정한다(사이드바·목차가 본문 폭을 줄인다). */
+  .overview-doc {
+    display: grid;
+    gap: 2.5rem;
+    container-type: inline-size;
+  }
+
+  .doc-header {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .lead {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+
+  section {
+    display: grid;
+    gap: 1rem;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  /*
+   * 같은 분류의 카드를 벤토 격자로 늘어놓는다. 본문이 좁으면 한 열에 차례로 쌓고, 넓어지면 두 열·세 열로 나눈다.
+   * 가로·세로 두 칸 카드는 열이 둘 이상일 때만 칸을 늘리고, 남는 빈칸은 뒤 카드가 당겨 채운다(dense).
+   * 카드 높이는 줄마다 맞춘다.
+   */
+  .card-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row dense;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card-grid > li {
+    display: grid;
+    min-width: 0;
+  }
+
+  @container (width >= 36rem) {
+    .card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card-grid > li[data-span="wide"] {
+      grid-column: span 2;
+    }
+
+    .card-grid > li[data-span="tall"] {
+      grid-row: span 2;
+    }
+  }
+
+  @container (width >= 48rem) {
+    .card-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .section-lead {
+    margin: 0;
+    color: var(--rbui-sys-color-text-quiet);
+  }
+</style>

@@ -1,0 +1,50 @@
+import type { Contract } from "@rebapui/styles/contract";
+import { useEffect, useRef, type InputHTMLAttributes } from "react";
+
+type CheckboxContract = Contract["checkbox"];
+
+/** 체크박스 속성. 이 인터페이스에 직접 적은 속성이 문서 속성 표가 된다. 나머지는 기본 input 속성을 그대로 받는다. */
+export interface CheckboxProps extends Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  "type" | "size"
+> {
+  /**
+   * 크기
+   * @default "m"
+   */
+  size?: CheckboxContract["size"];
+  /** 일부만 켬(하위 항목 중 몇 개만 골랐을 때) */
+  indeterminate?: boolean;
+  /** 잘못된 값(aria-invalid). 필수 동의를 하지 않았을 때 등 */
+  invalid?: boolean;
+}
+
+/**
+ * 체크박스. 웹 컴포넌트와 같이 진짜 `<input type="checkbox" class="rbui-checkbox">`를 그린다.
+ * Space로 켜고 끄기·폼 제출은 브라우저가, 생김새는 디자인 시스템 CSS가 맡는다. 글자와 함께 label로 감싼다.
+ */
+export function Checkbox({
+  size,
+  indeterminate = false,
+  invalid = false,
+  className,
+  ...rest
+}: CheckboxProps) {
+  const input = useRef<HTMLInputElement>(null);
+
+  // indeterminate는 HTML 속성이 없어 요소의 속성으로 직접 정한다.
+  useEffect(() => {
+    if (input.current) input.current.indeterminate = indeterminate;
+  }, [indeterminate]);
+
+  return (
+    <input
+      {...rest}
+      ref={input}
+      type="checkbox"
+      className={className ? `rbui-checkbox ${className}` : "rbui-checkbox"}
+      data-size={size}
+      aria-invalid={invalid ? true : undefined}
+    />
+  );
+}

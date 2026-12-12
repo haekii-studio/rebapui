@@ -1,0 +1,13 @@
+---
+import { DROPDOWN_MENU_GUIDE } from "@/entities/catalog";
+import { ComponentDoc } from "@/widgets/component-doc";
+
+// 드롭다운 메뉴 문서. 틀과 샌드박스는 공통 위젯이 그리고, 여기서는 쓰임과 구현별 쓰는 모양만 넘긴다.
+const IMPLS = {
+  wc: { name: "rbui-dropdown-menu" },
+  react: { name: "DropdownMenu" },
+  angular: { name: "RbuiDropdownMenu" },
+};
+---
+
+<ComponentDoc guide={{ ...DROPDOWN_MENU_GUIDE, slug: "dropdown-menu" }} impls={IMPLS} />

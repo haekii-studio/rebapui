@@ -1,0 +1,37 @@
+import { Directive, input } from "@angular/core";
+import type { Contract } from "@rebapui/styles/contract";
+
+type DrawerContract = Contract["drawer"];
+
+/**
+ * 드로어. 원래 dialog 요소에 붙여 디자인 시스템 CSS(.rbui-drawer)의 패널로 만든다.
+ * 여는 버튼에 command="show-modal" commandfor="id"를 주거나 dialog의 showModal()을 부른다.
+ * 초점 가두기·뒤 화면 비활성·Esc 닫기는 브라우저 dialog가 맡는다.
+ *
+ * @example
+ * ```html
+ * <button rbuiButton command="show-modal" commandfor="filters">필터</button>
+ * <dialog rbuiDrawer id="filters" label="필터">…</dialog>
+ * ```
+ */
+@Directive({
+  selector: "dialog[rbuiDrawer]",
+  host: {
+    class: "rbui-drawer",
+    closedby: "any",
+    "[attr.data-placement]": "placement() ?? null",
+    "[attr.data-material]": "material() || null",
+    "[attr.aria-label]": "label()",
+  },
+})
+export class RbuiDrawer {
+  /**
+   * 밀려 나오는 가장자리(글 방향 기준)
+   * @default "end"
+   */
+  readonly placement = input<DrawerContract["placement"]>();
+  /** 패널 이름(aria-label) */
+  readonly label = input.required<string>();
+  /** 면의 재질. 생략하면 테마 재질을 따른다 */
+  readonly material = input<DrawerContract["material"]>();
+}
