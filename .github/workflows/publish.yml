@@ -1,0 +1,45 @@
+# 공개 패키지(@rebap-ui/*)를 npm Trusted Publishing(OIDC)으로 배포한다.
+# 최초 1회 배포로 npm 패키지가 생성된 뒤 각 패키지 설정에서 이 워크플로를 Trusted Publisher로 연결해 둔다.
+name: Publish Packages
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "실제 업로드 없이 배포 리허설(--dry-run)만 실행"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-packages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      # pnpm 저장소를 작업 폴더 밖에 둔다. 안에 두면 포맷·린트 검사가 저장소 파일까지 읽는다.
+      npm_config_store_dir: /tmp/pnpm-store
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @rebap-ui/web-components exec playwright install --with-deps chromium
+      - run: pnpm check
+      - name: Publish to npm (OIDC + Provenance)
+        run: |
+          npm --version
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            pnpm -r publish --access public --dry-run --no-git-checks
+          else
+            pnpm -r publish --access public --provenance --no-git-checks
+          fi

@@ -10,6 +10,7 @@
 | ------------------------ | -------------- | ----------------------------------------------------------------------------- | ----------------------------------- |
 | `check.yml`              | main 푸시·PR   | `pnpm check` 전체(브라우저 테스트 포함)                                       | 실행 결과                           |
 | `deploy-pages.yml`       | main 푸시      | 전체 빌드(`apps/preview-angular` 포함) 후 GitHub Pages 배포                   | `https://rbui.haekii.org` 반영      |
+| `publish.yml`            | `v*` 태그·수동 | `pnpm check` 통과 후 `@rebap-ui/*` OIDC + Provenance npm 배포                 | npmjs.com 반영                      |
 | `weekly-audit.yml`       | 매주 월 09:30  | 보안 취약점·의존성 새 버전·프레임워크 지원 범위·정적 검사·민감 정보 노출 점검 | `inbox:audit` 이슈 하나를 갱신·닫음 |
 | `weekly-maintenance.yml` | 매주 일 11:00  | patch·보안 갱신, `agent:weekly` 이슈 처리(Gemini CLI)                         | Draft PR                            |
 | `monthly-standards.yml`  | 매월 1일 10:30 | 새 웹 표준 기능·폐기·의존성 major 조사(Gemini CLI)                            | `inbox:upgrade` 이슈 최대 3건       |
