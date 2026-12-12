@@ -80,7 +80,7 @@ const lines = [
   "",
   `  <script type="module" src="https://cdn.jsdelivr.net/npm/${name}@${version}/dist/rbui.js"></script>`,
   "",
-  '외부 스타일시트를 불러올 수 있으면 <head>에 @rebapui/styles의 dist/rbui.css를 링크하고 <html class="rbui-cloak">를 붙인다.',
+  '외부 스타일시트를 불러올 수 있으면 <head>에 @rebap-ui/styles의 dist/rbui.css를 링크하고 <html class="rbui-cloak">를 붙인다.',
   "그러면 컴포넌트가 모두 등록될 때까지 화면을 가렸다가 완성된 모습으로 보여 준다(1.5초가 지나면 그대로 보임).",
   "",
   "## 페이지 설정 (html 또는 아무 요소에 두면 그 안쪽만 바뀐다)",

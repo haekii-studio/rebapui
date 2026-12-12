@@ -1,9 +1,9 @@
-import "@rebapui/styles/css";
+import "@rebap-ui/styles/css";
 import axe from "axe-core";
 import { describe, expect, it, vi } from "vitest";
 import { render } from "vitest-browser-react";
 import { Avatar, AvatarGroup } from "./avatar";
-import { avatarInitials } from "@rebapui/core/initials";
+import { avatarInitials } from "@rebap-ui/core/initials";
 
 // 네트워크 없이 늘 불러와지는 사진과 늘 실패하는 사진.
 const PHOTO =

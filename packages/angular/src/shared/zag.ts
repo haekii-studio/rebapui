@@ -1,4 +1,4 @@
-// Angular(신호·zoneless)에서 @rebapui/core의 Zag.js 기계를 돌리는 내부 다리. 공개 내보내기(index.ts)에 넣지 않는다.
+// Angular(신호·zoneless)에서 @rebap-ui/core의 Zag.js 기계를 돌리는 내부 다리. 공개 내보내기(index.ts)에 넣지 않는다.
 import {
   computed,
   DestroyRef,

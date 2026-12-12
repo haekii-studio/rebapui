@@ -1,9 +1,18 @@
 {
-  "name": "@rebapui/angular",
-  "version": "0.0.0",
-  "private": true,
-  "description": "rbui 디자인 시스템의 Angular 어댑터. 웹 컴포넌트를 감싸지 않고 원래 요소에 붙는 디렉티브로 같은 .rbui-* 마크업을 만들고, 복합 상호작용은 @rebapui/core의 Zag.js 기계로 돌린다.",
+  "name": "@rebap-ui/angular",
+  "version": "0.1.0",
+  "description": "rbui 디자인 시스템의 Angular 어댑터. 웹 컴포넌트를 감싸지 않고 원래 요소에 붙는 디렉티브로 같은 .rbui-* 마크업을 만들고, 복합 상호작용은 @rebap-ui/core의 Zag.js 기계로 돌린다.",
   "license": "MIT",
+  "author": "Haekii Studio",
+  "homepage": "https://rbui.haekii.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/haekii-studio/rebapui.git",
+    "directory": "packages/angular"
+  },
+  "bugs": {
+    "url": "https://github.com/haekii-studio/rebapui/issues"
+  },
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
@@ -15,14 +24,19 @@
   "sideEffects": [
     "*.css"
   ],
+  "publishConfig": {
+    "access": "public",
+    "directory": "dist/package"
+  },
   "scripts": {
-    "build": "node scripts/api.mjs",
+    "build": "node scripts/api.mjs && ng build",
     "test": "ng test --watch=false",
-    "typecheck": "tsc -p tsconfig.spec.json --noEmit"
+    "typecheck": "tsc -p tsconfig.spec.json --noEmit",
+    "prepublishOnly": "pnpm build"
   },
   "dependencies": {
-    "@rebapui/core": "workspace:*",
-    "@rebapui/styles": "workspace:*",
+    "@rebap-ui/core": "workspace:*",
+    "@rebap-ui/styles": "workspace:*",
     "@zag-js/vanilla": "1.49.0"
   },
   "peerDependencies": {

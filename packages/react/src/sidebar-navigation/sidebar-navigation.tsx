@@ -1,6 +1,6 @@
-import type { Contract } from "@rebapui/styles/contract";
+import type { Contract } from "@rebap-ui/styles/contract";
 import { useId, type HTMLAttributes, type ReactElement, type ReactNode } from "react";
-import { mergeProps, renderWithElement } from "../shared/merge-props";
+import { mergeProps, renderWithElement } from "../shared/merge-props.js";
 
 type SidebarNavigationContract = Contract["sidebarNavigation"];
 

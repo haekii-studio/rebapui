@@ -1,4 +1,4 @@
-import { avatarInitials } from "@rebapui/core/initials";
+import { avatarInitials } from "@rebap-ui/core/initials";
 import { html, nothing, type PropertyValues } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { RbuiElement } from "../shared/rbui-element";

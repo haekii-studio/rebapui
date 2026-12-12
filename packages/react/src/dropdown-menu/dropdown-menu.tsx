@@ -1,9 +1,9 @@
-import { connect, DROPDOWN_MENU_DEFAULTS, machine } from "@rebapui/core/dropdown-menu";
-import type { Contract } from "@rebapui/styles/contract";
+import { connect, DROPDOWN_MENU_DEFAULTS, machine } from "@rebap-ui/core/dropdown-menu";
+import type { Contract } from "@rebap-ui/styles/contract";
 import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { useThemePortal } from "../shared/theme-portal";
+import { useThemePortal } from "../shared/theme-portal.js";
 
 type ButtonContract = Contract["button"];
 
@@ -46,7 +46,7 @@ export interface DropdownMenuProps {
 
 /**
  * 드롭다운 메뉴. 버튼을 누르면 펼쳐지는 동작 목록이다. 열고 닫기·위치 계산·방향키 이동·글자로 찾기·ARIA 연결은
- * `@rebapui/core`의 Zag.js 메뉴 기계가 맡고, 생김새는 디자인 시스템 CSS(.rbui-dropdown-menu)가 맡는다.
+ * `@rebap-ui/core`의 Zag.js 메뉴 기계가 맡고, 생김새는 디자인 시스템 CSS(.rbui-dropdown-menu)가 맡는다.
  * 여는 버튼은 버튼 CSS를 그대로 쓴다. 메뉴 면은 문서 끝(부분 영역 테마 안이면 그 영역 끝)에 띄워 그린다.
  */
 export function DropdownMenu({

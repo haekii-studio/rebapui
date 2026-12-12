@@ -1,6 +1,6 @@
 // 드롭다운 메뉴 작업대. 메뉴 자체에는 고를 속성이 없어, 여는 버튼의 스타일·크기를 버튼 계약(CSS 머리말)에서 가져오고
 // 여기서는 이름표, 열어 두기, 예시 항목, 프리셋만 적는다.
-import contract, { type Contract } from "@rebapui/styles/contract";
+import contract, { type Contract } from "@rebap-ui/styles/contract";
 import { MATERIAL_LABEL, SIZE_LABEL, VARIANT_LABEL } from "../../model/labels";
 import { contractControls, type Control, type SandboxSpec } from "../../model/sandbox";
 

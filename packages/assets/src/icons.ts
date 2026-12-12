@@ -7,8 +7,8 @@
  *
  * @example
  * ```ts
- * import { iconsForCore, renderIconSvg } from "@rebapui/assets/icons";
- * import { configureIcons } from "@rebapui/core/icons";
+ * import { iconsForCore, renderIconSvg } from "@rebap-ui/assets/icons";
+ * import { configureIcons } from "@rebap-ui/core/icons";
  *
  * const svg = renderIconSvg("calendar", { variant: "duotone", size: 20 });
  *
@@ -991,7 +991,7 @@ export function iconDataUri(name: IconName, options?: RenderIconOptions): string
 }
 
 /**
- * `@rebapui/core/icons`의 `configureIcons()`에 바로 넘길 수 있는 10종 묶음을 만든다.
+ * `@rebap-ui/core/icons`의 `configureIcons()`에 바로 넘길 수 있는 10종 묶음을 만든다.
  * 컴포넌트 기본 내장 아이콘 전체를 원하는 표현(`linear` · `duotone` · `solid`)으로 통일할 때 쓴다.
  */
 export function iconsForCore(variant: IconVariant = "linear") {

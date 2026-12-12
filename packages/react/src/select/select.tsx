@@ -1,6 +1,6 @@
-import type { Contract } from "@rebapui/styles/contract";
+import type { Contract } from "@rebap-ui/styles/contract";
 import type { SelectHTMLAttributes } from "react";
-import { useFieldControl } from "../field/field";
+import { useFieldControl } from "../field/field.js";
 
 type SelectContract = Contract["select"];
 

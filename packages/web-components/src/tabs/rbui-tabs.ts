@@ -1,4 +1,4 @@
-import { connect, machine, TABS_DEFAULTS } from "@rebapui/core/tabs";
+import { connect, machine, TABS_DEFAULTS } from "@rebap-ui/core/tabs";
 import { normalizeProps } from "@zag-js/vanilla";
 import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";

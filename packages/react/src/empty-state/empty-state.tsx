@@ -1,4 +1,4 @@
-import type { Contract } from "@rebapui/styles/contract";
+import type { Contract } from "@rebap-ui/styles/contract";
 import type { HTMLAttributes, ReactNode } from "react";
 
 type EmptyStateContract = Contract["emptyState"];

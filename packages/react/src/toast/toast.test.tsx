@@ -1,5 +1,5 @@
-import "@rebapui/styles/css";
-import { configureIcons, resetIcons } from "@rebapui/core/icons";
+import "@rebap-ui/styles/css";
+import { configureIcons, resetIcons } from "@rebap-ui/core/icons";
 import axe from "axe-core";
 import { describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";

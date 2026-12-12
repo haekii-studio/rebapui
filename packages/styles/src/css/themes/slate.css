@@ -2,8 +2,8 @@
  * 슬레이트 테마. 차분한 무채색 바탕에 박스만 스쿼클로 다듬고, 조작 요소와 여백을 조금 줄인 업무용 화면용 테마다.
  * 기본 번들에는 들어 있지 않다. 쓰는 쪽이 이 파일을 따로 불러오고 data-rbui-theme="slate"로 건다.
  *
- *   @import "@rebapui/styles/css";
- *   @import "@rebapui/styles/themes/slate.css";
+ *   @import "@rebap-ui/styles/css";
+ *   @import "@rebap-ui/styles/themes/slate.css";
  *
  * 불러오는 순서와 상관없이 이기도록 :root에도 속성 선택자를 붙인다. 모든 설정값을 빠짐없이 적어
  * 영역에 겹쳐 걸었을 때 바깥 테마의 값이 새어 들어오지 않게 한다.

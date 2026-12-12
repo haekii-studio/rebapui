@@ -1,4 +1,4 @@
-import { Button, useToast } from "@rebapui/react";
+import { Button, useToast } from "@rebap-ui/react";
 import {
   toastOptions,
   toastText,

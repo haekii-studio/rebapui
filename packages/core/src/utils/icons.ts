@@ -1,14 +1,14 @@
 /**
  * 컴포넌트가 기본으로 쓰는 최소 내장 아이콘(10종)과 전역 교체 레지스트리.
  *
- * `@rebapui/assets`를 설치하지 않아도 날짜 선택기·콜아웃·토스트·셀렉트·콤보박스가 즉시 동작하도록
+ * `@rebap-ui/assets`를 설치하지 않아도 날짜 선택기·콜아웃·토스트·셀렉트·콤보박스가 즉시 동작하도록
  * 24×24 Soft Squircle 규격의 초경량 SVG 경로만 내장한다.
  * 앱 진입점에서 `configureIcons()`를 호출하면 Solar·Lucide 등 원하는 SVG나
  * `duotone`·`solid` 표현으로 모든 컴포넌트의 기본 아이콘을 일괄 바꿀 수 있다.
  *
  * @example
  * ```ts
- * import { configureIcons, getIconSvg } from "@rebapui/core/icons";
+ * import { configureIcons, getIconSvg } from "@rebap-ui/core/icons";
  *
  * // 모든 기본 내장 아이콘을 Soft Duotone으로 전환한다.
  * configureIcons({}, { variant: "duotone" });

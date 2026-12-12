@@ -8,8 +8,8 @@ import {
   inject,
   input,
 } from "@angular/core";
-import { isIconOnly } from "@rebapui/core/icon-only";
-import type { Contract } from "@rebapui/styles/contract";
+import { isIconOnly } from "@rebap-ui/core/icon-only";
+import type { Contract } from "@rebap-ui/styles/contract";
 
 type ButtonContract = Contract["button"];
 

@@ -1,4 +1,4 @@
-import "@rebapui/styles/css";
+import "@rebap-ui/styles/css";
 import axe from "axe-core";
 import { describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";

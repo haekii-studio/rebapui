@@ -6,5 +6,8 @@
     "declarationMap": true,
     "inlineSources": true
   },
+  "angularCompilerOptions": {
+    "compilationMode": "partial"
+  },
   "exclude": ["src/**/*.spec.ts"]
 }

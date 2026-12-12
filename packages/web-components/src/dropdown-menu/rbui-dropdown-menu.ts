@@ -1,4 +1,4 @@
-import { connect, DROPDOWN_MENU_DEFAULTS, machine } from "@rebapui/core/dropdown-menu";
+import { connect, DROPDOWN_MENU_DEFAULTS, machine } from "@rebap-ui/core/dropdown-menu";
 import { normalizeProps } from "@zag-js/vanilla";
 import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";

@@ -1,4 +1,4 @@
-import { configureIcons, resetIcons } from "@rebapui/core/icons";
+import { configureIcons, resetIcons } from "@rebap-ui/core/icons";
 import { afterEach, describe, expect, it } from "vitest";
 import "../cdn";
 import { axeViolations, mount } from "../shared/test-utils";

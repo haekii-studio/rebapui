@@ -94,8 +94,8 @@
 4. `index.css`에는 추가하지 않습니다. 기본 번들(`dist/rbui.css`)은 기본 테마 하나만 담고, 다른 테마는 빌드가 `dist/themes/<테마명>.css`로 따로 내는 옵트인 파일입니다. 쓰는 쪽은 기본 번들 뒤에 필요한 테마만 불러와 `data-rbui-theme`으로 겁니다.
 
    ```css
-   @import "@rebapui/styles/css";
-   @import "@rebapui/styles/themes/<테마명>.css";
+   @import "@rebap-ui/styles/css";
+   @import "@rebap-ui/styles/themes/<테마명>.css";
    ```
 
 5. 사이트 커스터마이징 화면의 "기본 제공" 목록은 `themes/*.css`에서 읽어 그리므로, 파일을 추가하면 목록에 저절로 나타납니다.

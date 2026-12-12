@@ -5,7 +5,7 @@
  *
  * @example
  * ```ts
- * import { avatarPresetDataUri, pickAvatar } from "@rebapui/assets/avatars";
+ * import { avatarPresetDataUri, pickAvatar } from "@rebap-ui/assets/avatars";
  *
  * // 같은 시드(사용자 id·이메일 등)는 늘 같은 그림이 된다.
  * const src = avatarPresetDataUri({ style: "pastel", seed: user.id });

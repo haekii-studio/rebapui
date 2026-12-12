@@ -1,6 +1,6 @@
 import { computed, Component, Directive, input, linkedSignal } from "@angular/core";
-import { avatarInitials } from "@rebapui/core/initials";
-import type { Contract } from "@rebapui/styles/contract";
+import { avatarInitials } from "@rebap-ui/core/initials";
+import type { Contract } from "@rebap-ui/styles/contract";
 
 type AvatarContract = Contract["avatar"];
 

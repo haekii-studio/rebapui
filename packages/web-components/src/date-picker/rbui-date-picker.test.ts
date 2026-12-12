@@ -1,5 +1,5 @@
-import { addMonths, formatter, parseIso, toIso, today } from "@rebapui/core/date";
-import { configureIcons, resetIcons } from "@rebapui/core/icons";
+import { addMonths, formatter, parseIso, toIso, today } from "@rebap-ui/core/date";
+import { configureIcons, resetIcons } from "@rebap-ui/core/icons";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import "../cdn";

@@ -6,7 +6,7 @@ type MachineSchema =
   InstanceType<typeof VanillaMachine> extends VanillaMachine<infer S> ? S : never;
 
 export interface ZagOptions<T extends MachineSchema, A> {
-  /** `@rebapui/core`가 내보내는 zag 기계(machine). */
+  /** `@rebap-ui/core`가 내보내는 zag 기계(machine). */
   machine: ConstructorParameters<typeof VanillaMachine<T>>[0];
   /** 기계에 넘길 속성. 부를 때마다 지금 값으로 평가한 일반 객체를 돌려준다. */
   props: () => Partial<T["props"]>;

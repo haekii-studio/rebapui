@@ -1,4 +1,4 @@
-import { isIconOnly } from "@rebapui/core/icon-only";
+import { isIconOnly } from "@rebap-ui/core/icon-only";
 import { html, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { RbuiElement } from "../shared/rbui-element";

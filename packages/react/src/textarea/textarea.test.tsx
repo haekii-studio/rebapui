@@ -1,4 +1,4 @@
-import "@rebapui/styles/css";
+import "@rebap-ui/styles/css";
 import axe from "axe-core";
 import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";

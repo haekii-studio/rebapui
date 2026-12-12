@@ -44,10 +44,10 @@ export const TOAST_GROUP_DEFAULTS = {
   pauseOnPageIdle: false,
 } as const satisfies StoreProps;
 
-/** 결과의 성격(색). `@rebapui/styles` 계약의 toast.color와 같은 값이다. */
+/** 결과의 성격(색). `@rebap-ui/styles` 계약의 toast.color와 같은 값이다. */
 export type RbuiToastColor = "neutral" | "brand" | "success" | "warning" | "danger";
 
-/** 면의 재질. `@rebapui/styles` 계약의 toast.material과 같은 값이다. */
+/** 면의 재질. `@rebap-ui/styles` 계약의 toast.material과 같은 값이다. */
 export type RbuiToastMaterial = "solid" | "frost" | "glass";
 
 /** 되돌리기 같은 동작 하나. 누르면 토스트도 닫힌다. */

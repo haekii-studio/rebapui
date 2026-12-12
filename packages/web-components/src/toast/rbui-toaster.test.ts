@@ -1,4 +1,4 @@
-import { configureIcons, resetIcons } from "@rebapui/core/icons";
+import { configureIcons, resetIcons } from "@rebap-ui/core/icons";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import "../cdn";

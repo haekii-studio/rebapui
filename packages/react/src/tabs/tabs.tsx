@@ -1,5 +1,5 @@
-import { connect, machine, TABS_DEFAULTS, type Api } from "@rebapui/core/tabs";
-import type { Contract } from "@rebapui/styles/contract";
+import { connect, machine, TABS_DEFAULTS, type Api } from "@rebap-ui/core/tabs";
+import type { Contract } from "@rebap-ui/styles/contract";
 import { normalizeProps, useMachine, type PropTypes } from "@zag-js/react";
 import {
   createContext,
@@ -12,7 +12,7 @@ import {
   type HTMLAttributes,
   type ReactNode,
 } from "react";
-import { mergeProps } from "../shared/merge-props";
+import { mergeProps } from "../shared/merge-props.js";
 
 type TabsContract = Contract["tabs"];
 
@@ -103,7 +103,7 @@ function useRegistry<T>() {
 
 /**
  * 탭. 같은 화면 안에서 여러 보기나 패널을 오간다. 웹 컴포넌트와 같은 탭 목록 마크업(.rbui-tabs)을 그리고,
- * 고른 값·키보드 이동·id 연결·패널 표시는 `@rebapui/core`의 Zag.js 탭 기계가 맡는다.
+ * 고른 값·키보드 이동·id 연결·패널 표시는 `@rebap-ui/core`의 Zag.js 탭 기계가 맡는다.
  * 방향키·Home·End로 옮기면 바로 고르고 비활성 탭은 건너뛴다.
  */
 export function Tabs({

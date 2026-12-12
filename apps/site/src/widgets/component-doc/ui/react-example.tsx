@@ -1,4 +1,4 @@
-import { ToastProvider } from "@rebapui/react";
+import { ToastProvider } from "@rebap-ui/react";
 import { Fragment, useLayoutEffect, useRef } from "react";
 import type { StageDivided, StageItem } from "@/entities/catalog/client";
 import { RENDERERS } from "./react-renderers";

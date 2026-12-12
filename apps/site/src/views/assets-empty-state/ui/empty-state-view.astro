@@ -6,11 +6,11 @@ import {
   EMPTY_STATE_KINDS,
   EMPTY_STATE_STYLE_META,
   EMPTY_STATE_STYLES,
-} from "@rebapui/assets/empty-state";
+} from "@rebap-ui/assets/empty-state";
 import { emptyStateAssetUrl } from "@/shared/lib/empty-state-art";
 import { CodeBlock, DocArticle, Icon } from "@/shared/ui";
 
-// 그림 목록·스타일·상황·장면 이름은 모두 @rebapui/assets/empty-state에서 읽는다. 여기에 옮겨 적지 않는다.
+// 그림 목록·스타일·상황·장면 이름은 모두 @rebap-ui/assets/empty-state에서 읽는다. 여기에 옮겨 적지 않는다.
 const STYLE_SHORT: Record<(typeof EMPTY_STATE_STYLES)[number], string> = {
   drawing: "드로잉",
   "modern-3d": "3D",
@@ -28,19 +28,19 @@ const RECOLOR_DEFAULTS = {
   dark: { ink: "#e9ecf5", accent: "#ff922b" },
 };
 
-const IMPORT_SNIPPET = `import art from "@rebapui/assets/empty-state/drawing/search-01.webp";
+const IMPORT_SNIPPET = `import art from "@rebap-ui/assets/empty-state/drawing/search-01.webp";
 
 <div class="rbui-empty-state">
   <div slot="illustration" data-art="drawing"><img src={art} alt="" /></div>
   <h2>검색 결과가 없습니다</h2>
   <p>다른 검색어로 다시 찾아보세요.</p>
 </div>`;
-const VARIANT_SNIPPET = `import { emptyStateAssetSpecifier, pickEmptyStateVariant } from "@rebapui/assets/empty-state";
+const VARIANT_SNIPPET = `import { emptyStateAssetSpecifier, pickEmptyStateVariant } from "@rebap-ui/assets/empty-state";
 
 // 같은 화면(시드)은 열 때마다 같은 종류가 됩니다.
 const variant = pickEmptyStateVariant("projects-list");
 const specifier = emptyStateAssetSpecifier("modern-3d", "empty", variant);
-// → "@rebapui/assets/empty-state/modern-3d/empty-0N.webp" (번들러의 동적 import로 불러옵니다)`;
+// → "@rebap-ui/assets/empty-state/modern-3d/empty-0N.webp" (번들러의 동적 import로 불러옵니다)`;
 ---
 
 <DocArticle eyebrow="에셋 · 묶음" title="빈 상태 일러스트">
@@ -257,7 +257,7 @@ const specifier = emptyStateAssetSpecifier("modern-3d", "empty", variant);
 </DocArticle>
 
 <script>
-  import { drawingRecolorMatrix } from "@rebapui/assets/empty-state";
+  import { drawingRecolorMatrix } from "@rebap-ui/assets/empty-state";
 
   type Toaster = HTMLElement & {
     show(options: { title: string; description?: string; color?: string }): string;
@@ -282,7 +282,7 @@ const specifier = emptyStateAssetSpecifier("modern-3d", "empty", variant);
   };
 
   const recolorCode = ({ ink, accent }: Colors) =>
-    `import { renderDrawingRecolorFilterSvg } from "@rebapui/assets/empty-state";
+    `import { renderDrawingRecolorFilterSvg } from "@rebap-ui/assets/empty-state";
 
 // 문서에 필터를 한 번 넣고, 드로잉 그림에 filter: url(#brand-ink)를 겁니다.
 document.body.insertAdjacentHTML(

@@ -8,7 +8,7 @@ import {
   inject,
   input,
 } from "@angular/core";
-import type { Contract } from "@rebapui/styles/contract";
+import type { Contract } from "@rebap-ui/styles/contract";
 
 type FieldContract = Contract["field"];
 type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLButtonElement;

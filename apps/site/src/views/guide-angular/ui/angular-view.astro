@@ -1,5 +1,5 @@
 ---
-import angularPackage from "@rebapui/angular/package.json";
+import angularPackage from "@rebap-ui/angular/package.json";
 import { CodeBlock, DocArticle } from "@/shared/ui";
 
 // 패키지 이름과 지원하는 앵귤러 버전 범위는 패키지 설정에서 읽는다.
@@ -108,12 +108,6 @@ export class SaveButton {
     패키지 하나만 설치해 앵귤러 독립형(standalone) 디렉티브와 스타일을 함께 씁니다. 표준 HTML 요소에
     바로 붙는 방식이라 폼 연결과 접근성 속성이 그대로 유지됩니다.
   </Fragment>
-  {angularPackage.private && (
-    <div slot="header" class="rbui-callout" data-color="warning" data-size="s">
-      <strong>아직 npm에 배포하지 않은 패키지입니다</strong>
-      <p>배포 전까지는 워크스페이스에서 연결해 씁니다.</p>
-    </div>
-  )}
 
   <section aria-labelledby="install">
     <p class="section-index" aria-hidden="true">

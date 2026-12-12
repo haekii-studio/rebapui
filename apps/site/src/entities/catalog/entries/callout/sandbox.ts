@@ -1,6 +1,6 @@
 // 콜아웃 작업대. 색·스타일·크기는 디자인 시스템 계약(CSS 머리말)에서 조작을 만들고,
 // 여기서는 이름표, 아이콘 빼기, 예시 문구, 프리셋만 적는다.
-import contract, { type Contract } from "@rebapui/styles/contract";
+import contract, { type Contract } from "@rebap-ui/styles/contract";
 import { COLOR_LABEL, SIZE_LABEL, VARIANT_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 

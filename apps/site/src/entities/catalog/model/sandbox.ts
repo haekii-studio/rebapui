@@ -2,7 +2,7 @@
 // 조작판·장면은 데이터로 두고, 무대는 구현마다 iframe 하나가 같은 견본 목록(StageItem)을 받아 그린다.
 // 이 파일은 사이트와 Angular 견본 앱이 함께 읽으므로 브라우저·Node 어디서나 도는 순수 코드만 둔다.
 
-import type { ContractAttribute } from "@rebapui/styles/contract";
+import type { ContractAttribute } from "@rebap-ui/styles/contract";
 
 type Value = string | boolean;
 export type Values = Record<string, Value>;

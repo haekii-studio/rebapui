@@ -1,12 +1,12 @@
-import "@rebapui/styles/css";
+import "@rebap-ui/styles/css";
 import axe from "axe-core";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { Field } from "../field/field";
-import { formatter, parseIso, toIso, today } from "@rebapui/core/date";
-import { configureIcons, resetIcons } from "@rebapui/core/icons";
+import { formatter, parseIso, toIso, today } from "@rebap-ui/core/date";
+import { configureIcons, resetIcons } from "@rebap-ui/core/icons";
 import { DatePicker } from "./date-picker";
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 50));

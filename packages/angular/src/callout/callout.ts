@@ -9,8 +9,8 @@ import {
   signal,
   untracked,
 } from "@angular/core";
-import { getStatusIconSlot } from "@rebapui/core/icons";
-import type { Contract } from "@rebapui/styles/contract";
+import { getStatusIconSlot } from "@rebap-ui/core/icons";
+import type { Contract } from "@rebap-ui/styles/contract";
 import { injectIcons } from "../shared/icons";
 
 type CalloutContract = Contract["callout"];

@@ -14,9 +14,9 @@ import {
   sameMonth,
   toIso,
   today,
-} from "@rebapui/core/date";
-import { connect, DATE_PICKER_POPOVER_DEFAULTS, machine } from "@rebapui/core/popover";
-import type { Contract } from "@rebapui/styles/contract";
+} from "@rebap-ui/core/date";
+import { connect, DATE_PICKER_POPOVER_DEFAULTS, machine } from "@rebap-ui/core/popover";
+import type { Contract } from "@rebap-ui/styles/contract";
 import { normalizeProps, useMachine } from "@zag-js/react";
 import {
   useEffect,
@@ -27,8 +27,8 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { useFieldControl } from "../field/field";
-import { useIconSvg } from "../shared/icons";
+import { useFieldControl } from "../field/field.js";
+import { useIconSvg } from "../shared/icons.js";
 
 type DatePickerContract = Contract["datePicker"];
 
@@ -234,7 +234,7 @@ function Calendar({
 
 /**
  * 날짜 선택기. 웹 컴포넌트와 같은 마크업(.rbui-date-picker)을 그리고, 달력 팝업의 열고 닫기·위치·바깥 누르기·Esc·초점
- * 되돌리기는 `@rebapui/core`의 Zag.js 팝오버 기계가 맡는다. 날짜 계산과 표시는 `@rebapui/core/date`(표준 Date와 Intl)가 맡는다.
+ * 되돌리기는 `@rebap-ui/core`의 Zag.js 팝오버 기계가 맡는다. 날짜 계산과 표시는 `@rebap-ui/core/date`(표준 Date와 Intl)가 맡는다.
  * inline을 주면 여는 칸 없이 달력을 바로 그린다. 폼 필드(Field) 안에 두면 라벨·도움말·오류·비활성이 저절로 이어진다.
  */
 export function DatePicker({

@@ -6,7 +6,7 @@ import {
   machine,
   type ComboboxItem,
   type Props,
-} from "@rebapui/core/combobox";
+} from "@rebap-ui/core/combobox";
 import { normalizeProps } from "@zag-js/vanilla";
 import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";

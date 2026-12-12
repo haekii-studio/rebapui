@@ -1,5 +1,5 @@
 import { booleanAttribute, Directive, input } from "@angular/core";
-import type { Contract } from "@rebapui/styles/contract";
+import type { Contract } from "@rebap-ui/styles/contract";
 
 type CheckboxContract = Contract["checkbox"];
 

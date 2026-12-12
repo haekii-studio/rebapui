@@ -8,8 +8,8 @@ import {
   type Props,
   type RbuiToastMeta,
   type RbuiToastOptions,
-} from "@rebapui/core/toast";
-import { getStatusIconSlot } from "@rebapui/core/icons";
+} from "@rebap-ui/core/toast";
+import { getStatusIconSlot } from "@rebap-ui/core/icons";
 import { normalizeProps } from "@zag-js/vanilla";
 import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";

@@ -9,8 +9,9 @@ import {
   signal,
   viewChild,
   type OnDestroy,
+  type Signal,
 } from "@angular/core";
-import { getStatusIconSlot } from "@rebapui/core/icons";
+import { getStatusIconSlot } from "@rebap-ui/core/icons";
 import {
   connect,
   createRbuiToastStore,
@@ -20,8 +21,8 @@ import {
   type GroupService,
   type Options,
   type RbuiToastMeta,
-} from "@rebapui/core/toast";
-import type { Contract } from "@rebapui/styles/contract";
+} from "@rebap-ui/core/toast";
+import type { Contract } from "@rebap-ui/styles/contract";
 import { injectIcons } from "../shared/icons";
 import { createZagMachine, omitAttrs, RbuiSpread, spreadAttrs } from "../shared/zag";
 
@@ -54,7 +55,7 @@ type ToastData = Options<string> & { id: string };
 
 /**
  * 토스트를 띄우고 닫는 서비스. 앱 어디서든 주입해 show()를 부르면 `<rbui-toaster>`가 그린다.
- * 토스트는 `@rebapui/core`의 Zag.js 토스트 저장소에 담기고, 대기열·남은 시간·멈추기는 그 기계가 맡는다.
+ * 토스트는 `@rebap-ui/core`의 Zag.js 토스트 저장소에 담기고, 대기열·남은 시간·멈추기는 그 기계가 맡는다.
  */
 @Injectable({ providedIn: "root" })
 export class RbuiToastService implements OnDestroy {
@@ -198,7 +199,7 @@ let nextId = 0;
  * 토스트 알림판. 페이지에 하나 두고 RbuiToastService.show()로 결과 알림을 띄운다.
  * 웹 컴포넌트와 같이 알림판을 처음부터 popover로 띄워 두고 aria-live="polite"를 주어, 첫 토스트도 스크린 리더가 읽는다.
  * 새 토스트는 아래에 쌓이고, 알림판에 마우스를 올리거나 초점이 들어가 있는 동안에는 모든 토스트가 기다린다.
- * 대기열·쌓기·멈추기·닫기는 `@rebapui/core`의 Zag.js 토스트 기계가, 생김새는 디자인 시스템 CSS가 맡는다.
+ * 대기열·쌓기·멈추기·닫기는 `@rebap-ui/core`의 Zag.js 토스트 기계가, 생김새는 디자인 시스템 CSS가 맡는다.
  *
  * @example
  * ```tsx
@@ -241,7 +242,7 @@ export class RbuiToaster {
     (service, normalize) => group.connect(service, normalize),
     () => ({ id: this.machineId, store: this.service.store }),
   );
-  protected readonly parent = this.group.service;
+  protected readonly parent: Signal<GroupService | undefined> = this.group.service;
 
   /** 알림판 자리와 쌓는 방향은 .rbui-toaster CSS가 정한다. zag의 고정 좌표·z-index와 단축키가 붙은 이름은 쓰지 않는다. */
   protected readonly groupAttrs = computed(() => {

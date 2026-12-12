@@ -1,7 +1,7 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { configureIcons, resetIcons } from "@rebapui/core/icons";
-import type { Contract } from "@rebapui/styles/contract";
+import { configureIcons, resetIcons } from "@rebap-ui/core/icons";
+import type { Contract } from "@rebap-ui/styles/contract";
 import { RbuiCallout } from "./callout";
 
 @Component({

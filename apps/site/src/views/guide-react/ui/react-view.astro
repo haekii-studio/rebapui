@@ -1,5 +1,5 @@
 ---
-import reactPackage from "@rebapui/react/package.json";
+import reactPackage from "@rebap-ui/react/package.json";
 import { CodeBlock, DocArticle } from "@/shared/ui";
 
 // 패키지 이름과 지원하는 리액트 버전 범위는 패키지 설정에서 읽는다.
@@ -118,12 +118,6 @@ const PASS_THROUGH = `const input = useRef<HTMLInputElement>(null);
     패키지 하나만 설치해 리액트 컴포넌트와 스타일을 함께 씁니다. 폼 연결, 이벤트, 참조(ref)가 표준
     리액트 컴포넌트처럼 자연스럽게 동작합니다.
   </Fragment>
-  {reactPackage.private && (
-    <div slot="header" class="rbui-callout" data-color="warning" data-size="s">
-      <strong>아직 npm에 배포하지 않은 패키지입니다</strong>
-      <p>배포 전까지는 워크스페이스에서 연결해 씁니다.</p>
-    </div>
-  )}
 
   <section aria-labelledby="install">
     <p class="section-index" aria-hidden="true">

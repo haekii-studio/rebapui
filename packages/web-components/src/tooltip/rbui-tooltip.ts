@@ -1,4 +1,4 @@
-import { connect, machine, TOOLTIP_DEFAULTS } from "@rebapui/core/tooltip";
+import { connect, machine, TOOLTIP_DEFAULTS } from "@rebap-ui/core/tooltip";
 import { normalizeProps } from "@zag-js/vanilla";
 import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";

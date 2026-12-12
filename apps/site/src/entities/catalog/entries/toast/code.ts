@@ -19,7 +19,7 @@ function block(item: ToastValues, impl: Impl, spread: string | null) {
       `<rbui-toaster></rbui-toaster>`,
       ``,
       `<script type="module">`,
-      `  import { toast } from "@rebapui/web-components";`,
+      `  import { toast } from "@rebap-ui/web-components";`,
       `  toast({`,
       options(item, "    ", spread),
       `  });`,

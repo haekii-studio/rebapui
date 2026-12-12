@@ -20,10 +20,17 @@
           }
         },
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
-            "project": "ng-package.json",
-            "tsConfig": "tsconfig.lib.json"
+            "tsConfig": "tsconfig.lib.json",
+            "outputPath": "dist/package",
+            "compilationMode": "partial",
+            "allowedNonPeerDependencies": ["@rebap-ui/core", "@rebap-ui/styles", "@zag-js/vanilla"],
+            "assets": [
+              { "input": "src", "glob": "styles.css", "output": "src" },
+              { "input": "src/themes", "glob": "*.css", "output": "src/themes" },
+              { "input": "dist", "glob": "api.json", "output": "dist" }
+            ]
           },
           "defaultConfiguration": "production",
           "configurations": {

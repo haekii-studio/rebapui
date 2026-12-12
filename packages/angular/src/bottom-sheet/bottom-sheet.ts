@@ -1,6 +1,6 @@
 import { booleanAttribute, Component, DestroyRef, ElementRef, inject, input } from "@angular/core";
-import { attachSheetGestures } from "@rebapui/core/sheet-gestures";
-import type { Contract } from "@rebapui/styles/contract";
+import { attachSheetGestures } from "@rebap-ui/core/sheet-gestures";
+import type { Contract } from "@rebap-ui/styles/contract";
 
 type BottomSheetContract = Contract["bottomSheet"];
 

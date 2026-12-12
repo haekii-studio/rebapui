@@ -80,10 +80,10 @@ importers:
       '@angular/platform-browser':
         specifier: 22.3.2
         version: 22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
-      '@rebapui/angular':
+      '@rebap-ui/angular':
         specifier: workspace:*
-        version: link:../../packages/angular
-      '@rebapui/assets':
+        version: link:../../packages/angular/dist/package
+      '@rebap-ui/assets':
         specifier: workspace:*
         version: link:../../packages/assets
       rxjs:
@@ -117,19 +117,19 @@ importers:
       '@iconify/utils':
         specifier: 3.1.7
         version: 3.1.7
-      '@rebapui/angular':
+      '@rebap-ui/angular':
         specifier: workspace:*
-        version: link:../../packages/angular
-      '@rebapui/assets':
+        version: link:../../packages/angular/dist/package
+      '@rebap-ui/assets':
         specifier: workspace:*
         version: link:../../packages/assets
-      '@rebapui/react':
+      '@rebap-ui/react':
         specifier: workspace:*
         version: link:../../packages/react
-      '@rebapui/styles':
+      '@rebap-ui/styles':
         specifier: workspace:*
         version: link:../../packages/styles
-      '@rebapui/web-components':
+      '@rebap-ui/web-components':
         specifier: workspace:*
         version: link:../../packages/web-components
       astro:
@@ -163,10 +163,10 @@ importers:
 
   packages/angular:
     dependencies:
-      '@rebapui/core':
+      '@rebap-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@rebapui/styles':
+      '@rebap-ui/styles':
         specifier: workspace:*
         version: link:../styles
       '@zag-js/vanilla':
@@ -218,6 +218,7 @@ importers:
       vitest:
         specifier: 5.1.1
         version: 5.1.1(@types/node@22.20.7)(@vitest/browser-playwright@5.1.1)(@vitest/ui@5.1.1)(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
+    publishDirectory: dist/package
 
   packages/assets:
     devDependencies:
@@ -264,10 +265,10 @@ importers:
 
   packages/react:
     dependencies:
-      '@rebapui/core':
+      '@rebap-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@rebapui/styles':
+      '@rebap-ui/styles':
         specifier: workspace:*
         version: link:../styles
       '@zag-js/react':
@@ -313,14 +314,14 @@ importers:
 
   packages/web-components:
     dependencies:
-      '@rebapui/styles':
+      '@rebap-ui/styles':
         specifier: workspace:*
         version: link:../styles
     devDependencies:
       '@custom-elements-manifest/analyzer':
         specifier: 0.11.0
         version: 0.11.0
-      '@rebapui/core':
+      '@rebap-ui/core':
         specifier: workspace:*
         version: link:../core
       '@vitest/browser-playwright':

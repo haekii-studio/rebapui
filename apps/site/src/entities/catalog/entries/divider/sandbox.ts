@@ -1,6 +1,6 @@
 // 구분선 작업대. 방향·선 모양은 디자인 시스템 계약(CSS 머리말)에서 조작을 만들고,
 // 여기서는 이름표, 가운데 글 켜기, 세로선 양옆 글, 프리셋만 적는다.
-import contract, { type Contract } from "@rebapui/styles/contract";
+import contract, { type Contract } from "@rebap-ui/styles/contract";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
 /** 구분선 예시 하나의 값. 조작 이름과 같다. */

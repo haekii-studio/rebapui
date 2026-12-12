@@ -1,7 +1,7 @@
 // 미리보기에 놓인 빈 상태 예시를 구현마다 옮겨 쓸 코드로 바꾼다.
 // 웹 컴포넌트·Angular는 패키지 그림 폴더를 내보낸 경로(EMPTY_STATE_ART_BASE)를 적고,
-// React는 번들러가 그림 파일을 가져오는 지정자(@rebapui/assets/empty-state/…)로 import 한다.
-import contract from "@rebapui/styles/contract";
+// React는 번들러가 그림 파일을 가져오는 지정자(@rebap-ui/assets/empty-state/…)로 import 한다.
+import contract from "@rebap-ui/styles/contract";
 import type { Values } from "../../model/sandbox";
 import type { Impl } from "../../model/types";
 import {
@@ -86,7 +86,7 @@ export function emptyStateCode(items: Values[], impl: Impl, spread: string | nul
     ...new Set(values.map(emptyStateArtPath).filter((path): path is string => path !== null)),
   ];
   const imports = paths.map(
-    (path) => `import ${artName(path)} from "@rebapui/assets/empty-state/${path}";`,
+    (path) => `import ${artName(path)} from "@rebap-ui/assets/empty-state/${path}";`,
   );
   const body = values.map((item) => react(item, spread)).join("\n\n");
   return imports.length > 0 ? `${imports.join("\n")}\n\n${body}` : body;

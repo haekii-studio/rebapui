@@ -1,7 +1,7 @@
-import { getStatusIconSlot } from "@rebapui/core/icons";
-import type { Contract } from "@rebapui/styles/contract";
+import { getStatusIconSlot } from "@rebap-ui/core/icons";
+import type { Contract } from "@rebap-ui/styles/contract";
 import { Children, isValidElement, type HTMLAttributes, type ReactNode } from "react";
-import { useIconSvg } from "../shared/icons";
+import { useIconSvg } from "../shared/icons.js";
 
 type CalloutContract = Contract["callout"];
 

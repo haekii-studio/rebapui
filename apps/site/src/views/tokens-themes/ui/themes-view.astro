@@ -1,5 +1,5 @@
 ---
-import stylesPackage from "@rebapui/styles/package.json";
+import stylesPackage from "@rebap-ui/styles/package.json";
 import { THEME } from "@/shared/config/theme";
 import { THEMES } from "@/shared/lib/design-tokens";
 import { CodeBlock, DocArticle } from "@/shared/ui";
@@ -13,9 +13,9 @@ const OPTIONAL = THEMES.filter((theme) => theme.value !== BUILT_IN);
 const EXAMPLE = OPTIONAL[0]?.value ?? BUILT_IN;
 const DEFAULT_SETTINGS = THEMES.find((theme) => theme.value === BUILT_IN)?.settings ?? new Map();
 
-const LOAD_SNIPPET = `/* 프레임워크 패키지에서 바로 불러올 때(예: @rebapui/react) */
-@import "@rebapui/react/styles.css";
-${OPTIONAL.map((theme) => `@import "@rebapui/react/themes/${theme.value}.css";`).join("\n")}
+const LOAD_SNIPPET = `/* 프레임워크 패키지에서 바로 불러올 때(예: @rebap-ui/react) */
+@import "@rebap-ui/react/styles.css";
+${OPTIONAL.map((theme) => `@import "@rebap-ui/react/themes/${theme.value}.css";`).join("\n")}
 
 /* 스타일 패키지만 단독으로 쓸 때 */
 @import "${STYLES}/css";

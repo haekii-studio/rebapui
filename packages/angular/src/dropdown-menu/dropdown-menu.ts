@@ -1,7 +1,7 @@
 import { Component, computed, inject, input, output } from "@angular/core";
 import { DomSanitizer, type SafeHtml } from "@angular/platform-browser";
-import { connect, DROPDOWN_MENU_DEFAULTS, machine } from "@rebapui/core/dropdown-menu";
-import type { Contract } from "@rebapui/styles/contract";
+import { connect, DROPDOWN_MENU_DEFAULTS, machine } from "@rebap-ui/core/dropdown-menu";
+import type { Contract } from "@rebap-ui/styles/contract";
 import { createZagMachine, RbuiSpread } from "../shared/zag";
 
 type ButtonContract = Contract["button"];
@@ -23,7 +23,7 @@ let nextId = 0;
 
 /**
  * 드롭다운 메뉴. 버튼을 누르면 펼쳐지는 동작 목록이다. 생김새는 디자인 시스템 CSS(.rbui-dropdown-menu)가,
- * 열고 닫기·위치 계산·방향키 이동·글자로 찾기·ARIA 연결은 `@rebapui/core`의 Zag.js 메뉴 기계가 맡는다.
+ * 열고 닫기·위치 계산·방향키 이동·글자로 찾기·ARIA 연결은 `@rebap-ui/core`의 Zag.js 메뉴 기계가 맡는다.
  * 웹 컴포넌트·React와 같은 기계와 같은 마크업이다.
  *
  * @example

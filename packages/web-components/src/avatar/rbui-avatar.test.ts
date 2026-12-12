@@ -1,4 +1,4 @@
-import { avatarInitials } from "@rebapui/core/initials";
+import { avatarInitials } from "@rebap-ui/core/initials";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import "../cdn";
 import { axeViolations, mount } from "../shared/test-utils";

@@ -1,4 +1,4 @@
-import type { Contract } from "@rebapui/styles/contract";
+import type { Contract } from "@rebap-ui/styles/contract";
 import { useEffect, useRef, type InputHTMLAttributes } from "react";
 
 type CheckboxContract = Contract["checkbox"];

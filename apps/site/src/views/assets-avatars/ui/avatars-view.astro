@@ -4,10 +4,10 @@ import {
   avatarPresetDataUri,
   listAvatarPresets,
   pickAvatar,
-} from "@rebapui/assets/avatars";
+} from "@rebap-ui/assets/avatars";
 import { CodeBlock, DocArticle, Icon } from "@/shared/ui";
 
-// 프리셋 목록은 모두 @rebapui/assets/avatars에서 읽는다. 스타일 이름만 패키지 머리말의 설명과 맞춰 적는다.
+// 프리셋 목록은 모두 @rebap-ui/assets/avatars에서 읽는다. 스타일 이름만 패키지 머리말의 설명과 맞춰 적는다.
 const STYLE_LABELS: Record<(typeof AVATAR_PRESET_STYLES)[number], string> = {
   aura: "오로라 그라데이션",
   pastel: "파스텔 말랑",
@@ -36,7 +36,7 @@ const SIZES = [
   { value: "xl", label: "XL" },
 ] as const;
 
-const USAGE = `import { avatarPresetDataUri, pickAvatar } from "@rebapui/assets/avatars";
+const USAGE = `import { avatarPresetDataUri, pickAvatar } from "@rebap-ui/assets/avatars";
 
 // 같은 시드(사용자 ID·이메일 등)는 늘 같은 그림이 됩니다.
 const src = avatarPresetDataUri({ style: "pastel", seed: user.id });
@@ -212,13 +212,13 @@ const MARKUP = `<span class="rbui-avatar" data-size="l">
 </DocArticle>
 
 <script>
-  import { pickAvatar, type AvatarPresetStyle } from "@rebapui/assets/avatars";
+  import { pickAvatar, type AvatarPresetStyle } from "@rebap-ui/assets/avatars";
 
   type Toaster = HTMLElement & {
     show(options: { title: string; description?: string; color?: string }): string;
   };
 
-  const IMPORT = `import { avatarPresetDataUri } from "@rebapui/assets/avatars";`;
+  const IMPORT = `import { avatarPresetDataUri } from "@rebap-ui/assets/avatars";`;
   const DEFAULT_SEED = "member-01";
 
   let controller: AbortController | null = null;

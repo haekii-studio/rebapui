@@ -8,8 +8,8 @@
  *
  * @example
  * ```tsx
- * import art from "@rebapui/assets/empty-state/drawing/search-01.webp";
- * import { pickEmptyStateVariant, emptyStateAssetSpecifier } from "@rebapui/assets/empty-state";
+ * import art from "@rebap-ui/assets/empty-state/drawing/search-01.webp";
+ * import { pickEmptyStateVariant, emptyStateAssetSpecifier } from "@rebap-ui/assets/empty-state";
  *
  * <div class="rbui-empty-state">
  *   <div slot="illustration" data-art="drawing"><img src={art} alt="" /></div>
@@ -80,7 +80,7 @@ export interface EmptyStateAsset {
   readonly variant: EmptyStateVariant;
   /** 패키지의 assets/empty-state/ 아래 경로(예: "drawing/empty-01.webp") */
   readonly file: string;
-  /** 번들러가 읽는 가져오기 지정자(예: `@rebapui/assets/empty-state/drawing/empty-01.webp`) */
+  /** 번들러가 읽는 가져오기 지정자(예: `@rebap-ui/assets/empty-state/drawing/empty-01.webp`) */
   readonly specifier: string;
   /** 그림 속 장면 이름 */
   readonly scene: string;
@@ -101,7 +101,7 @@ export function emptyStateAssetSpecifier(
   kind: EmptyStateKind,
   variant: EmptyStateVariant,
 ): string {
-  return `@rebapui/assets/empty-state/${emptyStateAssetRelativePath(style, kind, variant)}`;
+  return `@rebap-ui/assets/empty-state/${emptyStateAssetRelativePath(style, kind, variant)}`;
 }
 
 /** 45장 전체 목록. 스타일 → 상태 → 종류 순서다. */

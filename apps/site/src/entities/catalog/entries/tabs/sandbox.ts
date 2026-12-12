@@ -1,11 +1,11 @@
 // 탭 작업대. 스타일·크기·방향은 디자인 시스템 계약(CSS 머리말)에서 조작을 만들고,
 // 여기서는 이름표, 아이콘·배지·비활성 탭 켜기, 예시 탭 묶음, 프리셋만 적는다.
-import type { IconName } from "@rebapui/assets/icons";
-import contract, { type Contract } from "@rebapui/styles/contract";
+import type { IconName } from "@rebap-ui/assets/icons";
+import contract, { type Contract } from "@rebap-ui/styles/contract";
 import { SIZE_LABEL, VARIANT_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
-/** 탭 아이콘. 역할: 자체 아이콘(@rebapui/assets/icons) 이름. Angular 견본 앱의 아이콘 묶음도 여기서 읽는다. */
+/** 탭 아이콘. 역할: 자체 아이콘(@rebap-ui/assets/icons) 이름. Angular 견본 앱의 아이콘 묶음도 여기서 읽는다. */
 export const TABS_ICONS = {
   tabOverview: "grid",
   tabActivity: "history",

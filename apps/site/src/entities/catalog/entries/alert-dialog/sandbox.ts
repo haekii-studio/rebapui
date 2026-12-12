@@ -1,5 +1,5 @@
 // 얼럿 다이얼로그 샌드박스. 면의 재질은 계약에서, 여기서는 열어 두기와 쓰임 장면만 적는다.
-import contract, { type Contract } from "@rebapui/styles/contract";
+import contract, { type Contract } from "@rebap-ui/styles/contract";
 import { MATERIAL_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 

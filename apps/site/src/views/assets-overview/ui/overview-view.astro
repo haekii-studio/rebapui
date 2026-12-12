@@ -1,11 +1,11 @@
 ---
-import { AVATAR_PRESET_STYLES, avatarPresetDataUri } from "@rebapui/assets/avatars";
-import { EMPTY_STATE_ASSETS } from "@rebapui/assets/empty-state";
-import { ICONS, renderIconSvg, type IconName } from "@rebapui/assets/icons";
+import { AVATAR_PRESET_STYLES, avatarPresetDataUri } from "@rebap-ui/assets/avatars";
+import { EMPTY_STATE_ASSETS } from "@rebap-ui/assets/empty-state";
+import { ICONS, renderIconSvg, type IconName } from "@rebap-ui/assets/icons";
 import { emptyStateAssetUrl } from "@/shared/lib/empty-state-art";
 import { CodeBlock, DocArticle } from "@/shared/ui";
 
-// 묶음 카드의 그림 자리. 개수와 견본은 모두 @rebapui/assets에서 읽는다.
+// 묶음 카드의 그림 자리. 개수와 견본은 모두 @rebap-ui/assets에서 읽는다.
 const SAMPLE_ICONS: IconName[] = [
   "calendar",
   "search",
@@ -29,7 +29,7 @@ const BUNDLES = [
     href: "/assets/icons/",
     title: "아이콘",
     count: `${ICONS.length}종`,
-    path: "@rebapui/assets/icons",
+    path: "@rebap-ui/assets/icons",
     body: "선·듀오톤·채움 세 표현을 지원하는 둥근 곡선 아이콘입니다. 색은 글자색을 따릅니다.",
     kind: "icons",
   },
@@ -37,7 +37,7 @@ const BUNDLES = [
     href: "/assets/avatars/",
     title: "아바타",
     count: `${AVATAR_COUNT}종`,
-    path: "@rebapui/assets/avatars",
+    path: "@rebap-ui/assets/avatars",
     body: "사진이 없는 사람·팀에 붙이는 기본 아바타입니다. 같은 시드는 늘 같은 그림이 됩니다.",
     kind: "avatars",
   },
@@ -45,31 +45,31 @@ const BUNDLES = [
     href: "/assets/empty-state/",
     title: "빈 상태 일러스트",
     count: `${EMPTY_STATE_ASSETS.length}장`,
-    path: "@rebapui/assets/empty-state",
+    path: "@rebap-ui/assets/empty-state",
     body: "빈 화면·검색 결과 없음·오류처럼 보여 줄 내용이 없을 때 놓는 투명 바탕 그림입니다.",
     kind: "art",
   },
 ] as const;
 
-const INSTALL = `pnpm add @rebapui/assets`;
+const INSTALL = `pnpm add @rebap-ui/assets`;
 const SUBPATHS = `// 필요한 묶음만 경로로 골라 불러옵니다. 다른 묶음은 번들에 실리지 않습니다.
-import { renderIconSvg } from "@rebapui/assets/icons";
-import { avatarPresetDataUri } from "@rebapui/assets/avatars";
-import art from "@rebapui/assets/empty-state/drawing/search-01.webp";
+import { renderIconSvg } from "@rebap-ui/assets/icons";
+import { avatarPresetDataUri } from "@rebap-ui/assets/avatars";
+import art from "@rebap-ui/assets/empty-state/drawing/search-01.webp";
 
 const svg = renderIconSvg("calendar", { variant: "duotone", size: 20 });
 const src = avatarPresetDataUri({ style: "pastel", seed: user.id });`;
 
-const CORE_VARIANT = `import { configureIcons } from "@rebapui/core/icons";
+const CORE_VARIANT = `import { configureIcons } from "@rebap-ui/core/icons";
 
 // 앱 진입점에서 한 번만 호출합니다. 모든 컴포넌트의 기본 아이콘이 듀오톤으로 바뀝니다.
 configureIcons({}, { variant: "duotone" });`;
-const CORE_FROM_ASSETS = `import { iconsForCore } from "@rebapui/assets/icons";
-import { configureIcons } from "@rebapui/core/icons";
+const CORE_FROM_ASSETS = `import { iconsForCore } from "@rebap-ui/assets/icons";
+import { configureIcons } from "@rebap-ui/core/icons";
 
 // 기본 아이콘 10자리를 아이콘 묶음의 채움 표현으로 한꺼번에 바꿉니다.
 configureIcons(iconsForCore("solid"));`;
-const CORE_REPLACE = `import { configureIcons, resetIcons } from "@rebapui/core/icons";
+const CORE_REPLACE = `import { configureIcons, resetIcons } from "@rebap-ui/core/icons";
 import calendar from "./icons/calendar.svg?raw";
 import close from "./icons/close.svg?raw";
 
@@ -185,7 +185,7 @@ const CORE_SLOTS = [
     <p>
       날짜 선택기의 달력, 토스트 닫기, 콜아웃 상태 아이콘처럼 컴포넌트가 스스로 그리는 아이콘
       10자리는
-      <code>@rebapui/core/icons</code>에 들어 있습니다. 앱 진입점에서 <code>configureIcons</code>를
+      <code>@rebap-ui/core/icons</code>에 들어 있습니다. 앱 진입점에서 <code>configureIcons</code>를
       한 번 부르면 세 구현의 모든 컴포넌트가 바뀐 아이콘을 씁니다.
     </p>
     <div class="rbui-table-scroll">

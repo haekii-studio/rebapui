@@ -25,5 +25,5 @@ jobs:
         with:
           node-version: 24
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @rebapui/web-components exec playwright install --with-deps chromium
+      - run: pnpm --filter @rebap-ui/web-components exec playwright install --with-deps chromium
       - run: pnpm check

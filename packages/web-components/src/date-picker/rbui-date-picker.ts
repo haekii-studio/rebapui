@@ -14,8 +14,8 @@ import {
   sameMonth,
   toIso,
   today,
-} from "@rebapui/core/date";
-import { connect, DATE_PICKER_POPOVER_DEFAULTS, machine } from "@rebapui/core/popover";
+} from "@rebap-ui/core/date";
+import { connect, DATE_PICKER_POPOVER_DEFAULTS, machine } from "@rebap-ui/core/popover";
 import { normalizeProps } from "@zag-js/vanilla";
 import { html, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";

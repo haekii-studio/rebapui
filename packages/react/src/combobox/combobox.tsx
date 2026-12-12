@@ -4,8 +4,8 @@ import {
   createComboboxCollection,
   filterComboboxItems,
   machine,
-} from "@rebapui/core/combobox";
-import type { Contract } from "@rebapui/styles/contract";
+} from "@rebap-ui/core/combobox";
+import type { Contract } from "@rebap-ui/styles/contract";
 import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId, useMemo, useState } from "react";
 
@@ -50,7 +50,7 @@ export interface ComboboxProps {
 
 /**
  * 콤보박스. 입력하며 목록을 좁혀 고르는 자동완성이다. 웹 컴포넌트와 같은 마크업(.rbui-combobox)을 그리고,
- * 키보드 이동·강조·열고 닫기·ARIA 연결은 `@rebapui/core`의 Zag.js 콤보박스 기계가, 생김새는 디자인 시스템 CSS가 맡는다.
+ * 키보드 이동·강조·열고 닫기·ARIA 연결은 `@rebap-ui/core`의 Zag.js 콤보박스 기계가, 생김새는 디자인 시스템 CSS가 맡는다.
  * 폼 이름이 있으면 고른 값을 숨은 입력으로 제출한다.
  */
 export function Combobox({

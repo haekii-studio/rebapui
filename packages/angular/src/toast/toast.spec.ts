@@ -2,7 +2,7 @@ import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import axe from "axe-core";
 import { userEvent } from "vitest/browser";
-import { configureIcons, resetIcons } from "@rebapui/core/icons";
+import { configureIcons, resetIcons } from "@rebap-ui/core/icons";
 import { RbuiToaster, RbuiToastService } from "./toast";
 
 @Component({

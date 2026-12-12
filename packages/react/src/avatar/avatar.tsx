@@ -1,5 +1,5 @@
-import { avatarInitials } from "@rebapui/core/initials";
-import type { Contract } from "@rebapui/styles/contract";
+import { avatarInitials } from "@rebap-ui/core/initials";
+import type { Contract } from "@rebap-ui/styles/contract";
 import { useEffect, useState, type HTMLAttributes, type ReactNode } from "react";
 
 type AvatarContract = Contract["avatar"];

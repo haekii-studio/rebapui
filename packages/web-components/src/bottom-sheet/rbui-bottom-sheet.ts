@@ -1,4 +1,4 @@
-import { attachSheetGestures } from "@rebapui/core/sheet-gestures";
+import { attachSheetGestures } from "@rebap-ui/core/sheet-gestures";
 import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { RbuiElement } from "../shared/rbui-element";

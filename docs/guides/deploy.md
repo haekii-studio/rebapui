@@ -1,6 +1,6 @@
 # 배포
 
-확인 사이트(`apps/site`)는 GitHub Pages로 배포합니다. 사이트 주소는 <https://rbui.haekii.org>입니다. npm 패키지 배포는 ADR 0022를 봅니다.
+확인 사이트(`apps/site`)는 GitHub Pages로 배포합니다. 사이트 주소는 <https://rbui.haekii.org>입니다. npm 패키지 배포와 스코프는 ADR 0022 · 0052를 봅니다.
 
 ## 사이트 배포 방식
 

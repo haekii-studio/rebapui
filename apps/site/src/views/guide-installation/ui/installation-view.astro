@@ -1,8 +1,8 @@
 ---
-import angularPackage from "@rebapui/angular/package.json";
-import reactPackage from "@rebapui/react/package.json";
-import stylesPackage from "@rebapui/styles/package.json";
-import webComponentsPackage from "@rebapui/web-components/package.json";
+import angularPackage from "@rebap-ui/angular/package.json";
+import reactPackage from "@rebap-ui/react/package.json";
+import stylesPackage from "@rebap-ui/styles/package.json";
+import webComponentsPackage from "@rebap-ui/web-components/package.json";
 import { THEMES } from "@/shared/lib/design-tokens";
 import { CodeBlock, DocArticle } from "@/shared/ui";
 
@@ -25,8 +25,8 @@ const SCHEME_SNIPPET = `<!-- 페이지 전체는 다크 컬러 스킴 -->
   </body>
 </html>`;
 const THEME_IMPORT = `/* 리액트·앵귤러·웹 컴포넌트 패키지에서도 같은 경로로 불러올 수 있습니다 */
-@import "@rebapui/react/styles.css";
-@import "@rebapui/react/themes/${OPTIONAL_THEME}.css";
+@import "@rebap-ui/react/styles.css";
+@import "@rebap-ui/react/themes/${OPTIONAL_THEME}.css";
 
 /* 스타일 패키지만 단독으로 쓸 때 */
 @import "${STYLES}/css";
@@ -38,11 +38,11 @@ const THEME_ATTRIBUTE = `<!-- 페이지 전체 -->
 
 <!-- 한 영역만 -->
 <section data-rbui-theme="${OPTIONAL_THEME}">...</section>`;
-const ASSETS_SNIPPET = `pnpm add @rebapui/assets
+const ASSETS_SNIPPET = `pnpm add @rebap-ui/assets
 
-import { renderIconSvg } from "@rebapui/assets/icons";
-import { avatarPresetDataUri } from "@rebapui/assets/avatars";
-import art from "@rebapui/assets/empty-state/drawing/search-01.webp";`;
+import { renderIconSvg } from "@rebap-ui/assets/icons";
+import { avatarPresetDataUri } from "@rebap-ui/assets/avatars";
+import art from "@rebap-ui/assets/empty-state/drawing/search-01.webp";`;
 const PLAIN_CSS_SNIPPET = `<button class="rbui-button" data-variant="outlined" data-size="s">취소</button>
 <button class="rbui-button" data-color="brand" data-variant="accent" data-size="s">저장</button>`;
 

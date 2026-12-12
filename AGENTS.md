@@ -2,16 +2,16 @@
 
 프레임워크에 묶이지 않는 디자인 시스템(일반 CSS 토큰·컴포넌트 스타일 위에 웹 컴포넌트·React·Angular 세 구현을 기본 제공, ADR 0024)과 적응형 UI/UX 패턴을 관리합니다. [Haekii Studio](https://github.com/haekii-studio) 공개 저장소(`haekii-studio/rebapui`)이며, 지침과 문서는 한국어로 씁니다. Claude Code는 `CLAUDE.md`(`@AGENTS.md` 한 줄)를 거쳐 이 파일을 읽습니다.
 
-| 경로                      | 역할                                                                                                   |
-| ------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `packages/styles`         | 일반 CSS 토큰·컴포넌트 스타일. 처음부터 다시 짜는 중이며 사용자가 하나씩 확인함                        |
-| `packages/core`           | 프레임워크에 묶이지 않는 코어(`@rebapui/core`, Zag.js 상태 기계 프리셋·아이콘 레지스트리·순수 도우미)  |
-| `packages/assets`         | 선택 그림 자산(`@rebapui/assets`, Soft Squircle 아이콘 80종·빈 상태 일러스트 WebP·기본 아바타 SVG)     |
-| `packages/web-components` | 웹 컴포넌트(`<rbui-*>`, Lit·Shadow DOM 없음)와 CDN 번들. 마크업·동작의 원천                            |
-| `packages/react`          | React 어댑터(`@rebapui/react`, `@rebapui/core` · Zag.js). 웹 컴포넌트를 감싸지 않고 같은 마크업을 만듦 |
-| `packages/angular`        | Angular 어댑터(`@rebapui/angular`, `@rebapui/core` · Zag.js). 원래 요소에 붙는 디렉티브                |
-| `apps/site`               | 만든 것만 보여 주는 Astro SSG 확인 사이트 (`pnpm dev`, 포트 5176, GitHub Pages `rbui.haekii.org`)      |
-| `apps/preview-angular`    | 사이트 컴포넌트 문서가 iframe으로 띄우는 Angular 견본 앱. 빌드 결과는 사이트 public                    |
+| 경로                      | 역할                                                                                                     |
+| ------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `packages/styles`         | 일반 CSS 토큰·컴포넌트 스타일. 처음부터 다시 짜는 중이며 사용자가 하나씩 확인함                          |
+| `packages/core`           | 프레임워크에 묶이지 않는 코어(`@rebap-ui/core`, Zag.js 상태 기계 프리셋·아이콘 레지스트리·순수 도우미)   |
+| `packages/assets`         | 선택 그림 자산(`@rebap-ui/assets`, Soft Squircle 아이콘 80종·빈 상태 일러스트 WebP·기본 아바타 SVG)      |
+| `packages/web-components` | 웹 컴포넌트(`<rbui-*>`, Lit·Shadow DOM 없음)와 CDN 번들. 마크업·동작의 원천                              |
+| `packages/react`          | React 어댑터(`@rebap-ui/react`, `@rebap-ui/core` · Zag.js). 웹 컴포넌트를 감싸지 않고 같은 마크업을 만듦 |
+| `packages/angular`        | Angular 어댑터(`@rebap-ui/angular`, `@rebap-ui/core` · Zag.js). 원래 요소에 붙는 디렉티브                |
+| `apps/site`               | 만든 것만 보여 주는 Astro SSG 확인 사이트 (`pnpm dev`, 포트 5176, GitHub Pages `rbui.haekii.org`)        |
+| `apps/preview-angular`    | 사이트 컴포넌트 문서가 iframe으로 띄우는 Angular 견본 앱. 빌드 결과는 사이트 public                      |
 
 ## 작업 원칙
 

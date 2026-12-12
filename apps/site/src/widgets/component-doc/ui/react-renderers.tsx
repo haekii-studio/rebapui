@@ -35,7 +35,7 @@ import {
   TextField,
   Textarea,
   Tooltip,
-} from "@rebapui/react";
+} from "@rebap-ui/react";
 import type { ReactNode } from "react";
 import {
   ALERT_DIALOG_TEXT,

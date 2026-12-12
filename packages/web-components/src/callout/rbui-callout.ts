@@ -1,4 +1,4 @@
-import { getStatusIconSlot } from "@rebapui/core/icons";
+import { getStatusIconSlot } from "@rebap-ui/core/icons";
 import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { icon, watchIcons } from "../shared/icons";

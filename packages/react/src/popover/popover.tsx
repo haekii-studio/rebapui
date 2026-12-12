@@ -1,4 +1,4 @@
-import type { Contract } from "@rebapui/styles/contract";
+import type { Contract } from "@rebap-ui/styles/contract";
 import type { HTMLAttributes, ReactNode } from "react";
 
 /** 팝오버 속성. 이 인터페이스에 직접 적은 속성이 문서 속성 표가 된다. */

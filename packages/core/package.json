@@ -1,8 +1,18 @@
 {
-  "name": "@rebapui/core",
+  "name": "@rebap-ui/core",
   "version": "0.1.0",
   "description": "rebapui 디자인 시스템의 프레임워크 중립 코어. 복합 컴포넌트의 Zag.js 상태 기계 프리셋과 순수 도우미를 서브패스로 내보낸다.",
   "license": "MIT",
+  "author": "Haekii Studio",
+  "homepage": "https://rbui.haekii.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/haekii-studio/rebapui.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/haekii-studio/rebapui/issues"
+  },
   "type": "module",
   "files": [
     "dist"

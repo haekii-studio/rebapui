@@ -1,10 +1,24 @@
 {
-  "name": "@rebapui/react",
-  "version": "0.0.0",
-  "private": true,
-  "description": "rbui 디자인 시스템의 React 어댑터. 웹 컴포넌트를 감싸지 않고 같은 .rbui-* 마크업을 @rebapui/core의 Zag.js 기계로 직접 그린다.",
+  "name": "@rebap-ui/react",
+  "version": "0.1.0",
+  "description": "rbui 디자인 시스템의 React 어댑터. 웹 컴포넌트를 감싸지 않고 같은 .rbui-* 마크업을 @rebap-ui/core의 Zag.js 기계로 직접 그린다.",
   "license": "MIT",
+  "author": "Haekii Studio",
+  "homepage": "https://rbui.haekii.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/haekii-studio/rebapui.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/haekii-studio/rebapui/issues"
+  },
   "type": "module",
+  "files": [
+    "dist",
+    "src/styles.css",
+    "src/themes"
+  ],
   "exports": {
     ".": "./src/index.ts",
     "./api.json": "./dist/api.json",
@@ -15,18 +29,32 @@
   "sideEffects": [
     "*.css"
   ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./api.json": "./dist/api.json",
+      "./styles.css": "./src/styles.css",
+      "./themes/*.css": "./src/themes/*.css",
+      "./package.json": "./package.json"
+    }
+  },
   "scripts": {
-    "build": "node scripts/api.mjs",
+    "build": "tsc -p tsconfig.build.json && node scripts/api.mjs",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm build"
   },
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "dependencies": {
-    "@rebapui/core": "workspace:*",
-    "@rebapui/styles": "workspace:*",
+    "@rebap-ui/core": "workspace:*",
+    "@rebap-ui/styles": "workspace:*",
     "@zag-js/react": "1.49.0"
   },
   "devDependencies": {

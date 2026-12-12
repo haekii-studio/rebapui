@@ -1,5 +1,5 @@
-import { isIconOnly } from "@rebapui/core/icon-only";
-import type { Contract } from "@rebapui/styles/contract";
+import { isIconOnly } from "@rebap-ui/core/icon-only";
+import type { Contract } from "@rebap-ui/styles/contract";
 import {
   useCallback,
   type AnchorHTMLAttributes,
@@ -7,7 +7,7 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import { assignRef } from "../shared/merge-props";
+import { assignRef } from "../shared/merge-props.js";
 
 type ButtonContract = Contract["button"];
 

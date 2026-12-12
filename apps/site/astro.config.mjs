@@ -26,11 +26,11 @@ export default defineConfig({
     // 묶지 않으면 Node가 JSON·TS를 일반 모듈로 불러오려다 실패한다.
     ssr: {
       noExternal: [
-        "@rebapui/web-components",
-        "@rebapui/react",
-        "@rebapui/angular",
-        "@rebapui/styles",
-        "@rebapui/core",
+        "@rebap-ui/web-components",
+        "@rebap-ui/react",
+        "@rebap-ui/angular",
+        "@rebap-ui/styles",
+        "@rebap-ui/core",
       ],
     },
     resolve: {

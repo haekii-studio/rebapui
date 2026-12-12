@@ -1,6 +1,6 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { avatarInitials } from "@rebapui/core/initials";
+import { avatarInitials } from "@rebap-ui/core/initials";
 import axe from "axe-core";
 import { RbuiAvatar, RbuiAvatarGroup } from "./avatar";
 

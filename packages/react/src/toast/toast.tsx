@@ -1,4 +1,4 @@
-import { getStatusIconSlot } from "@rebapui/core/icons";
+import { getStatusIconSlot } from "@rebap-ui/core/icons";
 import {
   connect,
   createRbuiToastStore,
@@ -9,8 +9,8 @@ import {
   type Options,
   type RbuiToastMeta,
   type Store,
-} from "@rebapui/core/toast";
-import type { Contract } from "@rebapui/styles/contract";
+} from "@rebap-ui/core/toast";
+import type { Contract } from "@rebap-ui/styles/contract";
 import { normalizeProps, useMachine } from "@zag-js/react";
 import {
   createContext,
@@ -22,9 +22,9 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { useIconSvg } from "../shared/icons";
-import { omitProps } from "../shared/merge-props";
-import { useThemePortal } from "../shared/theme-portal";
+import { useIconSvg } from "../shared/icons.js";
+import { omitProps } from "../shared/merge-props.js";
+import { useThemePortal } from "../shared/theme-portal.js";
 
 /** 띄울 토스트 하나. */
 export interface ToastOptions {
@@ -77,7 +77,7 @@ type ToastData = Options<string> & { id: string };
  * 토스트 알림판. 앱을 한 번 감싸 두면 안쪽 어디서든 useToast()로 결과 알림을 띄운다.
  * 웹 컴포넌트(`<rbui-toaster>`)와 같이 알림판(.rbui-toaster)을 처음부터 popover로 띄워 두고 aria-live="polite"로 읽힌다.
  * 새 토스트는 아래에 쌓이고, 알림판에 마우스를 올리거나 초점이 들어가 있는 동안에는 모든 토스트가 기다린다.
- * 대기열·쌓기·멈추기·닫기는 `@rebapui/core`의 Zag.js 토스트 기계가, 생김새는 디자인 시스템 CSS가 맡는다.
+ * 대기열·쌓기·멈추기·닫기는 `@rebap-ui/core`의 Zag.js 토스트 기계가, 생김새는 디자인 시스템 CSS가 맡는다.
  */
 export function ToastProvider({ label = "알림", children }: ToastProviderProps) {
   const [value] = useState<ToastContextValue>(() => ({
