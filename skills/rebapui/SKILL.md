@@ -1,6 +1,6 @@
 ---
 name: rebapui
-description: "앱에서 @rebap-ui/* 디자인 시스템(CSS 토큰, 웹 컴포넌트, React, Angular 어댑터)을 도입하거나 컴포넌트를 조합할 때 사용한다."
+description: "앱에서 @rebap-ui/* 디자인 시스템(CSS 토큰·테마·재질, 웹 컴포넌트·React·Angular 32종, @rebap-ui/assets)을 도입·조합하거나 커스텀 테마를 설계할 때 사용한다."
 audience: dev
 autonomy: advisory
 tier: product
@@ -16,38 +16,44 @@ activation:
 
 # rebapui 사용 가이드
 
-`@rebap-ui/*`는 Tailwind 없이 동작하는 표준 CSS 한 벌 위에 웹 컴포넌트·React·Angular 세 구현을 제공하는 프레임워크 중립 디자인 시스템입니다.
+`@rebap-ui/*`는 Tailwind 없이 동작하는 표준 CSS 토큰·컴포넌트 스타일 한 벌 위에 **웹 컴포넌트(`<rbui-*>`) · React · Angular** 세 구현을 동일한 마크업 규약(`.rbui-*` + `data-*` / ARIA)으로 제공하는 디자인 시스템입니다.
 
 - 문서 · 확인 사이트: <https://rbui.haekii.org>
 - 저장소: <https://github.com/haekii-studio/rebapui>
 
-## 1. 패키지 구성과 선택 기준
+## 1. 패키지 구성과 진입 임포트
 
-| 패키지                     | 역할                                                                           |
-| -------------------------- | ------------------------------------------------------------------------------ |
-| `@rebap-ui/styles`         | CSS 토큰·테마·컴포넌트 스타일 (`dist/rbui.css` 한 파일). 모든 구현의 필수 기반 |
-| `@rebap-ui/core`           | Zag.js 상태 기계 프리셋, 아이콘 레지스트리, 순수 도우미                        |
-| `@rebap-ui/assets`         | 선택 그림 자산 (Soft Squircle 아이콘·빈 상태 일러스트·아바타, 서브패스 임포트) |
-| `@rebap-ui/web-components` | `<rbui-*>` 웹 컴포넌트 (Lit, Shadow DOM 없음, CDN 번들 `rbui.js` 제공)         |
-| `@rebap-ui/react`          | React 어댑터 (`@rebap-ui/core`·Zag.js 기반, 웹 컴포넌트 래핑 없음)             |
-| `@rebap-ui/angular`        | Angular 어댑터 (원래 요소에 붙는 디렉티브)                                     |
+| 패키지                     | 역할                                               | 기본 임포트                                                                           |
+| -------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `@rebap-ui/styles`         | OKLCH 토큰·테마·재질·컴포넌트 CSS (필수 기반)      | `@import "@rebap-ui/styles/css";`<br>`@import "@rebap-ui/styles/themes/slate.css";`   |
+| `@rebap-ui/core`           | Zag.js 상태 기계 프리셋, 아이콘 레지스트리         | `import { configureIcons } from "@rebap-ui/core/icons";`                              |
+| `@rebap-ui/assets`         | Soft Squircle 아이콘 80종·빈 상태 45장·아바타 36종 | `@rebap-ui/assets/icons`, `.../avatars`, `.../empty-state`                            |
+| `@rebap-ui/web-components` | `<rbui-*>` 웹 컴포넌트 (Lit, Shadow DOM 없음)      | `import "@rebap-ui/web-components";` 또는 `dist/rbui.js`                              |
+| `@rebap-ui/react`          | React 어댑터 (네이티브 DOM + Zag.js, WC 래핑 없음) | `import { Button } from "@rebap-ui/react";`<br>`import "@rebap-ui/react/styles.css";` |
+| `@rebap-ui/angular`        | Angular 디렉티브 어댑터 (`RbuiButton` 등)          | `import { RbuiButton } from "@rebap-ui/angular";`                                     |
 
-## 2. 구현 원칙
+> 주의: `@rebap-ui/styles`의 CSS 엔트리는 `@rebap-ui/styles/css`입니다(베어 `@rebap-ui/styles` 아님). React/WC 패키지를 쓰면 `@rebap-ui/react/styles.css` 또는 `@rebap-ui/web-components/styles.css`로 동일 스타일을 불러올 수도 있습니다.
 
-1. **CSS 우선**: 생김새·간격·색상 커스터마이징은 `@rebap-ui/styles`의 CSS 변수(토큰)와 `.rbui-*` 클래스를 통해 조정합니다. 임의의 인라인 스타일로 컴포넌트 내부 구조를 덮어쓰지 않습니다.
-2. **Tailwind v4 호환**: `@rebap-ui/styles`는 `theme`, `base`, `components`, `utilities` 캐스케이드 레이어 이름을 사용하므로 Tailwind v4 프로젝트와 자연스럽게 공존합니다.
-3. **세 구현의 동일한 마크업 규약**: 웹 컴포넌트·React·Angular 모두 동일한 `.rbui-<slug>` 클래스와 data/ARIA 속성을 공유합니다.
-4. **자산 서브패스 임포트**: `@rebap-ui/assets` 전체를 한 번에 불러오지 않고 필요한 아이콘·일러스트·아바타 서브패스만 선택적으로 임포트합니다.
+## 2. 핵심 구현 원칙
 
-## 3. 제공 컴포넌트 (32종)
+1. **토큰 우선 커스터마이징**: 브랜드 색·곡선·밀도·테두리·그림자·재질은 `--rbui-thm-*` 테마 변수와 `data-rbui-*` 속성으로 조정합니다. 컴포넌트 내부 클래스에 임의의 인라인 스타일이나 하드코딩 색을 덮어쓰지 않습니다.
+2. **Tailwind v4 호환**: `@rebap-ui/styles`는 `theme`, `base`, `components`, `utilities` 캐스케이드 레이어를 사용하므로 Tailwind v4 유틸리티 레이어와 안전하게 공존합니다.
+3. **세 구현의 동일 DOM 계약**: 웹 컴포넌트·React·Angular 모두 동일한 `.rbui-<slug>` 클래스, `data-variant`, `data-color`, `data-size`, `data-material` 속성을 사용합니다.
+4. **자산 서브패스 임포트**: `@rebap-ui/assets`는 배럴 없이 `/icons`, `/avatars`, `/empty-state`, `/empty-state/<style>/<kind>-0<n>.webp` 서브패스로만 불러와 번들을 가볍게 유지합니다.
+5. **컴포넌트 조합 우선**: 새 UI가 필요할 때는 먼저 32종 기본 컴포넌트 조합으로 해결하고, 시스템 공통 부품이 부족하거나 시각 결함이 보이면 앱 임시 패치로 굳히기 전에 `rebapui`에 피드백·개선으로 환류합니다.
 
-- **동작·선택**: `button`, `segmented-control`, `popover`, `drawer`, `bottom-sheet`, `select`, `combobox`, `dropdown-menu`
-- **입력·폼**: `text-field`, `textarea`, `field`, `checkbox`, `switch`, `radio-group`, `date-picker`
-- **대화상자·피드백**: `modal-dialog`, `alert-dialog`, `tooltip`, `toast`, `spinner`, `progress-bar`, `skeleton`, `callout`, `empty-state`
-- **탐색·표시**: `sidebar-navigation`, `breadcrumb`, `tabs`, `card`, `table`, `badge`, `divider`, `avatar`
+## 3. 빠른 도입 체크리스트
 
-## 4. 도입 체크리스트
+1. 앱 엔트리에 `@rebap-ui/styles/css`를 1회 임포트합니다. 밀도 높은 데스크톱·업무용 UI라면 `@rebap-ui/styles/themes/slate.css`를 추가하고 루트에 `data-rbui-theme="slate"`를 지정합니다.
+2. 프레임워크에 맞는 어댑터 패키지 1개(`@rebap-ui/react` | `@rebap-ui/angular` | `@rebap-ui/web-components`)를 설치합니다.
+3. 앱 전역 아이콘 스타일을 통일하려면 초기화 시 `configureIcons(iconsForCore("duotone"))` 등을 1회 호출합니다.
+4. 상세 스펙은 아래 레퍼런스 문서를 필요한 항목만 선택해 읽습니다.
 
-1. `@rebap-ui/styles`를 앱 엔트리에서 한 번 불러옵니다.
-2. 프로젝트 프레임워크에 맞는 어댑터 패키지(`@rebap-ui/react`, `@rebap-ui/angular`, `@rebap-ui/web-components`) 하나를 설치합니다.
-3. 컴포넌트별 쓰임(쓸 때·쓰지 않을 때·접근성)과 코드 예시는 <https://rbui.haekii.org>에서 확인합니다.
+## 4. 상세 레퍼런스
+
+| 문서                                                                | 언제 읽는가                                                                                                                       |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| [tokens-and-themes.md](references/tokens-and-themes.md)             | OKLCH 테마 변수(`--rbui-thm-*`), 시스템 토큰(`--rbui-sys-*`), `slate` 테마, `frost`/`glass` 재질·`noise`, `data-rbui-*` 속성 제어 |
+| [components.md](references/components.md)                           | 32종 컴포넌트 전체 카탈로그, `<rbui-*>` / React / Angular 매핑, 공통 `variant`·`color`·`size`·슬롯 규약                           |
+| [assets.md](references/assets.md)                                   | Soft Squircle 아이콘 80종 이름표, 빈 상태 일러스트 45장(`drawing`/`modern-3d`/`pixel-8bit` + 재착색 필터), 아바타 프리셋 36종     |
+| [dogfooding-and-patterns.md](references/dogfooding-and-patterns.md) | 커스텀 앱 테마 작성법, 로컬 `rebapui` 연결 도그푸딩, 앱 전용 래퍼 경계, 누락 컴포넌트 대응 패턴                                   |

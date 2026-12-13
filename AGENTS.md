@@ -44,8 +44,8 @@
 
 ## 워크플로
 
-- **작업 절차**: 이 저장소의 모든 요청은 답하거나 도구를 쓰기 전에 먼저 `kit:goraebap-mode` 스킬을 불러 그 절차를 따릅니다(이미 이 대화에서 불렀으면 생략). 프로젝트 규칙이 다르면 프로젝트 규칙을 우선합니다.
+- **작업 절차**: 이 저장소의 모든 요청은 답하거나 도구를 쓰기 전에 먼저 `build:vibe` 스킬을 불러 그 절차를 따릅니다(이미 이 대화에서 불렀으면 생략). 프로젝트 규칙이 다르면 프로젝트 규칙을 우선합니다.
 - **결정기록(ADR)**: `docs/adr/NNNN-<slug>.md`. 되돌리기 어렵고 대안을 기각한 결정을 남깁니다. 작업 전 관련 ADR을 확인해 기각한 안을 다시 제안하지 않습니다. 커밋된 ADR은 고치지 않고 새 ADR로 대체합니다.
 - **기능 명세**: `docs/specs/`는 쓰지 않습니다. 컴포넌트와 패턴의 쓰임은 `entries/<slug>/guide.ts`에, 방향을 정한 이유는 ADR에 둡니다.
-- **기준 스킬**: UI/UX 판단 기준은 이 저장소의 컴포넌트 문서(`entries/<slug>/guide.ts`)와 ADR입니다. kit `frontend-uiux`는 이 저장소가 다시 쓸 대상이므로 기준으로 삼지 않습니다. `apps/site` 구조는 kit `frontend-engineering`(FSD)과 `docs/guides/astro-fsd.md`를 따릅니다.
+- **기준 스킬**: UI/UX 판단 기준은 이 저장소의 컴포넌트 문서(`entries/<slug>/guide.ts`)와 ADR입니다. `apps/site` 구조는 `build:frontend-engineering`(FSD)과 `docs/guides/astro-fsd.md`를 따릅니다.
 - **이슈 트래커**: GitHub(`haekii-studio/rebapui`). 명령과 규칙은 `docs/agents/issue-tracker.md`를 따릅니다.
