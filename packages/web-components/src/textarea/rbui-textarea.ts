@@ -33,6 +33,12 @@ export class RbuiTextarea extends RbuiElement {
     this.keepContent = true;
   }
 
+  override connectedCallback() {
+    super.connectedCallback();
+    // 페이지 전환이나 동적 삽입 직후 첫 스타일 계산 전에 클래스를 붙여 UA 기본 테두리가 잠깐 비치지 않게 한다.
+    this.sync();
+  }
+
   /** 안쪽 진짜 입력 칸. */
   get textarea() {
     return this.querySelector("textarea");
@@ -52,6 +58,10 @@ export class RbuiTextarea extends RbuiElement {
   }
 
   protected override updated() {
+    this.sync();
+  }
+
+  private sync() {
     const textarea = this.textarea;
     if (!textarea) return;
     textarea.classList.add("rbui-textarea");

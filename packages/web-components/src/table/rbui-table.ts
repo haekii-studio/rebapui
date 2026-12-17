@@ -36,6 +36,7 @@ export class RbuiTable extends RbuiElement {
     // eslint-disable-next-line wc/no-self-class
     this.classList.add("rbui-table-scroll");
     super.connectedCallback();
+    this.decorate();
     this.observer.observe(this, { childList: true });
   }
 

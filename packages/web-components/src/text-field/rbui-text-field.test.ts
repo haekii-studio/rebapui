@@ -92,4 +92,15 @@ describe("rbui-text-field", () => {
     expect(host.input!.getAttribute("aria-invalid")).toBe("true");
     expect(getComputedStyle(host).cursor).toBe("not-allowed");
   });
+
+  it("DOM에 붙는 순간 동기적으로 클래스를 입혀 첫 페인트에 기본 테두리가 비치지 않게 한다", () => {
+    const host = document.createElement("rbui-text-field") as RbuiTextField;
+    host.setAttribute("size", "s");
+    const input = document.createElement("input");
+    input.setAttribute("aria-label", "제목");
+    host.append(input);
+    document.body.append(host);
+    expect(input.classList.contains("rbui-text-field")).toBe(true);
+    expect(input.dataset.size).toBe("s");
+  });
 });

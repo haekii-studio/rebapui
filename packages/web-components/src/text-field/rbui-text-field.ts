@@ -37,7 +37,7 @@ export class RbuiTextField extends RbuiElement {
   @property({ type: Boolean, reflect: true }) invalid = false;
 
   /** 앞뒤 요소를 나중에 넣거나 빼도 칸 모양을 다시 정한다. */
-  private readonly observer = new MutationObserver(() => this.requestUpdate());
+  private readonly observer = new MutationObserver(() => this.sync());
 
   constructor() {
     super();
@@ -46,6 +46,8 @@ export class RbuiTextField extends RbuiElement {
 
   override connectedCallback() {
     super.connectedCallback();
+    // 페이지 전환이나 동적 삽입 직후 첫 스타일 계산 전에 클래스를 붙여 UA 기본 테두리가 잠깐 비치지 않게 한다.
+    this.sync();
     this.observer.observe(this, { childList: true });
   }
 
@@ -73,6 +75,10 @@ export class RbuiTextField extends RbuiElement {
   }
 
   protected override updated() {
+    this.sync();
+  }
+
+  private sync() {
     const input = this.input;
     if (!input) return;
     input.classList.add("rbui-text-field");
