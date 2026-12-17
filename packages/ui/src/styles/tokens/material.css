@@ -163,6 +163,7 @@
     .hkui-combobox-content,
     .hkui-date-picker-popup,
     .hkui-toast,
+    .hkui-chat-composer,
     .hkui-card:not([data-variant="plain"]):not([data-variant="accent"]),
     .hkui-button:is(
         [data-variant="filled"],
@@ -187,6 +188,7 @@
     .hkui-combobox-content,
     .hkui-date-picker-popup,
     .hkui-toast,
+    .hkui-chat-composer,
     .hkui-card:not([data-variant="plain"]):not([data-variant="accent"]),
     .hkui-button:is(
         [data-variant="filled"],
@@ -219,6 +221,7 @@
     .hkui-combobox-content,
     .hkui-date-picker-popup,
     .hkui-toast,
+    .hkui-chat-composer,
     .hkui-card:not([data-variant="plain"]):not([data-variant="accent"]),
     .hkui-button:is(
         [data-variant="filled"],
@@ -254,6 +257,7 @@
     .hkui-combobox-content,
     .hkui-date-picker-popup,
     .hkui-toast,
+    .hkui-chat-composer,
     .hkui-card:not([data-variant="plain"]):not([data-variant="accent"])
   )[data-material="glass"] {
     /* 채움 카드의 노이즈 겹을 광택 아래에 남긴다. 노이즈가 없는 요소에서는 none이라 광택만 남는다. */
@@ -300,6 +304,7 @@
       .hkui-combobox-content,
       .hkui-date-picker-popup,
       .hkui-toast,
+      .hkui-chat-composer,
       .hkui-card:not([data-variant="plain"]):not([data-variant="accent"]),
       .hkui-button:is(
           [data-variant="filled"],
@@ -324,6 +329,7 @@
       .hkui-combobox-content,
       .hkui-date-picker-popup,
       .hkui-toast,
+      .hkui-chat-composer,
       .hkui-card:not([data-variant="plain"]):not([data-variant="accent"])
     ) {
       /* 광택을 걷고, 채움 카드의 노이즈 겹만 남긴다. */
@@ -369,6 +375,7 @@
       .hkui-combobox-content,
       .hkui-date-picker-popup,
       .hkui-toast,
+      .hkui-chat-composer,
       .hkui-card:not([data-variant="plain"]):not([data-variant="accent"]),
       .hkui-button:is(
           [data-variant="filled"],
@@ -393,6 +400,7 @@
       .hkui-combobox-content,
       .hkui-date-picker-popup,
       .hkui-toast,
+      .hkui-chat-composer,
       .hkui-card:not([data-variant="plain"]):not([data-variant="accent"])
     ) {
       /* 광택을 걷고, 채움 카드의 노이즈 겹만 남긴다. */

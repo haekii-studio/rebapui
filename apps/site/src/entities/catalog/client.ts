@@ -63,6 +63,14 @@ import { datePickerCode } from "./entries/date-picker/code";
 import { DATE_PICKER_SANDBOX } from "./entries/date-picker/sandbox";
 import { emptyStateCode } from "./entries/empty-state/code";
 import { EMPTY_STATE_SANDBOX } from "./entries/empty-state/sandbox";
+import { chatThreadCode } from "./entries/chat-thread/code";
+import { CHAT_THREAD_SANDBOX } from "./entries/chat-thread/sandbox";
+import { chatMessageCode } from "./entries/chat-message/code";
+import { CHAT_MESSAGE_SANDBOX } from "./entries/chat-message/sandbox";
+import { chatComposerCode } from "./entries/chat-composer/code";
+import { CHAT_COMPOSER_SANDBOX } from "./entries/chat-composer/sandbox";
+import { workLogCode } from "./entries/work-log/code";
+import { WORK_LOG_SANDBOX } from "./entries/work-log/sandbox";
 
 export type { Impl } from "./model/types";
 export type { StageDivided, StageItem, StageMessage, Values } from "./model/sandbox";
@@ -128,6 +136,10 @@ export {
   type EmptyStateIcon,
   type EmptyStateValues,
 } from "./entries/empty-state/sandbox";
+export { CHAT_THREAD_TEXT, type ChatThreadValues } from "./entries/chat-thread/sandbox";
+export { CHAT_MESSAGE_TEXT, type ChatMessageValues } from "./entries/chat-message/sandbox";
+export { CHAT_COMPOSER_TEXT, type ChatComposerValues } from "./entries/chat-composer/sandbox";
+export { WORK_LOG_DATA, type WorkLogValues } from "./entries/work-log/sandbox";
 
 /** 샌드박스가 컴포넌트 이름(slug)으로 찾는 조작판 정의와 코드 만들기. 새 컴포넌트는 여기에 더한다. */
 export const SANDBOXES = {
@@ -163,4 +175,8 @@ export const SANDBOXES = {
   tabs: { spec: TABS_SANDBOX, code: tabsCode },
   "date-picker": { spec: DATE_PICKER_SANDBOX, code: datePickerCode },
   "empty-state": { spec: EMPTY_STATE_SANDBOX, code: emptyStateCode },
+  "chat-thread": { spec: CHAT_THREAD_SANDBOX, code: chatThreadCode },
+  "chat-message": { spec: CHAT_MESSAGE_SANDBOX, code: chatMessageCode },
+  "chat-composer": { spec: CHAT_COMPOSER_SANDBOX, code: chatComposerCode },
+  "work-log": { spec: WORK_LOG_SANDBOX, code: workLogCode },
 } as const;

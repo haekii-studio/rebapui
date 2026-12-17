@@ -255,6 +255,38 @@ export const COMPONENTS = [
     description:
       "프로젝트 목록처럼 같은 항목을 여러 기준으로 견주어 읽도록 행과 열로 정리합니다. 정렬·선택 행·머리 줄 고정을 지원합니다.",
   },
+  {
+    href: "/components/chat-thread/",
+    category: "layout-and-organization",
+    label: "채팅 스레드",
+    name: "채팅 스레드(Chat Thread)",
+    description:
+      "대화 흐름과 입력기를 중앙 읽기 폭에 맞춰 배치하고, 빈 대화 상태에서는 인사말과 입력기를 화면 가운데에 모읍니다.",
+  },
+  {
+    href: "/components/chat-message/",
+    category: "content",
+    label: "채팅 메시지",
+    name: "채팅 메시지(Chat Message)",
+    description:
+      "대화 한 턴을 사용자 말풍선·테두리 없는 응답 산문·시스템 안내로 표시하고 호버 동작과 산문 조판을 제공합니다.",
+  },
+  {
+    href: "/components/chat-composer/",
+    category: "selection-and-input",
+    label: "채팅 입력기",
+    name: "채팅 입력기(Chat Composer)",
+    description:
+      "자동 높이 입력 칸과 도구 모음, 원형 전송·중지 버튼을 한 면에 묶고 슬래시 팝업·하단 보조 바를 지원합니다.",
+  },
+  {
+    href: "/components/work-log/",
+    category: "status",
+    label: "작업 로그",
+    name: "작업 로그(Work Log)",
+    description:
+      "도구 호출이나 백그라운드 처리 단계를 한 줄 요약으로 접어 두고 누르면 세로선 단계 목록을 펼칩니다.",
+  },
 ] as const satisfies readonly {
   href: string;
   category: CategoryId;

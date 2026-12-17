@@ -8,6 +8,9 @@ import {
   Button,
   Callout,
   Card,
+  ChatComposer,
+  ChatMessage,
+  ChatThread,
   Checkbox,
   Combobox,
   DatePicker,
@@ -35,6 +38,7 @@ import {
   TextField,
   Textarea,
   Tooltip,
+  WorkLog,
 } from "@haekii-studio/ui-react";
 import type { ReactNode } from "react";
 import {
@@ -106,6 +110,14 @@ import {
   type ProgressBarValues,
   type SkeletonValues,
   type ToastValues,
+  CHAT_THREAD_TEXT,
+  CHAT_MESSAGE_TEXT,
+  CHAT_COMPOSER_TEXT,
+  WORK_LOG_DATA,
+  type ChatThreadValues,
+  type ChatMessageValues,
+  type ChatComposerValues,
+  type WorkLogValues,
   type Values,
 } from "@/entities/catalog/client";
 import { emptyStateArtUrl } from "@/shared/lib/empty-state-art";
@@ -792,6 +804,94 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         size={item.size}
         orientation={item.orientation}
         disabled={item.disabled}
+      />
+    );
+  },
+
+  "chat-thread"(values) {
+    const item = values as unknown as ChatThreadValues;
+    const T = CHAT_THREAD_TEXT;
+    return (
+      <ChatThread
+        size={item.size}
+        empty={item.empty}
+        label={T.label}
+        emptyContent={
+          <>
+            <strong>{T.emptyTitle}</strong>
+            <p>{T.emptyDesc}</p>
+          </>
+        }
+        composer={<ChatComposer placeholder={T.placeholder} />}
+      >
+        <ChatMessage sender="user">
+          <p>{T.userMessage}</p>
+        </ChatMessage>
+        <ChatMessage sender="assistant">
+          <p>{T.assistantMessage}</p>
+        </ChatMessage>
+      </ChatThread>
+    );
+  },
+
+  "chat-message"(values) {
+    const item = values as unknown as ChatMessageValues;
+    const text = CHAT_MESSAGE_TEXT[item.sender];
+    return (
+      <ChatMessage
+        sender={item.sender}
+        variant={item.variant}
+        size={item.size}
+        grouped={item.grouped}
+        footer={item.withFooter && text.footer ? <span>{text.footer}</span> : undefined}
+      >
+        <p>{text.body}</p>
+      </ChatMessage>
+    );
+  },
+
+  "chat-composer"(values) {
+    const item = values as unknown as ChatComposerValues;
+    const T = CHAT_COMPOSER_TEXT;
+    return (
+      <ChatComposer
+        key={`${item.value}-${item.streaming}`}
+        size={item.size}
+        material={item.material || undefined}
+        defaultValue={item.value}
+        placeholder={T.placeholder}
+        streaming={item.streaming}
+        disabled={item.disabled}
+        start={
+          item.withToolbar ? (
+            <Button size="xs" variant="plain">
+              {T.startLabel}
+            </Button>
+          ) : undefined
+        }
+        end={
+          item.withToolbar ? (
+            <Button size="xs" variant="plain">
+              {T.endLabel}
+            </Button>
+          ) : undefined
+        }
+        footer={item.withToolbar ? <span>{T.footer}</span> : undefined}
+      />
+    );
+  },
+
+  "work-log"(values) {
+    const item = values as unknown as WorkLogValues;
+    const data = WORK_LOG_DATA[item.status];
+    return (
+      <WorkLog
+        key={`${item.status}-${item.open}`}
+        summary={data.summary}
+        status={item.status}
+        size={item.size}
+        defaultOpen={item.open}
+        items={data.items}
       />
     );
   },

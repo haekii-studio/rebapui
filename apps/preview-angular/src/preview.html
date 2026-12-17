@@ -685,6 +685,94 @@
               </footer>
             </dialog>
           }
+          @case ("chat-thread") {
+            <section
+              hkuiChatThread
+              [size]="values.size"
+              [empty]="values.empty"
+              [label]="chatThreadText.label"
+            >
+              @if (values.empty) {
+                <div slot="empty">
+                  <strong>{{ chatThreadText.emptyTitle }}</strong>
+                  <p>{{ chatThreadText.emptyDesc }}</p>
+                </div>
+              } @else {
+                <article hkuiChatMessage sender="user">
+                  <p>{{ chatThreadText.userMessage }}</p>
+                </article>
+                <article hkuiChatMessage sender="assistant">
+                  <p>{{ chatThreadText.assistantMessage }}</p>
+                </article>
+              }
+              <div slot="composer">
+                <div hkuiChatComposer [placeholder]="chatThreadText.placeholder"></div>
+              </div>
+            </section>
+          }
+          @case ("chat-message") {
+            @let msg = chatMessageText[values.sender];
+            <article
+              hkuiChatMessage
+              [sender]="values.sender"
+              [variant]="values.variant"
+              [size]="values.size"
+              [grouped]="values.grouped"
+            >
+              <p>{{ msg.body }}</p>
+              @if (values.withFooter && msg.footer) {
+                <div slot="footer">
+                  <span>{{ msg.footer }}</span>
+                </div>
+              }
+            </article>
+          }
+          @case ("chat-composer") {
+            <div
+              hkuiChatComposer
+              [size]="values.size"
+              [material]="values.material"
+              [value]="values.value"
+              [placeholder]="chatComposerText.placeholder"
+              [streaming]="values.streaming"
+              [disabled]="values.disabled"
+            >
+              @if (values.withToolbar) {
+                <button hkuiButton slot="start" size="xs" variant="plain">
+                  {{ chatComposerText.startLabel }}
+                </button>
+              }
+              @if (values.withToolbar) {
+                <button hkuiButton slot="end" size="xs" variant="plain">
+                  {{ chatComposerText.endLabel }}
+                </button>
+              }
+              @if (values.withToolbar) {
+                <span slot="footer">{{ chatComposerText.footer }}</span>
+              }
+            </div>
+          }
+          @case ("work-log") {
+            @let log = workLogData[values.status];
+            <details
+              hkuiWorkLog
+              [summary]="log.summary"
+              [status]="values.status"
+              [size]="values.size"
+              [open]="values.open"
+            >
+              @for (entry of log.items; track entry.label) {
+                <li class="hkui-work-log-item" [attr.data-status]="entry.status">
+                  <div class="hkui-work-log-item-content">
+                    <div class="hkui-work-log-item-row">
+                      <span class="hkui-work-log-item-label">{{ entry.label }}</span>
+                      <span class="hkui-work-log-item-meta">{{ entry.meta }}</span>
+                    </div>
+                  </div>
+                </li>
+              }
+            </details>
+          }
         }
         @if (item.caption) {
           <!-- prettier-ignore -->

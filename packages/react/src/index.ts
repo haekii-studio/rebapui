@@ -6,6 +6,9 @@ export { BottomSheet, type BottomSheetProps } from "./bottom-sheet/bottom-sheet.
 export { Button, type ButtonProps } from "./button/button.js";
 export { Callout, type CalloutProps } from "./callout/callout.js";
 export { Card, type CardProps } from "./card/card.js";
+export { ChatComposer, type ChatComposerProps } from "./chat-composer/chat-composer.js";
+export { ChatMessage, type ChatMessageProps } from "./chat-message/chat-message.js";
+export { ChatThread, type ChatThreadProps } from "./chat-thread/chat-thread.js";
 export { Checkbox, type CheckboxProps } from "./checkbox/checkbox.js";
 export { Combobox, type ComboboxOption, type ComboboxProps } from "./combobox/combobox.js";
 export { DatePicker, type DatePickerProps } from "./date-picker/date-picker.js";
@@ -71,6 +74,7 @@ export {
   type ToastProviderProps,
 } from "./toast/toast.js";
 export { Tooltip, type TooltipProps } from "./tooltip/tooltip.js";
+export { WorkLog, type WorkLogItemData, type WorkLogProps } from "./work-log/work-log.js";
 export {
   configureIcons,
   resetIcons,

@@ -1,0 +1,261 @@
+/*
+ * work-log · 작업 로그. 도구 호출·추론·배치 처리 단계를 한 줄 요약으로 접어 두고, 누르면 단계 목록을 펼친다.
+ * 네이티브 <details>/<summary>를 써서 스크립트 없이도 키보드·스크린 리더로 자연스럽게 열고 닫는다.
+ *
+ * 들어가는 레이어: components
+ *
+ *   <details class="hkui-work-log" data-status="done">
+ *     <summary class="hkui-work-log-summary">
+ *       <span class="hkui-work-log-label">도구 3건 실행 · 1.4초</span>
+ *     </summary>
+ *     <ul class="hkui-work-log-list">
+ *       <li class="hkui-work-log-item" data-status="done">
+ *         <span class="hkui-work-log-item-label">search_docs("policy")</span>
+ *         <span class="hkui-work-log-item-meta">120ms</span>
+ *       </li>
+ *     </ul>
+ *   </details>
+ *
+ * 속성
+ *   data-status   done(기본) · running · warning · danger   전체 작업 상태
+ *   data-size     s · m(기본)   글자와 간격 크기
+ *
+ * 접근성
+ *   - 네이티브 <details>/<summary>를 사용해 Enter·Space 키로 열고 닫히며 확장 상태가 자동 전달된다.
+ *   - 실행 중(data-status="running") 회전 고리는 움직임 줄이기(prefers-reduced-motion) 설정에서 회전을 멈춘다.
+ */
+@layer components {
+  .hkui-work-log {
+    --_font-size: var(--hkui-sys-font-size-xs);
+    --_item-font-size: var(--hkui-sys-font-size-2xs);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-2xs);
+    min-width: 0;
+    margin: 0;
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--_font-size);
+    line-height: 1.5;
+  }
+
+  .hkui-work-log[data-size="s"] {
+    --_font-size: var(--hkui-sys-font-size-2xs);
+  }
+
+  .hkui-work-log-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hkui-sys-space-2xs);
+    align-self: flex-start;
+    max-width: 100%;
+    padding: var(--hkui-sys-space-3xs) var(--hkui-sys-space-xs);
+    margin-inline-start: calc(var(--hkui-sys-space-xs) * -1);
+    border-radius: var(--hkui-sys-radius-field);
+    corner-shape: var(--hkui-sys-corner-field);
+    color: var(--hkui-sys-color-text-quiet);
+    font-weight: 500;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
+      color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
+  }
+
+  .hkui-work-log-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .hkui-work-log-summary:hover {
+    background-color: var(--hkui-sys-color-neutral-fill-quiet);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .hkui-work-log-summary:focus-visible {
+    outline: var(--hkui-sys-focus-ring);
+    outline-offset: var(--hkui-sys-focus-ring-offset);
+  }
+
+  .hkui-work-log-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hkui-work-log-caret {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 1em;
+    height: 1em;
+    transition: transform var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
+  }
+
+  .hkui-work-log-caret > svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hkui-work-log[open] > .hkui-work-log-summary .hkui-work-log-caret {
+    transform: rotate(90deg);
+  }
+
+  /* 실행 중 회전 표시 */
+  .hkui-work-log-indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 0.9em;
+    height: 0.9em;
+  }
+
+  .hkui-work-log-indicator > svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hkui-work-log[data-status="running"] > .hkui-work-log-summary {
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .hkui-work-log[data-status="warning"] > .hkui-work-log-summary .hkui-work-log-indicator {
+    color: var(--hkui-sys-color-warning-on-quiet);
+  }
+
+  .hkui-work-log[data-status="danger"] > .hkui-work-log-summary .hkui-work-log-indicator {
+    color: var(--hkui-sys-color-danger-on-quiet);
+  }
+
+  .hkui-work-log-spinner {
+    display: inline-block;
+    width: 0.85em;
+    height: 0.85em;
+    border: 1.5px solid color-mix(in oklch, currentColor 24%, transparent);
+    border-top-color: currentColor;
+    border-radius: var(--hkui-sys-radius-circle);
+    animation: hkui-work-log-spin 0.8s linear infinite;
+  }
+
+  @keyframes hkui-work-log-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* 펼쳐진 단계 목록: 왼쪽 가는 세로선으로 본문과 차분히 구분한다. */
+  .hkui-work-log-list {
+    list-style: none;
+    margin: 0;
+    margin-inline-start: var(--hkui-sys-space-2xs);
+    padding: var(--hkui-sys-space-3xs) 0 var(--hkui-sys-space-2xs) var(--hkui-sys-space-s);
+    border-inline-start: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-2xs);
+  }
+
+  .hkui-work-log-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--hkui-sys-space-xs);
+    min-width: 0;
+    font-size: var(--_item-font-size);
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .hkui-work-log-item-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 1.1em;
+    height: 1.1em;
+    margin-block-start: 0.2em;
+  }
+
+  .hkui-work-log-item-icon > svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hkui-work-log-item[data-status="done"] .hkui-work-log-item-icon {
+    color: var(--hkui-sys-color-success-on-quiet);
+  }
+
+  .hkui-work-log-item[data-status="running"] .hkui-work-log-item-icon {
+    color: var(--hkui-sys-color-brand-on-quiet);
+  }
+
+  .hkui-work-log-item[data-status="warning"] .hkui-work-log-item-icon {
+    color: var(--hkui-sys-color-warning-on-quiet);
+  }
+
+  .hkui-work-log-item[data-status="danger"] .hkui-work-log-item-icon {
+    color: var(--hkui-sys-color-danger-on-quiet);
+  }
+
+  .hkui-work-log-item-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-3xs);
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .hkui-work-log-item-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--hkui-sys-space-s);
+    min-width: 0;
+  }
+
+  .hkui-work-log-item-label {
+    font-family: var(--hkui-sys-font-family-code);
+    color: var(--hkui-sys-color-text-normal);
+    word-break: break-word;
+  }
+
+  .hkui-work-log-item-meta {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .hkui-work-log-item-detail {
+    margin: 0;
+    padding: var(--hkui-sys-space-xs) var(--hkui-sys-space-s);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-m);
+    background-color: var(--hkui-sys-color-surface-lowered);
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.95em;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 12rem;
+    overflow: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-work-log-spinner {
+      animation: none;
+    }
+
+    .hkui-work-log-caret {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .hkui-work-log-list {
+      border-inline-start-color: CanvasText;
+    }
+  }
+}

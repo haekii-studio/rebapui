@@ -1,0 +1,142 @@
+/*
+ * chat-thread · 채팅 스레드. 대화 흐름과 입력기를 중앙 읽기 폭에 맞춰 배치하는 대화 영역 틀이다.
+ * 메시지가 있을 때는 위쪽이 부드럽게 흐려지는 스크롤 목록 아래에 입력기를 고정하고,
+ * 비어 있을 때(data-empty)는 인사말과 입력기를 화면 가운데에 놓는다.
+ *
+ * 들어가는 레이어: components
+ *
+ *   <section class="hkui-chat-thread" aria-label="대화">
+ *     <div slot="header">…</div>
+ *     <div class="hkui-chat-thread-viewport">
+ *       <div class="hkui-chat-thread-stream">…</div>
+ *     </div>
+ *     <div slot="composer">…</div>
+ *   </section>
+ *
+ * 속성
+ *   data-size    s · m(기본) · l · full   중앙 읽기 열의 최대 폭
+ *   data-empty   빈 대화 상태. empty 자리와 입력기를 세로 가운데에 모은다
+ *
+ * 자리: slot="header"(상단 안내 띠), 본문(.hkui-chat-thread-stream 또는 직계 자식),
+ * slot="empty"(비어 있을 때 중앙 인사말), slot="composer"(하단 고정 입력기).
+ *
+ * 접근성
+ *   - 스레드 영역에는 aria-label이나 aria-labelledby로 대화 이름을 준다.
+ *   - 실시간으로 이어지는 응답이 있으면 스트림에 aria-live="polite"를 두어 보조 기술에 알린다.
+ *   - 독립 스크롤 영역은 min-height: 0을 유지해 좁은 화면과 분할 레이아웃에서 넘치지 않는다.
+ */
+@layer components {
+  .hkui-chat-thread {
+    --_max-width: 46rem;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    box-sizing: border-box;
+    background: transparent;
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .hkui-chat-thread[data-size="s"] {
+    --_max-width: 38rem;
+  }
+
+  .hkui-chat-thread[data-size="l"] {
+    --_max-width: 56rem;
+  }
+
+  .hkui-chat-thread[data-size="full"] {
+    --_max-width: 100%;
+  }
+
+  .hkui-chat-thread > [slot="header"] {
+    flex: none;
+    width: min(var(--_max-width), 100%);
+    margin-inline: auto;
+    padding: var(--hkui-sys-space-s) var(--hkui-sys-space-l) 0;
+    box-sizing: border-box;
+  }
+
+  /* 스크롤 영역. 위쪽 가장자리만 옅게 가려 헤더 아래로 자연스럽게 스며들게 한다. */
+  .hkui-chat-thread-viewport {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--hkui-sys-space-l) var(--hkui-sys-space-l) var(--hkui-sys-space-xl);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      rgb(0 0 0 / 35%) 6px,
+      black 20px,
+      black 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      rgb(0 0 0 / 35%) 6px,
+      black 20px,
+      black 100%
+    );
+  }
+
+  .hkui-chat-thread-stream {
+    width: min(var(--_max-width), 100%);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-l);
+    min-width: 0;
+  }
+
+  /* 빈 상태 전용 자리. 기본은 숨기고 data-empty일 때만 중앙에 놓는다. */
+  .hkui-chat-thread > [slot="empty"] {
+    display: none;
+  }
+
+  .hkui-chat-thread > [slot="composer"] {
+    flex: none;
+    width: 100%;
+    padding: var(--hkui-sys-space-xs) var(--hkui-sys-space-l) var(--hkui-sys-space-m);
+    box-sizing: border-box;
+  }
+
+  .hkui-chat-thread > [slot="composer"] > * {
+    width: min(var(--_max-width), 100%);
+    margin-inline: auto;
+  }
+
+  /* 빈 대화 상태: 인사말과 입력기를 세로 가운데로 모아 집중된 시작 화면을 만든다. */
+  .hkui-chat-thread[data-empty] {
+    justify-content: center;
+  }
+
+  .hkui-chat-thread[data-empty] > .hkui-chat-thread-viewport {
+    display: none;
+  }
+
+  .hkui-chat-thread[data-empty] > [slot="empty"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--hkui-sys-space-m);
+    width: min(var(--_max-width), 100%);
+    margin-inline: auto;
+    padding: var(--hkui-sys-space-l) var(--hkui-sys-space-l) var(--hkui-sys-space-m);
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  @media (max-width: 640px) {
+    .hkui-chat-thread > [slot="header"],
+    .hkui-chat-thread-viewport,
+    .hkui-chat-thread > [slot="empty"],
+    .hkui-chat-thread > [slot="composer"] {
+      padding-inline: var(--hkui-sys-space-m);
+    }
+  }
+}

@@ -1,0 +1,12 @@
+---
+import { CHAT_THREAD_GUIDE } from "@/entities/catalog";
+import { ComponentDoc } from "@/widgets/component-doc";
+
+const IMPLS = {
+  wc: { name: "hkui-chat-thread" },
+  react: { name: "ChatThread" },
+  angular: { name: "HkuiChatThread" },
+};
+---
+
+<ComponentDoc guide={{ ...CHAT_THREAD_GUIDE, slug: "chat-thread" }} impls={IMPLS} />

@@ -1,6 +1,6 @@
 ---
 name: haekii-ui
-description: "앱에서 @haekii-studio/ui-* 디자인 시스템(CSS 토큰·테마·재질, 웹 컴포넌트·React·Angular 32종, 내장 아이콘 80종·빈 상태 일러스트 45장·아바타 36종)을 도입·조합하거나 커스텀 테마를 설계할 때 사용한다."
+description: "앱에서 @haekii-studio/ui-* 디자인 시스템(CSS 토큰·테마·재질, 웹 컴포넌트·React·Angular 36종, 내장 아이콘 80종·빈 상태 일러스트 45장·아바타 36종)을 도입·조합하거나 커스텀 테마를 설계할 때 사용한다."
 audience: dev
 autonomy: advisory
 tier: product
@@ -34,7 +34,7 @@ activation:
 2. **Tailwind v4 호환**: `@haekii-studio/ui`는 `theme`, `base`, `components`, `utilities` 캐스케이드 레이어를 사용하므로 Tailwind v4 유틸리티 레이어와 안전하게 공존합니다.
 3. **세 구현의 동일 DOM 계약**: 웹 컴포넌트·React·Angular 모두 동일한 `.hkui-<slug>` 클래스, `data-variant`, `data-color`, `data-size`, `data-material` 속성을 사용합니다.
 4. **내장 자산 우선 · 서브패스 임포트**: 내장 아이콘 80종·빈 상태 일러스트 45장·아바타 36종을 우선 사용하고, `lucide-react`·`heroicons` 등 외부 아이콘 라이브러리를 임의로 추가하지 않습니다. 번들을 가볍게 유지하기 위해 배럴 없이 `@haekii-studio/ui/assets/{icons,empty-state,avatars}`, `@haekii-studio/ui/assets/empty-state/<style>/<kind>-0<n>.webp`, `@haekii-studio/ui-react/icons`, `@haekii-studio/ui-angular/icons` 서브패스로만 불러옵니다.
-5. **컴포넌트 조합 우선**: 새 UI가 필요할 때는 먼저 32종 기본 컴포넌트 조합으로 해결하고, 시스템 공통 부품이 부족하거나 시각 결함이 보이면 앱 임시 패치로 굳히기 전에 `Haekii UI`에 피드백·개선으로 환류합니다.
+5. **컴포넌트 조합 우선**: 새 UI가 필요할 때는 먼저 36종 기본 컴포넌트 조합으로 해결하고, 시스템 공통 부품이 부족하거나 시각 결함이 보이면 앱 임시 패치로 굳히기 전에 `Haekii UI`에 피드백·개선으로 환류합니다.
 
 ## 3. 빠른 도입 체크리스트
 
@@ -49,6 +49,6 @@ activation:
 | 문서                                                                | 언제 읽는가                                                                                                                                       |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [tokens-and-themes.md](references/tokens-and-themes.md)             | OKLCH 테마 변수(`--hkui-thm-*`), 시스템 토큰(`--hkui-sys-*`), `modern`/`retro`/`soft` 테마, `frost`/`glass` 재질·`noise`, `data-hkui-*` 속성 제어 |
-| [components.md](references/components.md)                           | 32종 컴포넌트 전체 카탈로그, `<hkui-*>` / React / Angular 매핑, 공통 `variant`·`color`·`size`·슬롯 규약                                           |
+| [components.md](references/components.md)                           | 36종 컴포넌트 전체 카탈로그, `<hkui-*>` / React / Angular 매핑, 공통 `variant`·`color`·`size`·슬롯 규약                                           |
 | [assets.md](references/assets.md)                                   | Soft Squircle 아이콘 80종 이름표, 빈 상태 일러스트 45장(`drawing`/`modern-3d`/`pixel-8bit` + 재착색 필터), 아바타 프리셋 36종                     |
 | [dogfooding-and-patterns.md](references/dogfooding-and-patterns.md) | 커스텀 앱 테마 작성법, 로컬 `Haekii UI` 연결 도그푸딩, 앱 전용 래퍼 경계, 누락 컴포넌트 대응 패턴                                                 |

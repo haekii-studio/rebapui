@@ -35,6 +35,10 @@ export { HkuiTable } from "./table/hkui-table";
 export { HkuiTabs } from "./tabs/hkui-tabs";
 export { HkuiDatePicker } from "./date-picker/hkui-date-picker";
 export { HkuiEmptyState } from "./empty-state/hkui-empty-state";
+export { HkuiChatThread } from "./chat-thread/hkui-chat-thread";
+export { HkuiChatMessage } from "./chat-message/hkui-chat-message";
+export { HkuiChatComposer } from "./chat-composer/hkui-chat-composer";
+export { HkuiWorkLog } from "./work-log/hkui-work-log";
 export {
   configureIcons,
   resetIcons,

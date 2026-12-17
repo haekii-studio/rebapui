@@ -1,4 +1,4 @@
-# 컴포넌트 32종 카탈로그
+# 컴포넌트 36종 카탈로그
 
 모든 컴포넌트는 **웹 컴포넌트(`<hkui-*>`) · React(`@haekii-studio/ui-react`) · Angular(`@haekii-studio/ui-angular`)** 세 구현을 동시 제공하며, 동일한 `.hkui-<slug>` 클래스와 `data-*` 속성을 공유합니다.
 
@@ -60,5 +60,14 @@
 | `badge`              | `<hkui-badge>`                         | `Badge`                                    | `HkuiBadge`                                                | `color`, `variant`(기본 `filled`), `size="xs\|s\|m\|l"`, `shape="pill\|rounded"`, `slot="start"\|"end"`                                |
 | `divider`            | `<hkui-divider>`                       | `Divider`                                  | `HkuiDivider`                                              | `orientation="horizontal\|vertical"`, `variant="solid\|dashed\|dotted\|wavy"`, `decorative`                                            |
 | `avatar`             | `<hkui-avatar>`, `<hkui-avatar-group>` | `Avatar`, `AvatarGroup`                    | `HkuiAvatar`, `HkuiAvatarGroup`                            | `src`, `name`, `initials`, `color`, `size="xs\|s\|m\|l\|xl"`, `shape="circle\|rounded"`                                                |
+
+## 5. 대화 · AI 에이전트 (4종)
+
+| slug            | Web Component          | React          | Angular            | 핵심 속성 · 비고                                                                                                                                      |
+| --------------- | ---------------------- | -------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `chat-thread`   | `<hkui-chat-thread>`   | `ChatThread`   | `HkuiChatThread`   | 중앙 읽기 폭(`size="s\|m\|l\|full"`), 상단 페이드 스크롤, `empty` 빈 화면 중앙 정렬, `slot="header"\|"empty"\|"composer"`                             |
+| `chat-message`  | `<hkui-chat-message>`  | `ChatMessage`  | `HkuiChatMessage`  | `sender="assistant\|user\|system"`, `variant="plain\|bubble"`, `size="s\|m\|l"`, `grouped`, 산문 조판, `slot="avatar"\|"header"\|"footer"\|"actions"` |
+| `chat-composer` | `<hkui-chat-composer>` | `ChatComposer` | `HkuiChatComposer` | 자동 높이 입력 칸, IME 안전 `Enter` 전송, `streaming` 중지 전환, `material`, `slot="popup"\|"header"\|"start"\|"end"\|"footer"`                       |
+| `work-log`      | `<hkui-work-log>`      | `WorkLog`      | `HkuiWorkLog`      | 네이티브 `<details>` 한 줄 접이식 작업·도구 로그, `status="done\|running\|warning\|danger"`, `size="s\|m"`, `.hkui-work-log-item`                     |
 
 > React/Web Components 전체 타입·속성 기계 판독 파일: `@haekii-studio/ui/llms.txt`, `@haekii-studio/ui-react/api.json`.

@@ -38,7 +38,11 @@
     hkui-sidebar-navigation,
     hkui-tabs,
     hkui-date-picker,
-    hkui-empty-state
+    hkui-empty-state,
+    hkui-chat-thread,
+    hkui-chat-message,
+    hkui-chat-composer,
+    hkui-work-log
   ) {
     display: contents;
   }

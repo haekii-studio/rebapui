@@ -122,6 +122,10 @@ const CARDS: Partial<Record<Slug, { span: PreviewSpan; values?: Values }>> = {
   "date-picker": { span: "tall", values: { inline: true } },
   "bottom-sheet": { span: "wide" },
   toast: { span: "wide" },
+  "chat-thread": { span: "tall" },
+  "chat-message": { span: "wide" },
+  "chat-composer": { span: "wide" },
+  "work-log": { span: "wide" },
 };
 
 export const previewSpan = (slug: Slug): PreviewSpan | undefined => CARDS[slug]?.span;

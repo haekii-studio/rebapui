@@ -57,6 +57,10 @@ const COMPONENTS = [
   { name: "Tabs", file: "src/tabs/tabs.tsx", props: "TabsProps" },
   { name: "DatePicker", file: "src/date-picker/date-picker.tsx", props: "DatePickerProps" },
   { name: "EmptyState", file: "src/empty-state/empty-state.tsx", props: "EmptyStateProps" },
+  { name: "ChatThread", file: "src/chat-thread/chat-thread.tsx", props: "ChatThreadProps" },
+  { name: "ChatMessage", file: "src/chat-message/chat-message.tsx", props: "ChatMessageProps" },
+  { name: "ChatComposer", file: "src/chat-composer/chat-composer.tsx", props: "ChatComposerProps" },
+  { name: "WorkLog", file: "src/work-log/work-log.tsx", props: "WorkLogProps" },
   { name: "ToastProvider", file: "src/toast/toast.tsx", props: "ToastProviderProps" },
 ];
 const HIDDEN = new Set(["children", "ref", "className", "linkProps"]);

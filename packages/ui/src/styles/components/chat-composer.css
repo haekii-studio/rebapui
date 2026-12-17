@@ -1,0 +1,269 @@
+/*
+ * chat-composer · 채팅 입력기. 대화용 여러 줄 입력 칸과 도구 모음, 원형 전송·중지 버튼을 한 면에 묶는다.
+ * 위쪽 팝업 자리(슬래시 명령·멘션 목록)와 아래쪽 보조 바 자리(실행 권한·안내)를 함께 지원한다.
+ *
+ * 들어가는 레이어: components
+ *
+ *   <div class="hkui-chat-composer-wrap">
+ *     <div class="hkui-chat-composer">
+ *       <textarea class="hkui-chat-composer-input" rows="1" aria-label="메시지 입력" placeholder="무엇이든 물어보세요"></textarea>
+ *       <div class="hkui-chat-composer-toolbar">
+ *         <div class="hkui-chat-composer-start"></div>
+ *         <div class="hkui-chat-composer-end">
+ *           <button type="button" class="hkui-chat-composer-submit" aria-label="전송">…</button>
+ *         </div>
+ *       </div>
+ *     </div>
+ *   </div>
+ *
+ * 속성
+ *   data-size       s · m(기본) · l   안쪽 여백과 글자 크기 단계
+ *   data-material   solid(기본) · frost · glass   입력 면의 재질
+ *   data-streaming  응답 생성 중 상태. 전송 버튼이 중지 버튼으로 바뀐다
+ *   data-disabled   비활성 상태
+ *
+ * 자리: slot="popup"(입력기 바로 위 앵커 팝업), slot="header"(첨부 파일·컨텍스트 칩),
+ * slot="start"(하단 툴바 왼쪽 조작), slot="end"(전송 버튼 왼쪽 조작), slot="footer"(입력기 아래 조용한 보조 바).
+ *
+ * 접근성
+ *   - 안쪽 textarea에는 aria-label(기본 "메시지 입력")을 두고, 전송·중지 버튼에도 현재 상태에 맞는 aria-label을 준다.
+ *   - 한글 조합(IME isComposing) 중 Enter는 전송으로 가로채지 않는다. Shift+Enter는 줄을 바꾼다.
+ *   - 초점이 안에 들어가면 바깥 면 테두리와 초점 표시가 함께 강조된다.
+ */
+@layer components {
+  .hkui-chat-composer-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-2xs);
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  /* 슬래시 명령 · 멘션 팝업 자리: 입력기 바로 위에 자연스럽게 뜬다. */
+  .hkui-chat-composer-wrap > [slot="popup"] {
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(100% + var(--hkui-sys-space-xs));
+    z-index: 30;
+  }
+
+  .hkui-chat-composer {
+    --_bg: var(--hkui-sys-color-surface-raised);
+    --_border: var(--hkui-sys-color-surface-border);
+    --_shadow: var(--hkui-sys-shadow-s);
+    --_pad-top: var(--hkui-sys-space-s);
+    --_pad-bottom: var(--hkui-sys-space-xs);
+    --_pad-x: var(--hkui-sys-space-m);
+    --_font-size: var(--hkui-sys-font-size-s);
+    --_submit-size: calc(1.875rem * var(--hkui-sys-scale-field));
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-xs);
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: var(--_pad-top) var(--_pad-x) var(--_pad-bottom);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) var(--_border);
+    border-radius: var(--hkui-sys-radius-box);
+    corner-shape: var(--hkui-sys-corner-box);
+    background-color: var(--_bg);
+    color: var(--hkui-sys-color-text-normal);
+    box-shadow: var(--_shadow);
+    transition:
+      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
+      box-shadow var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+  }
+
+  .hkui-chat-composer:hover:not([data-disabled]) {
+    border-color: color-mix(
+      in oklab,
+      var(--_border),
+      var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
+    );
+  }
+
+  .hkui-chat-composer:focus-within:not([data-disabled]) {
+    border-color: var(--hkui-sys-color-neutral-border-normal);
+    box-shadow:
+      0 0 0 1px color-mix(in oklch, var(--hkui-sys-color-focus) 28%, transparent),
+      var(--_shadow);
+  }
+
+  .hkui-chat-composer[data-disabled] {
+    --_bg: var(--hkui-sys-color-disabled-fill);
+    --_border: var(--hkui-sys-color-disabled-border);
+    color: var(--hkui-sys-color-disabled-text);
+    box-shadow: none;
+  }
+
+  /* ---------- 크기 ---------- */
+  .hkui-chat-composer[data-size="s"] {
+    --_pad-top: var(--hkui-sys-space-xs);
+    --_pad-bottom: var(--hkui-sys-space-2xs);
+    --_pad-x: var(--hkui-sys-space-s);
+    --_font-size: var(--hkui-sys-font-size-xs);
+    --_submit-size: calc(1.625rem * var(--hkui-sys-scale-field));
+  }
+
+  .hkui-chat-composer[data-size="l"] {
+    --_pad-top: var(--hkui-sys-space-m);
+    --_pad-bottom: var(--hkui-sys-space-s);
+    --_pad-x: var(--hkui-sys-space-l);
+    --_font-size: var(--hkui-sys-font-size-m);
+    --_submit-size: calc(2.125rem * var(--hkui-sys-scale-field));
+  }
+
+  /* 상단 첨부·컨텍스트 자리 */
+  .hkui-chat-composer > [slot="header"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--hkui-sys-space-2xs);
+  }
+
+  /* 테두리 없는 자동 높이 입력 칸 */
+  .hkui-chat-composer-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: calc(2.5rem * var(--hkui-sys-scale-field));
+    max-height: 13rem;
+    margin: 0;
+    padding: var(--hkui-sys-space-3xs) 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: max(var(--hkui-sys-font-size-input-min), var(--_font-size));
+    line-height: 1.55;
+    resize: none;
+    overflow-y: auto;
+  }
+
+  @supports (field-sizing: content) {
+    .hkui-chat-composer-input {
+      field-sizing: content;
+    }
+  }
+
+  .hkui-chat-composer-input::placeholder {
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .hkui-chat-composer-input:focus {
+    outline: none;
+  }
+
+  .hkui-chat-composer-input:disabled {
+    color: var(--hkui-sys-color-disabled-text);
+    cursor: not-allowed;
+  }
+
+  /* 하단 도구 모음 */
+  .hkui-chat-composer-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hkui-sys-space-xs);
+    min-width: 0;
+  }
+
+  .hkui-chat-composer-start,
+  .hkui-chat-composer-end {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hkui-sys-space-2xs);
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .hkui-chat-composer-end {
+    margin-inline-start: auto;
+  }
+
+  /* 원형 전송 / 중지 버튼 */
+  .hkui-chat-composer-submit {
+    --_btn-bg: var(--hkui-sys-color-brand-fill-loud);
+    --_btn-fg: var(--hkui-sys-color-brand-on-loud);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: var(--_submit-size);
+    height: var(--_submit-size);
+    padding: 0;
+    border: 0;
+    border-radius: var(--hkui-sys-radius-pill);
+    corner-shape: round;
+    background-color: var(--_btn-bg);
+    background-image: linear-gradient(var(--_layer, transparent), var(--_layer, transparent));
+    color: var(--_btn-fg);
+    cursor: pointer;
+    transition:
+      background-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
+      transform var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
+  }
+
+  .hkui-chat-composer-submit > svg {
+    width: 1em;
+    height: 1em;
+    font-size: calc(var(--_submit-size) * 0.52);
+  }
+
+  .hkui-chat-composer-submit:hover:not(:disabled) {
+    --_layer: color-mix(in oklch, var(--_btn-fg) var(--hkui-sys-color-mix-hover), transparent);
+  }
+
+  .hkui-chat-composer-submit:active:not(:disabled) {
+    --_layer: color-mix(in oklch, var(--_btn-fg) var(--hkui-sys-color-mix-active), transparent);
+    transform: scale(0.95);
+  }
+
+  .hkui-chat-composer-submit:focus-visible {
+    outline: var(--hkui-sys-focus-ring);
+    outline-offset: var(--hkui-sys-focus-ring-offset);
+  }
+
+  .hkui-chat-composer-submit:disabled {
+    --_btn-bg: var(--hkui-sys-color-disabled-fill);
+    --_btn-fg: var(--hkui-sys-color-disabled-text);
+    --_layer: transparent;
+    cursor: not-allowed;
+  }
+
+  .hkui-chat-composer[data-streaming] .hkui-chat-composer-submit {
+    --_btn-bg: var(--hkui-sys-color-neutral-fill-loud);
+    --_btn-fg: var(--hkui-sys-color-neutral-on-loud);
+  }
+
+  /* 입력기 아래 조용한 보조 바(권한 · 모델 안내) */
+  .hkui-chat-composer-wrap > [slot="footer"] {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--hkui-sys-space-xs);
+    padding-inline: var(--hkui-sys-space-2xs);
+    font-size: var(--hkui-sys-font-size-2xs);
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hkui-chat-composer-submit:active:not(:disabled) {
+      transform: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .hkui-chat-composer {
+      border-color: ButtonText;
+    }
+
+    .hkui-chat-composer-submit {
+      border: var(--hkui-sys-border-width-s) solid ButtonText;
+    }
+  }
+}

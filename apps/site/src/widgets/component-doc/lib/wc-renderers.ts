@@ -71,6 +71,14 @@ import {
   type ProgressBarValues,
   type SkeletonValues,
   type ToastValues,
+  CHAT_THREAD_TEXT,
+  CHAT_MESSAGE_TEXT,
+  CHAT_COMPOSER_TEXT,
+  WORK_LOG_DATA,
+  type ChatThreadValues,
+  type ChatMessageValues,
+  type ChatComposerValues,
+  type WorkLogValues,
   type Values,
 } from "@/entities/catalog/client";
 import { emptyStateArtUrl } from "@/shared/lib/empty-state-art";
@@ -851,6 +859,102 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
     });
     for (const [index, option] of RADIO_OPTIONS.entries())
       node.append(new Option(option.label, option.value, false, index === 1));
+    return node;
+  },
+
+  "chat-thread"(values) {
+    const item = values as unknown as ChatThreadValues;
+    const T = CHAT_THREAD_TEXT;
+    const node = element("hkui-chat-thread", {
+      size: item.size,
+      empty: item.empty,
+      label: T.label,
+    });
+    if (item.empty) {
+      const empty = element("div", { slot: "empty" });
+      empty.append(
+        Object.assign(document.createElement("strong"), { textContent: T.emptyTitle }),
+        Object.assign(document.createElement("p"), { textContent: T.emptyDesc }),
+      );
+      node.append(empty);
+    } else {
+      const user = element("hkui-chat-message", { sender: "user" });
+      user.append(Object.assign(document.createElement("p"), { textContent: T.userMessage }));
+      const assistant = element("hkui-chat-message", { sender: "assistant" });
+      assistant.append(
+        Object.assign(document.createElement("p"), { textContent: T.assistantMessage }),
+      );
+      node.append(user, assistant);
+    }
+    const composerWrap = element("div", { slot: "composer" });
+    composerWrap.append(element("hkui-chat-composer", { placeholder: T.placeholder }));
+    node.append(composerWrap);
+    return node;
+  },
+
+  "chat-message"(values) {
+    const item = values as unknown as ChatMessageValues;
+    const text = CHAT_MESSAGE_TEXT[item.sender];
+    const node = element("hkui-chat-message", {
+      sender: item.sender,
+      variant: item.variant,
+      size: item.size,
+      grouped: item.grouped,
+    });
+    node.append(Object.assign(document.createElement("p"), { textContent: text.body }));
+    if (item.withFooter && text.footer) {
+      const footer = element("div", { slot: "footer" });
+      footer.append(Object.assign(document.createElement("span"), { textContent: text.footer }));
+      node.append(footer);
+    }
+    return node;
+  },
+
+  "chat-composer"(values) {
+    const item = values as unknown as ChatComposerValues;
+    const T = CHAT_COMPOSER_TEXT;
+    const node = element("hkui-chat-composer", {
+      size: item.size,
+      material: item.material || undefined,
+      value: item.value || undefined,
+      placeholder: T.placeholder,
+      streaming: item.streaming,
+      disabled: item.disabled,
+    });
+    if (item.withToolbar) {
+      const start = element("hkui-button", { slot: "start", size: "xs", variant: "plain" });
+      start.append(T.startLabel);
+      const end = element("hkui-button", { slot: "end", size: "xs", variant: "plain" });
+      end.append(T.endLabel);
+      const footer = element("span", { slot: "footer" });
+      footer.textContent = T.footer;
+      node.append(start, end, footer);
+    }
+    return node;
+  },
+
+  "work-log"(values) {
+    const item = values as unknown as WorkLogValues;
+    const data = WORK_LOG_DATA[item.status];
+    const node = element("hkui-work-log", {
+      summary: data.summary,
+      status: item.status,
+      size: item.size,
+      open: item.open,
+    });
+    for (const entry of data.items) {
+      const li = element("li", { class: "hkui-work-log-item", "data-status": entry.status });
+      const content = element("div", { class: "hkui-work-log-item-content" });
+      const row = element("div", { class: "hkui-work-log-item-row" });
+      const label = element("span", { class: "hkui-work-log-item-label" });
+      label.textContent = entry.label;
+      const meta = element("span", { class: "hkui-work-log-item-meta" });
+      meta.textContent = entry.meta;
+      row.append(label, meta);
+      content.append(row);
+      li.append(content);
+      node.append(li);
+    }
     return node;
   },
 };

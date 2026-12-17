@@ -66,6 +66,10 @@
 @import "./components/tabs.css";
 @import "./components/date-picker.css";
 @import "./components/empty-state.css";
+@import "./components/chat-thread.css";
+@import "./components/chat-message.css";
+@import "./components/chat-composer.css";
+@import "./components/work-log.css";
 
 /* 재질(테마 자동 추종과 컴포넌트 개별 data-material 덮어쓰기). */
 @import "./tokens/material.css";

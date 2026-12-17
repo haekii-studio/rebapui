@@ -20,6 +20,9 @@ import {
   HkuiSidebarNavigation,
   HkuiCallout,
   HkuiCard,
+  HkuiChatComposer,
+  HkuiChatMessage,
+  HkuiChatThread,
   HkuiCheckbox,
   HkuiCombobox,
   HkuiDatePicker,
@@ -48,6 +51,7 @@ import {
   HkuiToaster,
   HkuiToastService,
   HkuiTooltip,
+  HkuiWorkLog,
 } from "@haekii-studio/ui-angular";
 import { iconBody, type IconName } from "@haekii-studio/ui/assets/icons";
 import {
@@ -98,6 +102,10 @@ import { POPOVER_BODY } from "../../site/src/entities/catalog/entries/popover/sa
 import { RADIO_OPTIONS } from "../../site/src/entities/catalog/entries/radio-group/sandbox";
 import { SEGMENT_SETS } from "../../site/src/entities/catalog/entries/segmented-control/sandbox";
 import { SELECT_OPTIONS } from "../../site/src/entities/catalog/entries/select/sandbox";
+import { CHAT_THREAD_TEXT } from "../../site/src/entities/catalog/entries/chat-thread/sandbox";
+import { CHAT_MESSAGE_TEXT } from "../../site/src/entities/catalog/entries/chat-message/sandbox";
+import { CHAT_COMPOSER_TEXT } from "../../site/src/entities/catalog/entries/chat-composer/sandbox";
+import { WORK_LOG_DATA } from "../../site/src/entities/catalog/entries/work-log/sandbox";
 import { connectStage } from "../../site/src/entities/catalog/lib/stage-bridge";
 import type { StageDivided, StageItem } from "../../site/src/entities/catalog/model/sandbox";
 
@@ -119,6 +127,9 @@ import type { StageDivided, StageItem } from "../../site/src/entities/catalog/mo
     HkuiButton,
     HkuiCallout,
     HkuiCard,
+    HkuiChatComposer,
+    HkuiChatMessage,
+    HkuiChatThread,
     HkuiCheckbox,
     HkuiCombobox,
     HkuiDatePicker,
@@ -146,6 +157,7 @@ import type { StageDivided, StageItem } from "../../site/src/entities/catalog/mo
     HkuiTextarea,
     HkuiToaster,
     HkuiTooltip,
+    HkuiWorkLog,
   ],
   templateUrl: "./preview.html",
 })
@@ -199,6 +211,14 @@ export class Preview {
   protected readonly tableData = tableData;
   protected readonly tabsData = tabsData;
   protected readonly emptyStateText = emptyStateText;
+  protected readonly chatThreadText = CHAT_THREAD_TEXT;
+  protected readonly chatMessageText: Record<string, { body: string; footer: string }> =
+    CHAT_MESSAGE_TEXT;
+  protected readonly chatComposerText = CHAT_COMPOSER_TEXT;
+  protected readonly workLogData: Record<
+    string,
+    { summary: string; items: readonly { label: string; status: string; meta: string }[] }
+  > = WORK_LOG_DATA;
   // 빈 상태 일러스트는 angular.json이 @haekii-studio/ui의 그림 폴더를 assets/empty-state로 옮겨 둔 것을 쓴다.
   protected readonly emptyStateArt = (values: Parameters<typeof emptyStateArtPath>[0]) => {
     const path = emptyStateArtPath(values);

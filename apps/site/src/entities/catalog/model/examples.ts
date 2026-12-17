@@ -33,13 +33,29 @@ interface PresetEntry {
   values: Values;
 }
 
-const MATERIAL_OPT_IN = new Set(["button", "card", "modal-dialog", "alert-dialog", "drawer"]);
+const MATERIAL_OPT_IN = new Set([
+  "button",
+  "card",
+  "chat-composer",
+  "modal-dialog",
+  "alert-dialog",
+  "drawer",
+]);
 
 /**
  * 폭을 채우는 견본이 커서 두 열에 나란히 두면 구겨지는 컴포넌트. 견본 둘 이상인 장면은 한 열로 쌓고 사이에 가로선을 긋는다.
  * 구분선(divider)은 견본 자체가 선이라 헷갈리므로 넣지 않는다.
  */
-const STACK_DIVIDED = new Set(["field", "tabs", "table", "empty-state"]);
+const STACK_DIVIDED = new Set([
+  "field",
+  "tabs",
+  "table",
+  "empty-state",
+  "chat-thread",
+  "chat-message",
+  "chat-composer",
+  "work-log",
+]);
 
 /**
  * 장면의 견본 사이 구분선. 폭을 채우는 큰 견본은 쌓아서 가로선으로, 방향 비교(orientation)처럼 나란히 놓는
@@ -138,6 +154,15 @@ const STATES: Partial<Record<string, PresetEntry[]>> = {
     { label: "접힌 레일", code: "collapsed", values: { collapsed: true } },
     { label: "비활성 항목", code: "aria-disabled", values: { disabled: true } },
   ],
+  "chat-thread": [{ label: "빈 대화", code: "empty", values: { empty: true } }],
+  "chat-message": [
+    { label: "연속 묶음", code: "grouped", values: { sender: "user", grouped: true } },
+  ],
+  "chat-composer": [
+    { label: "응답 생성 중", code: "streaming", values: { streaming: true } },
+    { label: "비활성", code: "disabled", values: { disabled: true } },
+  ],
+  "work-log": [{ label: "접힌 상태", values: { open: false } }],
 };
 
 const PATTERNS: Partial<Record<string, PresetEntry[]>> = {

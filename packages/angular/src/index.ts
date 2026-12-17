@@ -6,6 +6,9 @@ export { HkuiBottomSheet } from "./bottom-sheet/bottom-sheet";
 export { HkuiButton } from "./button/button";
 export { HkuiCallout } from "./callout/callout";
 export { HkuiCard } from "./card/card";
+export { HkuiChatComposer } from "./chat-composer/chat-composer";
+export { HkuiChatMessage } from "./chat-message/chat-message";
+export { HkuiChatThread } from "./chat-thread/chat-thread";
 export { HkuiCheckbox } from "./checkbox/checkbox";
 export { HkuiCombobox, type ComboboxOption } from "./combobox/combobox";
 export { HkuiDatePicker } from "./date-picker/date-picker";
@@ -33,6 +36,7 @@ export { HkuiTextField, HkuiTextFieldControl } from "./text-field/text-field";
 export { HkuiTextarea } from "./textarea/textarea";
 export { HkuiToaster, HkuiToastService, type ToastOptions } from "./toast/toast";
 export { HkuiTooltip } from "./tooltip/tooltip";
+export { HkuiWorkLog } from "./work-log/work-log";
 export {
   configureIcons,
   resetIcons,

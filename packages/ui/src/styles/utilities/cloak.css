@@ -52,7 +52,11 @@
       hkui-table,
       hkui-tabs,
       hkui-date-picker,
-      hkui-empty-state
+      hkui-empty-state,
+      hkui-chat-thread,
+      hkui-chat-message,
+      hkui-chat-composer,
+      hkui-work-log
     ):not(:defined)
   ) {
     animation: hkui-cloak 1.5s step-end;

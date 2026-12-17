@@ -1,0 +1,321 @@
+/*
+ * chat-message · 채팅 메시지. 대화 스레드에서 한 차례의 발화를 보여 준다.
+ * 기본(plain)은 사용자를 부드러운 중립 말풍선으로 오른쪽에 두고, 어시스턴트 응답은 테두리 없는 산문으로 캔버스에 직접 놓는다.
+ *
+ * 들어가는 레이어: components
+ *
+ *   <article class="hkui-chat-message" data-sender="user">
+ *     <div class="hkui-chat-message-main">
+ *       <div class="hkui-chat-message-body"><p>이번 분기 핵심 정책을 요약해 줘.</p></div>
+ *     </div>
+ *   </article>
+ *   <article class="hkui-chat-message" data-sender="assistant">
+ *     <div class="hkui-chat-message-main">
+ *       <div slot="header">…</div>
+ *       <div class="hkui-chat-message-body"><p>핵심 정책 3가지를 정리했습니다.</p></div>
+ *       <div slot="footer"><span>14:12</span></div>
+ *     </div>
+ *   </article>
+ *
+ * 속성
+ *   data-sender   assistant(기본) · user · system   발화 주체와 배치 방향
+ *   data-variant  plain(기본) · bubble   스타일. plain은 어시스턴트를 테두리 없는 본문으로 둔다
+ *   data-size     s · m(기본) · l   글자와 여백 단계
+ *   data-grouped  같은 주체의 연속 메시지. 위 간격과 인접 모서리를 줄인다
+ *
+ * 자리: slot="avatar"(선택 아바타), slot="header"(작업 로그·발신자 머리말),
+ * 본문(.hkui-chat-message-body, 문단·제목·목록·코드·표·인용문 기본 조판 포함),
+ * slot="footer"(시각·모델·인라인 카드), slot="actions"(호버·초점 때 나타나는 복사·재시도 동작).
+ *
+ * 접근성
+ *   - 메시지는 <article>로 두고, 시각적 이름표가 없을 때도 aria-label로 발화 주체를 밝힌다.
+ *   - 호버 동작(slot="actions")은 키보드 초점(:focus-within)과 터치 기기(pointer: coarse)에서도 접근할 수 있게 열린다.
+ */
+@layer components {
+  .hkui-chat-message {
+    --_font-size: var(--hkui-sys-font-size-s);
+    --_bubble-pad-y: var(--hkui-sys-space-s);
+    --_bubble-pad-x: var(--hkui-sys-space-m);
+    --_bubble-radius: var(--hkui-sys-radius-box);
+
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--hkui-sys-space-s);
+    min-width: 0;
+    box-sizing: border-box;
+    color: var(--hkui-sys-color-text-normal);
+    font-size: var(--_font-size);
+    line-height: 1.65;
+  }
+
+  .hkui-chat-message[data-size="s"] {
+    --_font-size: var(--hkui-sys-font-size-xs);
+    --_bubble-pad-y: var(--hkui-sys-space-xs);
+    --_bubble-pad-x: var(--hkui-sys-space-s);
+  }
+
+  .hkui-chat-message[data-size="l"] {
+    --_font-size: var(--hkui-sys-font-size-m);
+    --_bubble-pad-y: var(--hkui-sys-space-m);
+    --_bubble-pad-x: var(--hkui-sys-space-l);
+  }
+
+  /* 연속 메시지 묶음: 직전 메시지와 한 호흡으로 읽히도록 위 간격을 당긴다. */
+  .hkui-chat-message[data-grouped] {
+    margin-block-start: calc(var(--hkui-sys-space-s) * -1);
+  }
+
+  .hkui-chat-message > [slot="avatar"] {
+    flex: none;
+    margin-block-start: 2px;
+  }
+
+  .hkui-chat-message-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-xs);
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .hkui-chat-message-main > [slot="header"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-2xs);
+    min-width: 0;
+  }
+
+  .hkui-chat-message-main > [slot="footer"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-xs);
+    min-width: 0;
+    font-size: var(--hkui-sys-font-size-xs);
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  /* ---------- 본문 산문 조판 (마크다운·일반 텍스트 공통) ---------- */
+  .hkui-chat-message-body {
+    min-width: 0;
+    word-break: break-word;
+  }
+
+  .hkui-chat-message-body > :first-child {
+    margin-block-start: 0;
+  }
+
+  .hkui-chat-message-body > :last-child {
+    margin-block-end: 0;
+  }
+
+  .hkui-chat-message-body :where(p) {
+    margin-block: 0.65em;
+  }
+
+  .hkui-chat-message-body :where(h1, h2, h3, h4) {
+    margin-block: 1.15em 0.45em;
+    font-family: var(--hkui-sys-font-family-heading);
+    font-weight: 650;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .hkui-chat-message-body :where(h1) {
+    font-size: 1.25em;
+  }
+
+  .hkui-chat-message-body :where(h2) {
+    font-size: 1.125em;
+  }
+
+  .hkui-chat-message-body :where(h3, h4) {
+    font-size: 1em;
+  }
+
+  .hkui-chat-message-body :where(ul, ol) {
+    margin-block: 0.6em;
+    padding-inline-start: 1.4em;
+  }
+
+  .hkui-chat-message-body :where(li) {
+    margin-block: 0.25em;
+  }
+
+  .hkui-chat-message-body :where(blockquote) {
+    margin-block: 0.75em;
+    margin-inline: 0;
+    padding: 0.15em 0 0.15em var(--hkui-sys-space-m);
+    border-inline-start: var(--hkui-sys-border-width-m) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-neutral-border-normal);
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .hkui-chat-message-body :where(hr) {
+    margin-block: 1em;
+    border: 0;
+    border-block-start: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+  }
+
+  .hkui-chat-message-body :where(a) {
+    color: var(--hkui-sys-color-text-link);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .hkui-chat-message-body :where(code) {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.88em;
+  }
+
+  .hkui-chat-message-body :where(:not(pre) > code) {
+    padding: 0.12em 0.38em;
+    border-radius: var(--hkui-sys-radius-s);
+    background-color: var(--hkui-sys-color-neutral-fill-quiet);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .hkui-chat-message-body :where(pre) {
+    margin-block: 0.8em;
+    padding: var(--hkui-sys-space-s) var(--hkui-sys-space-m);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-field);
+    corner-shape: var(--hkui-sys-corner-field);
+    background-color: var(--hkui-sys-color-surface-lowered);
+    overflow-x: auto;
+    line-height: 1.55;
+  }
+
+  .hkui-chat-message-body :where(table) {
+    width: 100%;
+    margin-block: 0.85em;
+    border-collapse: collapse;
+    font-size: 0.92em;
+  }
+
+  .hkui-chat-message-body :where(th, td) {
+    padding: var(--hkui-sys-space-xs) var(--hkui-sys-space-s);
+    border-block-end: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    text-align: start;
+  }
+
+  .hkui-chat-message-body :where(th) {
+    font-weight: 600;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  /* ---------- 호버 · 초점 액션 바 ---------- */
+  .hkui-chat-message > [slot="actions"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hkui-sys-space-3xs);
+    flex: none;
+    opacity: 0;
+    transition: opacity var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
+  }
+
+  .hkui-chat-message:is(:hover, :focus-within) > [slot="actions"] {
+    opacity: 1;
+  }
+
+  @media (pointer: coarse) {
+    .hkui-chat-message > [slot="actions"] {
+      opacity: 1;
+    }
+  }
+
+  /* ---------- 주체별 배치 ---------- */
+  /* 사용자: 오른쪽 정렬 + 부드러운 중립 면 말풍선. 액션은 말풍선 왼쪽 바깥에 띄운다. */
+  .hkui-chat-message[data-sender="user"] {
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .hkui-chat-message[data-sender="user"] > [slot="actions"] {
+    order: -1;
+  }
+
+  .hkui-chat-message[data-sender="user"] > [slot="avatar"] {
+    order: 2;
+    align-self: flex-start;
+  }
+
+  .hkui-chat-message[data-sender="user"] > .hkui-chat-message-main {
+    flex: 0 1 auto;
+    max-width: min(80%, 38rem);
+    align-items: flex-end;
+  }
+
+  .hkui-chat-message[data-sender="user"] .hkui-chat-message-body {
+    padding: var(--_bubble-pad-y) var(--_bubble-pad-x);
+    border-radius: var(--_bubble-radius);
+    corner-shape: var(--hkui-sys-corner-box);
+    background-color: var(--hkui-sys-color-neutral-fill-quiet);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .hkui-chat-message[data-sender="user"][data-grouped] .hkui-chat-message-body {
+    border-start-end-radius: var(--hkui-sys-radius-m);
+  }
+
+  /* 어시스턴트: 기본(plain)은 테두리 없는 캔버스 본문, 액션은 본문 아래 왼쪽에 조용히 둔다. */
+  .hkui-chat-message:not([data-sender="user"]):not([data-sender="system"]) {
+    flex-wrap: wrap;
+  }
+
+  .hkui-chat-message:not([data-sender="user"]):not([data-sender="system"]) > [slot="actions"] {
+    flex-basis: 100%;
+    margin-block-start: calc(var(--hkui-sys-space-2xs) * -1);
+  }
+
+  /* bubble 스타일: 어시스턴트도 카드형 말풍선으로 감싼다(팀 채팅·지원 창 등). */
+  .hkui-chat-message[data-variant="bubble"]:not([data-sender="user"]):not([data-sender="system"])
+    .hkui-chat-message-body {
+    padding: var(--_bubble-pad-y) var(--_bubble-pad-x);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--_bubble-radius);
+    corner-shape: var(--hkui-sys-corner-box);
+    background-color: var(--hkui-sys-color-surface-raised);
+  }
+
+  .hkui-chat-message[data-variant="bubble"][data-grouped]:not([data-sender="user"]):not(
+      [data-sender="system"]
+    )
+    .hkui-chat-message-body {
+    border-start-start-radius: var(--hkui-sys-radius-m);
+  }
+
+  /* 시스템 메시지: 중앙 정렬된 조용한 안내 문구. */
+  .hkui-chat-message[data-sender="system"] {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hkui-chat-message[data-sender="system"] > .hkui-chat-message-main {
+    flex: 0 1 auto;
+    align-items: center;
+  }
+
+  .hkui-chat-message[data-sender="system"] .hkui-chat-message-body {
+    padding: var(--hkui-sys-space-2xs) var(--hkui-sys-space-s);
+    border-radius: var(--hkui-sys-radius-pill);
+    corner-shape: round;
+    background-color: var(--hkui-sys-color-neutral-fill-quiet);
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-xs);
+  }
+
+  @media (forced-colors: active) {
+    .hkui-chat-message[data-sender="user"] .hkui-chat-message-body,
+    .hkui-chat-message[data-variant="bubble"] .hkui-chat-message-body {
+      border-color: CanvasText;
+    }
+  }
+}

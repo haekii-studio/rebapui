@@ -1,0 +1,12 @@
+---
+import { CHAT_COMPOSER_GUIDE } from "@/entities/catalog";
+import { ComponentDoc } from "@/widgets/component-doc";
+
+const IMPLS = {
+  wc: { name: "hkui-chat-composer" },
+  react: { name: "ChatComposer" },
+  angular: { name: "HkuiChatComposer" },
+};
+---
+
+<ComponentDoc guide={{ ...CHAT_COMPOSER_GUIDE, slug: "chat-composer" }} impls={IMPLS} />
