@@ -1,69 +1,245 @@
 ---
-// 쓰는 사람이 고르는 패키지 3종과 공통 기반. 웹 컴포넌트·CDN은 @haekii-studio/ui 하나로 끝내고,
-// 리액트·앵귤러 패키지는 @haekii-studio/ui를 공통 기반으로 함께 쓴다.
+// 쓰는 사람이 고르는 패키지 3종과 공통 기반(한손 스케치 스타일).
+// 웹 컴포넌트·CDN은 @haekii-studio/ui 하나로 끝내고, 리액트·앵귤러 패키지는 @haekii-studio/ui를 공통 기반으로 함께 쓴다.
+import { sketchBox, sketchCurve } from "@/shared/lib/sketch-svg";
 import { DocDiagram } from "@/shared/ui";
 
 const PICKS = [
-  { title: "웹 컴포넌트 · CDN", code: "@haekii-studio/ui", sub: "HTML에서 바로" },
-  { title: "리액트", code: "@haekii-studio/ui-react", sub: "React 컴포넌트" },
-  { title: "앵귤러", code: "@haekii-studio/ui-angular", sub: "Angular 디렉티브" },
-];
-const PICK_W = 176;
-const PICK_GAP = 16;
-const pickX = (index: number) => index * (PICK_W + PICK_GAP);
-const WIDTH = PICKS.length * PICK_W + (PICKS.length - 1) * PICK_GAP;
+  {
+    title: "웹 컴포넌트 · CDN",
+    code: "@haekii-studio/ui",
+    sub: "HTML에서 바로",
+    cardClass: "dg-brand-card",
+    titleClass: "dg-on-brand",
+    shadowClass: "dg-shadow-brand",
+    lineClass: "dg-line-brand",
+    marker: "sk-arch-brand",
+    bend: 8,
+  },
+  {
+    title: "리액트",
+    code: "@haekii-studio/ui-react",
+    sub: "React 컴포넌트",
+    cardClass: "arch-react-card",
+    titleClass: "arch-react-title",
+    shadowClass: "arch-react-shadow",
+    lineClass: "arch-react-line",
+    marker: "sk-arch-react",
+    bend: 2,
+  },
+  {
+    title: "앵귤러",
+    code: "@haekii-studio/ui-angular",
+    sub: "Angular 디렉티브",
+    cardClass: "arch-angular-card",
+    titleClass: "arch-angular-title",
+    shadowClass: "arch-angular-shadow",
+    lineClass: "arch-angular-line",
+    marker: "sk-arch-angular",
+    bend: -8,
+  },
+] as const;
+
+const PAD = 8;
+const PICK_W = 192;
+const PICK_H = 82;
+const PICK_GAP = 18;
+const pickX = (index: number) => PAD + index * (PICK_W + PICK_GAP);
+const INNER_W = PICKS.length * PICK_W + (PICKS.length - 1) * PICK_GAP;
+const WIDTH = INNER_W + PAD * 2;
+const BASE_Y = 166;
+const BASE_H = 104;
+const PILLS = ["CSS · 테마 · 토큰", "Zag.js 코어", "아이콘 · 일러스트 · 아바타"];
+const PILL_W = 176;
+const PILL_GAP = 16;
+const pillStart = PAD + (INNER_W - (PILLS.length * PILL_W + (PILLS.length - 1) * PILL_GAP)) / 2;
 ---
 
 <DocDiagram>
   <svg
-    viewBox={`0 0 ${WIDTH} 214`}
+    viewBox={`0 0 ${WIDTH} 284`}
     role="img"
     aria-label="패키지 구성도. 쓰는 환경에 맞춰 웹 컴포넌트·CDN(@haekii-studio/ui), 리액트(@haekii-studio/ui-react), 앵귤러(@haekii-studio/ui-angular) 가운데 하나를 고릅니다. 어느 것을 골라도 @haekii-studio/ui의 공통 스타일, 토큰, 코어, 에셋이 함께 들어와 같은 디자인과 테마, 접근성을 냅니다."
   >
     <defs>
       <marker
-        id="intro-arrow"
-        viewBox="0 0 8 8"
-        refX="7"
-        refY="4"
-        markerWidth="8"
-        markerHeight="8"
+        id="sk-arch-brand"
+        markerWidth="13"
+        markerHeight="13"
+        refX="10.5"
+        refY="6.5"
+        orient="auto"
         markerUnits="userSpaceOnUse"
-        orient="auto-start-reverse"
       >
-        <path class="dg-head" d="M0 0 L8 4 L0 8 z"></path>
+        <path class="dg-head-brand" d="M2 2 Q6.5 5 10.5 6.5 Q6.5 8 2 11"></path>
+      </marker>
+      <marker
+        id="sk-arch-react"
+        markerWidth="13"
+        markerHeight="13"
+        refX="10.5"
+        refY="6.5"
+        orient="auto"
+        markerUnits="userSpaceOnUse"
+      >
+        <path class="arch-react-head" d="M2 2 Q6.5 5 10.5 6.5 Q6.5 8 2 11"></path>
+      </marker>
+      <marker
+        id="sk-arch-angular"
+        markerWidth="13"
+        markerHeight="13"
+        refX="10.5"
+        refY="6.5"
+        orient="auto"
+        markerUnits="userSpaceOnUse"
+      >
+        <path class="arch-angular-head" d="M2 2 Q6.5 5 10.5 6.5 Q6.5 8 2 11"></path>
       </marker>
     </defs>
 
-    <text class="dg-quiet" x="0" y="13">
-      환경에 맞춰 하나를 고릅니다
+    <text class="dg-quiet" x={PAD} y="16">
+      환경에 맞춰 패키지 하나를 고릅니다
     </text>
-    {PICKS.map((pick, index) => (
-      <g>
-        <rect class="dg-surface" x={pickX(index)} y="24" width={PICK_W} height="76" rx="10" />
-        <text class="dg-title" x={pickX(index) + PICK_W / 2} y="51" text-anchor="middle">
-          {pick.title}
-        </text>
-        <text class="dg-code" x={pickX(index) + PICK_W / 2} y="70" text-anchor="middle">
-          {pick.code}
-        </text>
-        <text class="dg-quiet" x={pickX(index) + PICK_W / 2} y="88" text-anchor="middle">
-          {pick.sub}
-        </text>
-        <path
-          class="dg-line"
-          d={`M${pickX(index) + PICK_W / 2} 104 V136`}
-          marker-end="url(#intro-arrow)"
-        />
-      </g>
-    ))}
 
-    <rect class="dg-brand" x="0" y="140" width={WIDTH} height="64" rx="10"></rect>
-    <text class="dg-title dg-on-brand" x={WIDTH / 2} y="167" text-anchor="middle">
-      공통 스타일 · 코어 · 에셋
+    {PICKS.map((pick, index) => {
+      const x = pickX(index);
+      const midX = x + PICK_W / 2;
+      return (
+        <g>
+          <rect class={pick.shadowClass} x={x + 4} y={32} width={PICK_W} height={PICK_H} rx="13" />
+          <path class={pick.cardClass} d={sketchBox(x, 28, PICK_W, PICK_H, 13, 10 + index * 7)} />
+          <text class:list={["dg-title", pick.titleClass]} x={midX} y="56" text-anchor="middle">
+            {pick.title}
+          </text>
+          <text class="dg-code" x={midX} y="77" text-anchor="middle">
+            {pick.code}
+          </text>
+          <text class="dg-quiet" x={midX} y="97" text-anchor="middle">
+            {pick.sub}
+          </text>
+          <path
+            class={pick.lineClass}
+            d={sketchCurve(midX, 118, midX, BASE_Y - 8, pick.bend)}
+            marker-end={`url(#${pick.marker})`}
+          />
+        </g>
+      );
+    })}
+
+    <!-- 공통 기반 큰 스케치 상자 -->
+    <rect
+      class="dg-shadow-brand"
+      x={PAD + 5}
+      y={BASE_Y + 6}
+      width={INNER_W}
+      height={BASE_H}
+      rx="15"
+    />
+    <path class="dg-brand-card" d={sketchBox(PAD, BASE_Y, INNER_W, BASE_H, 15, 42)} />
+    <text class="dg-title dg-on-brand" x={WIDTH / 2} y={BASE_Y + 29} text-anchor="middle">
+      공통 기반 · @haekii-studio/ui
     </text>
-    <text class="dg-quiet dg-on-brand" x={WIDTH / 2} y="188" text-anchor="middle">
-      @haekii-studio/ui · CSS · 테마 · Zag 코어 · 아이콘 · 일러스트 · 아바타
+    <text class="dg-quiet" x={WIDTH / 2} y={BASE_Y + 49} text-anchor="middle">
+      어느 구현을 써도 같은 디자인, 접근성, 상태 기계를 공유합니다
     </text>
+
+    {PILLS.map((pill, index) => {
+      const px = pillStart + index * (PILL_W + PILL_GAP);
+      return (
+        <g>
+          <path class="dg-brand" d={sketchBox(px, BASE_Y + 62, PILL_W, 30, 10, 60 + index * 5)} />
+          <text
+            class="dg-text dg-on-brand"
+            x={px + PILL_W / 2}
+            y={BASE_Y + 82}
+            text-anchor="middle"
+          >
+            {pill}
+          </text>
+        </g>
+      );
+    })}
   </svg>
 </DocDiagram>
+
+<style>
+  /* 외부 프레임워크 카드에는 원래 프레임워크 색(React 파랑, Angular 빨강)을 반영한다. */
+  .arch-react-shadow {
+    fill: light-dark(oklch(0.93 0.045 232), oklch(0.24 0.065 230));
+    stroke: none;
+  }
+
+  .arch-react-card {
+    fill: var(--hkui-sys-color-surface-raised);
+    stroke: light-dark(oklch(0.56 0.15 234), oklch(0.76 0.12 226));
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  svg .dg-title.arch-react-title {
+    fill: light-dark(oklch(0.45 0.14 236), oklch(0.82 0.11 226));
+    stroke: none;
+  }
+
+  .arch-react-line,
+  .arch-react-head {
+    fill: none;
+    stroke: light-dark(oklch(0.56 0.15 234), oklch(0.76 0.12 226));
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .arch-angular-shadow {
+    fill: light-dark(oklch(0.94 0.045 18), oklch(0.24 0.075 18));
+    stroke: none;
+  }
+
+  .arch-angular-card {
+    fill: var(--hkui-sys-color-surface-raised);
+    stroke: light-dark(oklch(0.55 0.21 20), oklch(0.72 0.18 18));
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  svg .dg-title.arch-angular-title {
+    fill: light-dark(oklch(0.47 0.19 20), oklch(0.79 0.15 18));
+    stroke: none;
+  }
+
+  .arch-angular-line,
+  .arch-angular-head {
+    fill: none;
+    stroke: light-dark(oklch(0.55 0.21 20), oklch(0.72 0.18 18));
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (forced-colors: active) {
+    .arch-react-shadow,
+    .arch-angular-shadow {
+      display: none;
+    }
+
+    .arch-react-card,
+    .arch-angular-card {
+      fill: Canvas;
+      stroke: CanvasText;
+    }
+
+    svg .dg-title.arch-react-title,
+    svg .dg-title.arch-angular-title {
+      fill: CanvasText;
+    }
+
+    .arch-react-line,
+    .arch-react-head,
+    .arch-angular-line,
+    .arch-angular-head {
+      stroke: CanvasText;
+    }
+  }
+</style>

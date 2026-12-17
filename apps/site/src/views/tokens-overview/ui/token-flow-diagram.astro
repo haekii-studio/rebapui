@@ -1,10 +1,11 @@
 ---
-// 토큰이 흐르는 방향과 전역 속성 축이 닿는 층을 한 그림에 둔다.
+// 토큰이 흐르는 방향과 전역 속성 축이 닿는 층을 한손 스케치로 한 그림에 둔다.
+import { sketchBox, sketchCurve } from "@/shared/lib/sketch-svg";
 import { DocDiagram } from "@/shared/ui";
 
-const COLS = [0, 128, 256, 384];
-const W = 96;
-const H = 56;
+const COLS = [12, 160, 308, 456];
+const W = 116;
+const H = 62;
 const COLOR_ROW = [
   { col: 0, name: "thm", label: "테마 설정값", brand: true },
   { col: 1, name: "pal", label: "팔레트" },
@@ -17,154 +18,234 @@ const SHAPE_ROW = [
   { col: 3, name: "cmp", label: "컴포넌트" },
 ];
 const AXES = [
-  { col: 0, name: "theme", label: "테마" },
-  { col: 1, name: "color-scheme", label: "컬러 스킴" },
-  { col: 2, name: "scale", label: "배율" },
-  { col: 3, name: "pointer", label: "입력 방식" },
-];
-const ROW1 = 24;
-const ROW2 = 122;
-const AXIS_Y = 300;
+  { col: 0, name: "theme", label: "테마", accent: "brand" },
+  { col: 1, name: "color-scheme", label: "컬러 스킴", accent: "success" },
+  { col: 2, name: "scale", label: "배율", accent: "warning" },
+  { col: 3, name: "pointer", label: "입력 방식", accent: "warning" },
+] as const;
+
+const ROW1 = 28;
+const ROW2 = 132;
+const AXIS_Y = 308;
 const cx = (col: number) => COLS[col] + W / 2;
 ---
 
 <DocDiagram>
   <svg
-    viewBox="0 0 480 392"
+    viewBox="0 0 588 410"
     role="img"
     aria-label="토큰 흐름도. 색은 테마 설정값에서 팔레트, 시스템, 컴포넌트 순서로 흐르고, 모양·글꼴·효과는 테마 설정값에서 시스템, 컴포넌트로 바로 흐릅니다. 아래의 전역 속성 축 중 테마는 테마 설정값 묶음을 바꾸고, 컬러 스킴은 시스템의 라이트·다크 값을 고르고, 배율과 입력 방식은 시스템의 크기 배수에 곱해집니다."
   >
     <defs>
       <marker
-        id="ov-arrow"
-        viewBox="0 0 8 8"
-        refX="7"
-        refY="4"
-        markerWidth="8"
-        markerHeight="8"
+        id="sk-ov-quiet"
+        markerWidth="13"
+        markerHeight="13"
+        refX="10.5"
+        refY="6.5"
+        orient="auto"
         markerUnits="userSpaceOnUse"
-        orient="auto-start-reverse"
       >
-        <path class="dg-head" d="M0 0 L8 4 L0 8 z"></path>
+        <path class="dg-head" d="M2 2 Q6.5 5 10.5 6.5 Q6.5 8 2 11"></path>
+      </marker>
+      <marker
+        id="sk-ov-brand"
+        markerWidth="13"
+        markerHeight="13"
+        refX="10.5"
+        refY="6.5"
+        orient="auto"
+        markerUnits="userSpaceOnUse"
+      >
+        <path class="dg-head-brand" d="M2 2 Q6.5 5 10.5 6.5 Q6.5 8 2 11"></path>
+      </marker>
+      <marker
+        id="sk-ov-success"
+        markerWidth="13"
+        markerHeight="13"
+        refX="10.5"
+        refY="6.5"
+        orient="auto"
+        markerUnits="userSpaceOnUse"
+      >
+        <path class="dg-head-success" d="M2 2 Q6.5 5 10.5 6.5 Q6.5 8 2 11"></path>
+      </marker>
+      <marker
+        id="sk-ov-warning"
+        markerWidth="13"
+        markerHeight="13"
+        refX="10.5"
+        refY="6.5"
+        orient="auto"
+        markerUnits="userSpaceOnUse"
+      >
+        <path class="dg-head-warning" d="M2 2 Q6.5 5 10.5 6.5 Q6.5 8 2 11"></path>
       </marker>
     </defs>
 
-    <text class="dg-quiet" x="0" y="14">
+    <text class="dg-quiet" x="12" y="16">
       색
     </text>
-    {COLOR_ROW.map((box) => (
+    {COLOR_ROW.map((box, index) => (
       <g>
         <rect
-          class={box.brand ? "dg-brand" : "dg-surface"}
-          x={COLS[box.col]}
-          y={ROW1}
+          class={box.brand ? "dg-shadow-brand" : "dg-shadow"}
+          x={COLS[box.col] + 4}
+          y={ROW1 + 5}
           width={W}
           height={H}
-          rx="10"
+          rx="12"
+        />
+        <path
+          class={box.brand ? "dg-brand-card" : "dg-surface"}
+          d={sketchBox(COLS[box.col], ROW1, W, H, 12, 11 + index * 5)}
         />
         <text
           class:list={["dg-title dg-mono", box.brand && "dg-on-brand"]}
           x={cx(box.col)}
-          y={ROW1 + 24}
+          y={ROW1 + 27}
           text-anchor="middle"
         >
           {box.name}
         </text>
-        <text class="dg-quiet" x={cx(box.col)} y={ROW1 + 43} text-anchor="middle">
+        <text class="dg-quiet" x={cx(box.col)} y={ROW1 + 48} text-anchor="middle">
           {box.label}
         </text>
       </g>
     ))}
     {[0, 1, 2].map((col) => (
       <path
-        class="dg-line"
-        d={`M${COLS[col] + W + 4} ${ROW1 + H / 2} H${COLS[col + 1] - 4}`}
-        marker-end="url(#ov-arrow)"
+        class={col === 0 ? "dg-line-brand" : "dg-line"}
+        d={sketchCurve(COLS[col] + W + 6, ROW1 + H / 2, COLS[col + 1] - 6, ROW1 + H / 2, -4)}
+        marker-end={col === 0 ? "url(#sk-ov-brand)" : "url(#sk-ov-quiet)"}
       />
     ))}
 
-    <text class="dg-quiet" x="0" y="112">
+    <text class="dg-quiet" x="12" y="120">
       모양 · 글꼴 · 효과
     </text>
-    {SHAPE_ROW.map((box) => (
+    {SHAPE_ROW.map((box, index) => (
       <g>
         <rect
-          class={box.brand ? "dg-brand" : "dg-surface"}
-          x={COLS[box.col]}
-          y={ROW2}
+          class={box.brand ? "dg-shadow-brand" : "dg-shadow"}
+          x={COLS[box.col] + 4}
+          y={ROW2 + 5}
           width={W}
           height={H}
-          rx="10"
+          rx="12"
+        />
+        <path
+          class={box.brand ? "dg-brand-card" : "dg-surface"}
+          d={sketchBox(COLS[box.col], ROW2, W, H, 12, 31 + index * 7)}
         />
         <text
           class:list={["dg-title dg-mono", box.brand && "dg-on-brand"]}
           x={cx(box.col)}
-          y={ROW2 + 24}
+          y={ROW2 + 27}
           text-anchor="middle"
         >
           {box.name}
         </text>
-        <text class="dg-quiet" x={cx(box.col)} y={ROW2 + 43} text-anchor="middle">
+        <text class="dg-quiet" x={cx(box.col)} y={ROW2 + 48} text-anchor="middle">
           {box.label}
         </text>
       </g>
     ))}
     <path
-      class="dg-line dg-dash"
-      d={`M${W + 4} ${ROW2 + H / 2} H${COLS[2] - 4}`}
-      marker-end="url(#ov-arrow)"
+      class="dg-line-brand dg-dash"
+      d={sketchCurve(COLS[0] + W + 6, ROW2 + H / 2, COLS[2] - 6, ROW2 + H / 2, -7)}
+      marker-end="url(#sk-ov-brand)"
     ></path>
-    <text class="dg-quiet" x={COLS[1] + W / 2} y={ROW2 + H / 2 - 8} text-anchor="middle">
+    <text class="dg-quiet dg-on-brand" x={cx(1)} y={ROW2 + H / 2 - 12} text-anchor="middle">
       바로 읽음
     </text>
     <path
       class="dg-line"
-      d={`M${COLS[2] + W + 4} ${ROW2 + H / 2} H${COLS[3] - 4}`}
-      marker-end="url(#ov-arrow)"
+      d={sketchCurve(COLS[2] + W + 6, ROW2 + H / 2, COLS[3] - 6, ROW2 + H / 2, -4)}
+      marker-end="url(#sk-ov-quiet)"
     ></path>
 
+    <!-- 전역 속성 축에서 위 층으로 올라가는 부드러운 손그림 화살표 -->
     <path
-      class="dg-line"
-      d={`M${cx(0)} ${AXIS_Y - 4} V${ROW2 + H + 6}`}
-      marker-end="url(#ov-arrow)"
+      class="dg-line-brand"
+      d={sketchCurve(cx(0), AXIS_Y - 8, cx(0), ROW2 + H + 10, -8)}
+      marker-end="url(#sk-ov-brand)"
     ></path>
-    <text class="dg-quiet" x={cx(0) + 8} y="258">
+    <text class="dg-quiet dg-on-brand" x={cx(0) + 12} y="256">
       묶음 교체
     </text>
+
     <path
-      class="dg-line"
-      d={`M${cx(1)} ${AXIS_Y - 4} V250 H${cx(2) - 18} V${ROW2 + H + 6}`}
-      marker-end="url(#ov-arrow)"
+      class="dg-line-success"
+      d={`M ${cx(1)} ${AXIS_Y - 8} Q ${cx(1) + 4} 248 ${cx(2) - 26} ${ROW2 + H + 10}`}
+      marker-end="url(#sk-ov-success)"
     ></path>
-    <text class="dg-quiet" x={(cx(1) + cx(2)) / 2 - 12} y="244" text-anchor="middle">
+    <text class="dg-quiet dg-on-success" x="256" y="230" text-anchor="end">
       라이트·다크 고름
     </text>
+
     <path
-      class="dg-line"
-      d={`M${cx(2)} ${AXIS_Y - 4} V${ROW2 + H + 6}`}
-      marker-end="url(#ov-arrow)"
+      class="dg-line-warning"
+      d={sketchCurve(cx(2), AXIS_Y - 8, cx(2), ROW2 + H + 10, 5)}
+      marker-end="url(#sk-ov-warning)"
     ></path>
     <path
-      class="dg-line"
-      d={`M${cx(3)} ${AXIS_Y - 4} V250 H${cx(2) + 18} V${ROW2 + H + 6}`}
-      marker-end="url(#ov-arrow)"
+      class="dg-line-warning"
+      d={`M ${cx(3)} ${AXIS_Y - 8} Q ${cx(3) - 6} 248 ${cx(2) + 26} ${ROW2 + H + 10}`}
+      marker-end="url(#sk-ov-warning)"
     ></path>
-    <text class="dg-quiet" x={(cx(2) + cx(3)) / 2 + 6} y="244" text-anchor="middle">
+    <text class="dg-quiet dg-on-warning" x="474" y="230" text-anchor="start">
       크기 배수 곱함
     </text>
 
-    {AXES.map((axis) => (
+    {AXES.map((axis, index) => (
       <g>
-        <rect class="dg-lowered" x={COLS[axis.col]} y={AXIS_Y} width={W} height="64" rx="10" />
-        <text class="dg-text" x={cx(axis.col)} y={AXIS_Y + 26} text-anchor="middle">
+        <rect
+          class={
+            axis.accent === "brand"
+              ? "dg-shadow-brand"
+              : axis.accent === "success"
+                ? "dg-shadow-success"
+                : "dg-shadow-warning"
+          }
+          x={COLS[axis.col] + 4}
+          y={AXIS_Y + 5}
+          width={W}
+          height="64"
+          rx="12"
+        />
+        <path
+          class={
+            axis.accent === "brand"
+              ? "dg-brand"
+              : axis.accent === "success"
+                ? "dg-success"
+                : "dg-warning"
+          }
+          d={sketchBox(COLS[axis.col], AXIS_Y, W, 64, 12, 70 + index * 9)}
+        />
+        <text
+          class:list={[
+            "dg-text",
+            axis.accent === "brand"
+              ? "dg-on-brand"
+              : axis.accent === "success"
+                ? "dg-on-success"
+                : "dg-on-warning",
+          ]}
+          x={cx(axis.col)}
+          y={AXIS_Y + 27}
+          text-anchor="middle"
+        >
           {axis.label}
         </text>
-        <text class="dg-code" x={cx(axis.col)} y={AXIS_Y + 46} text-anchor="middle">
+        <text class="dg-code" x={cx(axis.col)} y={AXIS_Y + 48} text-anchor="middle">
           {axis.name}
         </text>
       </g>
     ))}
-    <text class="dg-quiet" x="0" y={AXIS_Y + 88}>
+
+    <text class="dg-quiet" x="12" y={AXIS_Y + 92}>
       전역 속성 축 · 페이지나 영역에 겹쳐 겁니다
     </text>
   </svg>

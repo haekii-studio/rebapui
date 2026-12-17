@@ -51,3 +51,8 @@ FSD v2.1을 따르며 Astro 라우터(`src/pages/`)와 화면 슬라이스(`src/
 - 커스터마이징(`/customize/`)은 ADR 0039의 바텀 시트 규칙을 유지합니다. 좁은 화면에서는 미리보기를 먼저 보이고, 테마 목록(모달)과 편집기(비모달)를 하단 고정 도크 버튼으로 여는 바텀 시트에 담습니다.
 - 구현 고르기는 `widgets/component-doc/ui/impl-choice.astro`(`<hkui-tabs>` 탭 목록)가 맡고, 예시 무대·코드·API 표가 이를 따릅니다. 고르기는 문서 머리(`impl-bar`) 한 곳에 두고, 단일 샌드박스는 머리가 가려지는 전체화면일 때만 샌드박스 맨 위(`.sandbox-fs-bar`)에 같은 고르기를 보입니다. 한 페이지의 고르기는 모두 같은 값을 보입니다.
 - 단일 샌드박스(`widgets/component-doc/ui/sandbox-viewer.astro`)의 툴바는 한 줄(`.sandbox-bar`)로, 왼쪽은 장면 고르기, 오른쪽은 도구(반전·전체화면)입니다. 무대는 구현별 무대 판을 한 칸에 겹쳐 두고, 고른 구현이 다 그려졌다는 신호(React `hkui:react-ready`, Angular iframe `hkui:rendered`)를 받은 뒤 `data-stage-impl`을 바꿔 겹쳐 전환합니다. 그동안 앞 구현을 그대로 보이고, 오래 걸릴 때만 로딩 표시를 띄웁니다. Angular iframe은 `embedded=1`로 바탕을 비워 무대 바탕을 바깥 무대 하나가 그리고, 무대 사각형 전체(여백 포함)를 덮되 안쪽 무대가 같은 여백을 두어 견본이 세 구현에서 같은 좌표에 놓입니다. 배치·방향 비교 장면은 `ExampleSection.divided`로 견본 사이에 `.hkui-divider`를 세 구현에 똑같이 긋습니다.
+
+## 6. 문서 다이어그램 (한손 스케치 통일)
+
+- **공통 스타일**: 해키스튜디오 문서의 모든 다이어그램은 한손 스케치(드로잉) 느낌으로 통일합니다. `shared/ui/doc-diagram.astro`(`DocDiagram`) 안에 `shared/lib/sketch-svg.ts`의 도우미(`sketchBox`·`sketchCurve`·`sketchLine`·`sketchBracket`)로 살짝 휘어진 펜선, 둥근 끝마감(`round`), 파스텔 오프셋 그림자, 열린 곡선 꺾쇠 화살촉을 그립니다.
+- **색 규칙**: 기본 색은 `DocDiagram`의 시스템 토큰 기반 클래스(`.dg-*`)를 써서 라이트·다크·테마 전환을 자동으로 따릅니다. 외부 프레임워크를 구분해 보여 줄 때는 각 프레임워크 원래 색(예: React 파랑, Angular 빨강)을 `light-dark()`와 `@media (forced-colors: active)` 대응으로 반영합니다.

@@ -1,40 +1,50 @@
 ---
-// 재질(뒤가 비치는 정도)과 입체감(그림자 유무), 테마별 그림자 진하기를 한 그림에 둔다.
+// 재질(뒤가 비치는 정도)과 입체감(그림자 유무), 테마별 그림자 진하기를 한손 스케치로 한 그림에 둔다.
 // 그림자 진하기 칸은 각 테마 이름을 data-hkui-theme으로 걸어, 그 테마의 실제 그림자 색으로 그린다.
 import { THEMES } from "@/shared/lib/design-tokens";
+import { sketchBox } from "@/shared/lib/sketch-svg";
 import { DocDiagram } from "@/shared/ui";
 
-const CARD_W = 128;
-const CARD_H = 88;
-const CARD_Y = 44;
+const CARD_W = 148;
+const CARD_H = 92;
+const CARD_Y = 48;
 const MATERIALS = [
-  { value: "solid", label: "불투명", x: 24 },
-  { value: "frost", label: "간유리", x: 176 },
-  { value: "glass", label: "맑은 유리", x: 328 },
+  { value: "solid", label: "불투명", x: 30, seed: 12 },
+  { value: "frost", label: "간유리", x: 206, seed: 19 },
+  { value: "glass", label: "맑은 유리", x: 382, seed: 27 },
 ];
+const PANEL_D = sketchBox(8, 26, 544, 146, 15, 5);
+const CARD_PATHS = MATERIALS.map((material) => ({
+  ...material,
+  d: sketchBox(material.x, CARD_Y, CARD_W, CARD_H, 13, material.seed),
+}));
+
 // 테마 칸은 테마 수에 맞춰 폭을 나눈다.
-const SHADOW_GAP = 40;
-const SHADOW_W = (432 - SHADOW_GAP * (THEMES.length - 1)) / THEMES.length;
+const SHADOW_GAP = 36;
+const SHADOW_W = (500 - SHADOW_GAP * (THEMES.length - 1)) / THEMES.length;
 const SHADOWS = THEMES.map((theme, index) => ({
   theme: theme.value,
   strength: theme.settings.get("shadow-strength") ?? "",
-  x: 24 + index * (SHADOW_W + SHADOW_GAP),
+  x: 30 + index * (SHADOW_W + SHADOW_GAP),
+  d: sketchBox(30 + index * (SHADOW_W + SHADOW_GAP), 344, SHADOW_W, 58, 13, 80 + index * 11),
 }));
+const RAISED_D = sketchBox(30, 228, 228, 60, 13, 41);
+const FLAT_D = sketchBox(302, 228, 228, 60, 13, 53);
 ---
 
 <DocDiagram>
   <svg
-    viewBox="0 0 480 404"
+    viewBox="0 0 560 426"
     role="img"
     aria-label={`재질과 입체감 그림. 같은 무늬 배경 위에 불투명한 solid, 뒤가 흐리게 비치는 frost, 맑게 비치는 glass 면이 놓여 있습니다. 아래에는 그림자로 떠 보이는 raised와 테두리만 있는 flat 면, 그리고 테마별 그림자 진하기(${SHADOWS.map((s) => `${s.theme} ${s.strength}`).join(", ")})를 비교합니다.`}
   >
     <defs>
       <clipPath id="mat-panel">
-        <rect x="0" y="24" width="480" height="144" rx="12"></rect>
+        <path d={PANEL_D}></path>
       </clipPath>
-      {MATERIALS.map((material) => (
+      {CARD_PATHS.map((material) => (
         <clipPath id={`mat-clip-${material.value}`}>
-          <rect x={material.x} y={CARD_Y} width={CARD_W} height={CARD_H} rx="12" />
+          <path d={material.d} />
         </clipPath>
       ))}
       <filter id="mat-blur-frost" x="-10%" y="-10%" width="120%" height="120%">
@@ -52,185 +62,152 @@ const SHADOWS = THEMES.map((theme, index) => ({
       </linearGradient>
       <g id="mat-bg">
         <rect
-          x="0"
-          y="24"
-          width="480"
-          height="144"
+          x="8"
+          y="26"
+          width="544"
+          height="146"
           style="fill: var(--hkui-sys-color-surface-default)"
         ></rect>
         <circle
-          cx="120"
-          cy="70"
-          r="58"
+          cx="140"
+          cy="74"
+          r="62"
           style="fill: var(--hkui-sys-color-warning-fill-loud)"
         ></circle>
         <circle
-          cx="360"
-          cy="140"
-          r="64"
+          cx="420"
+          cy="144"
+          r="68"
           style="fill: var(--hkui-sys-color-brand-fill-loud)"
         ></circle>
         <circle
-          cx="250"
-          cy="40"
-          r="34"
+          cx="288"
+          cy="44"
+          r="38"
           style="fill: var(--hkui-sys-color-success-fill-loud)"
         ></circle>
-        {Array.from({ length: 13 }, (_, index) => (
+        {Array.from({ length: 15 }, (_, index) => (
           <line
-            x1={-60 + index * 44}
-            y1="168"
-            x2={20 + index * 44}
-            y2="24"
-            style="stroke: var(--hkui-sys-color-text-normal); stroke-width: 6; stroke-opacity: 0.35"
+            x1={-60 + index * 46}
+            y1="172"
+            x2={24 + index * 46}
+            y2="26"
+            style="stroke: var(--hkui-sys-color-text-normal); stroke-width: 6; stroke-opacity: 0.3"
           />
         ))}
       </g>
     </defs>
 
-    <text class="dg-quiet" x="0" y="14">
+    <text class="dg-quiet" x="8" y="16">
       재질 · 뒤 배경이 비치는 정도
     </text>
     <g clip-path="url(#mat-panel)">
       <use href="#mat-bg"></use>
     </g>
-    <rect class="dg-line" x="0" y="24" width="480" height="144" rx="12"></rect>
+    <path class="dg-line" d={PANEL_D}></path>
 
     <!-- solid: 불투명 -->
-    <rect
-      class="dg-surface"
-      x={MATERIALS[0].x}
-      y={CARD_Y}
-      width={CARD_W}
-      height={CARD_H}
-      rx="12"
-    ></rect>
+    <path class="dg-surface" d={CARD_PATHS[0].d}></path>
 
     <!-- frost: 흐린 배경 + 66% 면 -->
     <g clip-path="url(#mat-clip-frost)">
       <use href="#mat-bg" filter="url(#mat-blur-frost)"></use>
       <rect
-        x={MATERIALS[1].x}
+        x={CARD_PATHS[1].x}
         y={CARD_Y}
         width={CARD_W}
         height={CARD_H}
         style="fill: var(--hkui-sys-color-surface-raised); fill-opacity: 0.66"
       ></rect>
     </g>
-    <rect
-      x={MATERIALS[1].x}
-      y={CARD_Y}
-      width={CARD_W}
-      height={CARD_H}
-      rx="12"
-      style="fill: none; stroke: var(--hkui-sys-color-surface-border); stroke-width: 1.5"
-    ></rect>
+    <path class="dg-line" d={CARD_PATHS[1].d}></path>
 
     <!-- glass: 더 흐리고 더 비치는 면 + 대각선 광택 + 안쪽 림 -->
     <g clip-path="url(#mat-clip-glass)">
       <use href="#mat-bg" filter="url(#mat-blur-glass)"></use>
       <rect
-        x={MATERIALS[2].x}
+        x={CARD_PATHS[2].x}
         y={CARD_Y}
         width={CARD_W}
         height={CARD_H}
         style="fill: var(--hkui-sys-color-surface-raised); fill-opacity: 0.42"
       ></rect>
       <rect
-        x={MATERIALS[2].x}
+        x={CARD_PATHS[2].x}
         y={CARD_Y}
         width={CARD_W}
         height={CARD_H}
         style="fill: url(#mat-sheen)"
       ></rect>
     </g>
-    <rect
-      x={MATERIALS[2].x + 1}
-      y={CARD_Y + 1}
-      width={CARD_W - 2}
-      height={CARD_H - 2}
-      rx="11"
-      style="fill: none; stroke: white; stroke-opacity: 0.55; stroke-width: 1.5"
-    ></rect>
+    <path
+      d={CARD_PATHS[2].d}
+      style="fill: none; stroke: white; stroke-opacity: 0.62; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"
+    ></path>
 
-    {MATERIALS.map((material) => (
+    {CARD_PATHS.map((material) => (
       <g>
         <text
           class="dg-title dg-mono"
           x={material.x + CARD_W / 2}
-          y={CARD_Y + 40}
+          y={CARD_Y + 42}
           text-anchor="middle"
         >
           {material.value}
         </text>
-        <text class="dg-text" x={material.x + CARD_W / 2} y={CARD_Y + 62} text-anchor="middle">
+        <text class="dg-text" x={material.x + CARD_W / 2} y={CARD_Y + 65} text-anchor="middle">
           {material.label}
         </text>
       </g>
     ))}
 
-    <text class="dg-quiet" x="0" y="204">
+    <text class="dg-quiet" x="8" y="212">
       입체감 · 떠 있는 면
     </text>
     <rect
-      x="24"
-      y="226"
-      width="196"
-      height="56"
-      rx="12"
+      x="30"
+      y="236"
+      width="228"
+      height="60"
+      rx="13"
       filter="url(#mat-shadow)"
       style="fill: var(--hkui-sys-color-shadow)"
     ></rect>
-    <rect
-      class="dg-surface"
-      x="24"
-      y="218"
-      width="196"
-      height="56"
-      rx="12"
-      style="stroke: none"
-    ></rect>
-    <text class="dg-title dg-mono" x="122" y="242" text-anchor="middle">
+    <path class="dg-surface" d={RAISED_D} style="stroke-opacity: 0.35"></path>
+    <text class="dg-title dg-mono" x="144" y="254" text-anchor="middle">
       raised
     </text>
-    <text class="dg-quiet" x="122" y="262" text-anchor="middle">
+    <text class="dg-quiet" x="144" y="274" text-anchor="middle">
       그림자로 띄움
     </text>
-    <rect class="dg-surface" x="260" y="218" width="196" height="56" rx="12"></rect>
-    <text class="dg-title dg-mono" x="358" y="242" text-anchor="middle">
+
+    <path class="dg-surface-strong" d={FLAT_D}></path>
+    <text class="dg-title dg-mono" x="416" y="254" text-anchor="middle">
       flat
     </text>
-    <text class="dg-quiet" x="358" y="262" text-anchor="middle">
+    <text class="dg-quiet" x="416" y="274" text-anchor="middle">
       테두리만 둠
     </text>
 
-    <text class="dg-quiet" x="0" y="314">
+    <text class="dg-quiet" x="8" y="328">
       그림자 진하기 · 테마마다
     </text>
     {SHADOWS.map((shadow) => (
       <g data-hkui-theme={shadow.theme}>
         <rect
           x={shadow.x}
-          y="336"
+          y="352"
           width={SHADOW_W}
-          height="56"
-          rx="12"
+          height="58"
+          rx="13"
           filter="url(#mat-shadow)"
           style="fill: var(--hkui-sys-color-shadow)"
         />
-        <rect
-          class="dg-surface"
-          x={shadow.x}
-          y="328"
-          width={SHADOW_W}
-          height="56"
-          rx="12"
-          style="stroke: none"
-        />
-        <text class="dg-title" x={shadow.x + SHADOW_W / 2} y="352" text-anchor="middle">
+        <path class="dg-surface" d={shadow.d} style="stroke-opacity: 0.35" />
+        <text class="dg-title" x={shadow.x + SHADOW_W / 2} y="369" text-anchor="middle">
           {shadow.theme}
         </text>
-        <text class="dg-code" x={shadow.x + SHADOW_W / 2} y="371" text-anchor="middle">
+        <text class="dg-code" x={shadow.x + SHADOW_W / 2} y="389" text-anchor="middle">
           shadow-strength {shadow.strength}
         </text>
       </g>

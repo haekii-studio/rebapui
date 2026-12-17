@@ -4,28 +4,28 @@
 
 ## 1. 파일 구조와 빌드 흐름
 
-먼저 `docs/guides/components.md`에서 `slug`를 정하고 `src/<slug>/hkui-<slug>.ts`와 같은 폴더의 `hkui-<slug>.test.ts`를 만듭니다. 태그 이름은 `hkui-<slug>`로 맞춥니다.
+먼저 `docs/guides/components.md`에서 `slug`를 정하고 `src/wc/<slug>/hkui-<slug>.ts`와 같은 폴더의 `hkui-<slug>.test.ts`를 만듭니다. 태그 이름은 `hkui-<slug>`로 맞춥니다.
 
-| 경로                             | 역할                                                           |
-| -------------------------------- | -------------------------------------------------------------- |
-| `src/<slug>/hkui-<slug>.ts`      | 태그 구현과 문서 주석                                          |
-| `src/<slug>/hkui-<slug>.test.ts` | 브라우저 동작·접근성 테스트                                    |
-| `src/index.ts`                   | 모든 태그 클래스 export·등록                                   |
-| `src/cdn.ts`                     | 디자인 시스템 CSS를 문서에 넣고 `src/index.ts`를 다시 export   |
-| `src/shared/hkui-element.ts`     | Shadow DOM 없이 그리는 공통 바탕 클래스(`HkuiElement`)         |
-| `src/shared/adopt-styles.ts`     | `document.adoptedStyleSheets`에 스타일시트를 id당 한 번만 추가 |
-| `src/shared/zag-controller.ts`   | Zag.js 바닐라 기계의 시작·다시 그리기·멈춤과 속성 입히기 정리  |
-| `src/shared/test-utils.ts`       | 테스트 공통 도우미(`mount`, `axeViolations`)                   |
+| 경로                                | 역할                                                            |
+| ----------------------------------- | --------------------------------------------------------------- |
+| `src/wc/<slug>/hkui-<slug>.ts`      | 태그 구현과 문서 주석                                           |
+| `src/wc/<slug>/hkui-<slug>.test.ts` | 브라우저 동작·접근성 테스트                                     |
+| `src/wc/index.ts`                   | 모든 태그 클래스 export·등록                                    |
+| `src/wc/cdn.ts`                     | 디자인 시스템 CSS를 문서에 넣고 `src/wc/index.ts`를 다시 export |
+| `src/wc/shared/hkui-element.ts`     | Shadow DOM 없이 그리는 공통 바탕 클래스(`HkuiElement`)          |
+| `src/wc/shared/adopt-styles.ts`     | `document.adoptedStyleSheets`에 스타일시트를 id당 한 번만 추가  |
+| `src/wc/shared/zag-controller.ts`   | Zag.js 바닐라 기계의 시작·다시 그리기·멈춤과 속성 입히기 정리   |
+| `src/wc/shared/test-utils.ts`       | 테스트 공통 도우미(`mount`, `axeViolations`)                    |
 
 새 태그를 추가할 때는 아래를 함께 갱신합니다.
 
-- `src/index.ts`에 새 태그 클래스를 export합니다.
-- 태그가 안쪽에 진짜 요소를 감싸 배치에 끼어들면 안 되는 경우 `packages/ui/src/styles/base/web-components.css`의 `:where(...)` 목록에 태그 이름을 추가합니다. 스크립트보다 먼저 도착해야 등록 순간 간격이 바뀌지 않으므로 스타일 패키지에 둡니다.
+- `src/wc/index.ts`에 새 태그 클래스를 export합니다.
+- 태그가 안쪽에 진짜 요소를 감싸 배치에 끼어들면 안 되는 경우 `packages/ui/src/styles/base/web-components.css`의 `:where(...)` 목록에 태그 이름을 추가합니다. 스크립트보다 먼저 도착해야 등록 순간 간격이 바뀌지 않으므로 디자인 시스템 CSS(`packages/ui/src/styles/`)에 둡니다.
 - 새 태그는 `packages/ui/src/styles/utilities/cloak.css`의 목록에도 더합니다. 그래야 가리기(`.hkui-cloak`)가 그 태그의 등록을 기다립니다.
 
-빌드(`pnpm build`)는 `vite build`(CDN 단일 번들 `dist/hkui.js`) → `pnpm manifest`(요소 명세 `dist/custom-elements.json`) → `node scripts/llms.mjs`(`dist/api.json`·`dist/llms.txt` 생성) 순서로 실행됩니다.
+빌드(`pnpm build`)는 `node scripts/build-styles.mjs`(CSS 번들 `dist/hkui.css`·테마) → `node scripts/contract.mjs`(계약 타입 `dist/contract.*`) → `tsc -p tsconfig.build.json`(코어·에셋 빌드) → `vite build`(CDN 단일 번들 `dist/hkui.js`) → `pnpm manifest`(요소 명세 `dist/custom-elements.json`) → `node scripts/llms.mjs`(`dist/api.json`·`dist/llms.txt` 생성) 순서로 실행됩니다.
 
-## 2. 작성 방식 (`src/button/hkui-button.ts` 기준)
+## 2. 작성 방식 (`src/wc/button/hkui-button.ts` 기준)
 
 - **`HkuiElement` 상속**: 모든 태그는 `HkuiElement`를 상속합니다. `createRenderRoot()`가 `this`를 반환해 Shadow DOM 없이 자기 자신에 그립니다. 덕분에 디자인 시스템 CSS(`.hkui-*`)와 쓰는 쪽 CSS가 그대로 닿고, `id` 연결과 폼 제출도 브라우저 기본 동작 그대로 이어집니다.
 - **안쪽 진짜 요소와 클래스**: 템플릿에 의미에 맞는 진짜 HTML 요소(예: `<button>`)를 그리고 `.hkui-*` 클래스와 `data-*`·ARIA 속성만 붙입니다. 생김새는 `packages/ui/src/styles/`가 원천입니다.

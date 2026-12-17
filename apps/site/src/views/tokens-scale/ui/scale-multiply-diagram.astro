@@ -1,8 +1,9 @@
 ---
-// 조작 요소 높이가 정해지는 곱셈과, 테마 크기 배수 × 입력 방식 배수에 따른 버튼 높이 비교.
+// 조작 요소 높이가 정해지는 곱셈과, 테마 크기 배수 × 입력 방식 배수에 따른 버튼 높이 비교(한손 스케치).
 // 값은 모두 원본 CSS에서 읽는다(버튼 기본 높이는 button.css, 배수는 테마 파일과 scale.css).
 import buttonCss from "@hkui-styles-src/components/button.css?raw";
 import { POINTER_FACTORS, THEMES } from "@/shared/lib/design-tokens";
+import { sketchBox, sketchLine } from "@/shared/lib/sketch-svg";
 import { DocDiagram } from "@/shared/ui";
 
 const baseRem = Number(buttonCss.match(/--_height:\s*([\d.]+)rem/)?.[1]);
@@ -19,107 +20,124 @@ const ROWS = THEMES.map((theme) => ({
 
 const round = (value: number) => Math.round(value * 10) / 10;
 const CHIPS = [
-  { label: "기본 크기", code: `${baseRem}rem` },
-  { label: "배율", code: "scale" },
-  { label: "테마 배수", code: "scale-field" },
-  { label: "입력 방식", code: "scale-pointer" },
-];
-const CHIP_W = 96;
+  { label: "기본 크기", code: `${baseRem}rem`, accent: "neutral" },
+  { label: "배율", code: "scale", accent: "brand" },
+  { label: "테마 배수", code: "scale-field", accent: "success" },
+  { label: "입력 방식", code: "scale-pointer", accent: "warning" },
+] as const;
+
+const CHIP_W = 112;
 const CHIP_GAP = 32;
-const chipX = (index: number) => index * (CHIP_W + CHIP_GAP);
-const COL_X = [136, 316];
-const COL_W = 140;
-const GRID_Y = 140;
-const ROW_H = 76;
-const HEIGHT = GRID_Y + ROW_H * ROWS.length + 36;
+const chipX = (index: number) => 8 + index * (CHIP_W + CHIP_GAP);
+const COL_X = [146, 354];
+const COL_W = 166;
+const GRID_Y = 152;
+const ROW_H = 80;
+const HEIGHT = GRID_Y + ROW_H * ROWS.length + 28;
 ---
 
 <DocDiagram caption="배율은 보기 설정 하나로 모든 크기를 함께 움직이고, 테마 배수와 입력 방식 배수는 버튼·입력 칸 같은 조작 요소에만 한 번 더 곱합니다.">
   <svg
-    viewBox={`0 0 480 ${HEIGHT}`}
+    viewBox={`0 0 560 ${HEIGHT}`}
     role="img"
     aria-label={`조작 요소 높이 곱셈 그림. 기본 크기에 배율, 테마 크기 배수, 입력 방식 배수를 차례로 곱합니다. 버튼 높이 비교: ${ROWS.map(
       (row) =>
         `${row.theme} 테마는 ${POINTERS.map((p) => `${p.label} ${round(BASE * row.field * p.factor)}px`).join(", ")}`,
     ).join("; ")}.`}
   >
-    {CHIPS.map((chip, index) => (
-      <g>
-        <rect
-          class={index === 0 ? "dg-surface" : "dg-brand"}
-          x={chipX(index)}
-          y="0"
-          width={CHIP_W}
-          height="56"
-          rx="10"
-        />
-        <text
-          class:list={["dg-text", index > 0 && "dg-on-brand"]}
-          x={chipX(index) + CHIP_W / 2}
-          y="24"
-          text-anchor="middle"
-        >
-          {chip.label}
-        </text>
-        <text class="dg-code" x={chipX(index) + CHIP_W / 2} y="42" text-anchor="middle">
-          {chip.code}
-        </text>
-        {index < CHIPS.length - 1 && (
-          <text
-            class="dg-title"
-            x={chipX(index) + CHIP_W + CHIP_GAP / 2}
-            y="34"
-            text-anchor="middle"
-          >
-            ×
+    {CHIPS.map((chip, index) => {
+      const x = chipX(index);
+      const shadowClass =
+        chip.accent === "brand"
+          ? "dg-shadow-brand"
+          : chip.accent === "success"
+            ? "dg-shadow-success"
+            : chip.accent === "warning"
+              ? "dg-shadow-warning"
+              : "dg-shadow";
+      const cardClass =
+        chip.accent === "brand"
+          ? "dg-brand"
+          : chip.accent === "success"
+            ? "dg-success"
+            : chip.accent === "warning"
+              ? "dg-warning"
+              : "dg-surface";
+      const textClass =
+        chip.accent === "brand"
+          ? "dg-on-brand"
+          : chip.accent === "success"
+            ? "dg-on-success"
+            : chip.accent === "warning"
+              ? "dg-on-warning"
+              : "";
+      return (
+        <g>
+          <rect class={shadowClass} x={x + 4} y="9" width={CHIP_W} height="60" rx="12" />
+          <path class={cardClass} d={sketchBox(x, 4, CHIP_W, 60, 12, 15 + index * 7)} />
+          <text class:list={["dg-text", textClass]} x={x + CHIP_W / 2} y="29" text-anchor="middle">
+            {chip.label}
           </text>
-        )}
-      </g>
-    ))}
-    <text class="dg-quiet" x="0" y="84">
+          <text class="dg-code" x={x + CHIP_W / 2} y="49" text-anchor="middle">
+            {chip.code}
+          </text>
+          {index < CHIPS.length - 1 && (
+            <text class="dg-title" x={x + CHIP_W + CHIP_GAP / 2} y="39" text-anchor="middle">
+              ×
+            </text>
+          )}
+        </g>
+      );
+    })}
+
+    <text class="dg-quiet" x="8" y="94">
       = 조작 요소 높이 · 여백은 배율과 테마 여백 배수만 곱합니다
     </text>
 
     {POINTERS.map((pointer, index) => (
       <g>
-        <text class="dg-text" x={COL_X[index] + COL_W / 2} y="122" text-anchor="middle">
+        <text class="dg-text" x={COL_X[index] + COL_W / 2} y="130" text-anchor="middle">
           {pointer.label}
         </text>
-        <text class="dg-code" x={COL_X[index] + COL_W / 2} y="138" text-anchor="middle">
+        <text class="dg-code" x={COL_X[index] + COL_W / 2} y="147" text-anchor="middle">
           {pointer.value} ×{pointer.factor}
         </text>
       </g>
     ))}
+
     {ROWS.map((row, rowIndex) => {
-      const top = GRID_Y + 8 + rowIndex * ROW_H;
+      const top = GRID_Y + 12 + rowIndex * ROW_H;
       return (
         <g>
-          <line
+          <path
             class="dg-line dg-dash"
-            x1="0"
-            y1={top - 4}
-            x2="480"
-            y2={top - 4}
+            d={sketchLine(8, top - 6, 552, top - 6, 50 + rowIndex * 9)}
             style="stroke: var(--hkui-sys-color-surface-border)"
           />
-          <text class="dg-text" x="0" y={top + 32}>
+          <text class="dg-title" x="8" y={top + 32}>
             {row.theme}
           </text>
-          <text class="dg-code" x="0" y={top + 50}>
+          <text class="dg-code" x="8" y={top + 52}>
             테마 ×{row.field}
           </text>
           {POINTERS.map((pointer, index) => {
             const height = BASE * row.field * pointer.factor;
-            const y = top + (ROW_H - 8 - height) / 2;
+            const y = top + (ROW_H - 12 - height) / 2;
+            const rx = Math.round(height / 4.2);
+            const seed = 80 + rowIndex * 11 + index * 5;
             return (
               <g>
                 <rect
-                  class="dg-brand-loud"
-                  x={COL_X[index]}
-                  y={y}
+                  class="dg-shadow-brand"
+                  x={COL_X[index] + 4}
+                  y={y + 4}
                   width={COL_W}
                   height={height}
-                  rx={height / 5}
+                  rx={rx}
+                />
+                <path
+                  class="dg-brand-loud"
+                  d={sketchBox(COL_X[index], y, COL_W, height, rx, seed)}
                 />
                 <text
                   class="dg-text dg-on-loud"

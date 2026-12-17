@@ -1,11 +1,5 @@
 ---
-import { BrandFox } from "@/shared/ui";
-import AdaptersPlate from "./layers-illustration-adapters.svg";
-import BasePlate from "./layers-illustration-base.svg";
-import ResultPlate from "./layers-illustration.svg";
-
-// 아래부터 쌓는 판. 디자인 시스템 팔레트 → 프레임워크 어댑터 → 만들어진 화면.
-const PLATES = [BasePlate, AdaptersPlate, ResultPlate];
+import { BrandFox, LayersArt } from "@/shared/ui";
 ---
 
 <section class="home">
@@ -28,16 +22,7 @@ const PLATES = [BasePlate, AdaptersPlate, ResultPlate];
     </a>
   </div>
 
-  <!-- 정면으로 그린 SVG 판을 CSS로 기울여 쌓는다. 그림 안에 원근은 없다. -->
-  <figure class="art" aria-hidden="true">
-    <div class="stack">
-      {PLATES.map((Plate, index) => (
-        <div class="plate" style={`--level: ${index}`}>
-          <Plate />
-        </div>
-      ))}
-    </div>
-  </figure>
+  <LayersArt variant="hero" />
 </section>
 
 <style>
@@ -95,73 +80,6 @@ const PLATES = [BasePlate, AdaptersPlate, ResultPlate];
     color: var(--hkui-sys-color-brand-on-loud);
     font-weight: 600;
     text-decoration: none;
-  }
-
-  .art {
-    display: grid;
-    place-items: center;
-    width: 100%;
-    max-width: 34rem;
-    aspect-ratio: 1;
-    margin: 0 auto;
-    container-type: inline-size;
-    animation: art-fade-in 500ms ease-out both;
-  }
-
-  @keyframes art-fade-in {
-    from {
-      opacity: 0;
-    }
-  }
-
-  /* 판 묶음을 눕혀 비스듬히 돌린다. 원근(perspective) 없이 평행 투영이라 판 모양이 일그러지지 않는다. */
-  .stack {
-    position: relative;
-    width: 78%;
-    aspect-ratio: 512 / 384;
-    transform: translateY(26%) rotateX(56deg) rotateZ(-38deg);
-    transform-style: preserve-3d;
-    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  /* 각 판은 불투명한 바탕을 깔고 층마다 위로 띄운다. 모서리는 SVG 테두리(24/512)와 맞춘다. */
-  .plate {
-    position: absolute;
-    inset: 0;
-    border-radius: 4.7%/6.25%;
-    background: var(--hkui-sys-color-surface-default);
-    box-shadow: 0 0 0 1px var(--hkui-sys-color-surface-border);
-    transform: translateZ(calc(var(--level) * 17cqi));
-    /* 위층일수록 조금 늦게 움직여 판이 차례로 벌어지는 느낌을 준다. */
-    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--level) * 60ms);
-  }
-
-  /*
-   * 마우스를 올리면 판 사이가 벌어지고 묶음이 살짝 세워져 층이 하나씩 드러난다.
-   * (hover: hover)로 가두지 않는다. 마우스가 있어도 그 조건을 false로 알리는 브라우저가 있어 효과가 아예 꺼졌다.
-   * 터치 기기에서는 누르면 같은 모습이 된다.
-   */
-  .art:hover .stack {
-    transform: translateY(30%) rotateX(50deg) rotateZ(-32deg);
-  }
-
-  .art:hover .plate {
-    transform: translateZ(calc(var(--level) * 25cqi));
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .art,
-    .stack,
-    .plate {
-      transition: none;
-      animation: none;
-    }
-  }
-
-  .plate :global(svg) {
-    display: block;
-    width: 100%;
-    height: 100%;
   }
 
   @media (min-width: 64rem) {

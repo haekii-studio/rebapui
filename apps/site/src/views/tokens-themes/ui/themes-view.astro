@@ -1,11 +1,11 @@
 ---
-import stylesPackage from "@haekii-studio/ui/package.json";
+import uiPackage from "@haekii-studio/ui/package.json";
 import { THEME } from "@/shared/config/theme";
 import { THEMES } from "@/shared/lib/design-tokens";
 import { CodeBlock, DocArticle } from "@/shared/ui";
 
 // 테마 목록과 설정값은 모두 테마 파일(themes/*.css)에서 읽는다. 여기에 테마 이름을 옮겨 적지 않는다.
-const STYLES = stylesPackage.name;
+const UI = uiPackage.name;
 const labelOf = (value: string) =>
   THEME.options.find((option) => option.value === value)?.label ?? value;
 const BUILT_IN = "default";
@@ -17,9 +17,9 @@ const LOAD_SNIPPET = `/* 프레임워크 패키지에서 바로 불러올 때(�
 @import "@haekii-studio/ui-react/styles.css";
 ${OPTIONAL.map((theme) => `@import "@haekii-studio/ui-react/themes/${theme.value}.css";`).join("\n")}
 
-/* 스타일 패키지만 단독으로 쓸 때 */
-@import "${STYLES}/css";
-${OPTIONAL.map((theme) => `@import "${STYLES}/themes/${theme.value}.css";`).join("\n")}`;
+/* 기본 패키지(@haekii-studio/ui)에서 직접 불러올 때 */
+@import "${UI}/styles.css";
+${OPTIONAL.map((theme) => `@import "${UI}/themes/${theme.value}.css";`).join("\n")}`;
 const SCOPE_SNIPPET = `<!-- 페이지 전체 -->
 <html data-hkui-theme="${EXAMPLE}">
 
@@ -72,7 +72,7 @@ ${[...DEFAULT_SETTINGS].map(([name, value]) => `    --hkui-thm-${name}: ${value}
                     "기본 번들에 포함"
                   ) : (
                     <code>
-                      {STYLES}/themes/{theme.value}.css
+                      {UI}/themes/{theme.value}.css
                     </code>
                   )}
                 </td>

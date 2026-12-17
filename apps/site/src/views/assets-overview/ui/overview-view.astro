@@ -98,8 +98,8 @@ const CORE_SLOTS = [
 
 <DocArticle eyebrow="에셋" title="에셋 개요">
   <Fragment slot="lead">
-    아이콘·기본 아바타·빈 상태 일러스트를 한데 모은 선택 패키지입니다. 컴포넌트만 쓸 때는 설치하지
-    않아도 되며, 필요한 화면에서 원하는 묶음만 골라 불러올 수 있습니다.
+    <code>@haekii-studio/ui</code>에 함께 들어 있는 아이콘·기본 아바타·빈 상태 일러스트 자산입니다.
+    쓰는 화면에서 필요한 묶음만 서브패스로 골라 불러오면 나머지는 번들에 실리지 않습니다.
   </Fragment>
 
   <section aria-labelledby="bundles">
@@ -169,9 +169,9 @@ const CORE_SLOTS = [
     </p>
     <h2 id="install">설치와 불러오기</h2>
     <p>
-      패키지를 설치한 뒤 필요한 묶음만 서브패스(<code>/icons</code> · <code>/avatars</code> ·
-      <code>/empty-state</code>)로 나눠 불러옵니다. 실제로 import한 함수와 그림 파일만 번들에
-      들어갑니다.
+      <code>@haekii-studio/ui</code>를 설치한 뒤 필요한 묶음만 서브패스(
+      <code>/assets/icons</code> · <code>/assets/avatars</code> · <code>/assets/empty-state</code>
+      )로 나눠 불러옵니다. 실제로 import한 함수와 그림 파일만 번들에 들어갑니다.
     </p>
     <CodeBlock code={INSTALL} lang="bash" />
     <CodeBlock code={SUBPATHS} lang="ts" />

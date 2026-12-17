@@ -23,7 +23,7 @@ interface SiteSection {
 }
 
 // 사이트의 큰 갈래와 갈래마다의 사이드바 목록. 만든 페이지만 넣는다.
-// 문서는 사용법과 원리를, 컴포넌트는 개요와 컴포넌트 목록을, 에셋은 선택 그림 자산을 다룬다.
+// 문서는 사용법과 원리를, 컴포넌트는 개요와 컴포넌트 목록을, 에셋은 @haekii-studio/ui의 그림 자산을 다룬다.
 // 아이콘은 메뉴 항목에 둔다. 컴포넌트 항목은 이름에 맞는 아이콘이 없는 경우가 많아 글자만 둔다.
 export const SITE_SECTIONS: readonly SiteSection[] = [
   {
@@ -94,7 +94,7 @@ export const SITE_SECTIONS: readonly SiteSection[] = [
     href: "/assets/overview/",
     icon: "shapes",
     match: ["/assets/"],
-    // 선택 패키지 @haekii-studio/ui의 묶음. 묶음이 늘면 같은 규칙으로 항목을 더한다(ADR 0050).
+    // @haekii-studio/ui의 에셋 묶음. 묶음이 늘면 같은 규칙으로 항목을 더한다(ADR 0050 · 0054).
     nav: [
       { group: "시작하기", items: [{ href: "/assets/overview/", label: "개요", icon: "book" }] },
       {

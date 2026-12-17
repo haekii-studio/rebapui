@@ -5,4 +5,5 @@ export { default as DocDiagram } from "./doc-diagram.astro";
 export { default as DocFigure } from "./doc-figure.astro";
 export { default as DocPager } from "./doc-pager.astro";
 export { default as Icon } from "./icon.astro";
+export { default as LayersArt } from "./layers-art.astro";
 export { default as SettingTable } from "./setting-table.astro";
