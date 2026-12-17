@@ -17,7 +17,7 @@ const MARKUP = (attributes = "") => `<hkui-sidebar-navigation ${attributes}>
     <section class="hkui-sidebar-navigation-group" aria-labelledby="nav-work">
       <h2 id="nav-work" class="hkui-sidebar-navigation-heading">업무</h2>
       <ul class="hkui-sidebar-navigation-list">
-        <li>${item("개요", 'href="/overview"')}</li>
+        <li>${item("개요", 'href="/overview"', '<span class="hkui-sidebar-navigation-end"><kbd>⌘K</kbd></span>')}</li>
         <li>${item("일정", 'href="/schedule" aria-current="page"', '<span class="hkui-sidebar-navigation-badge">3</span>')}</li>
         <li>${item("보관함", 'role="link" aria-disabled="true"')}</li>
       </ul>
@@ -116,6 +116,12 @@ describe("hkui-sidebar-navigation", () => {
     expect(nav.querySelectorAll(".hkui-sidebar-navigation-item")).toHaveLength(6);
     expect(getComputedStyle(label).position).toBe("absolute");
     expect(label.getBoundingClientRect().width).toBeLessThanOrEqual(1);
+    const end = host.querySelector<HTMLElement>(".hkui-sidebar-navigation-end")!;
+    expect(getComputedStyle(end).position).toBe("absolute");
+    expect(end.getBoundingClientRect().width).toBeLessThanOrEqual(1);
+    const badge = host.querySelector<HTMLElement>(".hkui-sidebar-navigation-badge")!;
+    expect(getComputedStyle(badge).display).toBe("flex");
+    expect(getComputedStyle(badge).alignItems).toBe("center");
     expect(getComputedStyle(label).display).not.toBe("none");
     expect(getComputedStyle(host.querySelector("h2")!).display).toBe("none");
     const nested = host.querySelector(

@@ -16,6 +16,7 @@
  *
  * 속성
  *   data-size       s · m(기본) · l · xl   창 폭. xl은 좁은 화면(40rem 아래)에서 화면 전체를 채운다
+ *   data-placement  center(기본) · top     창의 세로 위치. top은 위쪽 여백에 고정해 높이가 변해도 상단이 흔들리지 않는다
  *   data-material   solid · frost · glass   면의 재질. 생략하면 불투명(solid)을 쓰고, 지정할 때만 반투명 재질을 입힌다
  *
  * 접근성
@@ -93,11 +94,21 @@
     --_width: 72rem;
   }
 
+  /* 커맨드 검색·다단계 폼처럼 높이가 바뀌는 창은 위쪽 여백에 고정해 상단이 출렁이지 않게 한다. */
+  .hkui-modal-dialog[data-placement="top"] {
+    --_top-offset: min(12vh, 6rem);
+
+    margin-block: var(--_top-offset) auto;
+    max-height: calc(100dvh - var(--_top-offset) - 2rem);
+    transform-origin: top center;
+  }
+
   @media (width < 40rem) {
     .hkui-modal-dialog[data-size="xl"] {
       width: 100vw;
       height: 100dvh;
       max-height: none;
+      margin: 0;
       border: 0;
       border-radius: 0;
     }

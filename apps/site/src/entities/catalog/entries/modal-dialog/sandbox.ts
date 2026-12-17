@@ -17,6 +17,7 @@ export const MODAL_DIALOG_TEXT = {
 /** 모달 다이얼로그 예시 하나의 값. 조작 이름과 같다. */
 export interface ModalDialogValues {
   size: Contract["modalDialog"]["size"];
+  placement: Contract["modalDialog"]["placement"];
   material: Contract["modalDialog"]["material"] | "";
   open: boolean;
 }
@@ -27,6 +28,7 @@ export const MODAL_DIALOG_SANDBOX: SandboxSpec = {
   controls: [
     ...contractControls(contract.modalDialog, {
       size: SIZE_LABEL,
+      placement: { label: "위치", values: { center: "가운데", top: "위쪽" } },
       material: MATERIAL_LABEL,
     }),
     { kind: "flag", name: "open", label: "열어 두기", group: "보기" },
@@ -34,6 +36,7 @@ export const MODAL_DIALOG_SANDBOX: SandboxSpec = {
   scenes: [
     { id: "base", label: "눌러서 열기", spread: null, values: {} },
     { id: "open", label: "열린 모습", spread: null, values: { open: true } },
+    { id: "top", label: "위쪽 고정", spread: null, values: { placement: "top", open: true } },
     { id: "narrow", label: "좁은 창", spread: null, values: { size: "s", open: true } },
     { id: "wide", label: "넓은 창", spread: null, values: { size: "l", open: true } },
   ],

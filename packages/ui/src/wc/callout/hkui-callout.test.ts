@@ -97,4 +97,18 @@ describe("hkui-callout", () => {
     await host.updateComplete;
     expect(defaultIcon(host)!.querySelector("svg.custom-warning")).not.toBeNull();
   });
+
+  it("본문을 .hkui-callout-body로 감싸 텍스트와 인라인 요소가 2열로 깨지지 않는다", async () => {
+    const [host] = await mount(
+      `<hkui-callout color="brand"><strong>연동</strong> — <code>/mcp</code>와 <a href="#setup">설정</a>을 확인하세요.</hkui-callout>`,
+    );
+    const box = host.querySelector<HTMLElement>(".hkui-callout")!;
+    const icon = box.querySelector<HTMLElement>('[slot="icon"]')!.getBoundingClientRect();
+    const body = box.querySelector<HTMLElement>(".hkui-callout-body")!;
+    expect(body.parentElement).toBe(box);
+    expect(body.getBoundingClientRect().left).toBeGreaterThan(icon.right);
+    expect(body.querySelector("code")!.getBoundingClientRect().left).toBeGreaterThan(icon.right);
+    expect(body.textContent).toContain("/mcp");
+    expect(await axeViolations()).toEqual([]);
+  });
 });

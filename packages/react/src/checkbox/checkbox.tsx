@@ -6,7 +6,7 @@ type CheckboxContract = Contract["checkbox"];
 /** 체크박스 속성. 이 인터페이스에 직접 적은 속성이 문서 속성 표가 된다. 나머지는 기본 input 속성을 그대로 받는다. */
 export interface CheckboxProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
-  "type" | "size"
+  "type" | "size" | "children"
 > {
   /**
    * 크기
@@ -17,6 +17,8 @@ export interface CheckboxProps extends Omit<
   indeterminate?: boolean;
   /** 잘못된 값(aria-invalid). 필수 동의를 하지 않았을 때 등 */
   invalid?: boolean;
+  /** 네이티브 input이라 자식을 받을 수 없다. 글자는 바깥 <label>로 감싼다 */
+  children?: never;
 }
 
 /**

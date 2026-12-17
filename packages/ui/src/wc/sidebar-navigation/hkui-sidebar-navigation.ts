@@ -6,6 +6,7 @@ import { HkuiElement } from "../shared/hkui-element";
  * `<hkui-sidebar-navigation>` · 사이드바. 그룹 제목과 링크, 현재 위치 표시를 갖춘 왼쪽 메뉴다.
  * 안에 `<nav class="hkui-sidebar-navigation">`을 그리고, 쓰는 쪽이 넣은 머리말·본문·묶음·항목을 그대로 옮긴다.
  * 묶음 제목과 항목은 .hkui-sidebar-navigation-* 클래스로 적고, 현재 화면 항목에 aria-current="page"를 준다.
+ * 개수·상태 알약은 .hkui-sidebar-navigation-badge, 단축키·이동 화살표처럼 배경 없는 끝 보조 요소는 .hkui-sidebar-navigation-end를 쓴다.
  *
  * ```html
  * <hkui-sidebar-navigation label="주 메뉴">

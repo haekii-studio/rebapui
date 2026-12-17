@@ -6,6 +6,7 @@ type SidebarNavigationContract = Contract["sidebarNavigation"];
 /**
  * 사이드바. 원래 nav 요소에 붙여 디자인 시스템 CSS(.hkui-sidebar-navigation)의 왼쪽 메뉴로 만든다.
  * 안에 머리말·본문·묶음·항목을 .hkui-sidebar-navigation-* 클래스로 그대로 적고, 현재 화면 항목에 aria-current="page"를 준다.
+ * 개수·상태 알약은 .hkui-sidebar-navigation-badge, 단축키·이동 화살표처럼 배경 없는 끝 보조 요소는 .hkui-sidebar-navigation-end를 쓴다.
  * 라우터 링크는 routerLinkActive의 ariaCurrentWhenActive로 현재 위치를 이을 수 있다.
  *
  * @example

@@ -20,7 +20,7 @@ const GROUPS: SidebarNavigationGroupData[] = [
   {
     label: "업무",
     items: [
-      { label: "개요", href: "/overview", icon: <Icon /> },
+      { label: "개요", href: "/overview", icon: <Icon />, end: <kbd>⌘K</kbd> },
       { label: "일정", href: "/schedule", icon: <Icon />, current: true, badge: "3" },
       { label: "보관함", href: "/archive", icon: <Icon />, disabled: true },
     ],
@@ -83,6 +83,13 @@ describe("SidebarNavigation", () => {
     expect(current).toHaveLength(1);
     expect(current[0].getAttribute("aria-current")).toBe("page");
     expect(current[0].querySelector(".hkui-sidebar-navigation-badge")!.textContent).toBe("3");
+    expect(
+      getComputedStyle(current[0].querySelector<HTMLElement>(".hkui-sidebar-navigation-badge")!)
+        .display,
+    ).toBe("flex");
+    const end = nav.querySelector<HTMLElement>(".hkui-sidebar-navigation-end")!;
+    expect(end.textContent).toBe("⌘K");
+    expect(getComputedStyle(end).backgroundColor).toBe("rgba(0, 0, 0, 0)");
     expect(getComputedStyle(current[0]).fontWeight).toBe("600");
 
     const disabled = nav.querySelector<HTMLElement>('[aria-disabled="true"]')!;
@@ -118,6 +125,9 @@ describe("SidebarNavigation", () => {
     const label = nav.querySelector<HTMLElement>(".hkui-sidebar-navigation-label")!;
     expect(getComputedStyle(label).position).toBe("absolute");
     expect(label.getBoundingClientRect().width).toBeLessThanOrEqual(1);
+    const end = nav.querySelector<HTMLElement>(".hkui-sidebar-navigation-end")!;
+    expect(getComputedStyle(end).position).toBe("absolute");
+    expect(end.getBoundingClientRect().width).toBeLessThanOrEqual(1);
     expect(getComputedStyle(nav.querySelector("h2")!).display).toBe("none");
     expect(await violations(container)).toEqual([]);
   });

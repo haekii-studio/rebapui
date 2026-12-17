@@ -16,6 +16,7 @@ import { HkuiSidebarNavigation } from "./sidebar-navigation";
               <li>
                 <a class="hkui-sidebar-navigation-item" href="/overview">
                   <span class="hkui-sidebar-navigation-label">개요</span>
+                  <span class="hkui-sidebar-navigation-end"><kbd>⌘K</kbd></span>
                 </a>
               </li>
               <li>

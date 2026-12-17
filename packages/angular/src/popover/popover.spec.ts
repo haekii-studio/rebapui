@@ -7,7 +7,7 @@ import { HkuiPopover } from "./popover";
   imports: [HkuiButton, HkuiPopover],
   template: `
     <button hkuiButton popovertarget="options">보기</button>
-    <div hkuiPopover id="options" label="보기 옵션" material="glass">내용</div>
+    <div hkuiPopover id="options" label="보기 옵션" placement="top" material="glass">내용</div>
   `,
 })
 class Host {}
@@ -21,6 +21,7 @@ describe("HkuiPopover", () => {
     const panel = element.querySelector<HTMLElement>(".hkui-popover")!;
     expect(panel.getAttribute("popover")).toBe("auto");
     expect(panel.getAttribute("aria-label")).toBe("보기 옵션");
+    expect(panel.dataset["placement"]).toBe("top");
     expect(panel.dataset["material"]).toBe("glass");
     element.querySelector("button")!.click();
     expect(panel.matches(":popover-open")).toBe(true);

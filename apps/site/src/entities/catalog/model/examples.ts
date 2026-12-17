@@ -173,6 +173,7 @@ const PATTERNS: Partial<Record<string, PresetEntry[]>> = {
   "sidebar-navigation": [
     { label: "접는 묶음", values: { collapsible: true } },
     { label: "배지", values: { badges: true } },
+    { label: "끝 보조 요소", values: { endSlot: true } },
     { label: "하위 메뉴", values: { nested: true } },
     { label: "머리말과 푸터", values: { frame: true } },
     { label: "접힌 레일과 배지", values: { collapsed: true, badges: true } },

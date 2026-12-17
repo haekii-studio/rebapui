@@ -34,7 +34,18 @@ const SEARCH_ART = EMPTY_STATE_ASSETS.find(
   (asset) => asset.style === "drawing" && asset.kind === "search" && asset.variant === 1,
 )!;
 
-const USAGE = `import { renderIconSvg } from "@haekii-studio/ui/assets/icons";
+const USAGE = `// 1) React — 경량 <Icon> 서브패스
+import { Icon } from "@haekii-studio/ui-react/icons";
+
+<Icon name="search" variant="duotone" size={20} />;
+<Icon name="alert-circle" label="오류" />;
+
+// 2) Angular — HkuiIcon 디렉티브 서브패스
+// import { HkuiIcon } from "@haekii-studio/ui-angular/icons";
+// <svg hkuiIcon="search" variant="duotone" [size]="20"></svg>
+
+// 3) 바닐라 · 웹 컴포넌트 — 완성된 <svg> 문자열
+import { renderIconSvg } from "@haekii-studio/ui/assets/icons";
 
 // 크기를 주지 않으면 바깥 CSS 크기를 따르고, 색은 글자색(currentColor)을 따릅니다.
 button.innerHTML = renderIconSvg("search", { variant: "duotone", size: 20 });
@@ -302,11 +313,13 @@ const alert = renderIconSvg("alert-circle", { label: "오류" });`;
     </p>
     <h2 id="usage">코드에서 쓰기</h2>
     <p>
-      <code>renderIconSvg</code>는 완성된 <code>&lt;svg&gt;</code> 문자열을 돌려줍니다. 웹
-      컴포넌트·리액트·앵귤러 어디서나 그대로 넣어 쓸 수 있고, 색은 글자색(<code>currentColor</code>
-      )을 따릅니다.
+      React는 <code>@haekii-studio/ui-react/icons</code>의 <code>Icon</code>, Angular는{" "}
+      <code>@haekii-studio/ui-angular/icons</code>의 <code>HkuiIcon</code>, 바닐라·웹 컴포넌트는{" "}
+      <code>@haekii-studio/ui/assets/icons</code>의 <code>renderIconSvg</code>를 씁니다. 모두
+      서브패스로 분리되어 아이콘을 쓰는 화면에서만 번들에 실리고, 색은 글자색(
+      <code>currentColor</code>)을 따릅니다.
     </p>
-    <CodeBlock code={USAGE} lang="ts" />
+    <CodeBlock code={USAGE} lang="tsx" />
     <p class="note">
       화살표처럼 방향이 있는 아이콘에는 <code>data-flip-rtl</code> 속성이 붙어, 오른쪽에서 왼쪽으로
       읽는(RTL) 화면에서 <code>@haekii-studio/ui</code>의 CSS가 자동으로 좌우를 뒤집습니다.

@@ -20,17 +20,24 @@ describe("hkui-popover", () => {
     expect(popover.querySelector("p")!.textContent).toBe("내용");
   });
 
-  it("재질을 호스트의 data 속성으로 옮기고, 비우면 지운다", async () => {
+  it("배치 방향과 재질을 호스트의 data 속성으로 옮기고, 비우면 지운다", async () => {
     await mount(MARKUP);
     const popover = document.getElementById("view-options") as HTMLElement & {
       updateComplete: Promise<boolean>;
     };
+    const defaultArea = getComputedStyle(popover).positionArea;
+    popover.setAttribute("placement", "top");
     popover.setAttribute("material", "glass");
     await popover.updateComplete;
+    expect(popover.dataset.placement).toBe("top");
     expect(popover.dataset.material).toBe("glass");
+    expect(getComputedStyle(popover).positionArea).not.toBe(defaultArea);
+    popover.removeAttribute("placement");
     popover.removeAttribute("material");
     await popover.updateComplete;
+    expect(popover.hasAttribute("data-placement")).toBe(false);
     expect(popover.hasAttribute("data-material")).toBe(false);
+    expect(getComputedStyle(popover).positionArea).toBe(defaultArea);
   });
 
   it("hkui-button의 popovertarget으로 열고 닫힌다", async () => {

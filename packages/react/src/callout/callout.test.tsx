@@ -82,4 +82,21 @@ describe("Callout", () => {
     );
     resetIcons();
   });
+
+  it("텍스트와 인라인 요소를 섞어 써도 본문 래퍼(.hkui-callout-body) 안에서 2열이 유지된다", async () => {
+    const { container } = await render(
+      <main>
+        <Callout color="brand">
+          <strong>연동</strong> — <code>/mcp</code>와 <a href="#setup">설정</a>을 확인하세요.
+        </Callout>
+      </main>,
+    );
+    const box = container.querySelector<HTMLElement>(".hkui-callout")!;
+    const icon = box.querySelector<HTMLElement>('[slot="icon"]')!.getBoundingClientRect();
+    const body = box.querySelector<HTMLElement>(".hkui-callout-body")!;
+    expect(body.parentElement).toBe(box);
+    expect(body.getBoundingClientRect().left).toBeGreaterThan(icon.right);
+    expect(body.querySelector("code")!.getBoundingClientRect().left).toBeGreaterThan(icon.right);
+    expect((await axe.run(container)).violations).toEqual([]);
+  });
 });

@@ -9,6 +9,7 @@ export const POPOVER_BODY = "표시할 열을 고릅니다.";
 
 /** 팝오버 예시 하나의 값. 조작 이름과 같다. */
 export interface PopoverValues {
+  placement: Contract["popover"]["placement"];
   material: Contract["popover"]["material"] | "";
   open: boolean;
   trigger: string;
@@ -17,7 +18,13 @@ export interface PopoverValues {
 export const POPOVER_SANDBOX: SandboxSpec = {
   slug: "popover",
   controls: [
-    ...contractControls(contract.popover, { material: MATERIAL_LABEL }),
+    ...contractControls(contract.popover, {
+      placement: {
+        label: "방향",
+        values: { bottom: "아래", top: "위", start: "시작(왼쪽)", end: "끝(오른쪽)" },
+      },
+      material: MATERIAL_LABEL,
+    }),
     { kind: "flag", name: "open", label: "열어 두기", group: "보기" },
     { kind: "text", name: "trigger", label: "여는 버튼 텍스트", default: "보기 옵션" },
   ],

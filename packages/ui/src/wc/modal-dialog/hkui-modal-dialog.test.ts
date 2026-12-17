@@ -63,6 +63,22 @@ describe("hkui-modal-dialog", () => {
     else expect(dialog.offsetWidth).toBeLessThan(document.documentElement.clientWidth);
   });
 
+  it("placement=top이면 위쪽 여백에 고정되고 내용이 늘어나도 상단이 흔들리지 않는다", async () => {
+    const host = find(await mount(MARKUP));
+    host.setAttribute("placement", "top");
+    await host.updateComplete;
+    host.show();
+    const dialog = host.dialog!;
+    expect(dialog.dataset.placement).toBe("top");
+    await Promise.all(dialog.getAnimations().map((animation) => animation.finished));
+    const topBefore = dialog.getBoundingClientRect().top;
+    const filler = document.createElement("div");
+    filler.style.height = "160px";
+    dialog.append(filler);
+    expect(Math.abs(dialog.getBoundingClientRect().top - topBefore)).toBeLessThan(1);
+    host.close();
+  });
+
   it("열린 상태에서 접근성 규칙 위반이 없다", async () => {
     const host = find(await mount(MARKUP));
     host.show();

@@ -11,11 +11,13 @@ import { HkuiElement } from "../shared/hkui-element";
  * ```
  *
  * @attr label - 면의 이름(aria-label)
+ * @attr placement - 기준 버튼 대비 열리는 방향
  * @attr material - 면의 재질
  */
 @customElement("hkui-popover")
 export class HkuiPopover extends HkuiElement {
   @property() label?: string;
+  @property({ reflect: true }) placement?: string;
   @property({ reflect: true }) material?: string;
 
   override connectedCallback() {
@@ -31,7 +33,9 @@ export class HkuiPopover extends HkuiElement {
   protected override updated() {
     if (this.label) this.setAttribute("aria-label", this.label);
     else this.removeAttribute("aria-label");
-    // 태그 자신이 면이라 재질을 호스트의 data 속성으로 옮긴다.
+    // 태그 자신이 면이라 배치 방향과 재질을 호스트의 data 속성으로 옮긴다.
+    if (this.placement) this.setAttribute("data-placement", this.placement);
+    else this.removeAttribute("data-placement");
     if (this.material) this.setAttribute("data-material", this.material);
     else this.removeAttribute("data-material");
   }

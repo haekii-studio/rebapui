@@ -7,5 +7,5 @@
     "strictTemplates": true,
     "strictInjectionParameters": true
   },
-  "include": ["src"]
+  "include": ["src", "icons/src"]
 }

@@ -1,7 +1,7 @@
 import {
   booleanAttribute,
+  Component,
   DestroyRef,
-  Directive,
   effect,
   ElementRef,
   inject,
@@ -35,7 +35,7 @@ const DEFAULT_ICON = "data-hkui-default-icon";
  * </div>
  * ```
  */
-@Directive({
+@Component({
   selector: "div[hkuiCallout]",
   host: {
     class: "hkui-callout",
@@ -43,6 +43,8 @@ const DEFAULT_ICON = "data-hkui-default-icon";
     "[attr.data-variant]": "variant() ?? null",
     "[attr.data-size]": "size() ?? null",
   },
+  template:
+    '<ng-content select="[slot=icon]" /><div class="hkui-callout-body"><ng-content /></div>',
 })
 export class HkuiCallout {
   /**

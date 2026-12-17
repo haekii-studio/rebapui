@@ -6,8 +6,10 @@
  *
  *   <div class="hkui-callout" data-color="warning">
  *     <svg slot="icon" aria-hidden="true">…</svg>
- *     <strong>저장 공간이 거의 찼습니다</strong>
- *     <p>남은 공간이 5% 아래입니다.</p>
+ *     <div class="hkui-callout-body">
+ *       <strong>저장 공간이 거의 찼습니다</strong>
+ *       <p>남은 공간이 5% 아래입니다.</p>
+ *     </div>
  *   </div>
  *
  * 속성
@@ -76,6 +78,23 @@
   .hkui-callout > * {
     grid-column: -2;
     margin: 0;
+  }
+
+  /*
+   * 본문 래퍼(.hkui-callout-body). 일반 텍스트와 <code>·<strong>·<a> 같은 인라인 요소를 섞어 써도
+   * 2열 안에 자연스럽게 흐르도록 블록 흐름을 유지하고, 안쪽 블록 요소 사이만 0.5em 띄운다.
+   */
+  .hkui-callout-body {
+    min-width: 0;
+  }
+
+  .hkui-callout-body > :where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, pre, blockquote, div, hr) {
+    margin-block: 0;
+  }
+
+  .hkui-callout-body
+    > :not(:first-child):where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, pre, blockquote, div, hr) {
+    margin-block-start: 0.5em;
   }
 
   /* 아이콘은 첫 줄 높이 가운데에 맞춘다(줄 높이 1.5em, 아이콘 1.25em). */

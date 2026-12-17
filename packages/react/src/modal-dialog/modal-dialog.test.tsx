@@ -8,13 +8,14 @@ import { ModalDialog } from "./modal-dialog";
 describe("ModalDialog", () => {
   it("모달 dialog로 열리고 Esc로 닫힌다", async () => {
     const { container } = await render(
-      <ModalDialog id="rename" size="s" label="이름 바꾸기">
+      <ModalDialog id="rename" size="s" placement="top" label="이름 바꾸기">
         <h2>이름 바꾸기</h2>
       </ModalDialog>,
     );
     const dialog = container.querySelector("dialog")!;
     expect(dialog.className).toBe("hkui-modal-dialog");
     expect(dialog.dataset.size).toBe("s");
+    expect(dialog.dataset.placement).toBe("top");
     expect(dialog.getAttribute("closedby")).toBe("any");
     dialog.showModal();
     expect(dialog.matches(":modal")).toBe(true);

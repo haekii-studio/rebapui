@@ -4,12 +4,20 @@
 //   - 테마 이름: 디자인 시스템 themes/*.css 파일 이름
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const cssRoot = join(root, "src/styles");
 const { name, version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const manifest = JSON.parse(readFileSync(join(root, "dist/custom-elements.json"), "utf8"));
+
+// 내장 자산 요약도 손으로 적지 않고 직전에 빌드한 dist/assets·dist/core 모듈에서 직접 읽는다.
+const [iconsAsset, emptyStateAsset, avatarsAsset, coreIcons] = await Promise.all([
+  import(pathToFileURL(join(root, "dist/assets/icons.js")).href),
+  import(pathToFileURL(join(root, "dist/assets/empty-state.js")).href),
+  import(pathToFileURL(join(root, "dist/assets/avatars.js")).href),
+  import(pathToFileURL(join(root, "dist/core/utils/icons.js")).href),
+]);
 
 /** CSS 머리말 "속성" 묶음에서 data-<이름> 줄의 값 설명을 읽는다. 없으면 빈 Map. */
 function attributeValues(slug) {
@@ -115,5 +123,46 @@ for (const tag of tags) {
   }
 }
 
+const iconGroups = iconsAsset.ICON_CATEGORIES.map((category) => {
+  const names = iconsAsset.listIcons(category).map((item) => item.name);
+  return `- ${category} (${names.length}): ${names.join(", ")}`;
+});
+const avatarPresets = avatarsAsset.AVATAR_PRESET_STYLES.flatMap((style) =>
+  avatarsAsset.listAvatarPresets(style),
+);
+
+lines.push(
+  "## 내장 그림 자산",
+  "",
+  "외부 아이콘 라이브러리(lucide-react·heroicons 등)를 별도 설치하기 전에 @haekii-studio/ui 내장 자산을 먼저 사용한다.",
+  "번들 경량화를 위해 배럴 임포트 없이 필요한 서브패스만 불러온다.",
+  "",
+  `### 아이콘 ${iconsAsset.ICONS.length}종 (${name}/assets/icons)`,
+  "",
+  `규격: Soft Squircle SVG (viewBox="0 0 24 24", stroke-width="1.5", currentColor, RTL 자동 반전). 표현: ${iconsAsset.ICON_VARIANTS.join(" · ")}.`,
+  "- 바닐라/웹 컴포넌트: renderIconSvg(name, { variant, size, strokeWidth, label }), iconBody(name, variant), iconDataUri(name, options), iconsForCore(variant)",
+  '- React 경량 컴포넌트: import { Icon } from "@haekii-studio/ui-react/icons" (<Icon name="search" variant="duotone" size={20} />)',
+  '- Angular 경량 디렉티브: import { HkuiIcon } from "@haekii-studio/ui-angular/icons" (<svg hkuiIcon="search" variant="duotone" [size]="20"></svg>)',
+  ...iconGroups,
+  "",
+  `### 컴포넌트 기본 아이콘 전역 교체 (${name}/core/icons)`,
+  "",
+  `기본 내장 자리 ${coreIcons.ICON_SLOTS.length}종(${coreIcons.ICON_SLOTS.join(", ")})을 앱 진입점에서 configureIcons(overrides, { variant })로 일괄 교체하고 resetIcons()로 복원한다.`,
+  `- 예: configureIcons(iconsForCore("duotone"))`,
+  "",
+  `### 빈 상태 일러스트 ${emptyStateAsset.EMPTY_STATE_ASSETS.length}장 (${name}/assets/empty-state)`,
+  "",
+  `투명 배경 WebP(640x427, 3:2) — 스타일 ${emptyStateAsset.EMPTY_STATE_STYLES.length}종(${emptyStateAsset.EMPTY_STATE_STYLES.join(" · ")}) x 상태 ${emptyStateAsset.EMPTY_STATE_KINDS.length}종(${emptyStateAsset.EMPTY_STATE_KINDS.join(" · ")}) x ${emptyStateAsset.EMPTY_STATE_VARIANTS.length}종(01~03).`,
+  `- 개별 임포트: ${name}/assets/empty-state/<style>/<kind>-0<n>.webp`,
+  "- 테마 권장 매칭: modern -> drawing(다크 자동 반전 + drawingRecolorMatrix/renderDrawingRecolorFilterSvg), soft -> modern-3d, retro -> pixel-8bit",
+  "- 주요 API: EMPTY_STATE_ASSETS, emptyStateAssetSpecifier, pickEmptyStateVariant, drawingRecolorMatrix, renderDrawingRecolorFilterSvg",
+  "",
+  `### 기본 아바타 프리셋 ${avatarPresets.length}종 (${name}/assets/avatars)`,
+  "",
+  `외부 요청 없이 시드 기반 결정적 SVG(viewBox="0 0 128 128")를 만든다. 스타일: ${avatarsAsset.AVATAR_PRESET_STYLES.join(" · ")}(각 12종).`,
+  "- 주요 API: avatarPresetDataUri({ style, seed }), pickAvatar(seed, style), renderAvatarPresetSvg, listAvatarPresets",
+  "",
+);
+
 writeFileSync(join(root, "dist/llms.txt"), `${lines.join("\n").trimEnd()}\n`);
-console.log(`dist/llms.txt: 태그 ${tags.length}개`);
+console.log(`dist/llms.txt: 태그 ${tags.length}개 · 아이콘 ${iconsAsset.ICONS.length}종`);

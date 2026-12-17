@@ -47,10 +47,17 @@ export function Callout({
   children,
   ...rest
 }: CalloutProps) {
-  // 자식에 slot="icon"을 직접 둔 경우도 쓰는 쪽 아이콘으로 본다.
-  const slotted = Children.toArray(children).some(
-    (child) => isValidElement<{ slot?: string }>(child) && child.props.slot === "icon",
-  );
+  // 자식에 slot="icon"을 직접 둔 경우도 쓰는 쪽 아이콘으로 분리해 첫 열에 두고, 나머지는 본문 래퍼에 담는다.
+  const slottedIcons: ReactNode[] = [];
+  const bodyChildren: ReactNode[] = [];
+  for (const child of Children.toArray(children)) {
+    if (isValidElement<{ slot?: string }>(child) && child.props.slot === "icon") {
+      slottedIcons.push(child);
+    } else {
+      bodyChildren.push(child);
+    }
+  }
+  const slotted = slottedIcons.length > 0;
   const defaultSlot =
     icon === undefined && !hideIcon && !slotted ? getStatusIconSlot(color ?? "brand") : undefined;
   const defaultIcon = useIconSvg(defaultSlot);
@@ -76,7 +83,8 @@ export function Callout({
           dangerouslySetInnerHTML={{ __html: defaultIcon }}
         />
       )}
-      {children}
+      {slotted && slottedIcons}
+      <div className="hkui-callout-body">{slotted ? bodyChildren : children}</div>
     </div>
   );
 }

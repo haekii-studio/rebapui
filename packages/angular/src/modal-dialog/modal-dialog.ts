@@ -20,6 +20,7 @@ type ModalDialogContract = Contract["modalDialog"];
     class: "hkui-modal-dialog",
     closedby: "any",
     "[attr.data-size]": "size() ?? null",
+    "[attr.data-placement]": "placement() ?? null",
     "[attr.data-material]": "material() || null",
     "[attr.aria-label]": "label()",
   },
@@ -30,6 +31,11 @@ export class HkuiModalDialog {
    * @default "m"
    */
   readonly size = input<ModalDialogContract["size"]>();
+  /**
+   * 창의 세로 위치. top은 위쪽 여백에 고정해 높이가 변해도 상단이 흔들리지 않는다
+   * @default "center"
+   */
+  readonly placement = input<ModalDialogContract["placement"]>();
   /** 창 이름(aria-label) */
   readonly label = input.required<string>();
   /** 면의 재질. 생략하면 불투명(solid)을 쓰고, 지정할 때만 재질을 입힌다 */

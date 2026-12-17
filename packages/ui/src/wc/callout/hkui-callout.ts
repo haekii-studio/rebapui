@@ -60,11 +60,20 @@ export class HkuiCallout extends HkuiElement {
             >`
           : nothing
       }
+      <div class="hkui-callout-body"></div>
     </div>`;
   }
 
   protected override firstUpdated() {
-    this.querySelector(".hkui-callout")!.append(...this.content);
+    const box = this.querySelector(".hkui-callout")!;
+    const body = box.querySelector(".hkui-callout-body")!;
+    for (const node of this.content) {
+      if (node instanceof Element && node.getAttribute("slot") === "icon") {
+        box.insertBefore(node, body);
+      } else {
+        body.append(node);
+      }
+    }
   }
 }
 

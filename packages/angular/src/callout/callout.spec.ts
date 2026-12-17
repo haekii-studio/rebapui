@@ -10,6 +10,9 @@ import { HkuiCallout } from "./callout";
     <div hkuiCallout color="success" variant="plain" size="xs">
       <strong>보고서를 보냈습니다</strong>
     </div>
+    <div hkuiCallout id="inline" color="brand">
+      <strong>연동</strong> — <code>/mcp</code>와 <a href="#setup">설정</a>을 확인하세요.
+    </div>
   `,
 })
 class Host {}
@@ -53,7 +56,12 @@ describe("HkuiCallout", () => {
     expect(box.dataset["color"]).toBe("success");
     expect(box.dataset["variant"]).toBe("plain");
     expect(box.dataset["size"]).toBe("xs");
-    expect(box.querySelector("strong")!.textContent).toBe("보고서를 보냈습니다");
+    expect(box.querySelector(".hkui-callout-body strong")!.textContent).toBe("보고서를 보냈습니다");
+    const inline = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>("#inline")!;
+    const body = inline.querySelector<HTMLElement>(":scope > .hkui-callout-body")!;
+    expect(body).not.toBeNull();
+    expect(body.querySelector("code")!.textContent).toBe("/mcp");
+    expect(body.textContent).toContain("확인하세요.");
   });
 
   it("색에 맞는 기본 아이콘을 맨 앞에 넣고, neutral·hideIcon이면 뺀다", async () => {

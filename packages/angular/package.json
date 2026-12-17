@@ -16,6 +16,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./icons": "./icons/src/index.ts",
     "./api.json": "./dist/api.json",
     "./styles.css": "./src/styles.css",
     "./themes/*.css": "./src/themes/*.css",

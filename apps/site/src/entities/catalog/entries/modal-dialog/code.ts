@@ -6,8 +6,10 @@ import { MODAL_DIALOG_TEXT as T, type ModalDialogValues } from "./sandbox";
 function block(item: ModalDialogValues, impl: Impl, spread: string | null) {
   // 기본값은 적지 않는다. 다만 펼쳐 비교하는 축은 줄마다 차이가 보이도록 늘 적는다.
   const size = spread === "size" || item.size !== "m" ? ` size="${item.size}"` : "";
+  const placement =
+    spread === "placement" || item.placement !== "center" ? ` placement="${item.placement}"` : "";
   const material = item.material ? ` material="${item.material}"` : "";
-  const attrs = `${size}${material}`;
+  const attrs = `${size}${placement}${material}`;
   const open = `command="show-modal" commandfor="${T.id}"`;
   const close = `command="close" commandfor="${T.id}"`;
   if (impl === "wc")

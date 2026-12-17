@@ -109,6 +109,7 @@
               hkuiPopover
               [id]="id"
               [label]="values.trigger"
+              [placement]="values.placement !== 'bottom' ? values.placement : undefined"
               [material]="values.material || undefined"
             >
               <p>{{ popoverBody }}</p>
@@ -637,6 +638,7 @@
               hkuiModalDialog
               [id]="t.id"
               [size]="values.size"
+              [placement]="values.placement !== 'center' ? values.placement : undefined"
               [material]="values.material || undefined"
               [label]="t.title"
               [attr.data-open-on-render]="values.open ? '' : null"
@@ -758,6 +760,9 @@
           <span class="hkui-sidebar-navigation-label">{{ link.label }}</span>
           @if (link.badge) {
             <span class="hkui-sidebar-navigation-badge">{{ link.badge }}</span>
+          }
+          @if (link.end) {
+            <span class="hkui-sidebar-navigation-end">{{ link.end }}</span>
           }
         </a>
         @if (link.items) {

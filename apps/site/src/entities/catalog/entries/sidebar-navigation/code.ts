@@ -26,6 +26,9 @@ function htmlItem(link: SidebarNavigationLink, impl: Impl, depth: number): strin
     ...(link.badge
       ? [`${pad(depth + 2)}<span class="hkui-sidebar-navigation-badge">${link.badge}</span>`]
       : []),
+    ...(link.end
+      ? [`${pad(depth + 2)}<span class="hkui-sidebar-navigation-end">${link.end}</span>`]
+      : []),
     `${pad(depth + 1)}</a>`,
   ];
   if (link.items) lines.push(...htmlList(link.items, impl, depth + 1));
@@ -87,6 +90,7 @@ function reactItem(link: SidebarNavigationLink, depth: number): string[] {
   const fields = [`label: "${link.label}"`, `href: "${link.href}"`];
   if (link.icon) fields.push(`icon: ${REACT_ICON}`);
   if (link.badge) fields.push(`badge: "${link.badge}"`);
+  if (link.end) fields.push(`end: "${link.end}"`);
   if (link.current) fields.push("current: true");
   if (link.disabled) fields.push("disabled: true");
   if (!link.items) return [`${pad(depth)}{ ${fields.join(", ")} },`];

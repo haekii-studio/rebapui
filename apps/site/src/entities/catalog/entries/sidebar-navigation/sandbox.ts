@@ -24,6 +24,8 @@ export interface SidebarNavigationValues {
   collapsible: boolean;
   /** 일정·문서 항목 끝에 개수 배지를 둔다 */
   badges: boolean;
+  /** 항목 끝에 단축키 같은 보조 요소를 둔다 */
+  endSlot: boolean;
   /** 프로젝트 항목 하나 아래에 하위 메뉴를 둔다 */
   nested: boolean;
   /** 프로젝트 항목 하나를 비활성으로 둔다 */
@@ -41,6 +43,7 @@ export interface SidebarNavigationLink {
   icon?: SidebarNavigationIcon;
   current?: boolean;
   badge?: string;
+  end?: string;
   disabled?: boolean;
   items?: readonly SidebarNavigationLink[];
 }
@@ -64,7 +67,12 @@ export const SIDEBAR_NAVIGATION_TEXT = {
 /** 예시 하나에 놓을 머리말·묶음·푸터. */
 export function sidebarNavigationData(item: SidebarNavigationValues) {
   const work: SidebarNavigationLink[] = [
-    { label: "개요", href: "/overview", icon: "overview" },
+    {
+      label: "개요",
+      href: "/overview",
+      icon: "overview",
+      end: item.endSlot ? "⌘K" : undefined,
+    },
     {
       label: "일정",
       href: "/schedule",
@@ -122,6 +130,7 @@ export const SIDEBAR_NAVIGATION_SANDBOX: SandboxSpec = {
     }),
     { kind: "flag", name: "collapsible", label: "접는 묶음", group: "동작" },
     { kind: "flag", name: "badges", label: "배지", group: "내용" },
+    { kind: "flag", name: "endSlot", label: "끝 보조 요소", group: "내용" },
     { kind: "flag", name: "nested", label: "하위 메뉴", group: "내용" },
     { kind: "flag", name: "frame", label: "머리말과 푸터", group: "내용" },
     { kind: "flag", name: "disabled", label: "비활성 항목", group: "상태" },

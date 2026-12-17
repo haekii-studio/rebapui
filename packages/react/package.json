@@ -21,6 +21,7 @@
   ],
   "exports": {
     ".": "./src/index.ts",
+    "./icons": "./src/icons/index.ts",
     "./api.json": "./dist/api.json",
     "./styles.css": "./src/styles.css",
     "./themes/*.css": "./src/themes/*.css",
@@ -35,6 +36,10 @@
       ".": {
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
+      },
+      "./icons": {
+        "types": "./dist/icons/index.d.ts",
+        "default": "./dist/icons/index.js"
       },
       "./api.json": "./dist/api.json",
       "./styles.css": "./src/styles.css",

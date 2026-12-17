@@ -6,13 +6,15 @@ type SwitchContract = Contract["switch"];
 /** 스위치 속성. 이 인터페이스에 직접 적은 속성이 문서 속성 표가 된다. 나머지는 기본 input 속성을 그대로 받는다. */
 export interface SwitchProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
-  "type" | "size" | "role"
+  "type" | "size" | "role" | "children"
 > {
   /**
    * 크기
    * @default "m"
    */
   size?: SwitchContract["size"];
+  /** 네이티브 input이라 자식을 받을 수 없다. 글자는 바깥 <label>로 감싼다 */
+  children?: never;
 }
 
 /**

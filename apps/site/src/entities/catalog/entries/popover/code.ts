@@ -3,30 +3,33 @@ import type { Values } from "../../model/sandbox";
 import type { Impl } from "../../model/types";
 import { POPOVER_BODY, type PopoverValues } from "./sandbox";
 
-function block(item: PopoverValues, impl: Impl) {
+function block(item: PopoverValues, impl: Impl, spread: string | null) {
   const body = `  <p>${POPOVER_BODY}</p>`;
+  const placement =
+    spread === "placement" || item.placement !== "bottom" ? ` placement="${item.placement}"` : "";
   const material = item.material ? ` material="${item.material}"` : "";
+  const attrs = `${placement}${material}`;
   if (impl === "wc")
     return [
       `<hkui-button variant="filled" popovertarget="view-options">${item.trigger}</hkui-button>`,
-      `<hkui-popover id="view-options"${material} label="${item.trigger}">`,
+      `<hkui-popover id="view-options"${attrs} label="${item.trigger}">`,
       body,
       `</hkui-popover>`,
     ].join("\n");
   if (impl === "react")
     return [
       `<Button variant="filled" popoverTarget="view-options">${item.trigger}</Button>`,
-      `<Popover id="view-options"${material} label="${item.trigger}">`,
+      `<Popover id="view-options"${attrs} label="${item.trigger}">`,
       body,
       `</Popover>`,
     ].join("\n");
   return [
     `<button hkuiButton variant="filled" popovertarget="view-options">${item.trigger}</button>`,
-    `<div hkuiPopover id="view-options"${material} label="${item.trigger}">`,
+    `<div hkuiPopover id="view-options"${attrs} label="${item.trigger}">`,
     body,
     `</div>`,
   ].join("\n");
 }
 
-export const popoverCode = (items: Values[], impl: Impl) =>
-  items.map((item) => block(item as unknown as PopoverValues, impl)).join("\n\n");
+export const popoverCode = (items: Values[], impl: Impl, spread: string | null = null) =>
+  items.map((item) => block(item as unknown as PopoverValues, impl, spread)).join("\n\n");

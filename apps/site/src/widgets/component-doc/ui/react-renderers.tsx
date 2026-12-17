@@ -197,7 +197,12 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         <Button variant="filled" popoverTarget={id}>
           {item.trigger}
         </Button>
-        <Popover id={id} label={item.trigger} material={item.material || undefined}>
+        <Popover
+          id={id}
+          label={item.trigger}
+          placement={item.placement !== "bottom" ? item.placement : undefined}
+          material={item.material || undefined}
+        >
           <p>{POPOVER_BODY}</p>
         </Popover>
       </>
@@ -270,7 +275,13 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         <Button variant="filled" {...{ command: "show-modal", commandfor: id }}>
           {T.trigger}
         </Button>
-        <ModalDialog id={id} size={item.size} material={item.material || undefined} label={T.title}>
+        <ModalDialog
+          id={id}
+          size={item.size}
+          placement={item.placement !== "center" ? item.placement : undefined}
+          material={item.material || undefined}
+          label={T.title}
+        >
           <h2>{T.title}</h2>
           <p>{T.body}</p>
           <TextField name="name" aria-label={T.field} defaultValue={T.value} />
@@ -597,6 +608,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
       href: link.href,
       icon: link.icon ? <Svg icon={icons[link.icon]} /> : undefined,
       badge: link.badge,
+      end: link.end,
       current: link.current,
       disabled: link.disabled,
       items: link.items?.map(toItem),

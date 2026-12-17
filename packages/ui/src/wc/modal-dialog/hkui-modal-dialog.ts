@@ -14,6 +14,7 @@ import { HkuiElement } from "../shared/hkui-element";
  * ```
  *
  * @attr size - 창 폭
+ * @attr placement - 창의 세로 위치
  * @attr material - 면의 재질
  * @attr label - 창 이름(aria-label)
  * @fires close - 창이 닫힐 때(Esc·가림막·닫기 버튼·close() 모두)
@@ -21,6 +22,7 @@ import { HkuiElement } from "../shared/hkui-element";
 @customElement("hkui-modal-dialog")
 export class HkuiModalDialog extends HkuiElement {
   @property({ reflect: true }) size?: string;
+  @property({ reflect: true }) placement?: string;
   @property({ reflect: true }) material?: string;
   @property() label?: string;
 
@@ -52,6 +54,7 @@ export class HkuiModalDialog extends HkuiElement {
       class="hkui-modal-dialog"
       id=${this.dialogId ?? nothing}
       data-size=${this.size ?? nothing}
+      data-placement=${this.placement ?? nothing}
       data-material=${this.material ?? nothing}
       closedby="any"
       aria-label=${this.label ?? nothing}

@@ -50,6 +50,18 @@ describe("Switch", () => {
     expect(input.checked).toBe(true);
     expect((await axe.run(container)).violations).toEqual([]);
   });
+
+  it("void input이라 children을 넘기면 타입 검사에서 차단된다", () => {
+    const typeCheckOnly = () => (
+      <>
+        {/* @ts-expect-error Checkbox는 네이티브 input이라 children을 받지 않는다 */}
+        <Checkbox>라벨</Checkbox>
+        {/* @ts-expect-error Switch는 네이티브 input이라 children을 받지 않는다 */}
+        <Switch>라벨</Switch>
+      </>
+    );
+    expect(typeof typeCheckOnly).toBe("function");
+  });
 });
 
 describe("RadioGroup", () => {

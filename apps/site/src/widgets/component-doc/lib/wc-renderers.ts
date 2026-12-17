@@ -204,6 +204,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
     const panel = element("hkui-popover", {
       id,
       label: item.trigger,
+      placement: item.placement !== "bottom" ? item.placement : undefined,
       material: item.material || undefined,
     });
     panel.append(Object.assign(document.createElement("p"), { textContent: POPOVER_BODY }));
@@ -276,6 +277,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
     const panel = element("hkui-modal-dialog", {
       id,
       size: item.size,
+      placement: item.placement !== "center" ? item.placement : undefined,
       material: item.material || undefined,
       label: T.title,
     });
@@ -650,6 +652,11 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
           const badge = element("span", { class: "hkui-sidebar-navigation-badge" });
           badge.textContent = link.badge;
           anchor.append(badge);
+        }
+        if (link.end) {
+          const end = element("span", { class: "hkui-sidebar-navigation-end" });
+          end.textContent = link.end;
+          anchor.append(end);
         }
         li.append(anchor);
         if (link.items) li.append(list(link.items));

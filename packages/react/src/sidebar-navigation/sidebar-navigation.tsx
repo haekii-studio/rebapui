@@ -14,6 +14,8 @@ export interface SidebarNavigationItemData {
   icon?: ReactNode;
   /** 이름 끝 개수·상태 표지 */
   badge?: ReactNode;
+  /** 이름 끝 보조 요소(단축키·이동 화살표 등). 배경 없이 우측 끝에 놓인다 */
+  end?: ReactNode;
   /** 현재 화면 */
   current?: boolean;
   /** 비활성 */
@@ -80,6 +82,8 @@ export interface SidebarNavigationItemProps extends HTMLAttributes<HTMLElement> 
   icon?: ReactNode;
   /** 이름 끝 개수·상태 표지 */
   badge?: ReactNode;
+  /** 이름 끝 보조 요소(단축키·이동 화살표 등). 배경 없이 우측 끝에 놓인다 */
+  end?: ReactNode;
   /** 현재 화면. aria-current="page"를 준다 */
   current?: boolean;
   /** 비활성 */
@@ -99,6 +103,7 @@ export function SidebarNavigationItem({
   href,
   icon,
   badge,
+  end,
   current,
   disabled,
   items,
@@ -120,6 +125,7 @@ export function SidebarNavigationItem({
         )}
         <span className="hkui-sidebar-navigation-label">{children}</span>
         {badge !== undefined && <span className="hkui-sidebar-navigation-badge">{badge}</span>}
+        {end !== undefined && <span className="hkui-sidebar-navigation-end">{end}</span>}
       </>
     ),
   };
@@ -179,6 +185,7 @@ function renderItems(items: readonly SidebarNavigationItemData[]) {
       href={item.href}
       icon={item.icon}
       badge={item.badge}
+      end={item.end}
       current={item.current}
       disabled={item.disabled}
       items={item.items ? renderItems(item.items) : undefined}
