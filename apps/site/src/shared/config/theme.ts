@@ -6,6 +6,7 @@ import { THEMES } from "@/shared/lib/design-tokens";
 const LABELS: Record<string, string> = {
   modern: "모던",
   retro: "레트로",
+  soft: "소프트",
 };
 
 export const THEME = {

@@ -12,7 +12,7 @@ export type Presets = Record<string, ThemeSettings>;
 export const DEFAULT_THEME = "modern";
 
 // 기본 제공 테마의 화면 이름. 없으면 테마 이름을 그대로 보인다.
-const PRESET_LABELS: Record<string, string> = { modern: "모던", retro: "레트로" };
+const PRESET_LABELS: Record<string, string> = { modern: "모던", retro: "레트로", soft: "소프트" };
 export const presetLabel = (theme: string) => PRESET_LABELS[theme] ?? theme;
 
 /**
@@ -28,7 +28,7 @@ interface PlainSetting {
   toggle?: { on: string; off: string };
 }
 
-export const PLAIN_SETTINGS = {
+const PLAIN_SETTINGS = {
   radiusBox: { setting: "radius-box", query: "rb", default: "0.875rem" },
   radiusField: { setting: "radius-field", query: "rf", default: "0.5rem" },
   radiusSelector: { setting: "radius-selector", query: "rs", default: "0.25rem" },

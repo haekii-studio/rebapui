@@ -25,6 +25,7 @@
             "styles": [
               "../../packages/ui/src/styles/index.css",
               "../../packages/ui/src/styles/themes/retro.css",
+              "../../packages/ui/src/styles/themes/soft.css",
               "../site/src/shared/ui/stage.css"
             ],
             "assets": [

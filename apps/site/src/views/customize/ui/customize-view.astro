@@ -801,7 +801,6 @@ const BORDER_WIDTHS = ["0.5", "1", "1.5", "2"];
     fromQuery,
     overrides,
     PLAIN_KEYS,
-    PLAIN_SETTINGS,
     presetLabel,
     shuffle,
     themeCss,
@@ -873,8 +872,17 @@ const BORDER_WIDTHS = ["0.5", "1", "1.5", "2"];
       if (state.neutral !== null) field("neutral").value = String(state.neutral);
       for (const key of PLAIN_KEYS) {
         const toggle = toggleOf(key);
-        if (toggle) checkbox(key).checked = state.plain[key] === toggle.on;
-        else field(key).value = state.plain[key];
+        if (toggle) {
+          checkbox(key).checked = state.plain[key] === toggle.on;
+        } else {
+          const control = field(key);
+          if (control instanceof RadioNodeList) {
+            for (const item of control)
+              if (item instanceof HTMLInputElement) item.checked = item.value === state.plain[key];
+          } else {
+            control.value = state.plain[key];
+          }
+        }
       }
       for (const name of ["fontBody", "fontHeading", "fontLatin", "scale"] as const)
         field(name).value = state[name];
@@ -891,7 +899,7 @@ const BORDER_WIDTHS = ["0.5", "1", "1.5", "2"];
         PLAIN_KEYS.map((key) => {
           const toggle = toggleOf(key);
           if (toggle) return [key, checkbox(key).checked ? toggle.on : toggle.off];
-          return [key, field(key).value || PLAIN_SETTINGS[key].default];
+          return [key, field(key).value || baseState(currentBase, presets).plain[key]];
         }),
       ) as Record<PlainKey, string>,
       fontBody: field("fontBody").value,

@@ -20,13 +20,21 @@ const CARD_PATHS = MATERIALS.map((material) => ({
 }));
 
 // 테마 칸은 테마 수에 맞춰 폭을 나눈다.
-const SHADOW_GAP = 36;
-const SHADOW_W = (500 - SHADOW_GAP * (THEMES.length - 1)) / THEMES.length;
+const SHADOW_PAD = THEMES.length > 2 ? 16 : 30;
+const SHADOW_GAP = THEMES.length > 2 ? 18 : 36;
+const SHADOW_W = (560 - SHADOW_PAD * 2 - SHADOW_GAP * (THEMES.length - 1)) / THEMES.length;
 const SHADOWS = THEMES.map((theme, index) => ({
   theme: theme.value,
   strength: theme.settings.get("shadow-strength") ?? "",
-  x: 30 + index * (SHADOW_W + SHADOW_GAP),
-  d: sketchBox(30 + index * (SHADOW_W + SHADOW_GAP), 344, SHADOW_W, 58, 13, 80 + index * 11),
+  x: SHADOW_PAD + index * (SHADOW_W + SHADOW_GAP),
+  d: sketchBox(
+    SHADOW_PAD + index * (SHADOW_W + SHADOW_GAP),
+    344,
+    SHADOW_W,
+    58,
+    13,
+    80 + index * 11,
+  ),
 }));
 const RAISED_D = sketchBox(30, 228, 228, 60, 13, 41);
 const FLAT_D = sketchBox(302, 228, 228, 60, 13, 53);
