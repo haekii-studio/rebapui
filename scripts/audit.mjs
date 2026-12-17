@@ -98,10 +98,17 @@ function staticChecks() {
 }
 
 // 공개 저장소라 서버 주소·토큰이 커밋되면 안 된다. 의심되는 줄만 짚고 값은 가린다.
+// SVG path 문자열("M…")의 연속된 축약 소수점 좌표는 IPv4 오탐을 막기 위해 IPv4 검사에서만 제외한다.
+const SVG_PATH_LITERAL = /"M-?\d[\d.,\sA-Za-z-]*"/g;
+const OCTET = "(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)";
+const IPV4 = new RegExp(
+  `(?<![.\\d])(?!127\\.0\\.0\\.1(?![.\\d]))(?!0\\.0\\.0\\.0(?![.\\d]))(?:${OCTET}\\.){3}${OCTET}(?![.\\d])`,
+);
+
 function sensitiveLeaks() {
   const files = run("git ls-files").stdout.split("\n").filter(Boolean);
   const patterns = [
-    { kind: "IPv4 주소", regex: /\b(?!127\.0\.0\.1\b)(?!0\.0\.0\.0\b)(?:\d{1,3}\.){3}\d{1,3}\b/ },
+    { kind: "IPv4 주소", regex: IPV4, stripSvgPath: true },
     {
       kind: "토큰·키 값",
       regex: /\b(?:token|secret|password|api[_-]?key)\b\s*[:=]\s*["']?[\w-]{16,}/i,
@@ -114,8 +121,9 @@ function sensitiveLeaks() {
       continue;
     const lines = fs.readFileSync(file, "utf8").split("\n");
     lines.forEach((line, index) => {
-      for (const { kind, regex } of patterns) {
-        if (regex.test(line)) hits.push({ file, line: index + 1, kind });
+      for (const { kind, regex, stripSvgPath } of patterns) {
+        const target = stripSvgPath ? line.replace(SVG_PATH_LITERAL, '""') : line;
+        if (regex.test(target)) hits.push({ file, line: index + 1, kind });
       }
     });
   }
