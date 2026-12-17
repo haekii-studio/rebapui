@@ -49,6 +49,8 @@ jobs:
       - name: Gemini CLI 정비
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # CI(비대화형 환경)에서는 대화형 신뢰 프롬프트를 열 수 없으므로 작업 폴더 신뢰를 환경 변수로 허용한다.
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
         run: |
           if [ -z "${GEMINI_API_KEY:-}" ]; then
             echo "::notice::GEMINI_API_KEY 비밀 값이 설정되지 않아 주간 정비를 건너뜁니다."
