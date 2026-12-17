@@ -185,11 +185,15 @@
     --_bg: var(--hkui-sys-color-surface-raised);
     --_border: var(--hkui-sys-color-surface-border);
     --_shadow: var(--hkui-sys-shadow-m);
+    --_pad: var(--hkui-sys-space-2xs);
 
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-3xs);
     box-sizing: border-box;
     max-height: min(18rem, 50vh);
     margin: 0;
-    padding: var(--hkui-sys-space-2xs);
+    padding: var(--_pad);
     overflow-y: auto;
     /* 스크롤바는 숨긴다. 휠·터치·키보드로는 그대로 스크롤된다. */
     scrollbar-width: none;
@@ -206,13 +210,18 @@
     display: none;
   }
 
+  /* 안쪽 항목 반경은 바깥 박스 반경에서 테두리와 안쪽 여백을 뺀 동심 곡선으로 맞춘다. */
   .hkui-combobox-item {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     gap: var(--hkui-sys-space-xs);
     min-height: calc(2.25rem * var(--hkui-sys-scale-field));
     padding: var(--hkui-sys-space-xs) var(--hkui-sys-space-s);
-    border-radius: var(--hkui-sys-radius-s);
+    border-radius: max(
+      0px,
+      calc(var(--hkui-sys-radius-box) - var(--hkui-sys-border-width-s) - var(--_pad))
+    );
     corner-shape: var(--hkui-sys-corner-box);
     cursor: pointer;
   }

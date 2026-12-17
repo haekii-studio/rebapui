@@ -63,7 +63,7 @@
 - **묶음별 둥글기·곡선·배수**: 컴포넌트를 박스(`box`: 카드·모달·드로어·바텀 시트·팝오버·메뉴·목록·토스트·콜아웃), 필드(`field`: 버튼·텍스트 필드·텍스트 영역·셀렉트·콤보박스·세그먼트 컨트롤), 선택 요소(`selector`: 체크박스·스위치·라디오) 세 묶음으로 나눕니다. 컴포넌트는 자기 묶음의 `--hkui-sys-radius-<묶음>`과 `--hkui-sys-corner-<묶음>`을 함께 쓰고, 크기는 `--hkui-sys-scale-field`·`--hkui-sys-scale-selector`를 곱합니다. 묶음이 없는 안쪽 요소(메뉴 항목·목록 칸)는 `radius-s/m/l`(박스 둥글기를 3등분)을 씁니다.
 - **그림자**: `color-shadow`는 그림자 색(라이트 neutral-15 · 다크 neutral-05)을 테마의 그림자 진하기(`--hkui-thm-shadow-strength`)에 비례한 양(라이트 × 0.16 · 다크 × 0.55)만큼 투명에 섞습니다. `scale.css`의 `shadow-m`·`shadow-l`은 얇은 접촉 그림자와 음수 퍼짐(spread)의 확산 그림자 두 겹입니다.
 - **테두리 두께**: `border-width-s/m/l`은 테마의 테두리 두께(`--hkui-thm-border-width`)에 1·2·3을 곱합니다.
-- **노이즈와 재질**: 테마의 `noise`가 `on`이면 색이 채워진 면(채움·강조 버튼, `filled` 입력 칸, 켠 선택 요소, 배지, 콜아웃, 채움 카드, 진행 막대 채움, 활성 탭·사이드바 항목)에만 `--hkui-sys-noise-image`가 채워져 `soft-light`로 섞입니다(`@property`로 `inherits: false` 지정). `outlined`·`plain` 같은 투명·흰 바탕 요소에는 얹지 않습니다. 테마의 `material`(`solid` · `frost` · `glass`)은 떠 있는 면이 조상 스타일 쿼리로 따르고, 카드·버튼은 `data-material`을 직접 지정했을 때만 해당 면에 적용합니다.
+- **노이즈와 재질**: 테마의 `noise`가 `on`이면 색이 채워진 면(채움·강조 버튼, `filled` 입력 칸, 켠 선택 요소, 배지, 콜아웃, 채움 카드, 진행 막대 채움, 활성 탭·사이드바 항목)에만 `--hkui-sys-noise-image`가 채워져 `soft-light`로 섞입니다(`@property`로 `inherits: false` 지정). `outlined`·`plain` 같은 투명·흰 바탕 요소에는 얹지 않습니다. 테마의 `material`(`solid` · `frost` · `glass`)은 팝오버·메뉴·목록·토스트·투명/비모달 바텀 시트처럼 어두운 백드롭 없이 떠 있는 면만 조상 스타일 쿼리로 따릅니다. 어두운 `::backdrop` 위에 뜨는 모달·얼럿 다이얼로그·드로어·어두운 바텀 시트와 바닥에 놓인 카드·버튼은 기본 불투명(`solid`)을 유지하고, `data-material`을 직접 지정했을 때만 해당 면에 적용합니다.
 
 ## 3. 독립 축과 특수 칸 규칙
 

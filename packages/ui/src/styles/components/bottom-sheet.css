@@ -18,7 +18,7 @@
  *
  * 속성
  *   data-backdrop   dimmed(기본) · transparent   뒤 막의 모양. transparent는 뒤를 어둡게 가리지 않되 바깥 누르기로 닫고 뒤 클릭을 막는다
- *   data-material   solid · frost · glass   면의 재질. 생략하면 테마 재질을 따른다
+ *   data-material   solid · frost · glass   면의 재질. 어두운 백드롭에서는 기본 불투명(solid)을, 투명 백드롭·비모달에서는 테마 재질을 따른다
  *
  * 여는 방식
  *   - 모달: command="show-modal"이나 showModal()로 연다. 뒤 화면은 조작할 수 없고 closedby="any"면 백드롭을 눌러도 닫힌다.

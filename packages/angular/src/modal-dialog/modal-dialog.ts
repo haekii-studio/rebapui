@@ -32,6 +32,6 @@ export class HkuiModalDialog {
   readonly size = input<ModalDialogContract["size"]>();
   /** 창 이름(aria-label) */
   readonly label = input.required<string>();
-  /** 면의 재질. 생략하면 테마 재질을 따른다 */
+  /** 면의 재질. 생략하면 불투명(solid)을 쓰고, 지정할 때만 재질을 입힌다 */
   readonly material = input<ModalDialogContract["material"]>();
 }

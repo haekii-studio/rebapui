@@ -13,7 +13,7 @@ export interface BottomSheetProps extends DialogHTMLAttributes<HTMLDialogElement
    * @default "dimmed"
    */
   backdrop?: BottomSheetContract["backdrop"];
-  /** 면의 재질. 생략하면 테마 재질을 따른다 */
+  /** 면의 재질. 어두운 백드롭에서는 기본 불투명(solid)을, 투명 백드롭·비모달에서는 테마 재질을 따른다 */
   material?: BottomSheetContract["material"];
   /** 뒤 화면을 함께 쓰는 비모달 시트. show()로 열고 백드롭으로는 닫히지 않는다 */
   nonModal?: boolean;

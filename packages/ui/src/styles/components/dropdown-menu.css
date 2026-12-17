@@ -48,12 +48,16 @@
     --_bg: var(--hkui-sys-color-surface-raised);
     --_border: var(--hkui-sys-color-surface-border);
     --_shadow: var(--hkui-sys-shadow-m);
+    --_pad: var(--hkui-sys-space-2xs);
 
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-3xs);
     box-sizing: border-box;
     min-width: calc(11rem * var(--hkui-sys-scale));
     max-width: calc(100vw - 2rem);
     margin: 0;
-    padding: calc(0.25rem * var(--hkui-sys-scale));
+    padding: var(--_pad);
     border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) var(--_border);
     border-radius: var(--hkui-sys-radius-box);
     corner-shape: var(--hkui-sys-corner-box);
@@ -75,16 +79,21 @@
     }
   }
 
+  /* 안쪽 항목 반경은 바깥 박스 반경에서 테두리와 안쪽 여백을 뺀 동심 곡선으로 맞춘다. */
   .hkui-dropdown-menu-item {
     --_fg: var(--hkui-sys-color-text-normal);
 
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     gap: calc(0.5rem * var(--hkui-sys-scale));
     box-sizing: border-box;
     min-height: calc(2.25rem * var(--hkui-sys-scale-field));
     padding: 0 calc(0.75rem * var(--hkui-sys-scale));
-    border-radius: var(--hkui-sys-radius-m);
+    border-radius: max(
+      0px,
+      calc(var(--hkui-sys-radius-box) - var(--hkui-sys-border-width-s) - var(--_pad))
+    );
     corner-shape: var(--hkui-sys-corner-box);
     color: var(--_fg);
     cursor: default;
@@ -140,8 +149,9 @@
   }
 
   .hkui-dropdown-menu-separator {
+    flex: none;
     height: var(--hkui-sys-border-width-s);
-    margin: calc(0.25rem * var(--hkui-sys-scale)) calc(-0.25rem * var(--hkui-sys-scale));
+    margin: var(--hkui-sys-space-3xs) calc(var(--_pad) * -1);
     background: var(--hkui-sys-color-surface-border);
   }
 

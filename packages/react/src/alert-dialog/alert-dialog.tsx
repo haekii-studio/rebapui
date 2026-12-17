@@ -9,7 +9,7 @@ export interface AlertDialogProps extends DialogHTMLAttributes<HTMLDialogElement
   label: string;
   /** 설명 문단의 id(aria-describedby). 스크린 리더가 열자마자 질문과 설명을 함께 읽는다 */
   describedBy?: string;
-  /** 면의 재질. 생략하면 테마 재질을 따른다 */
+  /** 면의 재질. 생략하면 불투명(solid)을 쓰고, 지정할 때만 재질을 입힌다 */
   material?: Contract["alertDialog"]["material"];
   children?: ReactNode;
   ref?: Ref<HTMLDialogElement>;

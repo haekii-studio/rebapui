@@ -64,7 +64,7 @@
     );
     --hkui-sys-color-surface-border: light-dark(
       var(--hkui-pal-neutral-90),
-      var(--hkui-pal-neutral-20)
+      var(--hkui-pal-neutral-30)
     );
 
     /* 본문 글자, 도움말처럼 한 단계 흐린 글자, 링크. */
@@ -82,7 +82,7 @@
     );
     --hkui-sys-color-disabled-border: light-dark(
       var(--hkui-pal-neutral-90),
-      var(--hkui-pal-neutral-20)
+      var(--hkui-pal-neutral-30)
     );
     --hkui-sys-color-disabled-text: light-dark(
       var(--hkui-pal-neutral-60),
@@ -176,11 +176,11 @@
     );
     --hkui-sys-color-neutral-border-quiet: light-dark(
       var(--hkui-pal-neutral-90),
-      var(--hkui-pal-neutral-20)
+      var(--hkui-pal-neutral-30)
     );
     --hkui-sys-color-neutral-border-normal: light-dark(
       var(--hkui-pal-neutral-80),
-      var(--hkui-pal-neutral-30)
+      var(--hkui-pal-neutral-40)
     );
     --hkui-sys-color-neutral-border-loud: color-mix(
       in oklab,

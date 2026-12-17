@@ -42,8 +42,8 @@
 
 ## 3. 재질(`material`)과 노이즈(`noise`)
 
-- **전역 테마 재질**: `--hkui-thm-material: frost | glass`를 주면 떠 있는 면(모달·드로어·바텀 시트·팝오버·드롭다운·콤보박스 목록·날짜 팝업·중립 토스트)만 `@container style()`로 자동 추종합니다.
-- **개별 덮어쓰기**: 카드(`plain`·`accent` 제외)·버튼(`filled`·`outlined`·`filled-outlined`)·떠 있는 면에 `data-material="solid | frost | glass"`를 주면 해당 면만 재질을 입힙니다.
+- **전역 테마 재질**: `--hkui-thm-material: frost | glass`를 주면 어두운 백드롭 없이 떠 있는 면(팝오버·드롭다운·콤보박스 목록·셀렉트 목록·날짜 팝업·중립 토스트·투명/비모달 바텀 시트)만 `@container style()`로 자동 추종합니다. 어두운 `::backdrop` 위에 뜨는 모달·얼럿 다이얼로그·드로어·어두운 바텀 시트는 라이트 모드 탁해짐을 막기 위해 기본 `solid`를 유지합니다.
+- **개별 덮어쓰기**: 카드(`plain`·`accent` 제외)·버튼(`filled`·`outlined`·`filled-outlined`)·떠 있는 면(모달·드로어 포함)에 `data-material="solid | frost | glass"`를 주면 해당 면만 재질을 입힙니다.
   - `frost`: `blur(14px) saturate(140%)` + 윗면 1px 하이라이트 (실무 데스크톱 오버레이 권장)
   - `glass`: `blur(24px) saturate(190%)` + 대각선 광택 + 안쪽 림 라이트
 - **접근성 폴백**: `prefers-reduced-transparency: reduce`, `prefers-contrast: more`, `forced-colors: active` 및 `backdrop-filter` 미지원 환경에서는 자동으로 `solid`로 복귀합니다.
@@ -52,7 +52,7 @@
 
 앱 레이아웃(사이드바·분할 패널·채팅 영역 등)을 짤 때도 하드코딩 색 대신 시스템 토큰을 사용합니다.
 
-- **바탕·경계**: `--hkui-sys-color-surface-default`(라이트 `99` · 다크 `#000` 순흑 캔버스), `-surface-raised`(라이트 `#fff` · 다크 `15` 카드·모달), `-surface-lowered`(라이트 `98.5` · 다크 `10` 사이드바·트랙), `-surface-border`(라이트 `90` · 다크 `20` 1px 경계선)
+- **바탕·경계**: `--hkui-sys-color-surface-default`(라이트 `99` · 다크 `#000` 순흑 캔버스), `-surface-raised`(라이트 `#fff` · 다크 `15` 카드·모달), `-surface-lowered`(라이트 `98.5` · 다크 `10` 사이드바·트랙), `-surface-border`(라이트 `90` · 다크 `30` 1px 경계선)
 - **글자**: `--hkui-sys-color-text-normal`, `-text-quiet`, `-text-link`
 - **색 역할 9칸**: `--hkui-sys-color-<brand|neutral|success|warning|danger>-<fill|border|on>-<quiet|normal|loud>`
 - **간격(4px 격자 × 여백 배수)**: `--hkui-sys-space-3xs`(2px) ~ `2xs`(4px) · `xs`(8px) · `s`(12px) · `m`(16px) · `l`(24px) · `xl`(32px) ~ `5xl`(80px)

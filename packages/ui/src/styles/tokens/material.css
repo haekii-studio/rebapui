@@ -2,8 +2,11 @@
  * material · 면의 재질.
  *
  * 1) 테마 재질(--hkui-sys-material: solid · frost · glass)
- *    떠 있는 면(모달·얼럿 다이얼로그·드로어·바텀 시트·팝오버·드롭다운 메뉴·콤보박스 목록·셀렉트 목록·날짜 선택기 팝업·중립 토스트)만
- *    조상 스타일 쿼리(@container style)로 자동 추종한다. 반전 단색인 툴팁은 가독성을 위해 제외한다.
+ *    어두운 백드롭 없이 떠 있는 면(팝오버·비모달/투명 백드롭 바텀 시트·드롭다운 메뉴·콤보박스 목록·셀렉트 목록·날짜 선택기 팝업·중립 토스트)만
+ *    조상 스타일 쿼리(@container style)로 자동 추종한다.
+ *    어두운 ::backdrop 위에 뜨는 모달(모달·얼럿 다이얼로그·드로어·어두운 바텀 시트)은 라이트 모드에서
+ *    반투명 흰 표면이 백드롭과 합성되어 회색으로 탁해지므로 기본 불투명(solid)을 유지하고, 필요할 때만 data-material로 켠다.
+ *    반전 단색인 툴팁도 가독성을 위해 제외한다.
  *
  * 2) 컴포넌트 개별 덮어쓰기(data-material="solid | frost | glass")
  *    바닥에 놓인 카드·버튼(plain·accent·비활성 제외)은 기본이 solid이고 data-material을 준 그 한 면만 재질을 입힌다.
@@ -24,10 +27,7 @@
   @container style(--hkui-sys-material: frost) {
     :is(
       .hkui-popover,
-      .hkui-modal-dialog,
-      .hkui-alert-dialog,
-      .hkui-drawer,
-      .hkui-bottom-sheet,
+      .hkui-bottom-sheet:is([data-backdrop="transparent"], :not(:modal)),
       .hkui-dropdown-menu-content,
       .hkui-combobox-content,
       .hkui-date-picker-popup
@@ -52,10 +52,7 @@
   @container style(--hkui-sys-material: glass) {
     :is(
       .hkui-popover,
-      .hkui-modal-dialog,
-      .hkui-alert-dialog,
-      .hkui-drawer,
-      .hkui-bottom-sheet,
+      .hkui-bottom-sheet:is([data-backdrop="transparent"], :not(:modal)),
       .hkui-dropdown-menu-content,
       .hkui-combobox-content,
       .hkui-date-picker-popup

@@ -137,6 +137,8 @@
     }
 
     .hkui-select {
+      --_picker-pad: var(--hkui-sys-space-2xs);
+
       display: inline-flex;
       align-items: center;
       gap: var(--hkui-sys-space-xs);
@@ -171,7 +173,7 @@
       overflow-x: hidden;
       scrollbar-width: none;
       margin-block: var(--hkui-sys-space-2xs);
-      padding: var(--hkui-sys-space-2xs);
+      padding: var(--_picker-pad);
       border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
         var(--hkui-sys-color-surface-border);
       border-radius: var(--hkui-sys-radius-box);
@@ -181,13 +183,26 @@
       box-shadow: var(--hkui-sys-shadow-m);
     }
 
+    /* 닫힌 피커의 기본 display: none을 덮지 않도록 열린 상태에서만 세로 배치와 항목 간격을 준다. */
+    .hkui-select:open::picker(select),
+    .hkui-select optgroup {
+      display: flex;
+      flex-direction: column;
+      gap: var(--hkui-sys-space-3xs);
+    }
+
+    /* 안쪽 항목 반경은 바깥 박스 반경에서 테두리와 안쪽 여백을 뺀 동심 곡선으로 맞춰 큰 스쿼클에서도 어긋나지 않게 한다. */
     .hkui-select option {
       display: flex;
+      flex-shrink: 0;
       align-items: center;
       gap: var(--hkui-sys-space-xs);
       padding: var(--hkui-sys-space-xs) var(--hkui-sys-space-s);
       min-height: calc(2.25rem * var(--hkui-sys-scale-field));
-      border-radius: var(--hkui-sys-radius-s);
+      border-radius: max(
+        0px,
+        calc(var(--hkui-sys-radius-box) - var(--hkui-sys-border-width-s) - var(--_picker-pad))
+      );
       corner-shape: var(--hkui-sys-corner-box);
       cursor: pointer;
     }

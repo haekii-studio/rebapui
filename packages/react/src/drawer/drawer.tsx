@@ -12,7 +12,7 @@ export interface DrawerProps extends DialogHTMLAttributes<HTMLDialogElement> {
    * @default "end"
    */
   placement?: DrawerContract["placement"];
-  /** 면의 재질. 생략하면 테마 재질을 따른다 */
+  /** 면의 재질. 생략하면 불투명(solid)을 쓰고, 지정할 때만 재질을 입힌다 */
   material?: DrawerContract["material"];
   /** 패널 이름(aria-label) */
   label: string;

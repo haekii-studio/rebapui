@@ -33,7 +33,7 @@ interface PresetEntry {
   values: Values;
 }
 
-const MATERIAL_OPT_IN = new Set(["button", "card"]);
+const MATERIAL_OPT_IN = new Set(["button", "card", "modal-dialog", "alert-dialog", "drawer"]);
 
 /**
  * 폭을 채우는 견본이 커서 두 열에 나란히 두면 구겨지는 컴포넌트. 견본 둘 이상인 장면은 한 열로 쌓고 사이에 가로선을 긋는다.
@@ -304,7 +304,9 @@ export function buildExamples(spec: SandboxSpec): ExampleSection[] {
       section.materialBackdrop = true;
       section.description = MATERIAL_OPT_IN.has(spec.slug)
         ? "기본은 솔리드이며 지정한 면에만 재질을 입힙니다."
-        : "생략하면 테마 재질을 따르고, 개별 지정으로 덮어쓸 수 있습니다.";
+        : spec.slug === "bottom-sheet"
+          ? "어두운 백드롭에서는 기본이 솔리드이며, 투명 백드롭·비모달에서는 테마 재질을 따릅니다. 개별 지정으로 덮어쓸 수 있습니다."
+          : "생략하면 테마 재질을 따르고, 개별 지정으로 덮어쓸 수 있습니다.";
     }
 
     sections.push(section);
