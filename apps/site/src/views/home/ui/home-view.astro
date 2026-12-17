@@ -105,6 +105,13 @@ const PLATES = [BasePlate, AdaptersPlate, ResultPlate];
     aspect-ratio: 1;
     margin: 0 auto;
     container-type: inline-size;
+    animation: art-fade-in 500ms ease-out both;
+  }
+
+  @keyframes art-fade-in {
+    from {
+      opacity: 0;
+    }
   }
 
   /* 판 묶음을 눕혀 비스듬히 돌린다. 원근(perspective) 없이 평행 투영이라 판 모양이 일그러지지 않는다. */
@@ -127,20 +134,6 @@ const PLATES = [BasePlate, AdaptersPlate, ResultPlate];
     transform: translateZ(calc(var(--level) * 17cqi));
     /* 위층일수록 조금 늦게 움직여 판이 차례로 벌어지는 느낌을 준다. */
     transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--level) * 60ms);
-    /*
-     * 처음 열릴 때 판이 바닥에서 차례로 떠오른다. 마우스를 올려 두는 효과는 마우스가 있는 기기에서만
-     * 켜지므로, 터치 기기에서도 층이 쌓이는 모습이 보이게 한다. backwards라 끝난 뒤에는 원래 값으로
-     * 돌아가 마우스를 올렸을 때의 전환을 막지 않는다.
-     */
-    animation: plate-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
-    animation-delay: calc(150ms + var(--level) * 140ms);
-  }
-
-  @keyframes plate-rise {
-    from {
-      transform: translateZ(0);
-      opacity: 0;
-    }
   }
 
   /*
@@ -157,6 +150,7 @@ const PLATES = [BasePlate, AdaptersPlate, ResultPlate];
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .art,
     .stack,
     .plate {
       transition: none;
