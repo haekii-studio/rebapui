@@ -18,7 +18,7 @@ pnpm add @haekii-studio/ui-angular
 ```css
 @import "@haekii-studio/ui-angular/styles.css";
 /* 추가 테마가 필요할 때 */
-@import "@haekii-studio/ui-angular/themes/slate.css";
+@import "@haekii-studio/ui-angular/themes/retro.css";
 ```
 
 컴포넌트에서 필요한 디렉티브를 가져와 표준 HTML 요소에 붙입니다.

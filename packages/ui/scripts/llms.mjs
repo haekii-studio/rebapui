@@ -30,7 +30,8 @@ function attributeValues(slug) {
 
 const themes = readdirSync(join(cssRoot, "themes"))
   .filter((file) => file.endsWith(".css"))
-  .map((file) => file.replace(/\.css$/, ""));
+  .map((file) => file.replace(/\.css$/, ""))
+  .sort((a, b) => Number(b === "modern") - Number(a === "modern") || a.localeCompare(b));
 
 const tags = manifest.modules
   .flatMap((module) => module.declarations ?? [])

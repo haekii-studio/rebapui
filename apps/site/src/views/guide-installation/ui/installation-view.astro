@@ -9,7 +9,7 @@ import { CodeBlock, DocArticle } from "@/shared/ui";
 const UI = uiPackage.name;
 const CDN_ROOT = `https://cdn.jsdelivr.net/npm/${UI}@${uiPackage.version}/dist`;
 // 기본 번들 밖의 테마 하나를 예로 든다. 테마 목록은 테마 파일(themes/*.css)이 원천이다.
-const OPTIONAL_THEME = THEMES.find((theme) => theme.value !== "default")?.value ?? "default";
+const OPTIONAL_THEME = THEMES.find((theme) => theme.value !== "modern")?.value ?? "modern";
 
 const CDN_SNIPPET = `<link rel="stylesheet" href="${CDN_ROOT}/hkui.css" />`;
 const NPM_INSTALL = `pnpm add ${UI}`;

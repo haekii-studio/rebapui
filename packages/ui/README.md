@@ -24,7 +24,7 @@ import "@haekii-studio/ui/hkui.js";
 
 // 스타일·테마 단독 불러오기
 // @import "@haekii-studio/ui/styles.css";
-// @import "@haekii-studio/ui/themes/slate.css";
+// @import "@haekii-studio/ui/themes/retro.css";
 
 // 아이콘·아바타·빈 상태 일러스트 자산 (쓰는 것만 트리셰이킹)
 import { renderIconSvg } from "@haekii-studio/ui/assets/icons";

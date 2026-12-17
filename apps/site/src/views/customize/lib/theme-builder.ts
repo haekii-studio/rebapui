@@ -9,10 +9,10 @@ export type ThemeSettings = Record<string, string>;
 export type Presets = Record<string, ThemeSettings>;
 
 /** 기본 테마 이름. 주소에 시작 테마가 없거나 모르는 이름이면 이 테마에서 시작한다. */
-export const DEFAULT_THEME = "default";
+export const DEFAULT_THEME = "modern";
 
 // 기본 제공 테마의 화면 이름. 없으면 테마 이름을 그대로 보인다.
-const PRESET_LABELS: Record<string, string> = { default: "기본", slate: "슬레이트" };
+const PRESET_LABELS: Record<string, string> = { modern: "모던", retro: "레트로" };
 export const presetLabel = (theme: string) => PRESET_LABELS[theme] ?? theme;
 
 /**
@@ -40,9 +40,9 @@ export const PLAIN_SETTINGS = {
   material: { setting: "material", query: "mt", default: "frost" },
   lineStrength: { setting: "border-strength", query: "ls", default: "16", unit: "%" },
   shadowStrength: { setting: "shadow-strength", query: "sh", default: "24", unit: "%" },
-  sizeField: { setting: "scale-field", query: "sf", default: "1" },
-  sizeSelector: { setting: "scale-selector", query: "ss", default: "1" },
-  density: { setting: "scale-space", query: "dn", default: "1" },
+  sizeField: { setting: "scale-field", query: "sf", default: "0.82" },
+  sizeSelector: { setting: "scale-selector", query: "ss", default: "0.88" },
+  density: { setting: "scale-space", query: "dn", default: "0.85" },
   borderWidth: { setting: "border-width", query: "bw", default: "1", unit: "px" },
 } satisfies Record<string, PlainSetting>;
 
@@ -233,7 +233,11 @@ export function fromQuery(params: URLSearchParams, presets: Presets): BuilderSta
   };
   const text = (key: string) => params.get(key);
   const plain = Object.fromEntries(
-    PLAIN_KEYS.map((key) => [key, text(PLAIN_SETTINGS[key].query) ?? start.plain[key]]),
+    PLAIN_KEYS.map((key) => {
+      const raw = text(PLAIN_SETTINGS[key].query) ?? start.plain[key];
+      const normalized = key.startsWith("radius") && raw === "0" ? "0px" : raw;
+      return [key, normalized];
+    }),
   ) as Record<PlainKey, string>;
   if (!MATERIALS.has(plain.material)) plain.material = start.plain.material;
   return {

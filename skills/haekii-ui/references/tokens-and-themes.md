@@ -14,28 +14,28 @@
 
 | 속성                     | 값                                      | 설명                                                        |
 | ------------------------ | --------------------------------------- | ----------------------------------------------------------- |
-| `data-hkui-theme`        | `default` \| `slate` \| 커스텀 이름     | 테마 선택. 생략 시 `default`                                |
+| `data-hkui-theme`        | `modern` \| `retro` \| 커스텀 이름      | 테마 선택. 생략 시 기본 테마 `modern`                       |
 | `data-hkui-color-scheme` | `light` \| `dark`                       | 색 모드 강제. 생략 시 OS 설정(`light-dark()`) 추종          |
 | `data-hkui-scale`        | `90` \| `95` \| `100` \| `105` \| `110` | 컴포넌트 크기·간격·글자 전체 배율(루트 `rem` 불변)          |
 | `data-hkui-pointer`      | `fine` \| `coarse`                      | 포인터 밀도 고정(`coarse`는 터치용 1.15배 + 입력 최소 16px) |
 
-## 2. 내장 테마 비교 (`default` vs `slate`)
+## 2. 내장 테마 비교 (`modern` vs `retro`)
 
-| 설정 변수 (`--hkui-thm-*`)                                | `default`                         | `slate` (`@haekii-studio/ui/themes/slate.css`) | 역할                                                 |
+| 설정 변수 (`--hkui-thm-*`)                                | `modern` (기본 번들 포함)         | `retro` (`@haekii-studio/ui/themes/retro.css`) | 역할                                                 |
 | --------------------------------------------------------- | --------------------------------- | ---------------------------------------------- | ---------------------------------------------------- |
-| `brand-hue` / `brand-chroma`                              | `255` / `0.015`                   | `255` / `0.015`                                | 브랜드 색상 각도·채도                                |
-| `neutral-hue` / `neutral-chroma`                          | `265` / `0.003`                   | `265` / `0.003`                                | 중립 회색 톤·채도                                    |
-| `success-hue` / `warning-hue` / `danger-hue`              | `152` / `72` / `25`               | `152` / `72` / `25`                            | 상태 색 각도 (`status-chroma: 0.14`)                 |
-| `focus-hue`                                               | `264`                             | `264`                                          | 키보드 포커스 링 색상 각도                           |
-| `radius-box` / `field` / `selector`                       | `0.875rem` / `0.5rem` / `0.25rem` | `0.875rem` / `0.5rem` / `0.25rem`              | 박스·입력·선택자 둥글기                              |
-| `corner-box` / `field` / `selector`                       | `squircle` / `round` / `round`    | `squircle` / `round` / `round`                 | 모서리 곡률(`squircle` 미지원 브라우저 자동 폴백)    |
-| `scale-field` / `selector` / `space`                      | `1` / `1` / `1`                   | `0.82` / `0.88` / `0.85`                       | 밀도 배수(글자 크기 유지)                            |
-| `border-width` / `border-strength`                        | `1px` / `16%`                     | `1px` / `16%`                                  | 테두리 두께·진하기(60%+ 시 3:1 이상)                 |
-| `shadow-strength`                                         | `24%`                             | `24%`                                          | 떠 있는 면 그림자 강도                               |
-| `depth`                                                   | `raised`                          | `raised`                                       | `raised`(그림자) \| `flat`(선 구분)                  |
-| `material`                                                | `frost`                           | `frost`                                        | 떠 있는 면 기본 재질(`solid` \| `frost` \| `glass`)  |
-| `glass-opacity`                                           | `84%`                             | `84%`                                          | `frost` 오버레이 불투명도(다크는 자동 `-4%` 보정)    |
-| `noise`                                                   | `off`                             | `off`                                          | `on` 설정 시 채움 요소에 `soft-light` 미세 입자 질감 |
+| `brand-hue` / `brand-chroma`                              | `255` / `0.015`                   | `256` / `0.16`                                 | 브랜드 색상 각도·채도                                |
+| `neutral-hue` / `neutral-chroma`                          | `265` / `0.003`                   | `78` / `0.02`                                  | 중립 회색 톤·채도                                    |
+| `success-hue` / `warning-hue` / `danger-hue`              | `152` / `72` / `25`               | `150` / `70` / `24`                            | 상태 색 각도 (`status-chroma: 0.14` / `0.15`)        |
+| `focus-hue`                                               | `264`                             | `256`                                          | 키보드 포커스 링 색상 각도                           |
+| `radius-box` / `field` / `selector`                       | `0.875rem` / `0.5rem` / `0.25rem` | `0px` / `0px` / `0px`                          | 박스·입력·선택자 둥글기                              |
+| `corner-box` / `field` / `selector`                       | `squircle` / `round` / `round`    | `round` / `round` / `round`                    | 모서리 곡률(`squircle` 미지원 브라우저 자동 폴백)    |
+| `scale-field` / `selector` / `space`                      | `0.82` / `0.88` / `0.85`          | `0.92` / `0.94` / `0.95`                       | 밀도 배수(글자 크기 유지)                            |
+| `border-width` / `border-strength`                        | `1px` / `16%`                     | `1px` / `80%`                                  | 테두리 두께·진하기(60%+ 시 3:1 이상)                 |
+| `shadow-strength`                                         | `24%`                             | `0%`                                           | 떠 있는 면 그림자 강도                               |
+| `depth`                                                   | `raised`                          | `flat`                                         | `raised`(그림자) \| `flat`(선 구분)                  |
+| `material`                                                | `frost`                           | `solid`                                        | 떠 있는 면 기본 재질(`solid` \| `frost` \| `glass`)  |
+| `glass-opacity`                                           | `84%`                             | `100%`                                         | `frost` 오버레이 불투명도(다크는 자동 `-4%` 보정)    |
+| `noise`                                                   | `off`                             | `on`                                           | `on` 설정 시 채움 요소에 `soft-light` 미세 입자 질감 |
 | `font-sans` / `font-mono` / `font-heading` / `font-latin` | Pretendard Variable + system-ui   | 동일                                           | 글꼴 스택 (`latin` 지정 시 영문·숫자 우선 적용)      |
 
 > **커스텀 테마 작성 규칙**: 새 `[data-hkui-theme="<name>"]`을 정의할 때는 위 `--hkui-thm-*` 변수 **전체**를 빠짐없이 선언해야 중첩 영역에서 바깥 테마 값이 새지 않습니다.

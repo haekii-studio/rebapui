@@ -18,7 +18,7 @@ pnpm add @haekii-studio/ui-react
 ```css
 @import "@haekii-studio/ui-react/styles.css";
 /* 추가 테마가 필요할 때 */
-@import "@haekii-studio/ui-react/themes/slate.css";
+@import "@haekii-studio/ui-react/themes/retro.css";
 ```
 
 컴포넌트를 가져와 사용합니다.
