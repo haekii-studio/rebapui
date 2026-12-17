@@ -59,7 +59,7 @@
 - **영역 테마 재계산**: 팔레트와 시스템의 선택자는 `:where(:root, [data-rbui-theme])`를 씁니다. CSS 변수 안의 `var()`는 선언된 요소에서 값이 풀리므로, 페이지 안쪽 요소에 다른 테마를 걸었을 때 그 요소에서 다시 계산해야 안쪽이 새 설정값을 씁니다.
 - **색 9칸**: 다섯 색(`brand` · `neutral` · `success` · `warning` · `danger`)마다 면(`fill`) · 선(`border`) · 위 글자(`on`) × 조용(`quiet`) · 보통(`normal`) · 강함(`loud`) 9칸을 둡니다(`--rbui-sys-color-brand-fill-loud`). 컴포넌트는 색 이름이 없는 칸(`--rbui-sys-color-fill-loud`)만 쓰고, `data-color` 값이 그 칸을 해당 색 묶음으로 바꿔 끼웁니다.
 - **`on` 규칙**: `on-<세기>`는 같은 세기의 `fill` 위에 올라가는 글자·아이콘 색입니다.
-- **강한 선**: `border-loud`는 진한 선 색(라이트 30·다크 80)을 테마의 테두리 진하기(`--rbui-thm-border-strength`)만큼 바탕에 섞습니다.
+- **강한 선**: `border-loud`는 진한 선 색(라이트 30·다크 80)을 테마의 테두리 진하기(`--rbui-thm-border-strength`)만큼 같은 색의 연한 선(`border-quiet`)에 섞습니다.
 - **묶음별 둥글기·곡선·배수**: 컴포넌트를 박스(`box`: 카드·모달·드로어·바텀 시트·팝오버·메뉴·목록·토스트·콜아웃), 필드(`field`: 버튼·텍스트 필드·텍스트 영역·셀렉트·콤보박스·세그먼트 컨트롤), 선택 요소(`selector`: 체크박스·스위치·라디오) 세 묶음으로 나눕니다. 컴포넌트는 자기 묶음의 `--rbui-sys-radius-<묶음>`과 `--rbui-sys-corner-<묶음>`을 함께 쓰고, 크기는 `--rbui-sys-scale-field`·`--rbui-sys-scale-selector`를 곱합니다. 묶음이 없는 안쪽 요소(메뉴 항목·목록 칸)는 `radius-s/m/l`(박스 둥글기를 3등분)을 씁니다.
 - **그림자**: `color-shadow`는 그림자 색(라이트 neutral-15 · 다크 neutral-05)을 테마의 그림자 진하기(`--rbui-thm-shadow-strength`)에 비례한 양(라이트 × 0.16 · 다크 × 0.55)만큼 투명에 섞습니다. `scale.css`의 `shadow-m`·`shadow-l`은 얇은 접촉 그림자와 음수 퍼짐(spread)의 확산 그림자 두 겹입니다.
 - **테두리 두께**: `border-width-s/m/l`은 테마의 테두리 두께(`--rbui-thm-border-width`)에 1·2·3을 곱합니다.

@@ -21,21 +21,22 @@
 
 ## 2. 내장 테마 비교 (`default` vs `slate`)
 
-| 설정 변수 (`--rbui-thm-*`)                                | `default`                        | `slate` (`@rebap-ui/styles/themes/slate.css`) | 역할                                                 |
-| --------------------------------------------------------- | -------------------------------- | --------------------------------------------- | ---------------------------------------------------- |
-| `brand-hue` / `brand-chroma`                              | `260` / `0.012`                  | `265` / `0.004`                               | 브랜드 색상 각도·채도                                |
-| `neutral-hue` / `neutral-chroma`                          | `260` / `0.008`                  | `265` / `0.003`                               | 중립 회색 톤·채도                                    |
-| `success-hue` / `warning-hue` / `danger-hue`              | `150` / `75` / `27`              | `150` / `75` / `27`                           | 상태 색 각도 (`status-chroma: 0.15`)                 |
-| `focus-hue`                                               | `245`                            | `245`                                         | 키보드 포커스 링 색상 각도                           |
-| `radius-box` / `field` / `selector`                       | `0.75rem` / `0.5rem` / `0.25rem` | `0.75rem` / `0.5rem` / `0.25rem`              | 박스·입력·선택자 둥글기                              |
-| `corner-box` / `field` / `selector`                       | `round` / `round` / `round`      | `squircle` / `round` / `round`                | 모서리 곡률(`squircle` 미지원 브라우저 자동 폴백)    |
-| `scale-field` / `selector` / `space`                      | `1` / `1` / `1`                  | `0.85` / `0.9` / `0.85`                       | 밀도 배수(글자 크기 유지)                            |
-| `border-width` / `border-strength`                        | `1px` / `35%`                    | `1px` / `20%`                                 | 테두리 두께·진하기(60%+ 시 3:1 이상)                 |
-| `shadow-strength`                                         | `45%`                            | `35%`                                         | 떠 있는 면 그림자 강도                               |
-| `depth`                                                   | `raised`                         | `raised`                                      | `raised`(그림자) \| `flat`(선 구분)                  |
-| `material`                                                | `solid`                          | `solid`                                       | 떠 있는 면 기본 재질(`solid` \| `frost` \| `glass`)  |
-| `noise`                                                   | `off`                            | `off`                                         | `on` 설정 시 채움 요소에 `soft-light` 미세 입자 질감 |
-| `font-sans` / `font-mono` / `font-heading` / `font-latin` | Pretendard Variable + system-ui  | 동일                                          | 글꼴 스택 (`latin` 지정 시 영문·숫자 우선 적용)      |
+| 설정 변수 (`--rbui-thm-*`)                                | `default`                         | `slate` (`@rebap-ui/styles/themes/slate.css`) | 역할                                                 |
+| --------------------------------------------------------- | --------------------------------- | --------------------------------------------- | ---------------------------------------------------- |
+| `brand-hue` / `brand-chroma`                              | `255` / `0.015`                   | `255` / `0.015`                               | 브랜드 색상 각도·채도                                |
+| `neutral-hue` / `neutral-chroma`                          | `265` / `0.003`                   | `265` / `0.003`                               | 중립 회색 톤·채도                                    |
+| `success-hue` / `warning-hue` / `danger-hue`              | `152` / `72` / `25`               | `152` / `72` / `25`                           | 상태 색 각도 (`status-chroma: 0.14`)                 |
+| `focus-hue`                                               | `264`                             | `264`                                         | 키보드 포커스 링 색상 각도                           |
+| `radius-box` / `field` / `selector`                       | `0.875rem` / `0.5rem` / `0.25rem` | `0.875rem` / `0.5rem` / `0.25rem`             | 박스·입력·선택자 둥글기                              |
+| `corner-box` / `field` / `selector`                       | `squircle` / `round` / `round`    | `squircle` / `round` / `round`                | 모서리 곡률(`squircle` 미지원 브라우저 자동 폴백)    |
+| `scale-field` / `selector` / `space`                      | `1` / `1` / `1`                   | `0.82` / `0.88` / `0.85`                      | 밀도 배수(글자 크기 유지)                            |
+| `border-width` / `border-strength`                        | `1px` / `16%`                     | `1px` / `16%`                                 | 테두리 두께·진하기(60%+ 시 3:1 이상)                 |
+| `shadow-strength`                                         | `24%`                             | `24%`                                         | 떠 있는 면 그림자 강도                               |
+| `depth`                                                   | `raised`                          | `raised`                                      | `raised`(그림자) \| `flat`(선 구분)                  |
+| `material`                                                | `frost`                           | `frost`                                       | 떠 있는 면 기본 재질(`solid` \| `frost` \| `glass`)  |
+| `glass-opacity`                                           | `84%`                             | `84%`                                         | `frost` 오버레이 불투명도(다크는 자동 `-4%` 보정)    |
+| `noise`                                                   | `off`                             | `off`                                         | `on` 설정 시 채움 요소에 `soft-light` 미세 입자 질감 |
+| `font-sans` / `font-mono` / `font-heading` / `font-latin` | Pretendard Variable + system-ui   | 동일                                          | 글꼴 스택 (`latin` 지정 시 영문·숫자 우선 적용)      |
 
 > **커스텀 테마 작성 규칙**: 새 `[data-rbui-theme="<name>"]`을 정의할 때는 위 `--rbui-thm-*` 변수 **전체**를 빠짐없이 선언해야 중첩 영역에서 바깥 테마 값이 새지 않습니다.
 
@@ -51,7 +52,7 @@
 
 앱 레이아웃(사이드바·분할 패널·채팅 영역 등)을 짤 때도 하드코딩 색 대신 시스템 토큰을 사용합니다.
 
-- **바탕·경계**: `--rbui-sys-color-surface-default`(기본 바탕), `-surface-raised`(떠 있는 면), `-surface-lowered`(들어간 면·캔버스 배경), `-surface-border`(구분선)
+- **바탕·경계**: `--rbui-sys-color-surface-default`(라이트 `99` · 다크 `#000` 순흑 캔버스), `-surface-raised`(라이트 `#fff` · 다크 `15` 카드·모달), `-surface-lowered`(라이트 `98.5` · 다크 `10` 사이드바·트랙), `-surface-border`(라이트 `90` · 다크 `20` 1px 경계선)
 - **글자**: `--rbui-sys-color-text-normal`, `-text-quiet`, `-text-link`
 - **색 역할 9칸**: `--rbui-sys-color-<brand|neutral|success|warning|danger>-<fill|border|on>-<quiet|normal|loud>`
 - **간격(4px 격자 × 여백 배수)**: `--rbui-sys-space-3xs`(2px) ~ `2xs`(4px) · `xs`(8px) · `s`(12px) · `m`(16px) · `l`(24px) · `xl`(32px) ~ `5xl`(80px)

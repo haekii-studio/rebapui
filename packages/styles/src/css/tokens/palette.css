@@ -2,7 +2,7 @@
  * 팔레트 토큰. 테마 설정값으로 색 계단을 계산한다. 값을 직접 적지 않는다.
  * 시스템 층이 대비 규칙을 세우는 데만 쓰는 중간 재료라, 컴포넌트는 이 층을 읽지 않는다.
  *
- *   neutral   99 · 95 · 90 · 80 · 70 · 60 · 50 · 40 · 30 · 20 · 15 · 10 · 05   (99·15는 라이트·다크 바탕)
+ *   neutral   100 · 99 · 98 · 95 · 90 · 80 · 70 · 60 · 50 · 40 · 30 · 20 · 15 · 10 · 05 · 00   (99·00은 라이트·다크 기본 바탕)
  *   brand · success · warning · danger   95 · 90 · 80 · 70 · 60 · 50 · 40 · 30 · 20 · 10 · 05
  *   focus     70 · 50
  *
@@ -19,8 +19,12 @@
 @layer theme {
   :where(:root, [data-rbui-theme]) {
     /* neutral */
+    --rbui-pal-neutral-100: oklch(1 0 0);
     --rbui-pal-neutral-99: oklch(
-      0.99 calc(var(--rbui-thm-neutral-chroma) * 0.04) var(--rbui-thm-neutral-hue)
+      0.992 calc(var(--rbui-thm-neutral-chroma) * 0.04) var(--rbui-thm-neutral-hue)
+    );
+    --rbui-pal-neutral-98: oklch(
+      0.985 calc(var(--rbui-thm-neutral-chroma) * 0.08) var(--rbui-thm-neutral-hue)
     );
     --rbui-pal-neutral-95: oklch(
       0.95 calc(var(--rbui-thm-neutral-chroma) * 0.19) var(--rbui-thm-neutral-hue)
@@ -58,6 +62,7 @@
     --rbui-pal-neutral-05: oklch(
       0.05 calc(var(--rbui-thm-neutral-chroma) * 0.19) var(--rbui-thm-neutral-hue)
     );
+    --rbui-pal-neutral-00: oklch(0 0 0);
     /* brand */
     --rbui-pal-brand-95: oklch(
       0.95 calc(var(--rbui-thm-brand-chroma) * 0.19) var(--rbui-thm-brand-hue)

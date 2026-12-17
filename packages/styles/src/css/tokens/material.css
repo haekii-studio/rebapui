@@ -34,8 +34,8 @@
     ):not([data-material]),
     .rbui-toast:not([data-material]):not([data-color]:not([data-color="neutral"])) {
       background-color: light-dark(
-        color-mix(in oklch, var(--_bg) 66%, transparent),
-        color-mix(in oklch, var(--_bg) 60%, transparent)
+        color-mix(in oklch, var(--_bg) var(--rbui-thm-glass-opacity, 84%), transparent),
+        color-mix(in oklch, var(--_bg) calc(var(--rbui-thm-glass-opacity, 84%) - 4%), transparent)
       );
       border-color: light-dark(
         color-mix(in oklch, var(--_border, var(--rbui-sys-color-surface-border)) 72%, oklch(1 0 0)),
@@ -89,8 +89,16 @@
     @container style(--rbui-sys-material: frost) {
       .rbui-select::picker(select) {
         background-color: light-dark(
-          color-mix(in oklch, var(--rbui-sys-color-surface-raised) 66%, transparent),
-          color-mix(in oklch, var(--rbui-sys-color-surface-raised) 60%, transparent)
+          color-mix(
+            in oklch,
+            var(--rbui-sys-color-surface-raised) var(--rbui-thm-glass-opacity, 84%),
+            transparent
+          ),
+          color-mix(
+            in oklch,
+            var(--rbui-sys-color-surface-raised) calc(var(--rbui-thm-glass-opacity, 84%) - 4%),
+            transparent
+          )
         );
         border-color: light-dark(
           color-mix(in oklch, var(--rbui-sys-color-surface-border) 72%, oklch(1 0 0)),

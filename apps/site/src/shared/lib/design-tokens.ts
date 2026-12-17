@@ -139,7 +139,7 @@ export const SYSTEM_COLORS: SystemColor[] = SYSTEM_TOKENS.flatMap((token) => {
   if (!token.name.startsWith("color-")) return [];
   const sides = splitLightDark(token.value);
   if (!sides) return [];
-  // 강한 선은 진한 선 색을 테마의 테두리 진하기만큼 바탕에 섞는다(color-mix). 섞는다는 표시를 붙인다.
+  // 강한 선은 진한 선 색을 테마의 테두리 진하기만큼 연한 선에 섞는다(color-mix). 섞는다는 표시를 붙인다.
   const mix = token.value.includes("border-strength") ? " × 테두리 진하기" : "";
   return [
     {

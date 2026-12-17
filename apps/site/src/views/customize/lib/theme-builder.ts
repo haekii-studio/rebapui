@@ -29,17 +29,17 @@ interface PlainSetting {
 }
 
 export const PLAIN_SETTINGS = {
-  radiusBox: { setting: "radius-box", query: "rb", default: "0.75rem" },
+  radiusBox: { setting: "radius-box", query: "rb", default: "0.875rem" },
   radiusField: { setting: "radius-field", query: "rf", default: "0.5rem" },
   radiusSelector: { setting: "radius-selector", query: "rs", default: "0.25rem" },
-  cornerBox: { setting: "corner-box", query: "cb", default: "round" },
+  cornerBox: { setting: "corner-box", query: "cb", default: "squircle" },
   cornerField: { setting: "corner-field", query: "cf", default: "round" },
   cornerSelector: { setting: "corner-selector", query: "cs2", default: "round" },
   depth: { setting: "depth", query: "d", default: "raised", toggle: { on: "raised", off: "flat" } },
   noise: { setting: "noise", query: "nz", default: "off", toggle: { on: "on", off: "off" } },
-  material: { setting: "material", query: "mt", default: "solid" },
-  lineStrength: { setting: "border-strength", query: "ls", default: "35", unit: "%" },
-  shadowStrength: { setting: "shadow-strength", query: "sh", default: "45", unit: "%" },
+  material: { setting: "material", query: "mt", default: "frost" },
+  lineStrength: { setting: "border-strength", query: "ls", default: "16", unit: "%" },
+  shadowStrength: { setting: "shadow-strength", query: "sh", default: "24", unit: "%" },
   sizeField: { setting: "scale-field", query: "sf", default: "1" },
   sizeSelector: { setting: "scale-selector", query: "ss", default: "1" },
   density: { setting: "scale-space", query: "dn", default: "1" },
