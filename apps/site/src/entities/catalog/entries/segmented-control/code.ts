@@ -18,10 +18,10 @@ function block(item: SegmentedControlValues, impl: Impl, spread: string | null) 
           `  <option value="${option.value}"${index === 0 ? " selected" : ""}>${option.label}</option>`,
       )
       .join("\n");
-    return `<rbui-segmented-control ${attrs}>\n${options}\n</rbui-segmented-control>`;
+    return `<hkui-segmented-control ${attrs}>\n${options}\n</hkui-segmented-control>`;
   }
   if (impl === "react") return `<SegmentedControl ${attrs} options={${item.set}Options} />`;
-  return `<rbui-segmented-control ${attrs} [options]="${item.set}Options" />`;
+  return `<hkui-segmented-control ${attrs} [options]="${item.set}Options" />`;
 }
 
 export const segmentedControlCode = (items: Values[], impl: Impl, spread: string | null) =>

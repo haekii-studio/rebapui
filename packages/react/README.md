@@ -1,14 +1,14 @@
-# @rebap-ui/react
+# @haekii-studio/ui-react
 
-**rebapui** 디자인 시스템의 React 어댑터 패키지입니다. 웹 컴포넌트를 감싸지 않고 React 컴포넌트가 같은 `.rbui-*` 마크업과 접근성 동작을 직접 그리며, 스타일과 테마도 이 패키지 하나로 함께 설치·불러오기할 수 있습니다.
+**Haekii UI** 디자인 시스템의 React 어댑터 패키지입니다. 웹 컴포넌트를 감싸지 않고 React 컴포넌트가 같은 `.hkui-*` 마크업과 접근성 동작을 직접 그리며, 스타일과 테마도 이 패키지 하나로 함께 설치·불러오기할 수 있습니다.
 
-- 문서 · 확인 사이트: <https://rbui.haekii.org/guide/react/>
-- 저장소: <https://github.com/haekii-studio/rebapui>
+- 문서 · 확인 사이트: <https://ui.haekii.org/guide/react/>
+- 저장소: <https://github.com/haekii-studio/ui>
 
 ## 설치
 
 ```sh
-pnpm add @rebap-ui/react
+pnpm add @haekii-studio/ui-react
 ```
 
 ## 사용법
@@ -16,22 +16,22 @@ pnpm add @rebap-ui/react
 전역 CSS 진입점에서 스타일을 불러옵니다.
 
 ```css
-@import "@rebap-ui/react/styles.css";
+@import "@haekii-studio/ui-react/styles.css";
 /* 추가 테마가 필요할 때 */
-@import "@rebap-ui/react/themes/slate.css";
+@import "@haekii-studio/ui-react/themes/slate.css";
 ```
 
 컴포넌트를 가져와 사용합니다.
 
 ```tsx
-import { Button } from "@rebap-ui/react";
+import { Button } from "@haekii-studio/ui-react";
 
 export function Example() {
   return <Button color="brand">저장</Button>;
 }
 ```
 
-전체 컴포넌트 API와 인터랙티브 예시는 [확인 사이트](https://rbui.haekii.org/components/overview/)에서 볼 수 있습니다.
+전체 컴포넌트 API와 인터랙티브 예시는 [확인 사이트](https://ui.haekii.org/components/overview/)에서 볼 수 있습니다.
 
 ---
 

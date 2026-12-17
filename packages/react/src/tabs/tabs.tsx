@@ -1,5 +1,5 @@
-import { connect, machine, TABS_DEFAULTS, type Api } from "@rebap-ui/core/tabs";
-import type { Contract } from "@rebap-ui/styles/contract";
+import { connect, machine, TABS_DEFAULTS, type Api } from "@haekii-studio/ui-core/tabs";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import { normalizeProps, useMachine, type PropTypes } from "@zag-js/react";
 import {
   createContext,
@@ -102,8 +102,8 @@ function useRegistry<T>() {
 }
 
 /**
- * 탭. 같은 화면 안에서 여러 보기나 패널을 오간다. 웹 컴포넌트와 같은 탭 목록 마크업(.rbui-tabs)을 그리고,
- * 고른 값·키보드 이동·id 연결·패널 표시는 `@rebap-ui/core`의 Zag.js 탭 기계가 맡는다.
+ * 탭. 같은 화면 안에서 여러 보기나 패널을 오간다. 웹 컴포넌트와 같은 탭 목록 마크업(.hkui-tabs)을 그리고,
+ * 고른 값·키보드 이동·id 연결·패널 표시는 `@haekii-studio/ui-core`의 Zag.js 탭 기계가 맡는다.
  * 방향키·Home·End로 옮기면 바로 고르고 비활성 탭은 건너뛴다.
  */
 export function Tabs({
@@ -161,7 +161,7 @@ export function Tabs({
       <div
         {...rest}
         ref={rootRef}
-        className={className ? `rbui-tabs ${className}` : "rbui-tabs"}
+        className={className ? `hkui-tabs ${className}` : "hkui-tabs"}
         data-variant={variant}
         data-size={size}
         data-orientation={orientation}
@@ -197,13 +197,13 @@ export function Tabs({
 /** 탭 목록 속성. */
 export type TabsListProps = HTMLAttributes<HTMLDivElement>;
 
-/** 탭 목록(.rbui-tabs-list). 이름은 Tabs의 label을 따르고, aria-label을 주면 그것을 쓴다. */
+/** 탭 목록(.hkui-tabs-list). 이름은 Tabs의 label을 따르고, aria-label을 주면 그것을 쓴다. */
 export function TabsList({ className, ...rest }: TabsListProps) {
   const { api, vertical } = useTabsContext("TabsList");
   return (
     <div
       {...mergeProps(api.getListProps(), rest)}
-      className={className ? `rbui-tabs-list ${className}` : "rbui-tabs-list"}
+      className={className ? `hkui-tabs-list ${className}` : "hkui-tabs-list"}
       // 가로가 기본 방향이므로 세로일 때만 알린다.
       aria-orientation={vertical ? "vertical" : undefined}
     />
@@ -218,7 +218,7 @@ export interface TabsTabProps extends Omit<ButtonHTMLAttributes<HTMLButtonElemen
   disabled?: boolean;
 }
 
-/** 탭 하나(.rbui-tabs-tab). value로 패널과 잇는다. */
+/** 탭 하나(.hkui-tabs-tab). value로 패널과 잇는다. */
 export function TabsTab({ value, disabled = false, className, ...rest }: TabsTabProps) {
   const { api, reachable, panels, registerTab } = useTabsContext("TabsTab");
   useLayoutEffect(() => registerTab(value, disabled), [registerTab, value, disabled]);
@@ -226,7 +226,7 @@ export function TabsTab({ value, disabled = false, className, ...rest }: TabsTab
   return (
     <button
       {...mergeProps(props, rest)}
-      className={className ? `rbui-tabs-tab ${className}` : "rbui-tabs-tab"}
+      className={className ? `hkui-tabs-tab ${className}` : "hkui-tabs-tab"}
       // zag는 고른 탭에만 aria-controls를 둔다. 패널이 있는 탭은 모두 자기 패널을 가리키고,
       // 패널이 없는 탭(목록만 쓰는 경우)은 없는 id를 가리키지 않도록 뺀다.
       aria-controls={panels.has(value) ? api.getContentProps({ value }).id : undefined}
@@ -241,14 +241,14 @@ export interface TabsPanelProps extends HTMLAttributes<HTMLDivElement> {
   value: string;
 }
 
-/** 패널(.rbui-tabs-panel). 같은 value의 탭을 고르면 보인다. */
+/** 패널(.hkui-tabs-panel). 같은 value의 탭을 고르면 보인다. */
 export function TabsPanel({ value, className, ...rest }: TabsPanelProps) {
   const { api, registerPanel } = useTabsContext("TabsPanel");
   useLayoutEffect(() => registerPanel(value), [registerPanel, value]);
   return (
     <div
       {...mergeProps(api.getContentProps({ value }), rest)}
-      className={className ? `rbui-tabs-panel ${className}` : "rbui-tabs-panel"}
+      className={className ? `hkui-tabs-panel ${className}` : "hkui-tabs-panel"}
     />
   );
 }

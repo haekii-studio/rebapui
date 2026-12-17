@@ -15,17 +15,17 @@ function block(item: ComboboxValues, impl: Impl, spread: string | null) {
         `    <option value="${option.value}"${option.disabled ? " disabled" : ""}>${option.label}</option>`,
     ).join("\n");
     return [
-      `<rbui-combobox${host}>`,
+      `<hkui-combobox${host}>`,
       `  <input list="owner-options" name="owner" aria-label="담당자" placeholder="이름으로 찾기" />`,
       `  <datalist id="owner-options">`,
       options,
       `  </datalist>`,
-      `</rbui-combobox>`,
+      `</hkui-combobox>`,
     ].join("\n");
   }
   const attrs = ['label="담당자"', 'placeholder="이름으로 찾기"', ...look].join(" ");
   if (impl === "react") return `<Combobox ${attrs} options={owners} />`;
-  return `<rbui-combobox ${attrs} [options]="owners" />`;
+  return `<hkui-combobox ${attrs} [options]="owners" />`;
 }
 
 export const comboboxCode = (items: Values[], impl: Impl, spread: string | null) =>

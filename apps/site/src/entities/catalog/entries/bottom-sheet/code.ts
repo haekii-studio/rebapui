@@ -16,14 +16,14 @@ function block(item: BottomSheetValues, impl: Impl) {
       ? `onclick="document.getElementById('${T.id}').show()"`
       : `command="show-modal" commandfor="${T.id}"`;
     return [
-      `<rbui-button variant="filled" ${open}>${T.trigger}</rbui-button>`,
-      `<rbui-bottom-sheet id="${T.id}"${backdrop}${material}${item.nonModal ? " non-modal" : ""} label="${T.title}">`,
+      `<hkui-button variant="filled" ${open}>${T.trigger}</hkui-button>`,
+      `<hkui-bottom-sheet id="${T.id}"${backdrop}${material}${item.nonModal ? " non-modal" : ""} label="${T.title}">`,
       `  <h2>${T.title}</h2>`,
       `  <p>${T.body}</p>`,
       ...options.map(
-        (option) => `  <rbui-button variant="plain" ${wide(impl)} ${close}>${option}</rbui-button>`,
+        (option) => `  <hkui-button variant="plain" ${wide(impl)} ${close}>${option}</hkui-button>`,
       ),
-      `</rbui-bottom-sheet>`,
+      `</hkui-bottom-sheet>`,
     ].join("\n");
   }
   if (impl === "react") {
@@ -45,12 +45,12 @@ function block(item: BottomSheetValues, impl: Impl) {
     ? '(click)="sheet.show()"'
     : `command="show-modal" commandfor="${T.id}"`;
   return [
-    `<button rbuiButton variant="filled" ${open}>${T.trigger}</button>`,
-    `<dialog rbuiBottomSheet${item.nonModal ? " #sheet" : ""} id="${T.id}"${backdrop}${material}${item.nonModal ? " nonModal" : ""} label="${T.title}">`,
+    `<button hkuiButton variant="filled" ${open}>${T.trigger}</button>`,
+    `<dialog hkuiBottomSheet${item.nonModal ? " #sheet" : ""} id="${T.id}"${backdrop}${material}${item.nonModal ? " nonModal" : ""} label="${T.title}">`,
     `  <h2>${T.title}</h2>`,
     `  <p>${T.body}</p>`,
     ...options.map(
-      (option) => `  <button rbuiButton variant="plain" ${wide(impl)} ${close}>${option}</button>`,
+      (option) => `  <button hkuiButton variant="plain" ${wide(impl)} ${close}>${option}</button>`,
     ),
     `</dialog>`,
   ].join("\n");

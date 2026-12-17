@@ -26,14 +26,14 @@ describe("빈 상태 일러스트", () => {
       "modern-3d/not-found-02.webp",
     );
     expect(emptyStateAssetSpecifier("drawing", "search", 1)).toBe(
-      "@rebap-ui/assets/empty-state/drawing/search-01.webp",
+      "@haekii-studio/ui-assets/empty-state/drawing/search-01.webp",
     );
     expect(EMPTY_STATE_ASSETS[0]).toEqual({
       style: "drawing",
       kind: "empty",
       variant: 1,
       file: "drawing/empty-01.webp",
-      specifier: "@rebap-ui/assets/empty-state/drawing/empty-01.webp",
+      specifier: "@haekii-studio/ui-assets/empty-state/drawing/empty-01.webp",
       scene: "창고 · 선반",
     });
   });

@@ -1,4 +1,4 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import axe from "axe-core";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
@@ -25,7 +25,7 @@ describe("Button", () => {
       </Button>,
     );
     const button = container.querySelector("button")!;
-    expect(button.className).toBe("rbui-button");
+    expect(button.className).toBe("hkui-button");
     expect(button.dataset.color).toBe("danger");
     expect(button.dataset.variant).toBe("filled");
     expect(button.dataset.size).toBe("s");
@@ -67,7 +67,7 @@ describe("Button", () => {
       </Button>,
     );
     const link = container.querySelector("a")!;
-    expect(link.className).toBe("rbui-button");
+    expect(link.className).toBe("hkui-button");
     expect(link.hasAttribute("href")).toBe(false);
     expect(link.getAttribute("aria-disabled")).toBe("true");
   });

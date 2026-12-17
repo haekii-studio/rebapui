@@ -20,7 +20,7 @@ const section = sectionOf(current);
 const sectionNav = section?.nav ?? [];
 ---
 
-<BaseLayout title={`${title} · rebapui`}>
+<BaseLayout title={`${title} · Haekii UI`}>
   <slot name="head" slot="head" />
   <div class="shell" data-nav={nav ? undefined : "off"} data-wide={wide ? "" : undefined}>
     <!--
@@ -35,7 +35,7 @@ const sectionNav = section?.nav ?? [];
       <div class="header-start">
         <button
           type="button"
-          class="rbui-button menu-button"
+          class="hkui-button menu-button"
           data-variant="plain"
           data-icon-only
           command="show-modal"
@@ -44,8 +44,16 @@ const sectionNav = section?.nav ?? [];
         >
           <Icon name="menu" />
         </button>
-        <a class="brand" href="/" aria-label="rebapui 첫 화면">
-          <span class="brand-mark" aria-hidden="true"></span>
+        <a class="brand" href="/" aria-label="Haekii UI 첫 화면">
+          <img
+            class="brand-mark"
+            src="/brand/haekii-ui-symbol.svg"
+            alt=""
+            aria-hidden="true"
+            width="32"
+            height="23"
+          />
+          <span class="brand-name">Haekii UI</span>
         </a>
       </div>
       <nav class="header-nav" aria-label="주요">
@@ -81,7 +89,7 @@ const sectionNav = section?.nav ?? [];
         </aside>
         <dialog
           id="site-drawer"
-          class="rbui-drawer"
+          class="hkui-drawer"
           data-placement="start"
           closedby="any"
           aria-labelledby="site-drawer-title"
@@ -92,7 +100,7 @@ const sectionNav = section?.nav ?? [];
             </p>
             <button
               type="button"
-              class="rbui-button"
+              class="hkui-button"
               data-variant="plain"
               data-icon-only
               command="close"
@@ -131,10 +139,10 @@ const sectionNav = section?.nav ?? [];
 
     <!-- 맨 위로. 어느 페이지든 어느 정도 내려가면 오른쪽 아래에 뜬다. 보이고 숨기는 일은 아래 스크립트가 맡는다. -->
     <div class="scroll-top" data-scroll-top>
-      <rbui-tooltip content="맨 위로">
+      <hkui-tooltip content="맨 위로">
         <button
           type="button"
-          class="rbui-button scroll-top-fab"
+          class="hkui-button scroll-top-fab"
           data-variant="outlined"
           data-icon-only
           aria-label="맨 위로"
@@ -142,7 +150,7 @@ const sectionNav = section?.nav ?? [];
         >
           <Icon name="rocket" />
         </button>
-      </rbui-tooltip>
+      </hkui-tooltip>
     </div>
   </div>
 </BaseLayout>
@@ -175,7 +183,7 @@ const sectionNav = section?.nav ?? [];
       else link.removeAttribute("aria-current");
     }
     for (const link of document.querySelectorAll<HTMLAnchorElement>(
-      ".sidebar a.rbui-sidebar-navigation-item, #site-drawer a.rbui-sidebar-navigation-item",
+      ".sidebar a.hkui-sidebar-navigation-item, #site-drawer a.hkui-sidebar-navigation-item",
     )) {
       if (link.getAttribute("href") === path) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
@@ -358,7 +366,7 @@ const sectionNav = section?.nav ?? [];
     gap: 0.25rem 0.375rem;
     min-height: var(--header-height);
     padding: 0.5rem 0.75rem 0.25rem;
-    background: var(--rbui-sys-color-surface-default);
+    background: var(--hkui-sys-color-surface-default);
   }
 
   /* 경계선 대신 헤더 아래로 바탕색을 짧게 흘려, 스크롤된 본문이 헤더 밑으로 서서히 사라지게 한다. */
@@ -367,7 +375,7 @@ const sectionNav = section?.nav ?? [];
     position: absolute;
     inset: 100% 0 auto;
     height: 1.5rem;
-    background: linear-gradient(var(--rbui-sys-color-surface-default), transparent);
+    background: linear-gradient(var(--hkui-sys-color-surface-default), transparent);
     pointer-events: none;
   }
 
@@ -430,27 +438,27 @@ const sectionNav = section?.nav ?? [];
   .header-nav a {
     display: flex;
     align-items: center;
-    gap: calc(0.375rem * var(--rbui-sys-scale));
-    padding: calc(0.375rem * var(--rbui-sys-scale)) calc(0.75rem * var(--rbui-sys-scale));
-    border-radius: var(--rbui-sys-radius-m);
-    corner-shape: var(--rbui-sys-corner-box);
-    font-size: calc(0.875rem * var(--rbui-sys-scale));
+    gap: calc(0.375rem * var(--hkui-sys-scale));
+    padding: calc(0.375rem * var(--hkui-sys-scale)) calc(0.75rem * var(--hkui-sys-scale));
+    border-radius: var(--hkui-sys-radius-m);
+    corner-shape: var(--hkui-sys-corner-box);
+    font-size: calc(0.875rem * var(--hkui-sys-scale));
     font-weight: 500;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
     text-decoration: none;
     white-space: nowrap;
   }
 
   .header-nav a :global(svg) {
     flex: none;
-    width: calc(1rem * var(--rbui-sys-scale));
-    height: calc(1rem * var(--rbui-sys-scale));
+    width: calc(1rem * var(--hkui-sys-scale));
+    height: calc(1rem * var(--hkui-sys-scale));
   }
 
   /* 중간 폭에서는 보기 설정과 한 줄에 들어가도록 메뉴 여백을 줄인다. */
   @media (48rem <= width < 60rem) {
     .header-nav a {
-      padding-inline: calc(0.5rem * var(--rbui-sys-scale));
+      padding-inline: calc(0.5rem * var(--hkui-sys-scale));
     }
   }
 
@@ -471,11 +479,11 @@ const sectionNav = section?.nav ?? [];
   }
 
   .header-nav a:hover {
-    color: var(--rbui-sys-color-text-normal);
+    color: var(--hkui-sys-color-text-normal);
   }
 
   .header-nav a[aria-current] {
-    color: var(--rbui-sys-color-text-normal);
+    color: var(--hkui-sys-color-text-normal);
     font-weight: 600;
   }
 
@@ -484,16 +492,18 @@ const sectionNav = section?.nav ?? [];
     align-items: center;
     gap: 0.5rem;
     font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
     color: inherit;
     text-decoration: none;
   }
 
-  /* 심볼을 마스크로 칠해 글자색(테마)을 그대로 따른다. */
+  /* 해키 여우 컬러 심볼. 라이트·다크 배경 모두에서 브랜드 고유 색상을 유지한다. */
   .brand-mark {
-    width: 1.75rem;
-    height: 1.75rem;
-    background: currentColor;
-    mask: url("/brand/rebapui-symbol.svg") center / contain no-repeat;
+    display: block;
+    width: auto;
+    height: 1.5rem;
+    flex: none;
   }
 
   main {
@@ -524,7 +534,7 @@ const sectionNav = section?.nav ?? [];
     margin: 0 0 0.75rem;
     font-size: 0.75rem;
     font-weight: 600;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   .toc-title :global(svg) {
@@ -551,8 +561,8 @@ const sectionNav = section?.nav ?? [];
     position: absolute;
     inset-block: 0;
     inset-inline-start: 0;
-    width: var(--rbui-sys-border-width-s);
-    background: var(--rbui-sys-color-surface-border);
+    width: var(--hkui-sys-border-width-s);
+    background: var(--hkui-sys-color-surface-border);
   }
 
   .toc :global([data-widget="scroll-spy-item"] a) {
@@ -560,28 +570,28 @@ const sectionNav = section?.nav ?? [];
     display: block;
     margin-inline-start: 0.5rem;
     padding: 0.3125rem 0.5rem;
-    border-radius: var(--rbui-sys-radius-s);
+    border-radius: var(--hkui-sys-radius-s);
     font-size: 0.8125rem;
     line-height: 1.4;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
     text-decoration: none;
     transition:
-      color var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing),
-      background-color var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing);
+      color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
+      background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
   }
 
   .toc :global([data-widget="scroll-spy-item"] a:hover) {
-    color: var(--rbui-sys-color-text-normal);
+    color: var(--hkui-sys-color-text-normal);
   }
 
   .toc :global([data-widget="scroll-spy-item"] a:focus-visible) {
-    outline: var(--rbui-sys-focus-ring);
+    outline: var(--hkui-sys-focus-ring);
     outline-offset: -2px;
   }
 
   .toc :global([data-widget="scroll-spy-item"].active a) {
-    background: color-mix(in oklch, var(--rbui-sys-color-brand-fill-quiet) 55%, transparent);
-    color: var(--rbui-sys-color-text-normal);
+    background: color-mix(in oklch, var(--hkui-sys-color-brand-fill-quiet) 55%, transparent);
+    color: var(--hkui-sys-color-text-normal);
     font-weight: 600;
   }
 
@@ -592,8 +602,8 @@ const sectionNav = section?.nav ?? [];
     inset-block: 0.25rem;
     inset-inline-start: calc(-0.5rem - 1px);
     width: 3px;
-    border-radius: var(--rbui-sys-radius-pill);
-    background: var(--rbui-sys-color-brand-fill-loud);
+    border-radius: var(--hkui-sys-radius-pill);
+    background: var(--hkui-sys-color-brand-fill-loud);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -645,8 +655,8 @@ const sectionNav = section?.nav ?? [];
       top: var(--header-height);
       align-self: start;
       padding: 1.25rem 1rem;
-      border-right: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-        var(--rbui-sys-color-surface-border);
+      border-right: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+        var(--hkui-sys-color-surface-border);
       overflow-y: auto;
       /*
        * 남은 화면보다 1px 짧게 둔다. 화면 배율이 소수(예: 180%)면 뷰포트 높이는 소수 픽셀인데
@@ -669,8 +679,8 @@ const sectionNav = section?.nav ?? [];
       border-image: linear-gradient(
           to bottom,
           transparent,
-          var(--rbui-sys-color-surface-border) 4rem,
-          var(--rbui-sys-color-surface-border) calc(100% - 4rem),
+          var(--hkui-sys-color-surface-border) 4rem,
+          var(--hkui-sys-color-surface-border) calc(100% - 4rem),
           transparent
         )
         1;
@@ -724,9 +734,9 @@ const sectionNav = section?.nav ?? [];
     visibility: hidden;
     pointer-events: none;
     transition:
-      opacity var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing),
-      translate var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing),
-      visibility var(--rbui-sys-transition-normal);
+      opacity var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
+      translate var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
+      visibility var(--hkui-sys-transition-normal);
   }
 
   .scroll-top[data-visible="true"] {
@@ -737,19 +747,19 @@ const sectionNav = section?.nav ?? [];
   }
 
   .scroll-top-fab {
-    border-radius: var(--rbui-sys-radius-pill);
+    border-radius: var(--hkui-sys-radius-pill);
     corner-shape: round;
-    background: var(--rbui-sys-color-surface-raised);
-    box-shadow: var(--rbui-sys-shadow-m);
+    background: var(--hkui-sys-color-surface-raised);
+    box-shadow: var(--hkui-sys-shadow-m);
   }
 
   .scroll-top-fab:hover {
     background: color-mix(
       in oklch,
-      var(--rbui-sys-color-surface-raised),
-      var(--rbui-sys-color-brand-fill-quiet) 45%
+      var(--hkui-sys-color-surface-raised),
+      var(--hkui-sys-color-brand-fill-quiet) 45%
     );
-    color: var(--rbui-sys-color-text-normal);
+    color: var(--hkui-sys-color-text-normal);
   }
 
   /* 커스터마이징 좁은 화면은 아래 도크가 있으므로 그 위로 올린다. */

@@ -1,4 +1,4 @@
-import type { Contract } from "@rebap-ui/styles/contract";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import type { HTMLAttributes, ReactNode } from "react";
 
 type CardContract = Contract["card"];
@@ -22,7 +22,7 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, "color">
   material?: CardContract["material"];
   /** 가장자리까지 채우는 미디어 자리 */
   media?: ReactNode;
-  /** 제목 자리. 클릭 가능한 카드는 이 안의 링크·버튼에 className="rbui-card-link"를 준다 */
+  /** 제목 자리. 클릭 가능한 카드는 이 안의 링크·버튼에 className="hkui-card-link"를 준다 */
   header?: ReactNode;
   /** 푸터 자리 */
   footer?: ReactNode;
@@ -30,7 +30,7 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, "color">
 }
 
 /**
- * 카드. 웹 컴포넌트와 같이 `<div class="rbui-card">`을 그리고, 미디어·제목·푸터는 slot 자리에 둔다.
+ * 카드. 웹 컴포넌트와 같이 `<div class="hkui-card">`을 그리고, 미디어·제목·푸터는 slot 자리에 둔다.
  */
 export function Card({
   variant,
@@ -46,7 +46,7 @@ export function Card({
   return (
     <div
       {...rest}
-      className={className ? `rbui-card ${className}` : "rbui-card"}
+      className={className ? `hkui-card ${className}` : "hkui-card"}
       data-variant={variant}
       data-size={size}
       data-material={material}

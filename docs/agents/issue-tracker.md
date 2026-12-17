@@ -1,6 +1,6 @@
 # 이슈 트래커: GitHub
 
-이 저장소의 이슈와 PR은 GitHub([haekii-studio/rebapui](https://github.com/haekii-studio/rebapui))에서 관리합니다. 모든 이슈·PR 작업은 `gh` CLI로 수행합니다.
+이 저장소의 이슈와 PR은 GitHub([haekii-studio/ui](https://github.com/haekii-studio/ui))에서 관리합니다. 모든 이슈·PR 작업은 `gh` CLI로 수행합니다.
 
 로컬에서는 `gh auth login`으로 인증된 계정을 사용하고, GitHub Actions에서는 기본 제공되는 `GITHUB_TOKEN`을 사용합니다. 토큰 값은 출력하거나 저장소 파일·문서·커밋에 남기지 않습니다. 이 저장소는 공개 저장소입니다.
 

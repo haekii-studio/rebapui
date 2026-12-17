@@ -1,7 +1,7 @@
 // 미리보기에 놓인 빈 상태 예시를 구현마다 옮겨 쓸 코드로 바꾼다.
 // 웹 컴포넌트·Angular는 패키지 그림 폴더를 내보낸 경로(EMPTY_STATE_ART_BASE)를 적고,
-// React는 번들러가 그림 파일을 가져오는 지정자(@rebap-ui/assets/empty-state/…)로 import 한다.
-import contract from "@rebap-ui/styles/contract";
+// React는 번들러가 그림 파일을 가져오는 지정자(@haekii-studio/ui-assets/empty-state/…)로 import 한다.
+import contract from "@haekii-studio/ui-styles/contract";
 import type { Values } from "../../model/sandbox";
 import type { Impl } from "../../model/types";
 import {
@@ -41,17 +41,17 @@ function markup(item: EmptyStateValues, impl: "wc" | "angular", spread: string |
   const buttons: string[] = [];
   const button = (attrs: string, label: string) =>
     impl === "wc"
-      ? `<rbui-button ${attrs}>${label}</rbui-button>`
-      : `<button rbuiButton ${attrs}>${label}</button>`;
+      ? `<hkui-button ${attrs}>${label}</hkui-button>`
+      : `<button hkuiButton ${attrs}>${label}</button>`;
   if (!item.withoutAction) buttons.push(button('color="brand"', text.action));
   if (item.secondary) buttons.push(button('variant="outlined"', text.secondary));
   if (buttons.length > 0)
     lines.push(`  <div slot="actions">`, ...buttons.map((line) => `    ${line}`), `  </div>`);
   const open =
     impl === "wc"
-      ? `<rbui-empty-state${sizeAttr(item, spread)}>`
-      : `<div rbuiEmptyState${sizeAttr(item, spread)}>`;
-  const close = impl === "wc" ? "</rbui-empty-state>" : "</div>";
+      ? `<hkui-empty-state${sizeAttr(item, spread)}>`
+      : `<div hkuiEmptyState${sizeAttr(item, spread)}>`;
+  const close = impl === "wc" ? "</hkui-empty-state>" : "</div>";
   return [open, ...lines, close].join("\n");
 }
 
@@ -86,7 +86,7 @@ export function emptyStateCode(items: Values[], impl: Impl, spread: string | nul
     ...new Set(values.map(emptyStateArtPath).filter((path): path is string => path !== null)),
   ];
   const imports = paths.map(
-    (path) => `import ${artName(path)} from "@rebap-ui/assets/empty-state/${path}";`,
+    (path) => `import ${artName(path)} from "@haekii-studio/ui-assets/empty-state/${path}";`,
   );
   const body = values.map((item) => react(item, spread)).join("\n\n");
   return imports.length > 0 ? `${imports.join("\n")}\n\n${body}` : body;

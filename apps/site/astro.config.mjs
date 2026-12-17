@@ -8,7 +8,7 @@ import renderBlockingWebComponents from "./integrations/render-blocking-web-comp
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-  site: "https://rbui.haekii.org",
+  site: "https://ui.haekii.org",
   output: "static",
   // 렌더된 HTML의 article 안 제목(h2)으로 문서 오른쪽 빠른 목차를 채운다.
   // React는 컴포넌트 문서에서 React 어댑터 견본을 아일랜드로 그릴 때만 쓴다.
@@ -26,18 +26,18 @@ export default defineConfig({
     // 묶지 않으면 Node가 JSON·TS를 일반 모듈로 불러오려다 실패한다.
     ssr: {
       noExternal: [
-        "@rebap-ui/web-components",
-        "@rebap-ui/react",
-        "@rebap-ui/angular",
-        "@rebap-ui/styles",
-        "@rebap-ui/core",
+        "@haekii-studio/ui-web-components",
+        "@haekii-studio/ui-react",
+        "@haekii-studio/ui-angular",
+        "@haekii-studio/ui-styles",
+        "@haekii-studio/ui-core",
       ],
     },
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "src"),
         // 토큰 문서가 테마·sys 원본 CSS를 글로 옮겨 적지 않고 빌드 때 읽어 그리도록 원본 폴더를 연다.
-        "@rbui-styles-src": path.resolve(__dirname, "../../packages/styles/src/css"),
+        "@hkui-styles-src": path.resolve(__dirname, "../../packages/styles/src/css"),
       },
     },
   },

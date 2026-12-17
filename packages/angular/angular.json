@@ -6,7 +6,7 @@
     "packageManager": "pnpm"
   },
   "projects": {
-    "rebapui-angular": {
+    "haekii-ui-angular": {
       "projectType": "library",
       "root": "",
       "sourceRoot": "src",
@@ -25,7 +25,11 @@
             "tsConfig": "tsconfig.lib.json",
             "outputPath": "dist/package",
             "compilationMode": "partial",
-            "allowedNonPeerDependencies": ["@rebap-ui/core", "@rebap-ui/styles", "@zag-js/vanilla"],
+            "allowedNonPeerDependencies": [
+              "@haekii-studio/ui-core",
+              "@haekii-studio/ui-styles",
+              "@zag-js/vanilla"
+            ],
             "assets": [
               { "input": "src", "glob": "styles.css", "output": "src" },
               { "input": "src/themes", "glob": "*.css", "output": "src/themes" },

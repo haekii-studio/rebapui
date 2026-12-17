@@ -4,7 +4,7 @@ import { defineConfig } from "vite";
 export default defineConfig({
   build: {
     lib: {
-      entry: { rbui: "src/cdn.ts" },
+      entry: { hkui: "src/cdn.ts" },
       formats: ["es"],
     },
     minify: true,

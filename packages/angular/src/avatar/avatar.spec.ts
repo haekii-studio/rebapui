@@ -1,8 +1,8 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { avatarInitials } from "@rebap-ui/core/initials";
+import { avatarInitials } from "@haekii-studio/ui-core/initials";
 import axe from "axe-core";
-import { RbuiAvatar, RbuiAvatarGroup } from "./avatar";
+import { HkuiAvatar, HkuiAvatarGroup } from "./avatar";
 
 // 네트워크 없이 늘 불러와지는 사진과 늘 실패하는 사진.
 const PHOTO =
@@ -13,16 +13,16 @@ const PHOTO =
 const BROKEN = "data:image/png;base64,AAAA";
 
 @Component({
-  imports: [RbuiAvatar, RbuiAvatarGroup],
+  imports: [HkuiAvatar, HkuiAvatarGroup],
   template: `
     <main>
-      <span rbuiAvatar [src]="photo" name="김지현" color="brand" size="l" shape="rounded"></span>
-      <span rbuiAvatar name="Alex Morgan"></span>
-      <span rbuiAvatar [src]="broken()" name="박서준"></span>
-      <span rbuiAvatar name="디자인 팀" initials="DT" alt=""></span>
-      <div rbuiAvatarGroup label="참여자">
-        <span rbuiAvatar name="김지현"></span>
-        <span rbuiAvatar name="Alex Morgan"></span>
+      <span hkuiAvatar [src]="photo" name="김지현" color="brand" size="l" shape="rounded"></span>
+      <span hkuiAvatar name="Alex Morgan"></span>
+      <span hkuiAvatar [src]="broken()" name="박서준"></span>
+      <span hkuiAvatar name="디자인 팀" initials="DT" alt=""></span>
+      <div hkuiAvatarGroup label="참여자">
+        <span hkuiAvatar name="김지현"></span>
+        <span hkuiAvatar name="Alex Morgan"></span>
       </div>
     </main>
   `,
@@ -51,11 +51,11 @@ describe("avatarInitials", () => {
   });
 });
 
-describe("RbuiAvatar", () => {
+describe("HkuiAvatar", () => {
   it("사진을 보일 때는 이름을 alt로 준다", async () => {
     const host = (await render()).nativeElement as HTMLElement;
-    const avatar = host.querySelector<HTMLElement>("span[rbuiAvatar]")!;
-    expect(avatar.className).toBe("rbui-avatar");
+    const avatar = host.querySelector<HTMLElement>("span[hkuiAvatar]")!;
+    expect(avatar.className).toBe("hkui-avatar");
     expect(avatar.dataset["color"]).toBe("brand");
     expect(avatar.dataset["size"]).toBe("l");
     expect(avatar.dataset["shape"]).toBe("rounded");
@@ -65,10 +65,10 @@ describe("RbuiAvatar", () => {
 
   it("사진이 없으면 이니셜을 보이고 붙은 요소가 이름을 받는다", async () => {
     const host = (await render()).nativeElement as HTMLElement;
-    const avatar = host.querySelectorAll<HTMLElement>("span[rbuiAvatar]")[1];
+    const avatar = host.querySelectorAll<HTMLElement>("span[hkuiAvatar]")[1];
     expect(avatar.getAttribute("role")).toBe("img");
     expect(avatar.getAttribute("aria-label")).toBe("Alex Morgan");
-    const fallback = avatar.querySelector(".rbui-avatar-fallback")!;
+    const fallback = avatar.querySelector(".hkui-avatar-fallback")!;
     expect(fallback.textContent!.trim()).toBe("AM");
     expect(fallback.getAttribute("aria-hidden")).toBe("true");
   });
@@ -76,7 +76,7 @@ describe("RbuiAvatar", () => {
   it("사진을 불러오지 못하면 이니셜로 바꾸고, 주소를 바꾸면 다시 시도한다", async () => {
     const fixture = await render();
     const avatar = (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>(
-      "span[rbuiAvatar]",
+      "span[hkuiAvatar]",
     )[2];
     await until(() => {
       fixture.detectChanges();
@@ -91,7 +91,7 @@ describe("RbuiAvatar", () => {
 
   it("initials로 이니셜을 정하고, 빈 alt면 꾸밈으로 둔다", async () => {
     const host = (await render()).nativeElement as HTMLElement;
-    const avatar = host.querySelectorAll<HTMLElement>("span[rbuiAvatar]")[3];
+    const avatar = host.querySelectorAll<HTMLElement>("span[hkuiAvatar]")[3];
     expect(avatar.textContent!.trim()).toBe("DT");
     expect(avatar.hasAttribute("role")).toBe(false);
     expect(avatar.getAttribute("aria-hidden")).toBe("true");
@@ -99,8 +99,8 @@ describe("RbuiAvatar", () => {
 
   it("묶음은 이름 붙은 group이 된다", async () => {
     const host = (await render()).nativeElement as HTMLElement;
-    const group = host.querySelector<HTMLElement>("[rbuiAvatarGroup]")!;
-    expect(group.className).toBe("rbui-avatar-group");
+    const group = host.querySelector<HTMLElement>("[hkuiAvatarGroup]")!;
+    expect(group.className).toBe("hkui-avatar-group");
     expect(group.getAttribute("role")).toBe("group");
     expect(group.getAttribute("aria-label")).toBe("참여자");
   });

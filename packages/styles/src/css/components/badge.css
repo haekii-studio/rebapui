@@ -4,7 +4,7 @@
  *
  * 들어가는 레이어: components
  *
- *   <span class="rbui-badge" data-color="success">진행 중</span>
+ *   <span class="hkui-badge" data-color="success">진행 중</span>
  *
  * 속성
  *   data-color      neutral(기본) · brand · success · warning · danger   내용의 성격
@@ -20,27 +20,27 @@
  *   - 개수만 적은 배지는 무엇의 개수인지 옆 글이나 aria-label로 함께 알린다.
  *   - 아이콘은 꾸밈이라 aria-hidden="true"로 둔다.
  *
- * 색은 색 이름이 없는 칸(--rbui-sys-color-fill-normal 등)만 쓴다. data-color가 그 칸을 바꿔 끼운다.
+ * 색은 색 이름이 없는 칸(--hkui-sys-color-fill-normal 등)만 쓴다. data-color가 그 칸을 바꿔 끼운다.
  * 크기는 글자 크기를 바꾸고, 높이·여백·아이콘은 글자 크기(em)를 따라 함께 커진다.
  */
 @layer components {
   /* data-color가 없으면 중립 색이다. 색 있는 면 안에 놓여도 바깥 색을 물려받지 않게 9칸을 모두 채운다. */
-  .rbui-badge:not([data-color]) {
-    --rbui-sys-color-fill-quiet: var(--rbui-sys-color-neutral-fill-quiet);
-    --rbui-sys-color-fill-normal: var(--rbui-sys-color-neutral-fill-normal);
-    --rbui-sys-color-fill-loud: var(--rbui-sys-color-neutral-fill-loud);
-    --rbui-sys-color-border-quiet: var(--rbui-sys-color-neutral-border-quiet);
-    --rbui-sys-color-border-normal: var(--rbui-sys-color-neutral-border-normal);
-    --rbui-sys-color-border-loud: var(--rbui-sys-color-neutral-border-loud);
-    --rbui-sys-color-on-quiet: var(--rbui-sys-color-neutral-on-quiet);
-    --rbui-sys-color-on-normal: var(--rbui-sys-color-neutral-on-normal);
-    --rbui-sys-color-on-loud: var(--rbui-sys-color-neutral-on-loud);
+  .hkui-badge:not([data-color]) {
+    --hkui-sys-color-fill-quiet: var(--hkui-sys-color-neutral-fill-quiet);
+    --hkui-sys-color-fill-normal: var(--hkui-sys-color-neutral-fill-normal);
+    --hkui-sys-color-fill-loud: var(--hkui-sys-color-neutral-fill-loud);
+    --hkui-sys-color-border-quiet: var(--hkui-sys-color-neutral-border-quiet);
+    --hkui-sys-color-border-normal: var(--hkui-sys-color-neutral-border-normal);
+    --hkui-sys-color-border-loud: var(--hkui-sys-color-neutral-border-loud);
+    --hkui-sys-color-on-quiet: var(--hkui-sys-color-neutral-on-quiet);
+    --hkui-sys-color-on-normal: var(--hkui-sys-color-neutral-on-normal);
+    --hkui-sys-color-on-loud: var(--hkui-sys-color-neutral-on-loud);
   }
 
-  .rbui-badge {
+  .hkui-badge {
     /* 스타일이 채우는 자리. filled가 기본이다. */
-    --_bg: var(--rbui-sys-color-fill-normal);
-    --_fg: var(--rbui-sys-color-on-normal);
+    --_bg: var(--hkui-sys-color-fill-normal);
+    --_fg: var(--hkui-sys-color-on-normal);
     --_border: transparent;
     /* 크기가 채우는 자리. 글자 크기에 곱하는 비율이라 배율을 따라 함께 커진다. */
     --_height: 1.75em;
@@ -57,14 +57,14 @@
     margin: 0;
     padding: 0 var(--_padding-x);
     /* 모든 스타일이 같은 두께의 테두리 자리를 가져 스타일을 바꿔도 크기가 그대로다. */
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style) var(--_border);
-    border-radius: var(--rbui-sys-radius-pill);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) var(--_border);
+    border-radius: var(--hkui-sys-radius-pill);
     corner-shape: round;
     background: var(--_bg);
-    background-image: var(--rbui-sys-noise-image, none);
+    background-image: var(--hkui-sys-noise-image, none);
     background-blend-mode: soft-light;
     color: var(--_fg);
-    font-size: var(--rbui-sys-font-size-xs);
+    font-size: var(--hkui-sys-font-size-xs);
     font-weight: 500;
     font-variant-numeric: tabular-nums;
     line-height: 1;
@@ -72,78 +72,78 @@
     vertical-align: middle;
   }
 
-  .rbui-badge > :is([slot="start"], [slot="end"]) {
+  .hkui-badge > :is([slot="start"], [slot="end"]) {
     flex: none;
     width: 1em;
     height: 1em;
   }
 
   /* 마크업 순서와 상관없이 앞 아이콘은 글자 앞, 뒤 아이콘은 글자 뒤에 놓는다. */
-  .rbui-badge > [slot="start"] {
+  .hkui-badge > [slot="start"] {
     order: -1;
   }
 
-  .rbui-badge > [slot="end"] {
+  .hkui-badge > [slot="end"] {
     order: 1;
   }
 
   /* 아이콘을 감싼 요소(React의 start·end 속성 등)에 넣어도 안쪽 그림이 자리를 채운다. */
-  .rbui-badge > :is([slot="start"], [slot="end"]) > :where(svg, img) {
+  .hkui-badge > :is([slot="start"], [slot="end"]) > :where(svg, img) {
     display: block;
     width: 100%;
     height: 100%;
   }
 
   /* ---------- 스타일 ---------- */
-  .rbui-badge[data-variant="accent"] {
-    --_bg: var(--rbui-sys-color-fill-loud);
-    --_fg: var(--rbui-sys-color-on-loud);
+  .hkui-badge[data-variant="accent"] {
+    --_bg: var(--hkui-sys-color-fill-loud);
+    --_fg: var(--hkui-sys-color-on-loud);
     --_border: transparent;
   }
 
-  .rbui-badge[data-variant="outlined"] {
+  .hkui-badge[data-variant="outlined"] {
     --_bg: transparent;
-    --_fg: var(--rbui-sys-color-on-quiet);
-    --_border: var(--rbui-sys-color-border-loud);
+    --_fg: var(--hkui-sys-color-on-quiet);
+    --_border: var(--hkui-sys-color-border-loud);
   }
 
-  .rbui-badge[data-variant="filled-outlined"] {
-    --_bg: var(--rbui-sys-color-fill-quiet);
-    --_fg: var(--rbui-sys-color-on-quiet);
-    --_border: var(--rbui-sys-color-border-normal);
+  .hkui-badge[data-variant="filled-outlined"] {
+    --_bg: var(--hkui-sys-color-fill-quiet);
+    --_fg: var(--hkui-sys-color-on-quiet);
+    --_border: var(--hkui-sys-color-border-normal);
   }
 
   /* ---------- 모양 ---------- */
-  .rbui-badge[data-shape="rounded"] {
-    border-radius: var(--rbui-sys-radius-s);
-    corner-shape: var(--rbui-sys-corner-field);
+  .hkui-badge[data-shape="rounded"] {
+    border-radius: var(--hkui-sys-radius-s);
+    corner-shape: var(--hkui-sys-corner-field);
   }
 
   /* ---------- 크기 ---------- */
-  .rbui-badge[data-size="xs"] {
+  .hkui-badge[data-size="xs"] {
     --_height: 1.5em;
     --_padding-x: 0.375em;
 
-    font-size: var(--rbui-sys-font-size-2xs);
+    font-size: var(--hkui-sys-font-size-2xs);
   }
 
-  .rbui-badge[data-size="s"] {
+  .hkui-badge[data-size="s"] {
     --_height: 1.625em;
     --_padding-x: 0.4375em;
 
-    font-size: var(--rbui-sys-font-size-2xs);
+    font-size: var(--hkui-sys-font-size-2xs);
   }
 
-  .rbui-badge[data-size="l"] {
+  .hkui-badge[data-size="l"] {
     --_height: 1.75em;
     --_padding-x: 0.5625em;
 
-    font-size: var(--rbui-sys-font-size-s);
+    font-size: var(--hkui-sys-font-size-s);
   }
 
   /* 강제 색 모드(고대비)에서는 면 색이 사라지므로 테두리로 표지를 남긴다. */
   @media (forced-colors: active) {
-    .rbui-badge {
+    .hkui-badge {
       border-color: CanvasText;
     }
   }

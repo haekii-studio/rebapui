@@ -2,12 +2,12 @@ import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import axe from "axe-core";
 import { userEvent } from "vitest/browser";
-import { configureIcons, resetIcons } from "@rebap-ui/core/icons";
-import { RbuiToaster, RbuiToastService } from "./toast";
+import { configureIcons, resetIcons } from "@haekii-studio/ui-core/icons";
+import { HkuiToaster, HkuiToastService } from "./toast";
 
 @Component({
-  imports: [RbuiToaster],
-  template: `<button type="button" class="outside">바깥</button><rbui-toaster />`,
+  imports: [HkuiToaster],
+  template: `<button type="button" class="outside">바깥</button><hkui-toaster />`,
 })
 class Host {}
 
@@ -16,16 +16,16 @@ const setup = async () => {
   document.body.append(fixture.nativeElement);
   await fixture.whenStable();
   // 알림판은 앱 전체가 함께 쓰는 서비스의 저장소를 읽으므로, 앞 테스트가 남긴 토스트를 지운다.
-  const service = TestBed.inject(RbuiToastService);
+  const service = TestBed.inject(HkuiToastService);
   service.store.remove();
   return {
     fixture,
     service,
-    region: document.querySelector<HTMLElement>(".rbui-toaster")!,
+    region: document.querySelector<HTMLElement>(".hkui-toaster")!,
   };
 };
 
-const items = () => [...document.querySelectorAll<HTMLElement>(".rbui-toaster > .rbui-toast")];
+const items = () => [...document.querySelectorAll<HTMLElement>(".hkui-toaster > .hkui-toast")];
 /** 알림판의 첫 토스트. 아직 그려지지 않았으면 던져 vi.waitFor가 다시 보게 한다. */
 const firstItem = () => {
   const item = items()[0];
@@ -35,7 +35,7 @@ const firstItem = () => {
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
 
-describe("RbuiToaster · RbuiToastService", () => {
+describe("HkuiToaster · HkuiToastService", () => {
   afterEach(() => document.body.replaceChildren());
 
   it("알림판을 처음부터 popover로 띄워 두고, 알림판이 읽으므로 보통 토스트에는 역할을 주지 않는다", async () => {
@@ -46,8 +46,8 @@ describe("RbuiToaster · RbuiToastService", () => {
     expect(region.getAttribute("style")).toBeNull();
     service.show({ title: "문서를 저장했습니다", description: "방금 고친 내용이 반영되었습니다." });
     const item = await vi.waitFor(firstItem);
-    expect(item.querySelector(".rbui-toast-title")!.textContent).toBe("문서를 저장했습니다");
-    expect(item.querySelector(".rbui-toast-description")!.textContent?.trim()).toBe(
+    expect(item.querySelector(".hkui-toast-title")!.textContent).toBe("문서를 저장했습니다");
+    expect(item.querySelector(".hkui-toast-description")!.textContent?.trim()).toBe(
       "방금 고친 내용이 반영되었습니다.",
     );
     await vi.waitFor(() => expect(item.dataset["state"]).toBe("open"));
@@ -56,7 +56,7 @@ describe("RbuiToaster · RbuiToastService", () => {
     // zag가 높이를 잴 때 남기는 빈 style 말고는 겹쳐 쌓는 좌표를 두지 않는다.
     expect(item.getAttribute("style") ?? "").toBe("");
     expect(item.hasAttribute("data-color")).toBe(false);
-    expect(item.querySelector(".rbui-toast-close")!.getAttribute("aria-label")).toBe("알림 닫기");
+    expect(item.querySelector(".hkui-toast-close")!.getAttribute("aria-label")).toBe("알림 닫기");
     await vi.waitFor(() => expect(getComputedStyle(item).opacity).toBe("1"));
     expect((await axe.run(region)).violations).toEqual([]);
   });
@@ -86,7 +86,7 @@ describe("RbuiToaster · RbuiToastService", () => {
     service.show({ title: "문서를 저장했습니다" });
     const item = await vi.waitFor(firstItem);
     await vi.waitFor(() => expect(item.dataset["state"]).toBe("open"));
-    item.querySelector<HTMLButtonElement>(".rbui-toast-close")!.click();
+    item.querySelector<HTMLButtonElement>(".hkui-toast-close")!.click();
     await vi.waitFor(() => expect(item.isConnected).toBe(false), { timeout: 1000 });
   });
 
@@ -95,7 +95,7 @@ describe("RbuiToaster · RbuiToastService", () => {
     const undo = vi.fn();
     service.show({ title: "문서를 삭제했습니다", action: { label: "되돌리기", onClick: undo } });
     const action = await vi.waitFor(() => {
-      const found = document.querySelector<HTMLButtonElement>(".rbui-toast-action");
+      const found = document.querySelector<HTMLButtonElement>(".hkui-toast-action");
       if (!found) throw new Error("동작 버튼이 아직 없습니다");
       return found;
     });
@@ -113,7 +113,7 @@ describe("RbuiToaster · RbuiToastService", () => {
     await vi.waitFor(() => expect(items()).toHaveLength(3));
     await Promise.all(document.getAnimations().map((animation) => animation.finished));
     const list = items();
-    expect(list.map((item) => item.querySelector(".rbui-toast-title")!.textContent)).toEqual([
+    expect(list.map((item) => item.querySelector(".hkui-toast-title")!.textContent)).toEqual([
       "첫째",
       "둘째",
       "셋째",
@@ -173,13 +173,13 @@ describe("RbuiToaster · RbuiToastService", () => {
     });
     await vi.waitFor(() => expect(items()).toHaveLength(4));
     const [success, neutral, hidden, custom] = items();
-    const icon = success.querySelector<HTMLElement>(":scope > .rbui-toast-icon")!;
+    const icon = success.querySelector<HTMLElement>(":scope > .hkui-toast-icon")!;
     expect(icon.getAttribute("aria-hidden")).toBe("true");
     expect(icon.querySelector("svg")).not.toBeNull();
-    expect(icon.nextElementSibling!.classList.contains("rbui-toast-title")).toBe(true);
-    expect(neutral.querySelector(".rbui-toast-icon")).toBeNull();
-    expect(hidden.querySelector(".rbui-toast-icon")).toBeNull();
-    expect(custom.querySelector(".rbui-toast-icon svg.mine")).not.toBeNull();
+    expect(icon.nextElementSibling!.classList.contains("hkui-toast-title")).toBe(true);
+    expect(neutral.querySelector(".hkui-toast-icon")).toBeNull();
+    expect(hidden.querySelector(".hkui-toast-icon")).toBeNull();
+    expect(custom.querySelector(".hkui-toast-icon svg.mine")).not.toBeNull();
     fixture.destroy();
   });
 
@@ -187,7 +187,7 @@ describe("RbuiToaster · RbuiToastService", () => {
     const { service, fixture } = await setup();
     service.show({ title: "저장했습니다", duration: 0 });
     const item = await vi.waitFor(firstItem);
-    const close = item.querySelector<HTMLElement>(".rbui-toast-close")!;
+    const close = item.querySelector<HTMLElement>(".hkui-toast-close")!;
     expect(close.querySelector("svg")).not.toBeNull();
     configureIcons({ close: '<svg class="custom-close" viewBox="0 0 24 24"></svg>' });
     fixture.detectChanges();

@@ -1,4 +1,4 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import axe from "axe-core";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
@@ -33,15 +33,15 @@ describe("EmptyState", () => {
         />
       </main>,
     );
-    const box = container.querySelector<HTMLElement>(".rbui-empty-state")!;
+    const box = container.querySelector<HTMLElement>(".hkui-empty-state")!;
     expect(box.dataset.size).toBe("l");
     expect([...box.children].map((child) => child.getAttribute("slot") ?? child.className)).toEqual(
-      ["illustration", "rbui-empty-state-title", "rbui-empty-state-description", "actions"],
+      ["illustration", "hkui-empty-state-title", "hkui-empty-state-description", "actions"],
     );
     const slot = box.querySelector<HTMLElement>('[slot="illustration"]')!;
     expect(slot.dataset.art).toBe("drawing");
     expect(getComputedStyle(box).flexDirection).toBe("column");
-    expect(getComputedStyle(box.querySelector(".rbui-empty-state-title")!).fontWeight).toBe("600");
+    expect(getComputedStyle(box.querySelector(".hkui-empty-state-title")!).fontWeight).toBe("600");
     const image = slot.querySelector("img")!;
     await image.decode();
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
@@ -59,7 +59,7 @@ describe("EmptyState", () => {
         </EmptyState>
       </main>,
     );
-    const box = container.querySelector<HTMLElement>(".rbui-empty-state")!;
+    const box = container.querySelector<HTMLElement>(".hkui-empty-state")!;
     expect(box.querySelector('[slot="illustration"]')).toBeNull();
     expect(box.querySelector('[slot="actions"]')).toBeNull();
     expect(box.children).toHaveLength(2);

@@ -1,24 +1,24 @@
 import { computed, Component, Directive, input, linkedSignal } from "@angular/core";
-import { avatarInitials } from "@rebap-ui/core/initials";
-import type { Contract } from "@rebap-ui/styles/contract";
+import { avatarInitials } from "@haekii-studio/ui-core/initials";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 
 type AvatarContract = Contract["avatar"];
 
 /**
- * 아바타. 원래 span 요소에 붙여 디자인 시스템 CSS(.rbui-avatar)의 사진·이니셜 칸으로 만든다.
+ * 아바타. 원래 span 요소에 붙여 디자인 시스템 CSS(.hkui-avatar)의 사진·이니셜 칸으로 만든다.
  * src가 있으면 사진을 보이고, 없거나 불러오지 못하면 이름에서 뽑은 이니셜을 대신 보인다.
  * 이니셜만 보일 때는 붙은 요소가 role="img"와 이름을 받아 스크린 리더가 누구인지 읽는다.
  *
  * @example
  * ```html
- * <span rbuiAvatar src="/people/42.jpg" name="김지현"></span>
- * <span rbuiAvatar name="Alex Morgan" color="brand"></span>
+ * <span hkuiAvatar src="/people/42.jpg" name="김지현"></span>
+ * <span hkuiAvatar name="Alex Morgan" color="brand"></span>
  * ```
  */
 @Component({
-  selector: "span[rbuiAvatar]",
+  selector: "span[hkuiAvatar]",
   host: {
-    class: "rbui-avatar",
+    class: "hkui-avatar",
     "[attr.role]": "showImage() || decorative() ? null : 'img'",
     "[attr.aria-label]": "showImage() || decorative() || !label() ? null : label()",
     "[attr.aria-hidden]": "!showImage() && decorative() ? 'true' : null",
@@ -30,11 +30,11 @@ type AvatarContract = Contract["avatar"];
     @if (showImage()) {
       <img [src]="src()" [alt]="label()" (error)="failed.set(true)" />
     } @else {
-      <span class="rbui-avatar-fallback" aria-hidden="true">{{ fallbackText() }}</span>
+      <span class="hkui-avatar-fallback" aria-hidden="true">{{ fallbackText() }}</span>
     }
   `,
 })
-export class RbuiAvatar {
+export class HkuiAvatar {
   /** 사진 주소. 비우거나 불러오지 못하면 이니셜을 보인다 */
   readonly src = input<string>();
   /** 사람이나 대상의 이름. 접근성 이름과 이니셜의 원천 */
@@ -74,21 +74,21 @@ export class RbuiAvatar {
  *
  * @example
  * ```html
- * <div rbuiAvatarGroup label="참여자">
- *   <span rbuiAvatar name="김지현"></span>
- *   <span rbuiAvatar name="Alex Morgan"></span>
+ * <div hkuiAvatarGroup label="참여자">
+ *   <span hkuiAvatar name="김지현"></span>
+ *   <span hkuiAvatar name="Alex Morgan"></span>
  * </div>
  * ```
  */
 @Directive({
-  selector: "[rbuiAvatarGroup]",
+  selector: "[hkuiAvatarGroup]",
   host: {
-    class: "rbui-avatar-group",
+    class: "hkui-avatar-group",
     role: "group",
     "[attr.aria-label]": "label()",
   },
 })
-export class RbuiAvatarGroup {
+export class HkuiAvatarGroup {
   /** 무엇의 묶음인지(aria-label) */
   readonly label = input.required<string>();
 }

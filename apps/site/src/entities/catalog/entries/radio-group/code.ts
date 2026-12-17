@@ -14,10 +14,10 @@ function block(item: RadioGroupValues, impl: Impl, spread: string | null) {
       (option, index) =>
         `  <option value="${option.value}"${index === 1 ? " selected" : ""}>${option.label}</option>`,
     ).join("\n");
-    return `<rbui-radio-group ${attrs} name="visibility">\n${options}\n</rbui-radio-group>`;
+    return `<hkui-radio-group ${attrs} name="visibility">\n${options}\n</hkui-radio-group>`;
   }
   if (impl === "react") return `<RadioGroup ${attrs} options={visibilities} defaultValue="team" />`;
-  return `<rbui-radio-group ${attrs} [options]="visibilities" [(value)]="visibility" />`;
+  return `<hkui-radio-group ${attrs} [options]="visibilities" [(value)]="visibility" />`;
 }
 
 export const radioGroupCode = (items: Values[], impl: Impl, spread: string | null) =>

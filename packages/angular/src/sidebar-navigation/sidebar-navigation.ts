@@ -1,24 +1,24 @@
 import { booleanAttribute, Directive, input } from "@angular/core";
-import type { Contract } from "@rebap-ui/styles/contract";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 
 type SidebarNavigationContract = Contract["sidebarNavigation"];
 
 /**
- * 사이드바. 원래 nav 요소에 붙여 디자인 시스템 CSS(.rbui-sidebar-navigation)의 왼쪽 메뉴로 만든다.
- * 안에 머리말·본문·묶음·항목을 .rbui-sidebar-navigation-* 클래스로 그대로 적고, 현재 화면 항목에 aria-current="page"를 준다.
+ * 사이드바. 원래 nav 요소에 붙여 디자인 시스템 CSS(.hkui-sidebar-navigation)의 왼쪽 메뉴로 만든다.
+ * 안에 머리말·본문·묶음·항목을 .hkui-sidebar-navigation-* 클래스로 그대로 적고, 현재 화면 항목에 aria-current="page"를 준다.
  * 라우터 링크는 routerLinkActive의 ariaCurrentWhenActive로 현재 위치를 이을 수 있다.
  *
  * @example
  * ```html
- * <nav rbuiSidebarNavigation>
- *   <div class="rbui-sidebar-navigation-body">
- *     <section class="rbui-sidebar-navigation-group" aria-labelledby="nav-work">
- *       <h2 id="nav-work" class="rbui-sidebar-navigation-heading">업무</h2>
- *       <ul class="rbui-sidebar-navigation-list">
+ * <nav hkuiSidebarNavigation>
+ *   <div class="hkui-sidebar-navigation-body">
+ *     <section class="hkui-sidebar-navigation-group" aria-labelledby="nav-work">
+ *       <h2 id="nav-work" class="hkui-sidebar-navigation-heading">업무</h2>
+ *       <ul class="hkui-sidebar-navigation-list">
  *         <li>
- *           <a class="rbui-sidebar-navigation-item" routerLink="/schedule"
+ *           <a class="hkui-sidebar-navigation-item" routerLink="/schedule"
  *              routerLinkActive ariaCurrentWhenActive="page">
- *             <span class="rbui-sidebar-navigation-label">일정</span>
+ *             <span class="hkui-sidebar-navigation-label">일정</span>
  *           </a>
  *         </li>
  *       </ul>
@@ -28,15 +28,15 @@ type SidebarNavigationContract = Contract["sidebarNavigation"];
  * ```
  */
 @Directive({
-  selector: "nav[rbuiSidebarNavigation]",
+  selector: "nav[hkuiSidebarNavigation]",
   host: {
-    class: "rbui-sidebar-navigation",
+    class: "hkui-sidebar-navigation",
     "[attr.aria-label]": "label()",
     "[attr.data-size]": "size() ?? null",
     "[attr.data-collapsed]": "collapsed() ? '' : null",
   },
 })
-export class RbuiSidebarNavigation {
+export class HkuiSidebarNavigation {
   /**
    * 항목 높이와 글자 크기
    * @default "m"

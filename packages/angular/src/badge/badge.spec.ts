@@ -1,19 +1,19 @@
 import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import axe from "axe-core";
-import { RbuiBadge } from "./badge";
+import { HkuiBadge } from "./badge";
 
 @Component({
-  imports: [RbuiBadge],
+  imports: [HkuiBadge],
   template: `
     <main>
       <p>
         상태
-        <span rbuiBadge color="success" variant="accent" size="xs" shape="rounded">
+        <span hkuiBadge color="success" variant="accent" size="xs" shape="rounded">
           <svg slot="start" aria-hidden="true"></svg>
           진행 중
         </span>
-        <span rbuiBadge>3</span>
+        <span hkuiBadge>3</span>
       </p>
     </main>
   `,
@@ -26,10 +26,10 @@ const render = async () => {
   return fixture.nativeElement as HTMLElement;
 };
 
-describe("RbuiBadge", () => {
+describe("HkuiBadge", () => {
   it("원래 span을 웹 컴포넌트와 같은 마크업으로 만든다", async () => {
-    const [badge, plain] = (await render()).querySelectorAll<HTMLElement>("span[rbuiBadge]");
-    expect(badge.className).toBe("rbui-badge");
+    const [badge, plain] = (await render()).querySelectorAll<HTMLElement>("span[hkuiBadge]");
+    expect(badge.className).toBe("hkui-badge");
     expect(badge.dataset["color"]).toBe("success");
     expect(badge.dataset["variant"]).toBe("accent");
     expect(badge.dataset["size"]).toBe("xs");

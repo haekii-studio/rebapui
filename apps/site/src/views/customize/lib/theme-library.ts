@@ -8,7 +8,7 @@ export interface SavedTheme {
   query: string;
 }
 
-const LIBRARY_KEY = "rbui-customize-themes";
+const LIBRARY_KEY = "hkui-customize-themes";
 
 export function loadThemes(): SavedTheme[] {
   try {
@@ -43,7 +43,7 @@ export function nextName(themes: SavedTheme[]) {
 
 export const newId = () => `t${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
-/** 테마 CSS의 data-rbui-theme 값. 영문·숫자만 남기고, 남는 것이 없으면 my다. */
+/** 테마 CSS의 data-hkui-theme 값. 영문·숫자만 남기고, 남는 것이 없으면 my다. */
 export function themeSlug(name: string) {
   const slug = name
     .toLowerCase()

@@ -1,4 +1,4 @@
-import type { Contract } from "@rebap-ui/styles/contract";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import type { HTMLAttributes, ReactNode } from "react";
 
 type DividerContract = Contract["divider"];
@@ -22,8 +22,8 @@ export interface DividerProps extends Omit<HTMLAttributes<HTMLElement>, "childre
 }
 
 /**
- * 구분선. 웹 컴포넌트와 같이 글자 없는 가로선은 `<hr class="rbui-divider">`로,
- * 세로선이나 글자를 넣은 가로선은 role="separator"인 `<div class="rbui-divider">`로 그린다.
+ * 구분선. 웹 컴포넌트와 같이 글자 없는 가로선은 `<hr class="hkui-divider">`로,
+ * 세로선이나 글자를 넣은 가로선은 role="separator"인 `<div class="hkui-divider">`로 그린다.
  */
 export function Divider({
   orientation,
@@ -33,7 +33,7 @@ export function Divider({
   children,
   ...rest
 }: DividerProps) {
-  const classes = className ? `rbui-divider ${className}` : "rbui-divider";
+  const classes = className ? `hkui-divider ${className}` : "hkui-divider";
   const vertical = orientation === "vertical";
   const label = vertical ? null : children;
   if (!vertical && (label === undefined || label === null || label === false))

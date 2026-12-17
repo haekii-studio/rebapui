@@ -1,10 +1,10 @@
-// 컴포넌트가 그리는 기본 아이콘(`@rebap-ui/core/icons`)을 Lit 템플릿에 넣는 내부 도우미. 공개 내보내기(index.ts)에 넣지 않는다.
+// 컴포넌트가 그리는 기본 아이콘(`@haekii-studio/ui-core/icons`)을 Lit 템플릿에 넣는 내부 도우미. 공개 내보내기(index.ts)에 넣지 않는다.
 import {
   getIconSvg,
   subscribeIcons,
   type GetIconSvgOptions,
   type IconSlot,
-} from "@rebap-ui/core/icons";
+} from "@haekii-studio/ui-core/icons";
 import type { ReactiveControllerHost } from "lit";
 import { unsafeHTML } from "lit/directives/unsafe-html.js";
 

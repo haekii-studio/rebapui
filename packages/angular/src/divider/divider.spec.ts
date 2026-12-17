@@ -1,24 +1,24 @@
 import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import axe from "axe-core";
-import { RbuiDivider } from "./divider";
+import { HkuiDivider } from "./divider";
 
 @Component({
-  imports: [RbuiDivider],
+  imports: [HkuiDivider],
   template: `
     <main>
-      <hr rbuiDivider />
-      <hr rbuiDivider decorative />
-      <div rbuiDivider><span>또는</span></div>
+      <hr hkuiDivider />
+      <hr hkuiDivider decorative />
+      <div hkuiDivider><span>또는</span></div>
       <div style="display: flex">
         <span>보기</span>
-        <div rbuiDivider orientation="vertical"></div>
+        <div hkuiDivider orientation="vertical"></div>
         <span>정렬</span>
       </div>
-      <div rbuiDivider orientation="vertical" decorative></div>
-      <hr rbuiDivider variant="dashed" />
-      <div rbuiDivider variant="wavy"><span>또는</span></div>
-      <div rbuiDivider orientation="vertical" variant="dotted"></div>
+      <div hkuiDivider orientation="vertical" decorative></div>
+      <hr hkuiDivider variant="dashed" />
+      <div hkuiDivider variant="wavy"><span>또는</span></div>
+      <div hkuiDivider orientation="vertical" variant="dotted"></div>
     </main>
   `,
 })
@@ -30,12 +30,12 @@ const render = async () => {
   return fixture.nativeElement as HTMLElement;
 };
 
-describe("RbuiDivider", () => {
+describe("HkuiDivider", () => {
   it("hr은 원래 구분선 역할을 두고, 꾸밈 선만 읽지 않게 한다", async () => {
     const [line, decorative] = (await render()).querySelectorAll<HTMLElement>(
       "hr:not([data-variant])",
     );
-    expect(line.className).toBe("rbui-divider");
+    expect(line.className).toBe("hkui-divider");
     expect(line.hasAttribute("role")).toBe(false);
     expect(line.hasAttribute("aria-hidden")).toBe(false);
     expect(decorative.getAttribute("aria-hidden")).toBe("true");
@@ -43,7 +43,7 @@ describe("RbuiDivider", () => {
 
   it("div는 separator 역할과 방향을 받는다", async () => {
     const [labeled, vertical, decorative] = (await render()).querySelectorAll<HTMLElement>(
-      "div[rbuiDivider]:not([data-variant])",
+      "div[hkuiDivider]:not([data-variant])",
     );
     expect(labeled.getAttribute("role")).toBe("separator");
     expect(labeled.hasAttribute("aria-orientation")).toBe(false);
@@ -59,14 +59,14 @@ describe("RbuiDivider", () => {
     const root = await render();
     const dashed = root.querySelector<HTMLElement>("hr[data-variant]")!;
     expect(dashed.dataset["variant"]).toBe("dashed");
-    const [wavy, dotted] = root.querySelectorAll<HTMLElement>("div[rbuiDivider][data-variant]");
+    const [wavy, dotted] = root.querySelectorAll<HTMLElement>("div[hkuiDivider][data-variant]");
     expect(wavy.dataset["variant"]).toBe("wavy");
     expect(wavy.getAttribute("role")).toBe("separator");
     expect(wavy.textContent).toBe("또는");
     expect(dotted.dataset["variant"]).toBe("dotted");
     expect(dotted.dataset["orientation"]).toBe("vertical");
     expect(dotted.getAttribute("aria-orientation")).toBe("vertical");
-    expect(root.querySelectorAll("[rbuiDivider]:not([data-variant])")).toHaveLength(5);
+    expect(root.querySelectorAll("[hkuiDivider]:not([data-variant])")).toHaveLength(5);
   });
 
   it("접근성 규칙을 어기지 않는다", async () => {

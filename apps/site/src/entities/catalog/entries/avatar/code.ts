@@ -1,5 +1,5 @@
 // 미리보기에 놓인 아바타 예시를 구현마다 옮겨 쓸 코드로 바꾼다. 사진 주소는 짧은 예시 주소로 적는다.
-import contract from "@rebap-ui/styles/contract";
+import contract from "@haekii-studio/ui-styles/contract";
 import type { Values } from "../../model/sandbox";
 import type { Impl } from "../../model/types";
 import {
@@ -24,9 +24,9 @@ function avatar(item: AvatarValues, impl: Impl, spread: string | null, name: str
     if (axis === spread || item[axis] !== defaultOf(axis)) parts.push(`${axis}="${item[axis]}"`);
   }
   const attrs = parts.join(" ");
-  if (impl === "wc") return `<rbui-avatar ${attrs}></rbui-avatar>`;
+  if (impl === "wc") return `<hkui-avatar ${attrs}></hkui-avatar>`;
   if (impl === "react") return `<Avatar ${attrs} />`;
-  return `<span rbuiAvatar ${attrs}></span>`;
+  return `<span hkuiAvatar ${attrs}></span>`;
 }
 
 function block(item: AvatarValues, impl: Impl, spread: string | null) {
@@ -36,9 +36,9 @@ function block(item: AvatarValues, impl: Impl, spread: string | null) {
   );
   const label = `label="${AVATAR_GROUP_LABEL}"`;
   if (impl === "wc")
-    return [`<rbui-avatar-group ${label}>`, ...members, `</rbui-avatar-group>`].join("\n");
+    return [`<hkui-avatar-group ${label}>`, ...members, `</hkui-avatar-group>`].join("\n");
   if (impl === "react") return [`<AvatarGroup ${label}>`, ...members, `</AvatarGroup>`].join("\n");
-  return [`<div rbuiAvatarGroup ${label}>`, ...members, `</div>`].join("\n");
+  return [`<div hkuiAvatarGroup ${label}>`, ...members, `</div>`].join("\n");
 }
 
 export const avatarCode = (items: Values[], impl: Impl, spread: string | null) =>

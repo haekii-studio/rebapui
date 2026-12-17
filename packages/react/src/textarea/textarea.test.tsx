@@ -1,4 +1,4 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import axe from "axe-core";
 import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -22,7 +22,7 @@ describe("Textarea", () => {
     );
     const textarea = container.querySelector("textarea")!;
     expect(ref.current).toBe(textarea);
-    expect(textarea.className).toBe("rbui-textarea");
+    expect(textarea.className).toBe("hkui-textarea");
     expect(textarea.dataset.size).toBe("s");
     expect(textarea.dataset.variant).toBe("filled");
     expect(textarea.dataset.resize).toBe("auto");

@@ -1,4 +1,4 @@
-// AI가 rbui 태그를 바로 쓰도록 dist/llms.txt를 만든다. 목록은 손으로 적지 않고 원천에서 읽는다.
+// AI가 hkui 태그를 바로 쓰도록 dist/llms.txt를 만든다. 목록은 손으로 적지 않고 원천에서 읽는다.
 //   - 태그·속성·이벤트: 소스에서 뽑은 요소 명세(dist/custom-elements.json)
 //   - 속성 값 목록: 디자인 시스템 컴포넌트 CSS 머리말의 "속성" 묶음(data-<속성> 줄)
 //   - 테마 이름: 디자인 시스템 themes/*.css 파일 이름
@@ -49,7 +49,7 @@ function splitValues(text) {
 
 // 사이트의 속성 표가 읽는 데이터. llms.txt와 같은 원천을 쓴다.
 const api = tags.map((tag) => {
-  const values = attributeValues(tag.tagName.replace(/^rbui-/, ""));
+  const values = attributeValues(tag.tagName.replace(/^hkui-/, ""));
   return {
     tag: tag.tagName,
     attributes: (tag.attributes ?? []).map((attribute) => {
@@ -73,27 +73,27 @@ const api = tags.map((tag) => {
 writeFileSync(join(root, "dist/api.json"), `${JSON.stringify(api, null, 2)}\n`);
 
 const lines = [
-  "# rbui 웹 컴포넌트",
+  "# hkui 웹 컴포넌트",
   "",
-  "rbui.js 하나를 불러오면 디자인 시스템 CSS가 문서에 적용되고 <rbui-*> 태그가 등록된다.",
+  "hkui.js 하나를 불러오면 디자인 시스템 CSS가 문서에 적용되고 <hkui-*> 태그가 등록된다.",
   "Shadow DOM을 쓰지 않으므로 태그 안의 진짜 요소(button·input·dialog 등)에 일반 CSS가 닿고, 폼·id 연결이 그대로 동작한다.",
   "",
-  `  <script type="module" src="https://cdn.jsdelivr.net/npm/${name}@${version}/dist/rbui.js"></script>`,
+  `  <script type="module" src="https://cdn.jsdelivr.net/npm/${name}@${version}/dist/hkui.js"></script>`,
   "",
-  '외부 스타일시트를 불러올 수 있으면 <head>에 @rebap-ui/styles의 dist/rbui.css를 링크하고 <html class="rbui-cloak">를 붙인다.',
+  '외부 스타일시트를 불러올 수 있으면 <head>에 @haekii-studio/ui-styles의 dist/hkui.css를 링크하고 <html class="hkui-cloak">를 붙인다.',
   "그러면 컴포넌트가 모두 등록될 때까지 화면을 가렸다가 완성된 모습으로 보여 준다(1.5초가 지나면 그대로 보임).",
   "",
   "## 페이지 설정 (html 또는 아무 요소에 두면 그 안쪽만 바뀐다)",
   "",
-  `- data-rbui-theme: ${themes.join(" · ")} 또는 직접 만든 테마 이름(없으면 기본 테마)`,
-  "- data-rbui-color-scheme: light · dark (없으면 운영체제 설정)",
-  "- data-rbui-scale: 컴포넌트 크기 배율(예: 90, 110). 없으면 100",
-  "- data-rbui-pointer: fine · coarse (마우스·터치 크기로 고정. 없으면 기기의 입력 방식을 따름)",
+  `- data-hkui-theme: ${themes.join(" · ")} 또는 직접 만든 테마 이름(없으면 기본 테마)`,
+  "- data-hkui-color-scheme: light · dark (없으면 운영체제 설정)",
+  "- data-hkui-scale: 컴포넌트 크기 배율(예: 90, 110). 없으면 100",
+  "- data-hkui-pointer: fine · coarse (마우스·터치 크기로 고정. 없으면 기기의 입력 방식을 따름)",
   "",
 ];
 
 for (const tag of tags) {
-  const slug = tag.tagName.replace(/^rbui-/, "");
+  const slug = tag.tagName.replace(/^hkui-/, "");
   const values = attributeValues(slug);
   lines.push(`## <${tag.tagName}>`, "", (tag.description ?? "").trim(), "");
   if (tag.attributes?.length) {

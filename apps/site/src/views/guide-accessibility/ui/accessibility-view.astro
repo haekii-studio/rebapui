@@ -80,8 +80,8 @@ const PREFERENCES = [
 ];
 
 const POINTER_SNIPPET = `<!-- 생략하면 기기의 입력 방식을 따릅니다 -->
-<html data-rbui-pointer="coarse">  <!-- 터치 크기로 고정 -->
-<html data-rbui-pointer="fine">    <!-- 마우스 크기로 고정 -->`;
+<html data-hkui-pointer="coarse">  <!-- 터치 크기로 고정 -->
+<html data-hkui-pointer="fine">    <!-- 마우스 크기로 고정 -->`;
 ---
 
 <DocArticle eyebrow="시작하기" title="접근성 · 적응형">
@@ -109,8 +109,8 @@ const POINTER_SNIPPET = `<!-- 생략하면 기기의 입력 방식을 따릅니�
       남습니다.
     </p>
     <div class="a11y-table">
-      <div class="rbui-table-scroll" role="region" tabindex="0" aria-labelledby="native">
-        <table class="rbui-table" data-size="s">
+      <div class="hkui-table-scroll" role="region" tabindex="0" aria-labelledby="native">
+        <table class="hkui-table" data-size="s">
           <thead>
             <tr>
               <th scope="col">필요한 것</th>
@@ -217,8 +217,8 @@ const POINTER_SNIPPET = `<!-- 생략하면 기기의 입력 방식을 따릅니�
       설정을 읽어 움직임과 투명도를 조절합니다.
     </p>
     <div class="a11y-table">
-      <div class="rbui-table-scroll" role="region" tabindex="0" aria-labelledby="preferences">
-        <table class="rbui-table" data-size="s">
+      <div class="hkui-table-scroll" role="region" tabindex="0" aria-labelledby="preferences">
+        <table class="hkui-table" data-size="s">
           <thead>
             <tr>
               <th scope="col">설정</th>
@@ -247,14 +247,14 @@ const POINTER_SNIPPET = `<!-- 생략하면 기기의 입력 방식을 따릅니�
   .a11y-table {
     min-width: 0;
     overflow: hidden;
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
-    border-radius: var(--rbui-sys-radius-l);
-    corner-shape: var(--rbui-sys-corner-box);
-    background: var(--rbui-sys-color-surface-raised);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-l);
+    corner-shape: var(--hkui-sys-corner-box);
+    background: var(--hkui-sys-color-surface-raised);
   }
 
-  .a11y-table .rbui-table-scroll {
+  .a11y-table .hkui-table-scroll {
     border-radius: 0;
   }
 
@@ -263,7 +263,7 @@ const POINTER_SNIPPET = `<!-- 생략하면 기기의 입력 방식을 따릅니�
   }
 
   .a11y-table thead th {
-    background: var(--rbui-sys-color-neutral-fill-quiet);
+    background: var(--hkui-sys-color-neutral-fill-quiet);
   }
 
   .a11y-table tbody tr:last-child > * {
@@ -276,7 +276,7 @@ const POINTER_SNIPPET = `<!-- 생략하면 기기의 입력 방식을 따릅니�
   }
 
   .a11y-table code {
-    font-family: var(--rbui-sys-font-family-code);
+    font-family: var(--hkui-sys-font-family-code);
     font-size: 0.8125rem;
     white-space: nowrap;
   }
@@ -294,12 +294,12 @@ const POINTER_SNIPPET = `<!-- 생략하면 기기의 입력 방식을 따릅니�
     display: grid;
     gap: 0.25rem;
     padding: 1.125rem 1.25rem;
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-brand-border-quiet);
-    border-radius: var(--rbui-sys-radius-l);
-    corner-shape: var(--rbui-sys-corner-box);
-    background: var(--rbui-sys-color-brand-fill-quiet);
-    color: var(--rbui-sys-color-brand-on-quiet);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-brand-border-quiet);
+    border-radius: var(--hkui-sys-radius-l);
+    corner-shape: var(--hkui-sys-corner-box);
+    background: var(--hkui-sys-color-brand-fill-quiet);
+    color: var(--hkui-sys-color-brand-on-quiet);
   }
 
   .contrast-card p {
@@ -330,6 +330,6 @@ const POINTER_SNIPPET = `<!-- 생략하면 기기의 입력 방식을 따릅니�
   }
 
   a {
-    color: var(--rbui-sys-color-text-link);
+    color: var(--hkui-sys-color-text-link);
   }
 </style>

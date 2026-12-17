@@ -1,30 +1,30 @@
 import { Directive, input } from "@angular/core";
-import type { Contract } from "@rebap-ui/styles/contract";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 
 type CardContract = Contract["card"];
 
 /**
- * 카드. 원래 요소(div·article·li)에 붙여 디자인 시스템 CSS(.rbui-card)의 한 칸으로 만든다.
+ * 카드. 원래 요소(div·article·li)에 붙여 디자인 시스템 CSS(.hkui-card)의 한 칸으로 만든다.
  * 안쪽 요소에 slot="media"·"header"·"footer"를 주면 미디어·제목·푸터 자리에 놓이고, 나머지는 본문이다.
  *
  * @example
  * ```html
- * <article rbuiCard>
- *   <h3 slot="header"><a class="rbui-card-link" routerLink="/projects/42">주간 회의록</a></h3>
+ * <article hkuiCard>
+ *   <h3 slot="header"><a class="hkui-card-link" routerLink="/projects/42">주간 회의록</a></h3>
  *   <p>지난주 결정 사항과 다음 할 일을 정리했습니다.</p>
  * </article>
  * ```
  */
 @Directive({
-  selector: "[rbuiCard]",
+  selector: "[hkuiCard]",
   host: {
-    class: "rbui-card",
+    class: "hkui-card",
     "[attr.data-variant]": "variant() ?? null",
     "[attr.data-size]": "size() ?? null",
     "[attr.data-material]": "material() || null",
   },
 })
-export class RbuiCard {
+export class HkuiCard {
   /**
    * 스타일
    * @default "outlined"

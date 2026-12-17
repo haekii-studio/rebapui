@@ -1,5 +1,5 @@
 // 미리보기에 놓인 콜아웃 예시를 구현마다 옮겨 쓸 코드로 바꾼다.
-import contract from "@rebap-ui/styles/contract";
+import contract from "@haekii-studio/ui-styles/contract";
 import type { Values } from "../../model/sandbox";
 import type { Impl } from "../../model/types";
 import { CALLOUT_TEXT, type CalloutValues } from "./sandbox";
@@ -28,8 +28,8 @@ function block(item: CalloutValues, impl: Impl, spread: string | null) {
   const attrs = parts.length > 0 ? ` ${parts.join(" ")}` : "";
   const icon = item.withoutIcon ? [] : [`  <svg slot="icon" aria-hidden="true">…</svg>`];
   if (impl === "wc")
-    return [`<rbui-callout${attrs}>`, ...icon, ...body, `</rbui-callout>`].join("\n");
-  return [`<div rbuiCallout${attrs}>`, ...icon, ...body, `</div>`].join("\n");
+    return [`<hkui-callout${attrs}>`, ...icon, ...body, `</hkui-callout>`].join("\n");
+  return [`<div hkuiCallout${attrs}>`, ...icon, ...body, `</div>`].join("\n");
 }
 
 export const calloutCode = (items: Values[], impl: Impl, spread: string | null) =>

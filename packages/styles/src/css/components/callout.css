@@ -4,7 +4,7 @@
  *
  * 들어가는 레이어: components
  *
- *   <div class="rbui-callout" data-color="warning">
+ *   <div class="hkui-callout" data-color="warning">
  *     <svg slot="icon" aria-hidden="true">…</svg>
  *     <strong>저장 공간이 거의 찼습니다</strong>
  *     <p>남은 공간이 5% 아래입니다.</p>
@@ -25,28 +25,28 @@
  *   - 아이콘은 꾸밈이라 aria-hidden="true"로 둔다.
  *   - 화면에 새로 나타나 바로 알려야 하는 내용이면 콜아웃이 아니라 토스트나 role="alert"를 쓴다.
  *
- * 색은 색 이름이 없는 칸(--rbui-sys-color-fill-quiet 등)만 쓴다. data-color가 그 칸을 바꿔 끼운다.
+ * 색은 색 이름이 없는 칸(--hkui-sys-color-fill-quiet 등)만 쓴다. data-color가 그 칸을 바꿔 끼운다.
  * 크기는 글자 크기를 바꾸고, 여백·아이콘·간격은 글자 크기(em)를 따라 함께 커진다.
  */
 @layer components {
   /* data-color가 없으면 브랜드 색이다. 안쪽 버튼 등에도 어긋나지 않게 9칸을 모두 채운다. */
-  .rbui-callout:not([data-color]) {
-    --rbui-sys-color-fill-quiet: var(--rbui-sys-color-brand-fill-quiet);
-    --rbui-sys-color-fill-normal: var(--rbui-sys-color-brand-fill-normal);
-    --rbui-sys-color-fill-loud: var(--rbui-sys-color-brand-fill-loud);
-    --rbui-sys-color-border-quiet: var(--rbui-sys-color-brand-border-quiet);
-    --rbui-sys-color-border-normal: var(--rbui-sys-color-brand-border-normal);
-    --rbui-sys-color-border-loud: var(--rbui-sys-color-brand-border-loud);
-    --rbui-sys-color-on-quiet: var(--rbui-sys-color-brand-on-quiet);
-    --rbui-sys-color-on-normal: var(--rbui-sys-color-brand-on-normal);
-    --rbui-sys-color-on-loud: var(--rbui-sys-color-brand-on-loud);
+  .hkui-callout:not([data-color]) {
+    --hkui-sys-color-fill-quiet: var(--hkui-sys-color-brand-fill-quiet);
+    --hkui-sys-color-fill-normal: var(--hkui-sys-color-brand-fill-normal);
+    --hkui-sys-color-fill-loud: var(--hkui-sys-color-brand-fill-loud);
+    --hkui-sys-color-border-quiet: var(--hkui-sys-color-brand-border-quiet);
+    --hkui-sys-color-border-normal: var(--hkui-sys-color-brand-border-normal);
+    --hkui-sys-color-border-loud: var(--hkui-sys-color-brand-border-loud);
+    --hkui-sys-color-on-quiet: var(--hkui-sys-color-brand-on-quiet);
+    --hkui-sys-color-on-normal: var(--hkui-sys-color-brand-on-normal);
+    --hkui-sys-color-on-loud: var(--hkui-sys-color-brand-on-loud);
   }
 
-  .rbui-callout {
+  .hkui-callout {
     /* 스타일이 채우는 자리. filled-outlined가 기본이다. */
-    --_bg: var(--rbui-sys-color-fill-quiet);
-    --_fg: var(--rbui-sys-color-on-quiet);
-    --_border: var(--rbui-sys-color-border-quiet);
+    --_bg: var(--hkui-sys-color-fill-quiet);
+    --_fg: var(--hkui-sys-color-on-quiet);
+    --_border: var(--hkui-sys-color-border-quiet);
 
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -57,29 +57,29 @@
     box-sizing: border-box;
     margin: 0;
     padding: 1em 1.125em;
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style) var(--_border);
-    border-radius: var(--rbui-sys-radius-box);
-    corner-shape: var(--rbui-sys-corner-box);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) var(--_border);
+    border-radius: var(--hkui-sys-radius-box);
+    corner-shape: var(--hkui-sys-corner-box);
     background: var(--_bg);
-    background-image: var(--rbui-sys-noise-image, none);
+    background-image: var(--hkui-sys-noise-image, none);
     background-blend-mode: soft-light;
     color: var(--_fg);
-    font-size: var(--rbui-sys-font-size-m);
+    font-size: var(--hkui-sys-font-size-m);
     line-height: 1.5;
   }
 
   /* 아이콘이 없으면 한 열이다. 내용은 늘 마지막 열(-2)에 놓여, 아이콘 유무와 상관없이 같은 규칙을 쓴다. */
-  .rbui-callout:not(:has(> [slot="icon"])) {
+  .hkui-callout:not(:has(> [slot="icon"])) {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .rbui-callout > * {
+  .hkui-callout > * {
     grid-column: -2;
     margin: 0;
   }
 
   /* 아이콘은 첫 줄 높이 가운데에 맞춘다(줄 높이 1.5em, 아이콘 1.25em). */
-  .rbui-callout > [slot="icon"] {
+  .hkui-callout > [slot="icon"] {
     grid-column: 1;
     grid-row: 1;
     width: 1.25em;
@@ -88,57 +88,57 @@
   }
 
   /* 아이콘을 감싼 요소(React의 icon 속성 등)에 넣어도 안쪽 그림이 자리를 채운다. */
-  .rbui-callout > [slot="icon"] > :where(svg, img) {
+  .hkui-callout > [slot="icon"] > :where(svg, img) {
     display: block;
     width: 100%;
     height: 100%;
   }
 
-  .rbui-callout :is(ul, ol) {
+  .hkui-callout :is(ul, ol) {
     padding-inline-start: 1.25em;
   }
 
   /* ---------- 스타일 ---------- */
-  .rbui-callout[data-variant="accent"] {
-    --_bg: var(--rbui-sys-color-fill-loud);
-    --_fg: var(--rbui-sys-color-on-loud);
+  .hkui-callout[data-variant="accent"] {
+    --_bg: var(--hkui-sys-color-fill-loud);
+    --_fg: var(--hkui-sys-color-on-loud);
     --_border: transparent;
   }
 
-  .rbui-callout[data-variant="filled"] {
+  .hkui-callout[data-variant="filled"] {
     --_border: transparent;
   }
 
-  .rbui-callout[data-variant="outlined"] {
+  .hkui-callout[data-variant="outlined"] {
     --_bg: transparent;
-    --_border: var(--rbui-sys-color-border-loud);
+    --_border: var(--hkui-sys-color-border-loud);
   }
 
-  .rbui-callout[data-variant="plain"] {
+  .hkui-callout[data-variant="plain"] {
     --_bg: transparent;
     --_border: transparent;
   }
 
   /* ---------- 크기 ---------- */
-  .rbui-callout[data-size="xs"] {
-    font-size: var(--rbui-sys-font-size-xs);
+  .hkui-callout[data-size="xs"] {
+    font-size: var(--hkui-sys-font-size-xs);
   }
 
-  .rbui-callout[data-size="s"] {
-    font-size: var(--rbui-sys-font-size-s);
+  .hkui-callout[data-size="s"] {
+    font-size: var(--hkui-sys-font-size-s);
   }
 
-  .rbui-callout[data-size="l"] {
-    font-size: var(--rbui-sys-font-size-l);
+  .hkui-callout[data-size="l"] {
+    font-size: var(--hkui-sys-font-size-l);
   }
 
-  .rbui-callout[data-size="xl"] {
-    font-size: var(--rbui-sys-font-size-xl);
+  .hkui-callout[data-size="xl"] {
+    font-size: var(--hkui-sys-font-size-xl);
   }
 
   /* 강제 색 모드(고대비)에서는 면 색이 사라지므로 테두리로 상자를 남긴다. */
   @media (forced-colors: active) {
-    .rbui-callout {
+    .hkui-callout {
       border-color: CanvasText;
     }
   }

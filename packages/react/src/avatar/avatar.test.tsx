@@ -1,9 +1,9 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import axe from "axe-core";
 import { describe, expect, it, vi } from "vitest";
 import { render } from "vitest-browser-react";
 import { Avatar, AvatarGroup } from "./avatar";
-import { avatarInitials } from "@rebap-ui/core/initials";
+import { avatarInitials } from "@haekii-studio/ui-core/initials";
 
 // 네트워크 없이 늘 불러와지는 사진과 늘 실패하는 사진.
 const PHOTO =
@@ -27,7 +27,7 @@ describe("Avatar", () => {
         <Avatar src={PHOTO} name="김지현" color="brand" size="xl" shape="rounded" />
       </main>,
     );
-    const avatar = container.querySelector<HTMLElement>(".rbui-avatar")!;
+    const avatar = container.querySelector<HTMLElement>(".hkui-avatar")!;
     expect(avatar.dataset.color).toBe("brand");
     expect(avatar.dataset.size).toBe("xl");
     expect(avatar.dataset.shape).toBe("rounded");
@@ -35,7 +35,7 @@ describe("Avatar", () => {
     const img = avatar.querySelector("img")!;
     expect(img.alt).toBe("김지현");
     expect(avatar.hasAttribute("role")).toBe(false);
-    expect(avatar.querySelector(".rbui-avatar-fallback")).toBeNull();
+    expect(avatar.querySelector(".hkui-avatar-fallback")).toBeNull();
     const result = await axe.run(container);
     expect(result.violations.map((violation) => violation.id)).toEqual([]);
   });
@@ -47,21 +47,21 @@ describe("Avatar", () => {
         <Avatar src={BROKEN} name="김지현" />
       </main>,
     );
-    const [plain, broken] = container.querySelectorAll<HTMLElement>(".rbui-avatar");
+    const [plain, broken] = container.querySelectorAll<HTMLElement>(".hkui-avatar");
     expect(plain.getAttribute("role")).toBe("img");
     expect(plain.getAttribute("aria-label")).toBe("Alex Morgan");
-    expect(plain.querySelector(".rbui-avatar-fallback")!.textContent).toBe("AM");
+    expect(plain.querySelector(".hkui-avatar-fallback")!.textContent).toBe("AM");
     await new Promise((resolve) => setTimeout(resolve, 50));
     expect(broken.querySelector("img")).toBeNull();
     expect(broken.getAttribute("aria-label")).toBe("김지현");
-    expect(broken.querySelector(".rbui-avatar-fallback")!.textContent).toBe("김지");
+    expect(broken.querySelector(".hkui-avatar-fallback")!.textContent).toBe("김지");
     const result = await axe.run(container);
     expect(result.violations.map((violation) => violation.id)).toEqual([]);
   });
 
   it("fallback으로 이니셜 대신 내용을 정하고, 빈 alt면 꾸밈으로 둔다", async () => {
     const { container } = await render(<Avatar name="디자인 팀" alt="" fallback="DT" />);
-    const avatar = container.querySelector<HTMLElement>(".rbui-avatar")!;
+    const avatar = container.querySelector<HTMLElement>(".hkui-avatar")!;
     expect(avatar.textContent).toBe("DT");
     expect(avatar.hasAttribute("role")).toBe(false);
     expect(avatar.getAttribute("aria-hidden")).toBe("true");
@@ -76,10 +76,10 @@ describe("Avatar", () => {
         </AvatarGroup>
       </main>,
     );
-    const group = container.querySelector<HTMLElement>(".rbui-avatar-group")!;
+    const group = container.querySelector<HTMLElement>(".hkui-avatar-group")!;
     expect(group.getAttribute("role")).toBe("group");
     expect(group.getAttribute("aria-label")).toBe("참여자");
-    const [first, second] = [...group.querySelectorAll(".rbui-avatar")].map((node) =>
+    const [first, second] = [...group.querySelectorAll(".hkui-avatar")].map((node) =>
       node.getBoundingClientRect(),
     );
     expect(second.left).toBeLessThan(first.right);

@@ -92,7 +92,7 @@ describe("dropdown-menu · tooltip · tabs · popover", () => {
 
 describe("toast", () => {
   it("알림판 기본값을 입힌 저장소를 만들고 덮어쓸 수 있다", () => {
-    const store = toast.createRbuiToastStore();
+    const store = toast.createHkuiToastStore();
     expect(store.attrs).toMatchObject({
       placement: "bottom-end",
       overlap: false,
@@ -100,7 +100,7 @@ describe("toast", () => {
       duration: 5000,
       pauseOnPageIdle: false,
     });
-    expect(toast.createRbuiToastStore({ placement: "top-end" }).attrs.placement).toBe("top-end");
+    expect(toast.createHkuiToastStore({ placement: "top-end" }).attrs.placement).toBe("top-end");
     expect(toast.group.machine).toBeDefined();
     expect(toast.machine).toBeDefined();
   });
@@ -127,7 +127,7 @@ describe("toast", () => {
     expect(options.type).toBe("error");
     expect(options.description).toBe("잠시 뒤 다시 시도해 주세요.");
     expect(options.meta).toEqual({ color: "danger", material: "glass" });
-    const type = (color: toast.RbuiToastColor) =>
+    const type = (color: toast.HkuiToastColor) =>
       toast.toZagToastOptions({ title: "a", color }).type;
     expect(type("success")).toBe("success");
     expect(type("warning")).toBe("warning");
@@ -161,14 +161,14 @@ describe("toast", () => {
   });
 
   it("저장소로 토스트를 띄우고 닫고 지운다", () => {
-    const store = toast.createRbuiToastStore();
+    const store = toast.createHkuiToastStore();
     const id = store.create(
       toast.toZagToastOptions({ title: "문서를 저장했습니다", color: "success", id: "saved" }),
     );
     expect(id).toBe("saved");
     expect(store.getCount()).toBe(1);
     expect(store.isVisible(id)).toBe(true);
-    // zag 성공 토스트의 기본(2000ms)이 아니라 rbui 기본 5000ms가 들어간다.
+    // zag 성공 토스트의 기본(2000ms)이 아니라 hkui 기본 5000ms가 들어간다.
     expect(store.getVisibleToasts()[0]).toMatchObject({
       type: "success",
       duration: 5000,
@@ -187,7 +187,7 @@ describe("toast", () => {
   });
 
   it("구독자에게 새 토스트를 알린다", () => {
-    const store = toast.createRbuiToastStore();
+    const store = toast.createHkuiToastStore();
     const seen: unknown[] = [];
     const unsubscribe = store.subscribe((data) => seen.push(data));
     store.create(toast.toZagToastOptions({ title: "a", id: "one" }));

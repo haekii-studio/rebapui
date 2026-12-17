@@ -13,11 +13,11 @@ function block(item: DrawerValues, impl: Impl, spread: string | null) {
   const close = `command="close" commandfor="${id}"`;
   if (impl === "wc")
     return [
-      `<rbui-button variant="filled" ${open}>필터</rbui-button>`,
-      `<rbui-drawer id="${id}"${side}${material} label="필터">`,
+      `<hkui-button variant="filled" ${open}>필터</hkui-button>`,
+      `<hkui-drawer id="${id}"${side}${material} label="필터">`,
       `  <h2>필터</h2>`,
-      `  <rbui-button ${close}>닫기</rbui-button>`,
-      `</rbui-drawer>`,
+      `  <hkui-button ${close}>닫기</hkui-button>`,
+      `</hkui-drawer>`,
     ].join("\n");
   if (impl === "react")
     return [
@@ -28,10 +28,10 @@ function block(item: DrawerValues, impl: Impl, spread: string | null) {
       `</Drawer>`,
     ].join("\n");
   return [
-    `<button rbuiButton variant="filled" ${open}>필터</button>`,
-    `<dialog rbuiDrawer id="${id}"${side}${material} label="필터">`,
+    `<button hkuiButton variant="filled" ${open}>필터</button>`,
+    `<dialog hkuiDrawer id="${id}"${side}${material} label="필터">`,
     `  <h2>필터</h2>`,
-    `  <button rbuiButton ${close}>닫기</button>`,
+    `  <button hkuiButton ${close}>닫기</button>`,
     `</dialog>`,
   ].join("\n");
 }

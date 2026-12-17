@@ -18,10 +18,10 @@ interface Props {
 const { slug, title, href, description, span, linkData = {} } = Astro.props;
 ---
 
-<article class="rbui-card preview-card" data-size="s" data-span={span}>
+<article class="hkui-card preview-card" data-size="s" data-span={span}>
   <div slot="media" class="preview-media" inert set:html={previewHtml(slug)} />
   <h3 slot="header">
-    <a class="rbui-card-link" href={href} {...linkData}>
+    <a class="hkui-card-link" href={href} {...linkData}>
       {title}
     </a>
   </h3>
@@ -41,11 +41,11 @@ const { slug, title, href, description, span, linkData = {} } = Astro.props;
     width: auto;
     height: 11.5rem;
     margin: 0;
-    padding: var(--rbui-sys-space-l);
+    padding: var(--hkui-sys-space-l);
     overflow: hidden;
-    border-radius: var(--rbui-sys-radius-m);
-    corner-shape: var(--rbui-sys-corner-box);
-    background: var(--rbui-sys-color-surface-lowered);
+    border-radius: var(--hkui-sys-radius-m);
+    corner-shape: var(--hkui-sys-corner-box);
+    background: var(--hkui-sys-color-surface-lowered);
   }
 
   /* section 등으로 감싼 예시도 안쪽 여백 안에서 줄어들어 좌우가 맞는다. */
@@ -55,8 +55,8 @@ const { slug, title, href, description, span, linkData = {} } = Astro.props;
   }
 
   /* 표는 넓은 카드 폭을 다 채운다. */
-  .preview-media :global(.rbui-table-scroll),
-  .preview-media :global(.rbui-table) {
+  .preview-media :global(.hkui-table-scroll),
+  .preview-media :global(.hkui-table) {
     width: 100%;
   }
 
@@ -67,13 +67,13 @@ const { slug, title, href, description, span, linkData = {} } = Astro.props;
   .preview-media
     :global(
       :is(
-        .rbui-popover,
-        .rbui-modal-dialog,
-        .rbui-alert-dialog,
-        .rbui-drawer,
-        .rbui-bottom-sheet,
-        .rbui-tooltip,
-        .rbui-dropdown-menu-content
+        .hkui-popover,
+        .hkui-modal-dialog,
+        .hkui-alert-dialog,
+        .hkui-drawer,
+        .hkui-bottom-sheet,
+        .hkui-tooltip,
+        .hkui-dropdown-menu-content
       )
     ) {
     position: relative;
@@ -92,28 +92,28 @@ const { slug, title, href, description, span, linkData = {} } = Astro.props;
   .preview-media :global(.preview-anchored) {
     display: grid;
     justify-items: start;
-    gap: calc(0.25rem * var(--rbui-sys-scale));
+    gap: calc(0.25rem * var(--hkui-sys-scale));
     zoom: 0.86;
   }
 
-  .preview-media :global(.preview-anchored .rbui-popover) {
+  .preview-media :global(.preview-anchored .hkui-popover) {
     display: grid;
     gap: 0.5rem;
     width: max-content;
     padding: 0.75rem 0.875rem;
   }
 
-  .preview-media :global(.preview-anchored .rbui-popover p) {
+  .preview-media :global(.preview-anchored .hkui-popover p) {
     margin: 0;
     font-size: 0.8125rem;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
-  .preview-media :global(.preview-anchored .rbui-dropdown-menu-content) {
+  .preview-media :global(.preview-anchored .hkui-dropdown-menu-content) {
     min-width: 9rem;
   }
 
-  .preview-media :global(.preview-anchored .rbui-dropdown-menu-item) {
+  .preview-media :global(.preview-anchored .hkui-dropdown-menu-item) {
     min-height: 1.875rem;
   }
 
@@ -139,7 +139,7 @@ const { slug, title, href, description, span, linkData = {} } = Astro.props;
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: var(--rbui-sys-color-surface-default);
+    background: var(--hkui-sys-color-surface-default);
   }
 
   .preview-media :global(.preview-stage-page) {
@@ -153,8 +153,8 @@ const { slug, title, href, description, span, linkData = {} } = Astro.props;
 
   .preview-media :global(.preview-stage-page i) {
     height: 0.5rem;
-    border-radius: var(--rbui-sys-radius-pill);
-    background: var(--rbui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-pill);
+    background: var(--hkui-sys-color-surface-border);
   }
 
   .preview-media :global(.preview-stage-page i:nth-child(1)) {
@@ -172,7 +172,7 @@ const { slug, title, href, description, span, linkData = {} } = Astro.props;
   .preview-media :global(.preview-stage-backdrop) {
     position: absolute;
     inset: 0;
-    background: var(--rbui-sys-color-overlay-modal);
+    background: var(--hkui-sys-color-overlay-modal);
   }
 
   .preview-media :global(.preview-stage[data-placement="center"]) {
@@ -180,7 +180,7 @@ const { slug, title, href, description, span, linkData = {} } = Astro.props;
     padding: 0.75rem;
   }
 
-  .preview-media :global(.preview-stage :is(.rbui-modal-dialog, .rbui-alert-dialog)) {
+  .preview-media :global(.preview-stage :is(.hkui-modal-dialog, .hkui-alert-dialog)) {
     display: grid;
     gap: 0.625rem;
     width: 15rem;
@@ -189,16 +189,16 @@ const { slug, title, href, description, span, linkData = {} } = Astro.props;
     zoom: 0.82;
   }
 
-  .preview-media :global(.preview-stage :is(.rbui-modal-dialog, .rbui-alert-dialog) > h2) {
+  .preview-media :global(.preview-stage :is(.hkui-modal-dialog, .hkui-alert-dialog) > h2) {
     font-size: 1rem;
   }
 
-  .preview-media :global(.preview-stage :is(.rbui-modal-dialog, .rbui-alert-dialog) > p) {
+  .preview-media :global(.preview-stage :is(.hkui-modal-dialog, .hkui-alert-dialog) > p) {
     font-size: 0.8125rem;
     line-height: 1.5;
   }
 
-  .preview-media :global(.preview-stage :is(.rbui-modal-dialog, .rbui-alert-dialog) > footer) {
+  .preview-media :global(.preview-stage :is(.hkui-modal-dialog, .hkui-alert-dialog) > footer) {
     margin-top: 0.25rem;
   }
 
@@ -206,7 +206,7 @@ const { slug, title, href, description, span, linkData = {} } = Astro.props;
     justify-items: end;
   }
 
-  .preview-media :global(.preview-stage .rbui-drawer) {
+  .preview-media :global(.preview-stage .hkui-drawer) {
     display: grid;
     align-content: start;
     gap: 0.5rem;
@@ -217,7 +217,7 @@ const { slug, title, href, description, span, linkData = {} } = Astro.props;
     zoom: 0.9;
   }
 
-  .preview-media :global(.preview-stage .rbui-drawer h2) {
+  .preview-media :global(.preview-stage .hkui-drawer h2) {
     margin: 0 0 0.25rem;
     font-size: 0.9375rem;
   }
@@ -227,25 +227,25 @@ const { slug, title, href, description, span, linkData = {} } = Astro.props;
     justify-items: center;
   }
 
-  .preview-media :global(.preview-stage .rbui-bottom-sheet) {
+  .preview-media :global(.preview-stage .hkui-bottom-sheet) {
     display: flex;
     width: min(20rem, calc(100% - 1.5rem));
     height: auto;
     overflow: visible;
   }
 
-  .preview-media :global(.preview-stage .rbui-bottom-sheet-body) {
+  .preview-media :global(.preview-stage .hkui-bottom-sheet-body) {
     gap: 0.125rem;
     padding: 0 0.75rem 0.75rem;
     overflow: visible;
   }
 
-  .preview-media :global(.preview-stage .rbui-bottom-sheet-body h2) {
+  .preview-media :global(.preview-stage .hkui-bottom-sheet-body h2) {
     margin-bottom: 0.25rem;
     font-size: 0.9375rem;
   }
 
-  .preview-media :global(.preview-stage .rbui-bottom-sheet-body .rbui-button) {
+  .preview-media :global(.preview-stage .hkui-bottom-sheet-body .hkui-button) {
     justify-content: flex-start;
   }
 
@@ -261,19 +261,19 @@ const { slug, title, href, description, span, linkData = {} } = Astro.props;
     flex: 1 1 auto;
     height: auto;
     min-height: 22rem;
-    padding: var(--rbui-sys-space-s);
+    padding: var(--hkui-sys-space-s);
     container-type: inline-size;
   }
 
   /* 인라인 달력은 일곱 칸이 한 열 카드 폭에 다 들어오도록 날짜 칸을 조금 줄여 보인다. */
-  .preview-card[data-span="tall"] .preview-media :global(.rbui-date-picker[data-inline]) {
-    --rbui-sys-scale: 0.8;
+  .preview-card[data-span="tall"] .preview-media :global(.hkui-date-picker[data-inline]) {
+    --hkui-sys-scale: 0.8;
   }
 
   /* 3열 격자처럼 칸이 더 좁으면(1440px 화면 등) 한 번 더 줄여 표가 안쪽 여백을 넘지 않게 한다. */
   @container (width < 14rem) {
-    .preview-card[data-span="tall"] .preview-media :global(.rbui-date-picker[data-inline]) {
-      --rbui-sys-scale: 0.7;
+    .preview-card[data-span="tall"] .preview-media :global(.hkui-date-picker[data-inline]) {
+      --hkui-sys-scale: 0.7;
     }
   }
 </style>

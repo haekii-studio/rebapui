@@ -9,42 +9,42 @@ import {
   signal,
   untracked,
 } from "@angular/core";
-import { getStatusIconSlot } from "@rebap-ui/core/icons";
-import type { Contract } from "@rebap-ui/styles/contract";
+import { getStatusIconSlot } from "@haekii-studio/ui-core/icons";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import { injectIcons } from "../shared/icons";
 
 type CalloutContract = Contract["callout"];
 
 /** 디렉티브가 넣은 기본 아이콘 표시. 쓰는 쪽이 넣은 slot="icon"과 가른다. */
-const DEFAULT_ICON = "data-rbui-default-icon";
+const DEFAULT_ICON = "data-hkui-default-icon";
 
 /**
- * 콜아웃. 원래 div 요소에 붙여 디자인 시스템 CSS(.rbui-callout)의 참고·주의 상자로 만든다.
+ * 콜아웃. 원래 div 요소에 붙여 디자인 시스템 CSS(.hkui-callout)의 참고·주의 상자로 만든다.
  * slot="icon"을 준 요소는 첫 줄 앞에 놓이고, 제목·문단·목록은 그 옆 한 열에 쌓인다.
  * 아이콘을 넣지 않으면 색에 맞는 기본 아이콘(brand 정보 · success · warning · danger)을 맨 앞에 넣는다. neutral에는 없다.
  *
  * @example
  * ```html
- * <div rbuiCallout color="warning">
+ * <div hkuiCallout color="warning">
  *   <strong>저장 공간이 거의 찼습니다</strong>
  *   <p>남은 공간이 5% 아래입니다.</p>
  * </div>
- * <div rbuiCallout color="success">
+ * <div hkuiCallout color="success">
  *   <svg slot="icon" aria-hidden="true">…</svg>
  *   <p>직접 넣은 아이콘이 기본 아이콘 대신 놓인다.</p>
  * </div>
  * ```
  */
 @Directive({
-  selector: "div[rbuiCallout]",
+  selector: "div[hkuiCallout]",
   host: {
-    class: "rbui-callout",
+    class: "hkui-callout",
     "[attr.data-color]": "color() ?? null",
     "[attr.data-variant]": "variant() ?? null",
     "[attr.data-size]": "size() ?? null",
   },
 })
-export class RbuiCallout {
+export class HkuiCallout {
   /**
    * 내용의 성격(색)
    * @default "brand"

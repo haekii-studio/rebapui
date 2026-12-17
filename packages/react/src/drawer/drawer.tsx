@@ -1,4 +1,4 @@
-import type { Contract } from "@rebap-ui/styles/contract";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import type { DialogHTMLAttributes, ReactNode, Ref } from "react";
 
 type DrawerContract = Contract["drawer"];
@@ -21,7 +21,7 @@ export interface DrawerProps extends DialogHTMLAttributes<HTMLDialogElement> {
 }
 
 /**
- * 드로어. 웹 컴포넌트와 같이 진짜 모달 `<dialog class="rbui-drawer">`를 그린다.
+ * 드로어. 웹 컴포넌트와 같이 진짜 모달 `<dialog class="hkui-drawer">`를 그린다.
  * 여는 버튼에 command="show-modal" commandfor={id}를 주거나 ref로 showModal()을 부른다.
  * 초점 가두기·뒤 화면 비활성·Esc 닫기는 브라우저 dialog가 맡는다.
  */
@@ -38,7 +38,7 @@ export function Drawer({
     <dialog
       {...rest}
       id={id}
-      className={className ? `rbui-drawer ${className}` : "rbui-drawer"}
+      className={className ? `hkui-drawer ${className}` : "hkui-drawer"}
       data-placement={placement}
       data-material={material}
       // React가 아직 모르는 속성이라 소문자 그대로 넘긴다. 가림막을 눌러도 닫히게 한다.

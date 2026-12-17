@@ -1,4 +1,4 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import axe from "axe-core";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
@@ -23,7 +23,7 @@ describe("Badge", () => {
         </p>
       </main>,
     );
-    const badge = container.querySelector<HTMLElement>(".rbui-badge")!;
+    const badge = container.querySelector<HTMLElement>(".hkui-badge")!;
     expect(badge.localName).toBe("span");
     expect(badge.dataset.color).toBe("warning");
     expect(badge.dataset.variant).toBe("filled-outlined");
@@ -40,7 +40,7 @@ describe("Badge", () => {
 
   it("아이콘을 주지 않으면 글자만 둔다", async () => {
     const { container } = await render(<Badge>3</Badge>);
-    const badge = container.querySelector<HTMLElement>(".rbui-badge")!;
+    const badge = container.querySelector<HTMLElement>(".hkui-badge")!;
     expect(badge.children).toHaveLength(0);
     expect(badge.textContent).toBe("3");
   });

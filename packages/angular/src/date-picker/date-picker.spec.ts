@@ -3,23 +3,23 @@ import { TestBed } from "@angular/core/testing";
 import { By } from "@angular/platform-browser";
 import axe from "axe-core";
 import { userEvent } from "vitest/browser";
-import { formatter, parseIso, toIso, today } from "@rebap-ui/core/date";
-import { configureIcons, resetIcons } from "@rebap-ui/core/icons";
-import { RbuiDatePicker } from "./date-picker";
+import { formatter, parseIso, toIso, today } from "@haekii-studio/ui-core/date";
+import { configureIcons, resetIcons } from "@haekii-studio/ui-core/icons";
+import { HkuiDatePicker } from "./date-picker";
 
 // 팝업은 화면에 고정해 띄우므로(strategy: fixed) 스크롤로 끌어올 수 없다. 실제 크기로 그려 화면 안에 놓이게 디자인 시스템 CSS를 불러온다.
 // 운영체제 다크 설정에 따라 대비 검사가 흔들리지 않게 컬러 스킴을 라이트로 고정한다.
 @Component({
-  imports: [RbuiDatePicker],
+  imports: [HkuiDatePicker],
   encapsulation: ViewEncapsulation.None,
   styles: `
-    @import "@rebap-ui/angular/styles.css";
+    @import "@haekii-studio/ui-angular/styles.css";
   `,
   template: `
-    <main data-rbui-color-scheme="light">
+    <main data-hkui-color-scheme="light">
       <button type="button" class="outside">바깥</button>
       <div
-        rbuiDatePicker
+        hkuiDatePicker
         label="마감일"
         name="due"
         size="s"
@@ -43,10 +43,10 @@ class Host {
 }
 
 @Component({
-  imports: [RbuiDatePicker],
+  imports: [HkuiDatePicker],
   template: `
     <main>
-      <div rbuiDatePicker label="회의 날짜" inline name="meeting" [(value)]="value"></div>
+      <div hkuiDatePicker label="회의 날짜" inline name="meeting" [(value)]="value"></div>
     </main>
   `,
 })
@@ -55,12 +55,12 @@ class InlineHost {
 }
 
 @Component({
-  imports: [RbuiDatePicker],
+  imports: [HkuiDatePicker],
   template: `
     <main>
-      <div rbuiDatePicker id="default" label="마감일"></div>
-      <div rbuiDatePicker id="custom" label="시작일" [icon]="icon"></div>
-      <div rbuiDatePicker id="inline" label="회의 날짜" inline></div>
+      <div hkuiDatePicker id="default" label="마감일"></div>
+      <div hkuiDatePicker id="custom" label="시작일" [icon]="icon"></div>
+      <div hkuiDatePicker id="inline" label="회의 날짜" inline></div>
     </main>
   `,
 })
@@ -87,21 +87,21 @@ async function setup<T>(type: new () => T) {
   return {
     fixture,
     element,
-    trigger: () => query<HTMLButtonElement>(".rbui-date-picker-trigger")!,
-    popup: () => query<HTMLElement>(".rbui-date-picker-popup")!,
-    title: () => query<HTMLElement>(".rbui-date-picker-title")!,
-    day: (iso: string) => query<HTMLButtonElement>(`.rbui-date-picker-day[data-date="${iso}"]`)!,
+    trigger: () => query<HTMLButtonElement>(".hkui-date-picker-trigger")!,
+    popup: () => query<HTMLElement>(".hkui-date-picker-popup")!,
+    title: () => query<HTMLElement>(".hkui-date-picker-title")!,
+    day: (iso: string) => query<HTMLButtonElement>(`.hkui-date-picker-day[data-date="${iso}"]`)!,
     focusedDate: () => (document.activeElement as HTMLElement | null)?.dataset["date"],
   };
 }
 
-describe("RbuiDatePicker", () => {
+describe("HkuiDatePicker", () => {
   it("웹 컴포넌트와 같은 마크업으로 고른 날짜를 보이고 팝업 연결을 갖는다", async () => {
     const { element, trigger, popup } = await setup(Host);
-    const root = element.querySelector<HTMLElement>(".rbui-date-picker")!;
+    const root = element.querySelector<HTMLElement>(".hkui-date-picker")!;
     expect(root.dataset["size"]).toBe("s");
     expect(root.dataset["variant"]).toBe("filled");
-    expect(element.querySelector(".rbui-date-picker-value")!.textContent?.trim()).toBe(
+    expect(element.querySelector(".hkui-date-picker-value")!.textContent?.trim()).toBe(
       shown("2026-06-15"),
     );
     expect(trigger().getAttribute("aria-label")).toBe(`마감일, ${shown("2026-06-15")}`);
@@ -127,7 +127,7 @@ describe("RbuiDatePicker", () => {
     expect(popup().hasAttribute("aria-labelledby")).toBe(false);
     // 팝업 위치는 기계가 Floating UI로 계산해 틀에 넣는다.
     expect(
-      element.querySelector<HTMLElement>(".rbui-date-picker-positioner")!.style.position,
+      element.querySelector<HTMLElement>(".hkui-date-picker-positioner")!.style.position,
     ).not.toBe("");
     expect(day("2026-06-15").parentElement!.getAttribute("aria-selected")).toBe("true");
     expect((await axe.run(element)).violations).toEqual([]);
@@ -230,10 +230,10 @@ describe("RbuiDatePicker", () => {
 
   it("인라인 달력은 여는 칸 없이 바로 그리고 날짜를 누르면 값이 바뀐다", async () => {
     const { fixture, element, day, title } = await setup(InlineHost);
-    const root = element.querySelector<HTMLElement>(".rbui-date-picker")!;
+    const root = element.querySelector<HTMLElement>(".hkui-date-picker")!;
     expect(root.hasAttribute("data-inline")).toBe(true);
-    expect(element.querySelector(".rbui-date-picker-trigger")).toBeNull();
-    expect(element.querySelector(".rbui-date-picker-calendar")!.getAttribute("aria-label")).toBe(
+    expect(element.querySelector(".hkui-date-picker-trigger")).toBeNull();
+    expect(element.querySelector(".hkui-date-picker-calendar")!.getAttribute("aria-label")).toBe(
       "회의 날짜",
     );
     await userEvent.click(day("2026-06-18"));
@@ -251,8 +251,8 @@ describe("RbuiDatePicker", () => {
     element.addEventListener("keydown", (event) => {
       if (event.key === "Escape") escapes.push(event);
     });
-    const picker = fixture.debugElement.query(By.directive(RbuiDatePicker))
-      .componentInstance as RbuiDatePicker;
+    const picker = fixture.debugElement.query(By.directive(HkuiDatePicker))
+      .componentInstance as HkuiDatePicker;
     picker.show();
     await settle(fixture);
     expect(popup().hidden).toBe(false);
@@ -270,14 +270,14 @@ describe("RbuiDatePicker", () => {
 
   it("기본 달력·꺾쇠 아이콘을 그리고, icon으로 달력 아이콘을 바꾸며, 전역 아이콘 설정을 따른다", async () => {
     const { element, fixture } = await setup(IconHost);
-    const icon = () => element.querySelector<HTMLElement>("#default .rbui-date-picker-icon")!;
+    const icon = () => element.querySelector<HTMLElement>("#default .hkui-date-picker-icon")!;
     expect(icon().localName).toBe("span");
     expect(icon().getAttribute("aria-hidden")).toBe("true");
     expect(icon().querySelector("svg")).not.toBeNull();
-    const custom = element.querySelector<HTMLElement>("#custom .rbui-date-picker-icon")!;
+    const custom = element.querySelector<HTMLElement>("#custom .hkui-date-picker-icon")!;
     expect(custom.querySelectorAll("svg")).toHaveLength(1);
     expect(custom.querySelector("svg.mine")).not.toBeNull();
-    const navs = element.querySelectorAll<HTMLElement>("#inline .rbui-date-picker-nav");
+    const navs = element.querySelectorAll<HTMLElement>("#inline .hkui-date-picker-nav");
     expect(navs).toHaveLength(2);
     for (const nav of navs) expect(nav.querySelector("svg[data-flip-rtl]")).not.toBeNull();
 

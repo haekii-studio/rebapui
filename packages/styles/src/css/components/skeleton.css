@@ -5,8 +5,8 @@
  * 들어가는 레이어: components
  *
  *   <section aria-busy="true" aria-label="프로젝트 불러오는 중">
- *     <div class="rbui-skeleton" data-shape="circle" style="width: 2.5rem"></div>
- *     <div class="rbui-skeleton" style="width: 60%"></div>
+ *     <div class="hkui-skeleton" data-shape="circle" style="width: 2.5rem"></div>
+ *     <div class="hkui-skeleton" style="width: 60%"></div>
  *   </section>
  *
  * 속성
@@ -19,7 +19,7 @@
  *   - 움직임 줄이기 설정에서는 빛이 지나가지 않고 옅은 면만 남는다.
  */
 @layer components {
-  .rbui-skeleton {
+  .hkui-skeleton {
     display: block;
     box-sizing: border-box;
     width: 100%;
@@ -27,21 +27,21 @@
     max-width: 100%;
     height: 0.75lh;
     margin-block: 0.125lh;
-    border-radius: var(--rbui-sys-radius-s);
-    corner-shape: var(--rbui-sys-corner-box);
-    background-color: var(--rbui-sys-color-neutral-fill-quiet);
+    border-radius: var(--hkui-sys-radius-s);
+    corner-shape: var(--hkui-sys-corner-box);
+    background-color: var(--hkui-sys-color-neutral-fill-quiet);
     background-image: linear-gradient(
       90deg,
       transparent 0%,
-      color-mix(in oklch, var(--rbui-sys-color-surface-default) 60%, transparent) 50%,
+      color-mix(in oklch, var(--hkui-sys-color-surface-default) 60%, transparent) 50%,
       transparent 100%
     );
     background-repeat: no-repeat;
     background-size: 50% 100%;
-    animation: rbui-skeleton-shine 1.6s ease-in-out infinite;
+    animation: hkui-skeleton-shine 1.6s ease-in-out infinite;
   }
 
-  .rbui-skeleton[data-shape="circle"] {
+  .hkui-skeleton[data-shape="circle"] {
     width: 2.5rem;
     height: auto;
     margin-block: 0;
@@ -49,13 +49,13 @@
     border-radius: 50%;
   }
 
-  .rbui-skeleton[data-shape="rect"] {
+  .hkui-skeleton[data-shape="rect"] {
     height: 6rem;
     margin-block: 0;
-    border-radius: var(--rbui-sys-radius-m);
+    border-radius: var(--hkui-sys-radius-m);
   }
 
-  @keyframes rbui-skeleton-shine {
+  @keyframes hkui-skeleton-shine {
     from {
       background-position: -100% 0;
     }
@@ -66,14 +66,14 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .rbui-skeleton {
+    .hkui-skeleton {
       background-image: none;
       animation: none;
     }
   }
 
   @media (forced-colors: active) {
-    .rbui-skeleton {
+    .hkui-skeleton {
       border: 1px solid GrayText;
     }
   }

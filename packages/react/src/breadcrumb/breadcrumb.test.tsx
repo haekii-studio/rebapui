@@ -1,4 +1,4 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import axe from "axe-core";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
@@ -17,7 +17,7 @@ describe("Breadcrumb", () => {
         <Breadcrumb items={ITEMS} size="l" />
       </main>,
     );
-    const nav = container.querySelector<HTMLElement>(".rbui-breadcrumb")!;
+    const nav = container.querySelector<HTMLElement>(".hkui-breadcrumb")!;
     expect(nav.localName).toBe("nav");
     expect(nav.getAttribute("aria-label")).toBe("경로");
     expect(nav.dataset.size).toBe("l");

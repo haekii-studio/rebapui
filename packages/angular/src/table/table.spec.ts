@@ -1,21 +1,21 @@
 import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import axe from "axe-core";
-import { RbuiTable } from "./table";
+import { HkuiTable } from "./table";
 
 @Component({
-  imports: [RbuiTable],
+  imports: [HkuiTable],
   template: `
     <main>
-      <div class="rbui-table-scroll">
-        <table rbuiTable size="l" striped stickyHeader>
+      <div class="hkui-table-scroll">
+        <table hkuiTable size="l" striped stickyHeader>
           <caption>
             프로젝트 목록
           </caption>
           <thead>
             <tr>
               <th scope="col" aria-sort="ascending">
-                <button type="button" class="rbui-table-sort">이름</button>
+                <button type="button" class="hkui-table-sort">이름</button>
               </th>
               <th scope="col" data-align="end">진행률</th>
             </tr>
@@ -32,7 +32,7 @@ import { RbuiTable } from "./table";
           </tbody>
         </table>
       </div>
-      <table rbuiTable aria-label="빈 표">
+      <table hkuiTable aria-label="빈 표">
         <tbody>
           <tr>
             <td>없음</td>
@@ -50,10 +50,10 @@ const render = async () => {
   return fixture.nativeElement as HTMLElement;
 };
 
-describe("RbuiTable", () => {
+describe("HkuiTable", () => {
   it("원래 table을 웹 컴포넌트와 같은 마크업으로 만든다", async () => {
-    const [table, plain] = (await render()).querySelectorAll<HTMLElement>("table[rbuiTable]");
-    expect(table.className).toBe("rbui-table");
+    const [table, plain] = (await render()).querySelectorAll<HTMLElement>("table[hkuiTable]");
+    expect(table.className).toBe("hkui-table");
     expect(table.dataset["size"]).toBe("l");
     expect(table.hasAttribute("data-striped")).toBe(true);
     expect(table.hasAttribute("data-sticky-header")).toBe(true);

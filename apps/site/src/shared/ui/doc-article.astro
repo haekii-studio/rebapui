@@ -41,7 +41,7 @@ const { eyebrow, title } = Astro.props;
     margin: 0;
     font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   h1 {
@@ -56,7 +56,7 @@ const { eyebrow, title } = Astro.props;
     margin: 0.25rem 0 0.5rem;
     font-size: 1.0625rem;
     line-height: 1.65;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   .doc > :global(section) {
@@ -64,8 +64,8 @@ const { eyebrow, title } = Astro.props;
     grid-template-columns: minmax(0, 1fr);
     gap: 0.875rem;
     padding-top: 2rem;
-    border-top: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
+    border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
   }
 
   .doc :global(.section-index) {
@@ -74,7 +74,7 @@ const { eyebrow, title } = Astro.props;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.04em;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   .doc :global(h2) {
@@ -89,21 +89,21 @@ const { eyebrow, title } = Astro.props;
     margin: 0;
     font-size: 0.9375rem;
     font-weight: 600;
-    color: var(--rbui-sys-color-text-normal);
+    color: var(--hkui-sys-color-text-normal);
   }
 
   .doc > :global(section > p) {
     margin: 0;
     line-height: 1.75;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   .doc :global(:is(p, li, td) > code) {
     padding: 0.125rem 0.375rem;
     border-radius: 0.25rem;
-    background: color-mix(in oklch, var(--rbui-sys-color-text-normal) 6%, transparent);
-    color: var(--rbui-sys-color-text-normal);
-    font-family: var(--rbui-sys-font-family-code);
+    background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 6%, transparent);
+    color: var(--hkui-sys-color-text-normal);
+    font-family: var(--hkui-sys-font-family-code);
     font-size: 0.875em;
   }
 
@@ -124,17 +124,17 @@ const { eyebrow, title } = Astro.props;
     min-width: 0;
     margin: 0;
     padding: 1.125rem 1.25rem;
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
-    border-radius: var(--rbui-sys-radius-l);
-    corner-shape: var(--rbui-sys-corner-box);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-l);
+    corner-shape: var(--hkui-sys-corner-box);
   }
 
   .doc :global(.doc-card p) {
     margin: 0;
     font-size: 0.875rem;
     line-height: 1.65;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   .doc :global(.note) {

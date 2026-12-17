@@ -11,7 +11,7 @@
           @case ("button") {
             @if (values.link) {
               <a
-                rbuiButton
+                hkuiButton
                 [href]="link"
                 [color]="values.color"
                 [variant]="values.variant"
@@ -25,7 +25,7 @@
               </a>
             } @else {
               <button
-                rbuiButton
+                hkuiButton
                 [color]="values.color"
                 [variant]="values.variant"
                 [size]="values.size"
@@ -62,7 +62,7 @@
           }
           @case ("segmented-control") {
             @let set = sets[values.set === "period" ? "period" : "view"];
-            <rbui-segmented-control
+            <hkui-segmented-control
               [label]="set.label"
               [options]="[...set.options]"
               [size]="values.size"
@@ -72,7 +72,7 @@
           }
           @case ("select") {
             <select
-              rbuiSelect
+              hkuiSelect
               name="status"
               aria-label="상태"
               [variant]="values.variant"
@@ -85,7 +85,7 @@
             </select>
           }
           @case ("combobox") {
-            <rbui-combobox
+            <hkui-combobox
               label="담당자"
               placeholder="이름으로 찾기"
               name="owner"
@@ -98,7 +98,7 @@
           @case ("popover") {
             @let id = "view-options-" + index;
             <button
-              rbuiButton
+              hkuiButton
               variant="filled"
               [attr.popovertarget]="id"
               [attr.data-open-on-render]="values.open ? '' : null"
@@ -106,7 +106,7 @@
               {{ values.trigger }}
             </button>
             <div
-              rbuiPopover
+              hkuiPopover
               [id]="id"
               [label]="values.trigger"
               [material]="values.material || undefined"
@@ -117,7 +117,7 @@
           @case ("date-picker") {
             @let range = datePickerRange(values);
             <div
-              rbuiDatePicker
+              hkuiDatePicker
               [label]="datePickerText.label"
               [name]="datePickerText.name"
               [placeholder]="datePickerText.placeholder"
@@ -134,7 +134,7 @@
           }
           @case ("text-field") {
             <input
-              rbuiTextField
+              hkuiTextField
               name="title"
               aria-label="제목"
               [attr.placeholder]="values.placeholder || null"
@@ -148,7 +148,7 @@
           }
           @case ("textarea") {
             <textarea
-              rbuiTextarea
+              hkuiTextarea
               [name]="textareaText.name"
               [attr.aria-label]="textareaText.label"
               [attr.placeholder]="values.placeholder || null"
@@ -163,7 +163,7 @@
           }
           @case ("field") {
             @if (values.group) {
-              <div rbuiFieldGroup>
+              <div hkuiFieldGroup>
                 @for (field of fieldItems(values); track field.control) {
                   <ng-container *ngTemplateOutlet="fieldTemplate; context: { $implicit: field }" />
                 }
@@ -178,7 +178,7 @@
             <label>
               <input
                 type="checkbox"
-                rbuiCheckbox
+                hkuiCheckbox
                 name="notify"
                 [size]="values.size"
                 [indeterminate]="values.indeterminate"
@@ -193,7 +193,7 @@
             <label>
               <input
                 type="checkbox"
-                rbuiSwitch
+                hkuiSwitch
                 name="alerts"
                 [size]="values.size"
                 [checked]="values.checked"
@@ -203,7 +203,7 @@
             </label>
           }
           @case ("radio-group") {
-            <rbui-radio-group
+            <hkui-radio-group
               label="공개 범위"
               value="team"
               [options]="radioOptions"
@@ -218,11 +218,11 @@
                 values.material ? values.placement + "-" + values.material : values.placement,
                 spread()
               );
-            <button rbuiButton variant="filled" command="show-modal" [attr.commandfor]="id">
+            <button hkuiButton variant="filled" command="show-modal" [attr.commandfor]="id">
               필터
             </button>
             <dialog
-              rbuiDrawer
+              hkuiDrawer
               [id]="id"
               [placement]="values.placement"
               [material]="values.material || undefined"
@@ -230,22 +230,22 @@
               [attr.data-open-on-render]="values.open ? '' : null"
             >
               <h2>필터</h2>
-              <button rbuiButton command="close" [attr.commandfor]="id">닫기</button>
+              <button hkuiButton command="close" [attr.commandfor]="id">닫기</button>
             </dialog>
           }
           @case ("bottom-sheet") {
             @let t = dialogText(sheetText, spread(), index);
             @if (values.nonModal) {
-              <button rbuiButton variant="filled" (click)="openSheet(t.id)">
+              <button hkuiButton variant="filled" (click)="openSheet(t.id)">
                 {{ t.trigger }}
               </button>
             } @else {
-              <button rbuiButton variant="filled" command="show-modal" [attr.commandfor]="t.id">
+              <button hkuiButton variant="filled" command="show-modal" [attr.commandfor]="t.id">
                 {{ t.trigger }}
               </button>
             }
             <dialog
-              rbuiBottomSheet
+              hkuiBottomSheet
               [id]="t.id"
               [backdrop]="values.backdrop !== 'dimmed' ? values.backdrop : undefined"
               [material]="values.material || undefined"
@@ -258,7 +258,7 @@
               <p>{{ t.body }}</p>
               @for (option of values.long ? t.longOptions : t.options; track option) {
                 <button
-                  rbuiButton
+                  hkuiButton
                   variant="plain"
                   style="width: 100%"
                   command="close"
@@ -270,7 +270,7 @@
             </dialog>
           }
           @case ("dropdown-menu") {
-            <rbui-dropdown-menu
+            <hkui-dropdown-menu
               label="작업"
               [items]="menuItems"
               [material]="values.material || undefined"
@@ -281,10 +281,10 @@
           }
           @case ("tooltip") {
             <button
-              rbuiButton
+              hkuiButton
               variant="filled"
               [attr.aria-label]="values.text"
-              [rbuiTooltip]="values.text"
+              [hkuiTooltip]="values.text"
               data-open-by="focus"
               [attr.data-open-on-render]="values.open ? '' : null"
             >
@@ -298,13 +298,13 @@
             </button>
           }
           @case ("spinner") {
-            <span rbuiSpinner [size]="values.size" [label]="values.label"></span>
+            <span hkuiSpinner [size]="values.size" [label]="values.label"></span>
           }
           @case ("progress-bar") {
             <!-- 막대는 줄 폭을 채우므로, 미리보기 가운데에서도 보이게 폭을 준다. -->
             <div style="width: 16rem">
               <progress
-                rbuiProgressBar
+                hkuiProgressBar
                 max="100"
                 [attr.value]="progressValue(values.progress) ?? null"
                 label="파일 올리는 중"
@@ -314,7 +314,7 @@
           @case ("callout") {
             @let text = calloutText[values.color];
             <div
-              rbuiCallout
+              hkuiCallout
               [color]="values.color"
               [variant]="values.variant"
               [size]="values.size"
@@ -335,7 +335,7 @@
           @case ("empty-state") {
             @let text = emptyStateText(values);
             @let art = emptyStateArt(values);
-            <div rbuiEmptyState [size]="values.size">
+            <div hkuiEmptyState [size]="values.size">
               @if (art) {
                 <div slot="illustration" [attr.data-art]="values.art">
                   <img [src]="art" alt="" />
@@ -353,10 +353,10 @@
               @if (!values.withoutAction || values.secondary) {
                 <div slot="actions">
                   @if (!values.withoutAction) {
-                    <button rbuiButton color="brand">{{ text.action }}</button>
+                    <button hkuiButton color="brand">{{ text.action }}</button>
                   }
                   @if (values.secondary) {
-                    <button rbuiButton variant="outlined">{{ text.secondary }}</button>
+                    <button hkuiButton variant="outlined">{{ text.secondary }}</button>
                   }
                 </div>
               }
@@ -364,7 +364,7 @@
           }
           @case ("card") {
             <article
-              rbuiCard
+              hkuiCard
               [variant]="values.variant"
               [size]="values.size"
               [material]="values.material"
@@ -374,7 +374,7 @@
               }
               <h3 slot="header">
                 @if (values.link) {
-                  <a class="rbui-card-link" [href]="link">{{ cardText.title }}</a>
+                  <a class="hkui-card-link" [href]="link">{{ cardText.title }}</a>
                 } @else {
                   {{ cardText.title }}
                 }
@@ -386,11 +386,11 @@
             </article>
           }
           @case ("skeleton") {
-            <div rbuiSkeleton [shape]="values.shape" [width]="skeletonWidth(values.shape)"></div>
+            <div hkuiSkeleton [shape]="values.shape" [width]="skeletonWidth(values.shape)"></div>
           }
           @case ("badge") {
             <span
-              rbuiBadge
+              hkuiBadge
               [color]="values.color"
               [variant]="values.variant"
               [size]="values.size"
@@ -412,36 +412,36 @@
               <!-- 세로선은 나누는 양옆 글과 함께 한 줄에 놓는다. -->
               <div [attr.style]="dividerText.rowStyle">
                 <span>{{ dividerText.sides[0] }}</span>
-                <div rbuiDivider orientation="vertical" [variant]="values.variant"></div>
+                <div hkuiDivider orientation="vertical" [variant]="values.variant"></div>
                 <span>{{ dividerText.sides[1] }}</span>
               </div>
             } @else if (values.label) {
-              <div rbuiDivider [orientation]="values.orientation" [variant]="values.variant">
+              <div hkuiDivider [orientation]="values.orientation" [variant]="values.variant">
                 <span>{{ dividerText.label }}</span>
               </div>
             } @else {
-              <hr rbuiDivider [orientation]="values.orientation" [variant]="values.variant" />
+              <hr hkuiDivider [orientation]="values.orientation" [variant]="values.variant" />
             }
           }
           @case ("sidebar-navigation") {
             @let nav = sidebarNavigationData(values);
             <!-- 미리보기에서는 사이드바를 담는 칸의 폭을 준다. 실제 화면에서는 쓰는 쪽 배치가 정한다. -->
             <div [style.width]="sidebarNavigationText.width" style="max-width: 100%">
-              <nav rbuiSidebarNavigation [size]="values.size" [collapsed]="values.collapsed">
+              <nav hkuiSidebarNavigation [size]="values.size" [collapsed]="values.collapsed">
                 @if (nav.header) {
-                  <div class="rbui-sidebar-navigation-header">{{ nav.header }}</div>
+                  <div class="hkui-sidebar-navigation-header">{{ nav.header }}</div>
                 }
-                <div class="rbui-sidebar-navigation-body">
+                <div class="hkui-sidebar-navigation-body">
                   @for (group of nav.groups; track group.id) {
                     @if (!group.heading) {
-                      <div class="rbui-sidebar-navigation-group">
+                      <div class="hkui-sidebar-navigation-group">
                         <ng-container
                           *ngTemplateOutlet="sidebarList; context: { $implicit: group.items }"
                         />
                       </div>
                     } @else if (group.collapsible) {
-                      <details class="rbui-sidebar-navigation-group" open>
-                        <summary class="rbui-sidebar-navigation-heading">
+                      <details class="hkui-sidebar-navigation-group" open>
+                        <summary class="hkui-sidebar-navigation-heading">
                           {{ group.heading }}
                         </summary>
                         <ng-container
@@ -450,12 +450,12 @@
                       </details>
                     } @else {
                       <section
-                        class="rbui-sidebar-navigation-group"
+                        class="hkui-sidebar-navigation-group"
                         [attr.aria-labelledby]="'nav-' + index + '-' + group.id"
                       >
                         <h2
                           [id]="'nav-' + index + '-' + group.id"
-                          class="rbui-sidebar-navigation-heading"
+                          class="hkui-sidebar-navigation-heading"
                         >
                           {{ group.heading }}
                         </h2>
@@ -467,7 +467,7 @@
                   }
                 </div>
                 @if (nav.footer) {
-                  <div class="rbui-sidebar-navigation-footer">
+                  <div class="hkui-sidebar-navigation-footer">
                     <ng-container
                       *ngTemplateOutlet="sidebarList; context: { $implicit: [nav.footer] }"
                     />
@@ -479,16 +479,16 @@
           @case ("tabs") {
             @let tabs = tabsData(values);
             <div
-              rbuiTabs
+              hkuiTabs
               [label]="tabs.label"
               [value]="tabs.value"
               [variant]="values.variant"
               [size]="values.size"
               [orientation]="values.orientation"
             >
-              <div rbuiTabsList>
+              <div hkuiTabsList>
                 @for (tab of tabs.tabs; track tab.value) {
-                  <button rbuiTabsTab [value]="tab.value" [disabled]="!!tab.disabled">
+                  <button hkuiTabsTab [value]="tab.value" [disabled]="!!tab.disabled">
                     @if (tab.icon) {
                       <svg
                         aria-hidden="true"
@@ -500,21 +500,21 @@
                     }
                     {{ tab.label }}
                     @if (tab.badge) {
-                      <span rbuiBadge size="s" color="brand">{{ tab.badge }}</span>
+                      <span hkuiBadge size="s" color="brand">{{ tab.badge }}</span>
                     }
                   </button>
                 }
               </div>
               @for (tab of tabs.tabs; track tab.value) {
                 @if (tab.content) {
-                  <div rbuiTabsPanel [value]="tab.value">{{ tab.content }}</div>
+                  <div hkuiTabsPanel [value]="tab.value">{{ tab.content }}</div>
                 }
               }
             </div>
           }
           @case ("breadcrumb") {
             @let entries = breadcrumbEntries(values);
-            <nav rbuiBreadcrumb [size]="values.size">
+            <nav hkuiBreadcrumb [size]="values.size">
               <ol>
                 @for (entry of entries; track entry.label; let last = $last) {
                   <li>
@@ -532,14 +532,14 @@
             @let data = tableData(values);
             <!-- 머리 줄 고정 예시는 상자 높이를 줄여 상자 안에서 스크롤하고, 키보드로도 스크롤하게 한다. -->
             <div
-              class="rbui-table-scroll"
+              class="hkui-table-scroll"
               [style.max-height]="values.stickyHeader ? tableText.scrollHeight : null"
               [attr.tabindex]="values.stickyHeader ? 0 : null"
               [attr.role]="values.stickyHeader ? 'region' : null"
               [attr.aria-label]="values.stickyHeader ? tableText.caption : null"
             >
               <table
-                rbuiTable
+                hkuiTable
                 [size]="values.size"
                 [striped]="values.striped"
                 [stickyHeader]="values.stickyHeader"
@@ -560,7 +560,7 @@
                         [attr.data-align]="column.align ?? null"
                       >
                         @if (data.sortable.includes(column.key)) {
-                          <button type="button" class="rbui-table-sort">{{ column.label }}</button>
+                          <button type="button" class="hkui-table-sort">{{ column.label }}</button>
                         } @else {
                           {{ column.label }}
                         }
@@ -595,10 +595,10 @@
           }
           @case ("avatar") {
             @if (values.group) {
-              <div rbuiAvatarGroup [label]="avatarGroupLabel">
+              <div hkuiAvatarGroup [label]="avatarGroupLabel">
                 @for (name of avatarPeople; track name) {
                   <span
-                    rbuiAvatar
+                    hkuiAvatar
                     [name]="name"
                     [color]="values.color"
                     [size]="values.size"
@@ -608,7 +608,7 @@
               </div>
             } @else {
               <span
-                rbuiAvatar
+                hkuiAvatar
                 [src]="values.photo ? (values.broken ? avatarBroken : avatarPhoto) : undefined"
                 [name]="avatarPeople[0]"
                 [color]="values.color"
@@ -619,22 +619,22 @@
           }
           @case ("toast") {
             <button
-              rbuiButton
+              hkuiButton
               variant="filled"
               (click)="showToast(values)"
               [attr.data-open-on-render]="values.open ? '' : null"
             >
               {{ toastText(values.color).trigger }}
             </button>
-            <rbui-toaster />
+            <hkui-toaster />
           }
           @case ("modal-dialog") {
             @let t = dialogText(modalText, spread(), index);
-            <button rbuiButton variant="filled" command="show-modal" [attr.commandfor]="t.id">
+            <button hkuiButton variant="filled" command="show-modal" [attr.commandfor]="t.id">
               {{ t.trigger }}
             </button>
             <dialog
-              rbuiModalDialog
+              hkuiModalDialog
               [id]="t.id"
               [size]="values.size"
               [material]="values.material || undefined"
@@ -643,19 +643,19 @@
             >
               <h2>{{ t.title }}</h2>
               <p>{{ t.body }}</p>
-              <input rbuiTextField name="name" [attr.aria-label]="t.field" [value]="t.value" />
+              <input hkuiTextField name="name" [attr.aria-label]="t.field" [value]="t.value" />
               <footer>
-                <button rbuiButton variant="outlined" command="close" [attr.commandfor]="t.id">
+                <button hkuiButton variant="outlined" command="close" [attr.commandfor]="t.id">
                   취소
                 </button>
-                <button rbuiButton command="close" [attr.commandfor]="t.id">저장</button>
+                <button hkuiButton command="close" [attr.commandfor]="t.id">저장</button>
               </footer>
             </dialog>
           }
           @case ("alert-dialog") {
             @let t = dialogText(alertText, spread(), index);
             <button
-              rbuiButton
+              hkuiButton
               color="danger"
               variant="filled"
               command="show-modal"
@@ -664,7 +664,7 @@
               {{ t.trigger }}
             </button>
             <dialog
-              rbuiAlertDialog
+              hkuiAlertDialog
               [id]="t.id"
               [label]="t.label"
               [describedBy]="t.bodyId"
@@ -674,10 +674,10 @@
               <h2>{{ t.title }}</h2>
               <p [id]="t.bodyId">{{ t.body }}</p>
               <footer>
-                <button rbuiButton variant="outlined" command="close" [attr.commandfor]="t.id">
+                <button hkuiButton variant="outlined" command="close" [attr.commandfor]="t.id">
                   취소
                 </button>
-                <button rbuiButton color="danger" command="close" [attr.commandfor]="t.id">
+                <button hkuiButton color="danger" command="close" [attr.commandfor]="t.id">
                   {{ t.confirm }}
                 </button>
               </footer>
@@ -692,10 +692,10 @@
       <!-- 비교 장면의 견본 사이 구분선. 웹 컴포넌트·React 무대와 같은 마크업이다. -->
       @if (!last) {
         @if (divided() === "horizontal") {
-          <hr class="rbui-divider" />
+          <hr class="hkui-divider" />
         } @else if (divided() === "vertical") {
           <div
-            class="rbui-divider"
+            class="hkui-divider"
             role="separator"
             aria-orientation="vertical"
             data-orientation="vertical"
@@ -709,7 +709,7 @@
 <!-- 폼 필드 하나. 묶음이면 입력 칸 종류마다 되풀이한다. -->
 <ng-template #fieldTemplate let-field>
   <div
-    rbuiField
+    hkuiField
     [label]="field.label"
     [description]="field.description"
     [error]="field.error"
@@ -719,17 +719,17 @@
   >
     @switch (field.control) {
       @case ("select") {
-        <select rbuiSelect [name]="field.name">
+        <select hkuiSelect [name]="field.name">
           @for (option of fieldOptions; track option.value) {
             <option [value]="option.value">{{ option.label }}</option>
           }
         </select>
       }
       @case ("textarea") {
-        <textarea rbuiTextarea [name]="field.name"></textarea>
+        <textarea hkuiTextarea [name]="field.name"></textarea>
       }
       @default {
-        <input rbuiTextField [name]="field.name" [attr.placeholder]="field.placeholder ?? null" />
+        <input hkuiTextField [name]="field.name" [attr.placeholder]="field.placeholder ?? null" />
       }
     }
   </div>
@@ -737,11 +737,11 @@
 
 <!-- 사이드바 목록. 하위 메뉴가 있으면 같은 틀을 다시 그린다. -->
 <ng-template #sidebarList let-links>
-  <ul class="rbui-sidebar-navigation-list">
+  <ul class="hkui-sidebar-navigation-list">
     @for (link of links; track link.href) {
       <li>
         <a
-          class="rbui-sidebar-navigation-item"
+          class="hkui-sidebar-navigation-item"
           [attr.href]="link.disabled ? null : link.href"
           [attr.role]="link.disabled ? 'link' : null"
           [attr.aria-disabled]="link.disabled ? 'true' : null"
@@ -749,15 +749,15 @@
         >
           @if (link.icon) {
             <svg
-              class="rbui-sidebar-navigation-icon"
+              class="hkui-sidebar-navigation-icon"
               aria-hidden="true"
               [attr.viewBox]="sidebarIcons[link.icon].viewBox"
               [innerHTML]="sidebarIcons[link.icon].body"
             ></svg>
           }
-          <span class="rbui-sidebar-navigation-label">{{ link.label }}</span>
+          <span class="hkui-sidebar-navigation-label">{{ link.label }}</span>
           @if (link.badge) {
-            <span class="rbui-sidebar-navigation-badge">{{ link.badge }}</span>
+            <span class="hkui-sidebar-navigation-badge">{{ link.badge }}</span>
           }
         </a>
         @if (link.items) {

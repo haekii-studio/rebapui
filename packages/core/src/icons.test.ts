@@ -50,13 +50,13 @@ describe("icons", () => {
       close: '<path d="M5 5l14 14"/>',
     });
 
-    const cal = getIconSvg("calendar", { className: "rbui-date-picker-icon" });
-    expect(cal).toContain('class="solar-cal rbui-date-picker-icon"');
+    const cal = getIconSvg("calendar", { className: "hkui-date-picker-icon" });
+    expect(cal).toContain('class="solar-cal hkui-date-picker-icon"');
     expect(cal).toContain('aria-hidden="true"');
     expect(cal).toContain('<path d="M4 4h16"/>');
 
-    const close = getIconSvg("close", { className: "rbui-toast-close-icon" });
-    expect(close).toContain('class="rbui-toast-close-icon"');
+    const close = getIconSvg("close", { className: "hkui-toast-close-icon" });
+    expect(close).toContain('class="hkui-toast-close-icon"');
     expect(close).toContain('<path d="M5 5l14 14"/>');
 
     // undefined를 넘기면 해당 자리만 기본 내장으로 되돌아간다.

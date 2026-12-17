@@ -1,16 +1,16 @@
 // 디자인 시스템 원본 CSS를 빌드 때 읽어 토큰 목록을 만든다. 문서가 테마 이름이나 값을 옮겨 적지 않게 하려는 것이다.
-import scaleCss from "@rbui-styles-src/tokens/scale.css?raw";
-import paletteCss from "@rbui-styles-src/tokens/palette.css?raw";
-import systemCss from "@rbui-styles-src/tokens/system.css?raw";
+import scaleCss from "@hkui-styles-src/tokens/scale.css?raw";
+import paletteCss from "@hkui-styles-src/tokens/palette.css?raw";
+import systemCss from "@hkui-styles-src/tokens/system.css?raw";
 
-const themeFiles = import.meta.glob<string>("@rbui-styles-src/themes/*.css", {
+const themeFiles = import.meta.glob<string>("@hkui-styles-src/themes/*.css", {
   query: "?raw",
   import: "default",
   eager: true,
 });
 
 export interface ThemeSource {
-  /** 파일 이름에서 뗀 테마 값(data-rbui-theme). */
+  /** 파일 이름에서 뗀 테마 값(data-hkui-theme). */
   value: string;
   /** 테마 설정값 이름(예: brand-hue, radius) → 값. */
   settings: Map<string, string>;
@@ -24,7 +24,7 @@ export interface PaletteFamily {
 }
 
 export interface SystemToken {
-  /** --rbui-sys- 뒤 이름(예: color-brand-fill-loud, radius-m). */
+  /** --hkui-sys- 뒤 이름(예: color-brand-fill-loud, radius-m). */
   name: string;
   /** 바로 위 주석. 같은 주석 아래 토큰을 한 묶음으로 본다. */
   group: string;
@@ -40,14 +40,14 @@ export interface SystemColor {
 }
 
 export interface ScaleStep {
-  /** data-rbui-scale 값. */
+  /** data-hkui-scale 값. */
   attribute: string;
-  /** --rbui-sys-scale 값. */
+  /** --hkui-sys-scale 값. */
   factor: string;
 }
 
-const SETTING = /--rbui-thm-([\w-]+):\s*([^;]+);/g;
-const COMMENT_OR_SYSTEM = /\/\*([\s\S]*?)\*\/|--rbui-sys-([\w-]+):\s*([^;]+);/g;
+const SETTING = /--hkui-thm-([\w-]+):\s*([^;]+);/g;
+const COMMENT_OR_SYSTEM = /\/\*([\s\S]*?)\*\/|--hkui-sys-([\w-]+):\s*([^;]+);/g;
 
 const oneLine = (text: string) => text.replace(/\s*\n\s*\*?\s*/g, " ").trim();
 
@@ -74,7 +74,7 @@ export const SETTING_NAMES: string[] = [
 /** 팔레트 색 계단 묶음. palette.css가 계산하는 칸 이름(neutral-99 등)에서 읽는다. */
 export const PALETTE_FAMILIES: PaletteFamily[] = (() => {
   const families = new Map<string, string[]>();
-  for (const m of paletteCss.matchAll(/--rbui-pal-([a-z]+)-(\d+):/g)) {
+  for (const m of paletteCss.matchAll(/--hkui-pal-([a-z]+)-(\d+):/g)) {
     if (!families.has(m[1])) families.set(m[1], []);
     families.get(m[1])!.push(m[2]);
   }
@@ -109,9 +109,9 @@ export const SYSTEM_USAGE: ReadonlyMap<string, string> = (() => {
  * 섞는 양이 그림자 진하기에 비례하면 "neutral-15 × 그림자 진하기 0.16"으로 쓴다.
  */
 function describe(side: string) {
-  const ref = side.match(/--rbui-pal-([\w-]+)\)(?:\s+(\d+%))?/);
+  const ref = side.match(/--hkui-pal-([\w-]+)\)(?:\s+(\d+%))?/);
   if (!ref) return side.trim();
-  const shadow = side.match(/--rbui-thm-shadow-strength\)\s*\*\s*([\d.]+)/);
+  const shadow = side.match(/--hkui-thm-shadow-strength\)\s*\*\s*([\d.]+)/);
   if (shadow) return `${ref[1]} × 그림자 진하기 ${shadow[1]}`;
   return ref[2] ? `${ref[1]} ${ref[2]}` : ref[1];
 }
@@ -153,18 +153,18 @@ export const SYSTEM_COLORS: SystemColor[] = SYSTEM_TOKENS.flatMap((token) => {
 
 /** 배율 단계. scale.css의 속성 선택자 순서대로. */
 export const SCALE_STEPS: ScaleStep[] = [
-  ...scaleCss.matchAll(/\[data-rbui-scale="([^"]+)"\]\s*\{\s*--rbui-sys-scale:\s*([^;]+);/g),
+  ...scaleCss.matchAll(/\[data-hkui-scale="([^"]+)"\]\s*\{\s*--hkui-sys-scale:\s*([^;]+);/g),
 ].map((m) => ({ attribute: m[1], factor: m[2].trim() }));
 
-/** 입력 방식 속성(data-rbui-pointer) 값마다 조작 요소 크기에 곱하는 배수. scale.css의 속성 선택자에서 읽는다. */
+/** 입력 방식 속성(data-hkui-pointer) 값마다 조작 요소 크기에 곱하는 배수. scale.css의 속성 선택자에서 읽는다. */
 export const POINTER_FACTORS: ReadonlyMap<string, string> = new Map(
   [
     ...scaleCss.matchAll(
-      /\[data-rbui-pointer="([^"]+)"\]\s*\{\s*--rbui-sys-scale-pointer:\s*([^;]+);/g,
+      /\[data-hkui-pointer="([^"]+)"\]\s*\{\s*--hkui-sys-scale-pointer:\s*([^;]+);/g,
     ),
   ].map((m) => [m[1], m[2].trim()]),
 );
 
-/** 토큰 값이 읽는 테마 설정값·팔레트 칸 이름을 뽑는다(예: var(--rbui-thm-radius) → radius). */
+/** 토큰 값이 읽는 테마 설정값·팔레트 칸 이름을 뽑는다(예: var(--hkui-thm-radius) → radius). */
 export const refsIn = (value: string) =>
-  [...value.matchAll(/--rbui-(?:thm|pal)-([\w-]+)/g)].map((m) => m[1]);
+  [...value.matchAll(/--hkui-(?:thm|pal)-([\w-]+)/g)].map((m) => m[1]);

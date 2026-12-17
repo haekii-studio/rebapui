@@ -1,4 +1,4 @@
-import type { Contract } from "@rebap-ui/styles/contract";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import { useId, useState, type CSSProperties } from "react";
 
 type SegmentedControlContract = Contract["segmentedControl"];
@@ -39,7 +39,7 @@ export interface SegmentedControlProps {
 
 /**
  * 세그먼트 컨트롤. 짧은 선택지 중 하나를 고른다. 웹 컴포넌트와 같이 진짜 라디오 묶음을 그려
- * 방향키 이동·선택은 브라우저가, 생김새는 디자인 시스템 CSS(.rbui-segmented-control)가 맡는다.
+ * 방향키 이동·선택은 브라우저가, 생김새는 디자인 시스템 CSS(.hkui-segmented-control)가 맡는다.
  */
 export function SegmentedControl({
   options,
@@ -59,7 +59,7 @@ export function SegmentedControl({
 
   return (
     <div
-      className={className ? `rbui-segmented-control ${className}` : "rbui-segmented-control"}
+      className={className ? `hkui-segmented-control ${className}` : "hkui-segmented-control"}
       style={style}
       role="radiogroup"
       aria-label={label}

@@ -16,10 +16,10 @@ function options(item: ToastValues, indent: string, spread: string | null) {
 function block(item: ToastValues, impl: Impl, spread: string | null) {
   if (impl === "wc")
     return [
-      `<rbui-toaster></rbui-toaster>`,
+      `<hkui-toaster></hkui-toaster>`,
       ``,
       `<script type="module">`,
-      `  import { toast } from "@rebap-ui/web-components";`,
+      `  import { toast } from "@haekii-studio/ui-web-components";`,
       `  toast({`,
       options(item, "    ", spread),
       `  });`,
@@ -37,9 +37,9 @@ function block(item: ToastValues, impl: Impl, spread: string | null) {
     ].join("\n");
   return [
     `<!-- 앱 템플릿에 한 번 둔다 -->`,
-    `<rbui-toaster />`,
+    `<hkui-toaster />`,
     ``,
-    `inject(RbuiToastService).show({`,
+    `inject(HkuiToastService).show({`,
     options(item, "  ", spread),
     `});`,
   ].join("\n");

@@ -1,9 +1,9 @@
 import brands from "@iconify-json/simple-icons/icons.json";
 import { getIconData, iconToSVG } from "@iconify/utils";
-import { iconBody, type IconName, type IconVariant } from "@rebap-ui/assets/icons";
+import { iconBody, type IconName, type IconVariant } from "@haekii-studio/ui-assets/icons";
 
 /**
- * 자체 아이콘(@rebap-ui/assets/icons)의 viewBox와 안쪽 SVG. 빌드 때 펼쳐 견본 문서에 넘긴다.
+ * 자체 아이콘(@haekii-studio/ui-assets/icons)의 viewBox와 안쪽 SVG. 빌드 때 펼쳐 견본 문서에 넘긴다.
  * 받는 쪽이 <svg viewBox>만 그리므로 선 속성은 안쪽 <g>에 함께 싣는다.
  */
 export function iconSvg(name: IconName, variant?: IconVariant) {

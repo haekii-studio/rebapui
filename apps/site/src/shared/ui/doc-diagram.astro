@@ -33,11 +33,11 @@ const { caption, maxWidth = "40rem" } = Astro.props;
     display: grid;
     justify-items: center;
     padding: clamp(0.75rem, 3vw, 1.5rem);
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
-    border-radius: var(--rbui-sys-radius-l);
-    corner-shape: var(--rbui-sys-corner-box);
-    background: var(--rbui-sys-color-surface-lowered);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-l);
+    corner-shape: var(--hkui-sys-corner-box);
+    background: var(--hkui-sys-color-surface-lowered);
   }
 
   /* 폰 폭에서는 여백을 줄여 그림을 조금이라도 크게 보인다. */
@@ -53,41 +53,41 @@ const { caption, maxWidth = "40rem" } = Astro.props;
     max-width: var(--_max);
     height: auto;
     overflow: visible;
-    font-family: var(--rbui-sys-font-family-body);
+    font-family: var(--hkui-sys-font-family-body);
   }
 
   .canvas :global(.dg-surface) {
-    fill: var(--rbui-sys-color-surface-raised);
-    stroke: var(--rbui-sys-color-surface-border);
+    fill: var(--hkui-sys-color-surface-raised);
+    stroke: var(--hkui-sys-color-surface-border);
     stroke-width: 1.5;
   }
 
   .canvas :global(.dg-lowered) {
-    fill: var(--rbui-sys-color-surface-default);
-    stroke: var(--rbui-sys-color-surface-border);
+    fill: var(--hkui-sys-color-surface-default);
+    stroke: var(--hkui-sys-color-surface-border);
     stroke-width: 1.5;
   }
 
   .canvas :global(.dg-brand) {
-    fill: var(--rbui-sys-color-brand-fill-quiet);
-    stroke: var(--rbui-sys-color-brand-border-normal);
+    fill: var(--hkui-sys-color-brand-fill-quiet);
+    stroke: var(--hkui-sys-color-brand-border-normal);
     stroke-width: 1.5;
   }
 
   .canvas :global(.dg-brand-loud) {
-    fill: var(--rbui-sys-color-brand-fill-loud);
+    fill: var(--hkui-sys-color-brand-fill-loud);
     stroke: none;
   }
 
   .canvas :global(.dg-line) {
     fill: none;
-    stroke: var(--rbui-sys-color-text-quiet);
+    stroke: var(--hkui-sys-color-text-quiet);
     stroke-width: 1.5;
   }
 
   .canvas :global(.dg-line-brand) {
     fill: none;
-    stroke: var(--rbui-sys-color-brand-border-normal);
+    stroke: var(--hkui-sys-color-brand-border-normal);
     stroke-width: 1.5;
   }
 
@@ -96,7 +96,7 @@ const { caption, maxWidth = "40rem" } = Astro.props;
   }
 
   .canvas :global(.dg-head) {
-    fill: var(--rbui-sys-color-text-quiet);
+    fill: var(--hkui-sys-color-text-quiet);
   }
 
   .canvas :global(:is(.dg-title, .dg-text, .dg-quiet, .dg-code, .dg-on-brand, .dg-on-loud)) {
@@ -104,37 +104,37 @@ const { caption, maxWidth = "40rem" } = Astro.props;
   }
 
   .canvas :global(.dg-title) {
-    fill: var(--rbui-sys-color-text-normal);
+    fill: var(--hkui-sys-color-text-normal);
     font-size: 16px;
     font-weight: 600;
   }
 
   .canvas :global(.dg-text) {
-    fill: var(--rbui-sys-color-text-normal);
+    fill: var(--hkui-sys-color-text-normal);
     font-size: 14px;
   }
 
   .canvas :global(.dg-quiet) {
-    fill: var(--rbui-sys-color-text-quiet);
+    fill: var(--hkui-sys-color-text-quiet);
     font-size: 13px;
   }
 
   .canvas :global(.dg-code) {
-    fill: var(--rbui-sys-color-text-quiet);
-    font-family: var(--rbui-sys-font-family-code);
+    fill: var(--hkui-sys-color-text-quiet);
+    font-family: var(--hkui-sys-font-family-code);
     font-size: 12px;
   }
 
   .canvas :global(.dg-mono) {
-    font-family: var(--rbui-sys-font-family-code);
+    font-family: var(--hkui-sys-font-family-code);
   }
 
   .canvas :global(.dg-on-brand) {
-    fill: var(--rbui-sys-color-brand-on-quiet);
+    fill: var(--hkui-sys-color-brand-on-quiet);
   }
 
   .canvas :global(.dg-on-loud) {
-    fill: var(--rbui-sys-color-brand-on-loud);
+    fill: var(--hkui-sys-color-brand-on-loud);
   }
 
   /* 강제 색 모드에서는 면을 비우고 선과 글자를 시스템 색으로 그린다. */
@@ -160,6 +160,6 @@ const { caption, maxWidth = "40rem" } = Astro.props;
   figcaption {
     font-size: 0.8125rem;
     line-height: 1.6;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 </style>

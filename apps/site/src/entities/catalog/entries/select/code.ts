@@ -15,11 +15,11 @@ function block(item: SelectValues, impl: Impl, spread: string | null) {
   const native = `name="status" aria-label="상태"${item.disabled ? " disabled" : ""}`;
   if (impl === "wc") {
     const host = look.length > 0 ? ` ${look.join(" ")}` : "";
-    return `<rbui-select${host}>\n  <select ${native}>\n${options("    ")}\n  </select>\n</rbui-select>`;
+    return `<hkui-select${host}>\n  <select ${native}>\n${options("    ")}\n  </select>\n</hkui-select>`;
   }
   const attrs = [...look, native].join(" ");
   if (impl === "react") return `<Select ${attrs}>\n${options("  ")}\n</Select>`;
-  return `<select rbuiSelect ${attrs}>\n${options("  ")}\n</select>`;
+  return `<select hkuiSelect ${attrs}>\n${options("  ")}\n</select>`;
 }
 
 export const selectCode = (items: Values[], impl: Impl, spread: string | null) =>

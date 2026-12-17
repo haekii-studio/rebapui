@@ -9,9 +9,9 @@ function block(item: ProgressBarValues, impl: Impl) {
   if (value !== undefined) parts.push(impl === "react" ? `value={${value}}` : `value="${value}"`);
   parts.push('label="파일 올리는 중"');
   const attrs = parts.join(" ");
-  if (impl === "wc") return `<rbui-progress-bar ${attrs}></rbui-progress-bar>`;
+  if (impl === "wc") return `<hkui-progress-bar ${attrs}></hkui-progress-bar>`;
   if (impl === "react") return `<ProgressBar ${attrs} />`;
-  return `<progress rbuiProgressBar ${value !== undefined ? 'max="100" ' : ""}${attrs}></progress>`;
+  return `<progress hkuiProgressBar ${value !== undefined ? 'max="100" ' : ""}${attrs}></progress>`;
 }
 
 export const progressBarCode = (items: Values[], impl: Impl) =>

@@ -1,4 +1,4 @@
-import type { Contract } from "@rebap-ui/styles/contract";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import {
   createContext,
   useContext,
@@ -75,7 +75,7 @@ export interface FieldProps extends Omit<HTMLAttributes<HTMLDivElement>, "childr
 }
 
 /**
- * 폼 필드. 웹 컴포넌트와 같이 `<div class="rbui-field">` 안에 라벨·입력 칸·도움말·오류 문구를 그린다.
+ * 폼 필드. 웹 컴포넌트와 같이 `<div class="hkui-field">` 안에 라벨·입력 칸·도움말·오류 문구를 그린다.
  * 안에 둔 TextField·Textarea·Select는 따로 적지 않아도 라벨의 for, aria-describedby, aria-invalid, required, disabled가 이어진다.
  * 다른 입력 칸을 넣을 때는 htmlFor·descriptionId·errorId로 정한 id를 그 칸에 직접 준다.
  */
@@ -113,17 +113,17 @@ export function Field({
     <FieldContext value={context}>
       <div
         {...rest}
-        className={className ? `rbui-field ${className}` : "rbui-field"}
+        className={className ? `hkui-field ${className}` : "hkui-field"}
         data-orientation={orientation}
         data-invalid={isInvalid ? "" : undefined}
         data-disabled={disabled ? "" : undefined}
         data-required={required ? "" : undefined}
       >
         {label != null && label !== false && (
-          <label className="rbui-field-label" htmlFor={controlId}>
+          <label className="hkui-field-label" htmlFor={controlId}>
             {label}
             {required && (
-              <span className="rbui-field-required" aria-hidden="true">
+              <span className="hkui-field-required" aria-hidden="true">
                 *
               </span>
             )}
@@ -131,12 +131,12 @@ export function Field({
         )}
         {children}
         {hasDescription && (
-          <p className="rbui-field-description" id={ownDescriptionId}>
+          <p className="hkui-field-description" id={ownDescriptionId}>
             {description}
           </p>
         )}
         {hasError && (
-          <p className="rbui-field-error" id={ownErrorId} role="alert">
+          <p className="hkui-field-error" id={ownErrorId} role="alert">
             {error}
           </p>
         )}
@@ -150,9 +150,9 @@ export interface FieldGroupProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
 
-/** 필드 묶음. 여러 폼 필드를 같은 간격으로 세로로 쌓는다(`<div class="rbui-field-group">`). */
+/** 필드 묶음. 여러 폼 필드를 같은 간격으로 세로로 쌓는다(`<div class="hkui-field-group">`). */
 export function FieldGroup({ className, ...rest }: FieldGroupProps) {
   return (
-    <div {...rest} className={className ? `rbui-field-group ${className}` : "rbui-field-group"} />
+    <div {...rest} className={className ? `hkui-field-group ${className}` : "hkui-field-group"} />
   );
 }

@@ -1,4 +1,4 @@
-import type { Contract } from "@rebap-ui/styles/contract";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import type { HTMLAttributes, ReactNode } from "react";
 
 type BadgeContract = Contract["badge"];
@@ -33,7 +33,7 @@ export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, "color
 }
 
 /**
- * 배지. 상태·분류·개수를 짧게 알리는 작은 표지다. 웹 컴포넌트와 같이 `<span class="rbui-badge">`을 그리고
+ * 배지. 상태·분류·개수를 짧게 알리는 작은 표지다. 웹 컴포넌트와 같이 `<span class="hkui-badge">`을 그리고
  * 아이콘은 slot="start"·"end" 자리에 둔다.
  */
 export function Badge({
@@ -50,7 +50,7 @@ export function Badge({
   return (
     <span
       {...rest}
-      className={className ? `rbui-badge ${className}` : "rbui-badge"}
+      className={className ? `hkui-badge ${className}` : "hkui-badge"}
       data-color={color}
       data-variant={variant}
       data-size={size}

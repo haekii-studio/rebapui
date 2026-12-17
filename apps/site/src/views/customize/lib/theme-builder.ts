@@ -1,11 +1,11 @@
-// 커스터마이징 작업대의 상태와 계산. 고른 값을 테마 설정값(--rbui-thm-*)으로 바꾸고, 그 값으로 테마 CSS를 쓴다.
+// 커스터마이징 작업대의 상태와 계산. 고른 값을 테마 설정값(--hkui-thm-*)으로 바꾸고, 그 값으로 테마 CSS를 쓴다.
 // 색 계단은 디자인 시스템의 팔레트 규칙이 계산하므로 여기서는 설정값만 만든다.
 // 화면(DOM)은 모르고 값만 다룬다. 작업대 스크립트가 미리보기 영역에 설정값을 덮고 주소·저장소에 상태를 남긴다.
 // 조합은 늘 기본 제공 테마 하나(base)에서 시작하고, 그 테마의 설정값과 다른 값만 바꾼 값으로 본다.
 
-/** 테마 설정값(--rbui-thm- 뒤 이름 → 값). */
+/** 테마 설정값(--hkui-thm- 뒤 이름 → 값). */
 export type ThemeSettings = Record<string, string>;
-/** 기본 제공 테마 이름(data-rbui-theme) → 그 테마 파일의 설정값. */
+/** 기본 제공 테마 이름(data-hkui-theme) → 그 테마 파일의 설정값. */
 export type Presets = Record<string, ThemeSettings>;
 
 /** 기본 테마 이름. 주소에 시작 테마가 없거나 모르는 이름이면 이 테마에서 시작한다. */
@@ -72,7 +72,7 @@ export interface BuilderState {
   fontBody: string;
   fontHeading: string;
   fontLatin: string;
-  /** data-rbui-scale 값(90~110). */
+  /** data-hkui-scale 값(90~110). */
   scale: string;
 }
 
@@ -182,14 +182,14 @@ export function themeCss(
   const settings = { ...base, ...override };
   const lines = Object.entries(settings).map(([name, value]) => {
     const mark = name in override && override[name] !== base[name] ? "  /* 바꿈 */" : "";
-    return `    --rbui-thm-${name}: ${value};${mark}`;
+    return `    --hkui-thm-${name}: ${value};${mark}`;
   });
   return [
     `/* themes/${slug}.css · ${from} 테마에서 시작했다. 기본 CSS 뒤에 불러온다. */`,
-    `/* 쓰는 곳: <html data-rbui-theme="${slug}"> 또는 영역에 data-rbui-theme="${slug}" */`,
+    `/* 쓰는 곳: <html data-hkui-theme="${slug}"> 또는 영역에 data-hkui-theme="${slug}" */`,
     `@layer theme {`,
-    `  :root[data-rbui-theme="${slug}"],`,
-    `  [data-rbui-theme="${slug}"] {`,
+    `  :root[data-hkui-theme="${slug}"],`,
+    `  [data-hkui-theme="${slug}"] {`,
     ...lines,
     `  }`,
     `}`,

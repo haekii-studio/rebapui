@@ -1,4 +1,4 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import axe from "axe-core";
 import { describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
@@ -17,17 +17,17 @@ describe("Field", () => {
         </Field>
       </main>,
     );
-    const field = container.querySelector<HTMLElement>(".rbui-field")!;
+    const field = container.querySelector<HTMLElement>(".hkui-field")!;
     const label = field.querySelector("label")!;
     const input = field.querySelector("input")!;
-    const description = field.querySelector(".rbui-field-description")!;
-    expect(label.className).toBe("rbui-field-label");
+    const description = field.querySelector(".hkui-field-description")!;
+    expect(label.className).toBe("hkui-field-label");
     expect(input.id).not.toBe("");
     expect(label.htmlFor).toBe(input.id);
     expect(input.getAttribute("aria-describedby")).toBe(description.id);
     expect(input.required).toBe(true);
     expect(field.hasAttribute("data-required")).toBe(true);
-    expect(label.querySelector(".rbui-field-required")?.getAttribute("aria-hidden")).toBe("true");
+    expect(label.querySelector(".hkui-field-required")?.getAttribute("aria-hidden")).toBe("true");
 
     await userEvent.click(label);
     expect(document.activeElement).toBe(input);
@@ -43,10 +43,10 @@ describe("Field", () => {
         <p id="hint">목표와 범위</p>
       </main>,
     );
-    const field = container.querySelector<HTMLElement>(".rbui-field")!;
+    const field = container.querySelector<HTMLElement>(".hkui-field")!;
     const textarea = field.querySelector("textarea")!;
-    const description = field.querySelector(".rbui-field-description")!;
-    const error = field.querySelector(".rbui-field-error")!;
+    const description = field.querySelector(".hkui-field-description")!;
+    const error = field.querySelector(".hkui-field-error")!;
     expect(field.hasAttribute("data-invalid")).toBe(true);
     expect(error.getAttribute("role")).toBe("alert");
     expect(textarea.getAttribute("aria-invalid")).toBe("true");
@@ -64,7 +64,7 @@ describe("Field", () => {
         </Field>
       </main>,
     );
-    const field = container.querySelector<HTMLElement>(".rbui-field")!;
+    const field = container.querySelector<HTMLElement>(".hkui-field")!;
     const select = field.querySelector("select")!;
     expect(select.id).toBe("visibility");
     expect(field.querySelector("label")!.htmlFor).toBe("visibility");
@@ -84,13 +84,13 @@ describe("Field", () => {
           description="시작일보다 뒤 날짜입니다."
           descriptionId="due-hint"
         >
-          <input id="due" type="date" className="rbui-text-field" aria-describedby="due-hint" />
+          <input id="due" type="date" className="hkui-text-field" aria-describedby="due-hint" />
         </Field>
       </main>,
     );
     const input = container.querySelector("input")!;
     expect(container.querySelector("label")!.htmlFor).toBe("due");
-    expect(container.querySelector(".rbui-field-description")!.id).toBe("due-hint");
+    expect(container.querySelector(".hkui-field-description")!.id).toBe("due-hint");
     expect(input.getAttribute("aria-describedby")).toBe("due-hint");
     expect((await axe.run(container)).violations).toEqual([]);
   });
@@ -116,7 +116,7 @@ describe("Field", () => {
         </FieldGroup>
       </main>,
     );
-    const group = container.querySelector<HTMLElement>(".rbui-field-group")!;
+    const group = container.querySelector<HTMLElement>(".hkui-field-group")!;
     expect(getComputedStyle(group).flexDirection).toBe("column");
     const ids = [...group.querySelectorAll("input, textarea")].map((control) => control.id);
     expect(new Set(ids).size).toBe(2);

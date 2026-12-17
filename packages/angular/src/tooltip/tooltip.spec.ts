@@ -2,16 +2,16 @@ import { Component, viewChild } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import axe from "axe-core";
 import { userEvent } from "vitest/browser";
-import { RbuiTooltip } from "./tooltip";
+import { HkuiTooltip } from "./tooltip";
 
 @Component({
-  imports: [RbuiTooltip],
+  imports: [HkuiTooltip],
   template: `<main>
-    <button type="button" aria-label="이름 바꾸기" rbuiTooltip="이름 바꾸기">✎</button>
+    <button type="button" aria-label="이름 바꾸기" hkuiTooltip="이름 바꾸기">✎</button>
   </main>`,
 })
 class Host {
-  readonly tooltip = viewChild.required(RbuiTooltip);
+  readonly tooltip = viewChild.required(HkuiTooltip);
 }
 
 // 툴팁 기계는 이벤트를 다음 마이크로태스크에서 처리하므로, 잠시 기다린 뒤 다시 그린다.
@@ -30,12 +30,12 @@ async function setup() {
     fixture,
     element,
     button: element.querySelector("button")!,
-    positioner: element.querySelector<HTMLElement>(".rbui-tooltip-positioner")!,
-    tip: element.querySelector<HTMLElement>(".rbui-tooltip")!,
+    positioner: element.querySelector<HTMLElement>(".hkui-tooltip-positioner")!,
+    tip: element.querySelector<HTMLElement>(".hkui-tooltip")!,
   };
 }
 
-describe("RbuiTooltip", () => {
+describe("HkuiTooltip", () => {
   afterEach(() => document.body.replaceChildren());
 
   it("요소 바로 뒤에 위치 잡는 틀과 설명 면을 두고, 처음에는 숨겨 둔다", async () => {
@@ -80,6 +80,6 @@ describe("RbuiTooltip", () => {
   it("없어지면 설명 면도 함께 지운다", async () => {
     const { fixture, element } = await setup();
     fixture.destroy();
-    expect(element.querySelector(".rbui-tooltip-positioner")).toBeNull();
+    expect(element.querySelector(".hkui-tooltip-positioner")).toBeNull();
   });
 });

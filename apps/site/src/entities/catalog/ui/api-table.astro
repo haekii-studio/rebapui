@@ -2,9 +2,9 @@
 // 구현 하나의 속성·이벤트 표. 각 패키지 빌드가 소스에서 뽑은 api.json을 읽는다.
 //   웹 컴포넌트: 요소 명세(JSDoc)와 CSS 머리말 · React: Props 인터페이스 · Angular: 디렉티브 input()
 // 표와 배지는 디자인 시스템의 table·badge를 그대로 쓴다.
-import angularApi from "@rebap-ui/angular/api.json";
-import reactApi from "@rebap-ui/react/api.json";
-import wcApi from "@rebap-ui/web-components/api.json";
+import angularApi from "@haekii-studio/ui-angular/api.json";
+import reactApi from "@haekii-studio/ui-react/api.json";
+import wcApi from "@haekii-studio/ui-web-components/api.json";
 import type { Impl } from "../model/types";
 
 interface Props {
@@ -95,14 +95,14 @@ const nameHeader = impl === "wc" ? "속성" : impl === "react" ? "prop" : "input
       <code class="api-ident">{ident}</code>
       <span class="api-counts">
         {counts.map((count) => (
-          <span class="rbui-badge" data-variant="filled" data-size="s">
+          <span class="hkui-badge" data-variant="filled" data-size="s">
             {count}
           </span>
         ))}
       </span>
     </header>
-    <div class="rbui-table-scroll" role="region" tabindex="0" aria-label={`${ident} ${nameHeader}`}>
-      <table class="rbui-table">
+    <div class="hkui-table-scroll" role="region" tabindex="0" aria-label={`${ident} ${nameHeader}`}>
+      <table class="hkui-table">
         <thead>
           <tr>
             <th scope="col">{nameHeader}</th>
@@ -122,7 +122,7 @@ const nameHeader = impl === "wc" ? "속성" : impl === "react" ? "prop" : "input
                   <div class="api-values">
                     {row.enums.map((value) => (
                       <code
-                        class="rbui-badge api-token"
+                        class="hkui-badge api-token"
                         data-variant="filled"
                         data-shape="rounded"
                         data-size="s"
@@ -134,7 +134,7 @@ const nameHeader = impl === "wc" ? "속성" : impl === "react" ? "prop" : "input
                 ) : row.type ? (
                   <div class="api-values">
                     <code
-                      class="rbui-badge api-type"
+                      class="hkui-badge api-type"
                       data-variant="outlined"
                       data-shape="rounded"
                       data-size="s"
@@ -149,7 +149,7 @@ const nameHeader = impl === "wc" ? "속성" : impl === "react" ? "prop" : "input
               <td>
                 {row.defaultValue ? (
                   <code
-                    class="rbui-badge api-default"
+                    class="hkui-badge api-default"
                     data-color="brand"
                     data-variant="filled-outlined"
                     data-shape="rounded"
@@ -173,13 +173,13 @@ const nameHeader = impl === "wc" ? "속성" : impl === "react" ? "prop" : "input
       <header class="api-head">
         <code class="api-ident">{ident}</code>
         <span class="api-counts">
-          <span class="rbui-badge" data-variant="filled" data-size="s">
+          <span class="hkui-badge" data-variant="filled" data-size="s">
             이벤트 {events.length}
           </span>
         </span>
       </header>
-      <div class="rbui-table-scroll" role="region" tabindex="0" aria-label={`${ident} 이벤트`}>
-        <table class="rbui-table">
+      <div class="hkui-table-scroll" role="region" tabindex="0" aria-label={`${ident} 이벤트`}>
+        <table class="hkui-table">
           <thead>
             <tr>
               <th scope="col">이벤트</th>
@@ -205,7 +205,7 @@ const nameHeader = impl === "wc" ? "속성" : impl === "react" ? "prop" : "input
 <style>
   .api {
     display: grid;
-    gap: var(--rbui-sys-space-m);
+    gap: var(--hkui-sys-space-m);
     min-width: 0;
     max-width: 100%;
   }
@@ -214,11 +214,11 @@ const nameHeader = impl === "wc" ? "속성" : impl === "react" ? "prop" : "input
   .api-card {
     min-width: 0;
     overflow: hidden;
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
-    border-radius: var(--rbui-sys-radius-l);
-    corner-shape: var(--rbui-sys-corner-box);
-    background: var(--rbui-sys-color-surface-raised);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-l);
+    corner-shape: var(--hkui-sys-corner-box);
+    background: var(--hkui-sys-color-surface-raised);
   }
 
   .api-head {
@@ -226,17 +226,17 @@ const nameHeader = impl === "wc" ? "속성" : impl === "react" ? "prop" : "input
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--rbui-sys-space-xs) var(--rbui-sys-space-s);
-    padding: var(--rbui-sys-space-s) var(--rbui-sys-space-m);
-    border-bottom: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
+    gap: var(--hkui-sys-space-xs) var(--hkui-sys-space-s);
+    padding: var(--hkui-sys-space-s) var(--hkui-sys-space-m);
+    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
   }
 
   .api-ident {
     min-width: 0;
-    color: var(--rbui-sys-color-text-normal);
-    font-family: var(--rbui-sys-font-family-code);
-    font-size: var(--rbui-sys-font-size-s);
+    color: var(--hkui-sys-color-text-normal);
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: var(--hkui-sys-font-size-s);
     font-weight: 600;
     overflow-wrap: anywhere;
   }
@@ -244,34 +244,34 @@ const nameHeader = impl === "wc" ? "속성" : impl === "react" ? "prop" : "input
   .api-counts {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: var(--rbui-sys-space-2xs);
+    gap: var(--hkui-sys-space-2xs);
   }
 
   /* 카드가 바깥 모서리를 맡으므로 스크롤 상자는 모서리를 깎지 않는다. */
-  .rbui-table-scroll {
+  .hkui-table-scroll {
     border-radius: 0;
   }
 
-  .rbui-table :is(th, td) {
+  .hkui-table :is(th, td) {
     vertical-align: top;
   }
 
-  .rbui-table thead th {
-    background: var(--rbui-sys-color-neutral-fill-quiet);
+  .hkui-table thead th {
+    background: var(--hkui-sys-color-neutral-fill-quiet);
   }
 
   /* 마지막 행 아래 선은 카드 테두리와 겹치므로 지운다. */
-  .rbui-table tbody tr:last-child > * {
+  .hkui-table tbody tr:last-child > * {
     border-bottom: 0;
   }
 
-  .rbui-table tbody th {
+  .hkui-table tbody th {
     white-space: nowrap;
   }
 
   .api-name {
-    color: var(--rbui-sys-color-text-normal);
-    font-family: var(--rbui-sys-font-family-code);
+    color: var(--hkui-sys-color-text-normal);
+    font-family: var(--hkui-sys-font-family-code);
     font-weight: 600;
   }
 
@@ -283,8 +283,8 @@ const nameHeader = impl === "wc" ? "속성" : impl === "react" ? "prop" : "input
     min-width: 8rem;
   }
 
-  .rbui-badge {
-    font-family: var(--rbui-sys-font-family-code);
+  .hkui-badge {
+    font-family: var(--hkui-sys-font-family-code);
   }
 
   /* 값 이름은 하이픈에서 줄이 갈리지 않게 한 줄로 둔다. */
@@ -307,10 +307,10 @@ const nameHeader = impl === "wc" ? "속성" : impl === "react" ? "prop" : "input
 
   .api-desc {
     min-width: 14rem;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   .api-empty {
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 </style>

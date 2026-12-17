@@ -1,4 +1,4 @@
-// 웹 컴포넌트 예시가 값 하나를 <rbui-*> 태그로 그리는 방법. 컴포넌트 이름(slug)마다 하나씩 둔다.
+// 웹 컴포넌트 예시가 값 하나를 <hkui-*> 태그로 그리는 방법. 컴포넌트 이름(slug)마다 하나씩 둔다.
 // 한 문서에 여러 절과 구현이 함께 놓이므로 DOM id는 모두 호출자가 준 prefix를 붙인다.
 import {
   ALERT_DIALOG_TEXT,
@@ -103,7 +103,7 @@ const fragment = (...nodes: Node[]) => {
 /** 창 아래 푸터. 취소를 앞에 두어 열 때 처음 초점이 취소에 간다. */
 const dialogFooter = (id: string, confirm: HTMLElement, label: string) => {
   const footer = document.createElement("footer");
-  const cancel = element("rbui-button", {
+  const cancel = element("hkui-button", {
     variant: "outlined",
     command: "close",
     commandfor: id,
@@ -117,7 +117,7 @@ const dialogFooter = (id: string, confirm: HTMLElement, label: string) => {
 export const RENDERERS: Record<string, (values: Values, context: WcContext) => Node> = {
   button(values, { icon, link }) {
     const item = values as unknown as ButtonValues;
-    const node = element("rbui-button", {
+    const node = element("hkui-button", {
       color: item.color,
       variant: item.variant,
       size: item.size,
@@ -145,7 +145,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
   "segmented-control"(values) {
     const item = values as unknown as SegmentedControlValues;
     const set = SEGMENT_SETS[item.set];
-    const node = element("rbui-segmented-control", {
+    const node = element("hkui-segmented-control", {
       label: set.label,
       size: item.size,
       // 줄 폭은 속성이 아니라 CSS로 준다. 태그에 준 폭을 안쪽 묶음이 이어받는다.
@@ -158,7 +158,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
 
   select(values) {
     const item = values as unknown as SelectValues;
-    const node = element("rbui-select", {
+    const node = element("hkui-select", {
       variant: item.variant,
       size: item.size,
     });
@@ -175,7 +175,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
   combobox(values, { prefix }) {
     const item = values as unknown as ComboboxValues;
     const listId = `${prefix}-owner-options`;
-    const node = element("rbui-combobox", {
+    const node = element("hkui-combobox", {
       variant: item.variant,
       size: item.size,
       disabled: item.disabled,
@@ -199,9 +199,9 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
   popover(values, { prefix }) {
     const item = values as unknown as PopoverValues;
     const id = `${prefix}-popover`;
-    const trigger = element("rbui-button", { variant: "filled", popovertarget: id });
+    const trigger = element("hkui-button", { variant: "filled", popovertarget: id });
     trigger.append(item.trigger);
-    const panel = element("rbui-popover", {
+    const panel = element("hkui-popover", {
       id,
       label: item.trigger,
       material: item.material || undefined,
@@ -213,19 +213,19 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
   drawer(values, { prefix }) {
     const item = values as unknown as DrawerValues;
     const id = `${prefix}-drawer`;
-    const trigger = element("rbui-button", {
+    const trigger = element("hkui-button", {
       variant: "filled",
       command: "show-modal",
       commandfor: id,
     });
     trigger.append("필터");
-    const panel = element("rbui-drawer", {
+    const panel = element("hkui-drawer", {
       id,
       placement: item.placement,
       material: item.material || undefined,
       label: "필터",
     });
-    const close = element("rbui-button", { command: "close", commandfor: id });
+    const close = element("hkui-button", { command: "close", commandfor: id });
     close.append("닫기");
     panel.append(Object.assign(document.createElement("h2"), { textContent: "필터" }), close);
     return fragment(trigger, panel);
@@ -235,13 +235,13 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
     const item = values as unknown as BottomSheetValues;
     const T = BOTTOM_SHEET_TEXT;
     const id = `${prefix}-sheet`;
-    const trigger = element("rbui-button", {
+    const trigger = element("hkui-button", {
       variant: "filled",
       command: item.nonModal ? undefined : "show-modal",
       commandfor: item.nonModal ? undefined : id,
     });
     trigger.append(T.trigger);
-    const panel = element("rbui-bottom-sheet", {
+    const panel = element("hkui-bottom-sheet", {
       id,
       backdrop: item.backdrop !== "dimmed" ? item.backdrop : undefined,
       material: item.material || undefined,
@@ -254,7 +254,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
       Object.assign(document.createElement("p"), { textContent: T.body }),
     );
     for (const option of bottomSheetOptions(item)) {
-      const button = element("rbui-button", { variant: "plain", style: "width: 100%", ...close });
+      const button = element("hkui-button", { variant: "plain", style: "width: 100%", ...close });
       button.append(option);
       panel.append(button);
     }
@@ -267,19 +267,19 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
     const item = values as unknown as ModalDialogValues;
     const T = MODAL_DIALOG_TEXT;
     const id = `${prefix}-modal`;
-    const trigger = element("rbui-button", {
+    const trigger = element("hkui-button", {
       variant: "filled",
       command: "show-modal",
       commandfor: id,
     });
     trigger.append(T.trigger);
-    const panel = element("rbui-modal-dialog", {
+    const panel = element("hkui-modal-dialog", {
       id,
       size: item.size,
       material: item.material || undefined,
       label: T.title,
     });
-    const field = document.createElement("rbui-text-field");
+    const field = document.createElement("hkui-text-field");
     const input = element("input", { name: "name", "aria-label": T.field }) as HTMLInputElement;
     input.value = T.value;
     field.append(input);
@@ -287,7 +287,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
       Object.assign(document.createElement("h2"), { textContent: T.title }),
       Object.assign(document.createElement("p"), { textContent: T.body }),
       field,
-      dialogFooter(id, element("rbui-button", { command: "close", commandfor: id }), "저장"),
+      dialogFooter(id, element("hkui-button", { command: "close", commandfor: id }), "저장"),
     );
     return fragment(trigger, panel);
   },
@@ -296,19 +296,19 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
     const item = values as unknown as AlertDialogValues;
     const T = ALERT_DIALOG_TEXT;
     const id = `${prefix}-alert`;
-    const trigger = element("rbui-button", {
+    const trigger = element("hkui-button", {
       color: "danger",
       variant: "filled",
       command: "show-modal",
       commandfor: id,
     });
     trigger.append(T.trigger);
-    const panel = element("rbui-alert-dialog", {
+    const panel = element("hkui-alert-dialog", {
       id,
       material: item.material || undefined,
       label: T.label,
     });
-    const confirm = element("rbui-button", {
+    const confirm = element("hkui-button", {
       color: "danger",
       command: "close",
       commandfor: id,
@@ -323,7 +323,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
 
   "dropdown-menu"(values) {
     const item = values as unknown as DropdownMenuValues;
-    const node = element("rbui-dropdown-menu", {
+    const node = element("hkui-dropdown-menu", {
       label: "작업",
       variant: item.variant,
       size: item.size,
@@ -347,8 +347,8 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
 
   tooltip(values, { icon }) {
     const item = values as unknown as TooltipValues;
-    const node = element("rbui-tooltip", { content: item.text });
-    const button = element("rbui-button", {
+    const node = element("hkui-tooltip", { content: item.text });
+    const button = element("hkui-button", {
       variant: "filled",
       label: item.text,
     });
@@ -359,13 +359,13 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
 
   spinner(values) {
     const item = values as unknown as SpinnerValues;
-    return element("rbui-spinner", { size: item.size, label: item.label });
+    return element("hkui-spinner", { size: item.size, label: item.label });
   },
 
   "progress-bar"(values) {
     const item = values as unknown as ProgressBarValues;
     const value = progressValue(item.progress);
-    const node = element("rbui-progress-bar", {
+    const node = element("hkui-progress-bar", {
       value: value === undefined ? undefined : String(value),
       label: "파일 올리는 중",
     });
@@ -379,7 +379,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
   callout(values, { icon }) {
     const item = values as unknown as CalloutValues;
     const text = CALLOUT_TEXT[item.color];
-    const node = element("rbui-callout", {
+    const node = element("hkui-callout", {
       color: item.color,
       variant: item.variant,
       size: item.size,
@@ -400,7 +400,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
     const item = values as unknown as EmptyStateValues;
     const text = emptyStateText(item);
     const path = emptyStateArtPath(item);
-    const node = element("rbui-empty-state", { size: item.size });
+    const node = element("hkui-empty-state", { size: item.size });
     if (path) {
       const slot = element("div", { slot: "illustration", "data-art": item.art });
       slot.append(element("img", { src: emptyStateArtUrl(path), alt: "" }));
@@ -415,12 +415,12 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
     );
     const buttons: HTMLElement[] = [];
     if (!item.withoutAction) {
-      const primary = element("rbui-button", { color: "brand" });
+      const primary = element("hkui-button", { color: "brand" });
       primary.append(text.action);
       buttons.push(primary);
     }
     if (item.secondary) {
-      const secondary = element("rbui-button", { variant: "outlined" });
+      const secondary = element("hkui-button", { variant: "outlined" });
       secondary.append(text.secondary);
       buttons.push(secondary);
     }
@@ -435,7 +435,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
   card(values) {
     const item = values as unknown as CardValues;
     const T = CARD_TEXT;
-    const node = element("rbui-card", {
+    const node = element("hkui-card", {
       variant: item.variant,
       size: item.size,
       material: item.material,
@@ -443,7 +443,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
     if (item.media) node.append(element("div", { slot: "media", style: CARD_MEDIA_STYLE }));
     const header = element("h3", { slot: "header" });
     if (item.link) {
-      const link = element("a", { class: "rbui-card-link", href: T.href });
+      const link = element("a", { class: "hkui-card-link", href: T.href });
       link.textContent = T.title;
       header.append(link);
     } else header.textContent = T.title;
@@ -458,12 +458,12 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
 
   skeleton(values) {
     const item = values as unknown as SkeletonValues;
-    return element("rbui-skeleton", { shape: item.shape, width: skeletonWidth(item.shape) });
+    return element("hkui-skeleton", { shape: item.shape, width: skeletonWidth(item.shape) });
   },
 
   badge(values, { icon }) {
     const item = values as unknown as BadgeValues;
-    const node = element("rbui-badge", {
+    const node = element("hkui-badge", {
       color: item.color,
       variant: item.variant,
       size: item.size,
@@ -480,7 +480,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
   divider(values) {
     const item = values as unknown as DividerValues;
     const vertical = item.orientation === "vertical";
-    const node = element("rbui-divider", {
+    const node = element("hkui-divider", {
       orientation: item.orientation,
       variant: item.variant,
     });
@@ -503,7 +503,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
   avatar(values) {
     const item = values as unknown as AvatarValues;
     const avatar = (name: string, photo: boolean) =>
-      element("rbui-avatar", {
+      element("hkui-avatar", {
         name,
         src: photo ? (item.broken ? AVATAR_BROKEN : AVATAR_PHOTO) : undefined,
         color: item.color,
@@ -511,20 +511,20 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
         shape: item.shape,
       });
     if (!item.group) return avatar(AVATAR_PEOPLE[0], item.photo);
-    const group = element("rbui-avatar-group", { label: AVATAR_GROUP_LABEL });
+    const group = element("hkui-avatar-group", { label: AVATAR_GROUP_LABEL });
     group.append(...AVATAR_PEOPLE.map((name) => avatar(name, false)));
     return group;
   },
 
   toast(values, { toaster }) {
     const item = values as unknown as ToastValues;
-    const trigger = element("rbui-button", { variant: "filled" });
+    const trigger = element("hkui-button", { variant: "filled" });
     trigger.append(toastText(item.color).trigger);
     if (toaster) {
       trigger.addEventListener("click", () => toaster().show(toastOptions(item)));
       return trigger;
     }
-    const localToaster = element("rbui-toaster", {}) as ToasterElement;
+    const localToaster = element("hkui-toaster", {}) as ToasterElement;
     trigger.addEventListener("click", () => localToaster.show(toastOptions(item)));
     return fragment(trigger, localToaster);
   },
@@ -532,7 +532,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
   "date-picker"(values) {
     const item = values as unknown as DatePickerValues;
     const range = datePickerRange(item);
-    return element("rbui-date-picker", {
+    return element("hkui-date-picker", {
       label: DATE_PICKER_TEXT.label,
       name: DATE_PICKER_TEXT.name,
       placeholder: DATE_PICKER_TEXT.placeholder,
@@ -550,7 +550,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
 
   "text-field"(values) {
     const item = values as unknown as TextFieldValues;
-    const node = element("rbui-text-field", {
+    const node = element("hkui-text-field", {
       variant: item.variant,
       size: item.size,
       invalid: item.invalid,
@@ -569,7 +569,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
 
   textarea(values) {
     const item = values as unknown as TextareaValues;
-    const node = element("rbui-textarea", {
+    const node = element("hkui-textarea", {
       variant: item.variant,
       size: item.size,
       resize: item.resize,
@@ -593,12 +593,12 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
       if (field.control === "select") {
         const select = element("select", { name: field.name });
         for (const option of FIELD_OPTIONS) select.append(new Option(option.label, option.value));
-        const host = element("rbui-select", {});
+        const host = element("hkui-select", {});
         host.append(select);
         return host;
       }
       const textarea = field.control === "textarea";
-      const host = element(textarea ? "rbui-textarea" : "rbui-text-field", {});
+      const host = element(textarea ? "hkui-textarea" : "hkui-text-field", {});
       host.append(
         element(textarea ? "textarea" : "input", {
           name: field.name,
@@ -608,7 +608,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
       return host;
     };
     const fields = fieldItems(item).map((field) => {
-      const node = element("rbui-field", {
+      const node = element("hkui-field", {
         label: field.label,
         description: field.description,
         error: field.error,
@@ -620,7 +620,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
       return node;
     });
     if (!item.group) return fields[0];
-    const group = element("rbui-field-group", {});
+    const group = element("hkui-field-group", {});
     group.append(...fields);
     return group;
   },
@@ -629,11 +629,11 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
     const item = values as unknown as SidebarNavigationValues;
     const data = sidebarNavigationData(item);
     const list = (links: readonly SidebarNavigationLink[]) => {
-      const ul = element("ul", { class: "rbui-sidebar-navigation-list" });
+      const ul = element("ul", { class: "hkui-sidebar-navigation-list" });
       for (const link of links) {
         const li = document.createElement("li");
         const anchor = element("a", {
-          class: "rbui-sidebar-navigation-item",
+          class: "hkui-sidebar-navigation-item",
           href: link.disabled ? undefined : link.href,
           role: link.disabled ? "link" : undefined,
           "aria-disabled": link.disabled ? "true" : undefined,
@@ -641,13 +641,13 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
         });
         if (link.icon) {
           anchor.innerHTML = icon(link.icon);
-          anchor.firstElementChild?.setAttribute("class", "rbui-sidebar-navigation-icon");
+          anchor.firstElementChild?.setAttribute("class", "hkui-sidebar-navigation-icon");
         }
-        const label = element("span", { class: "rbui-sidebar-navigation-label" });
+        const label = element("span", { class: "hkui-sidebar-navigation-label" });
         label.textContent = link.label;
         anchor.append(label);
         if (link.badge) {
-          const badge = element("span", { class: "rbui-sidebar-navigation-badge" });
+          const badge = element("span", { class: "hkui-sidebar-navigation-badge" });
           badge.textContent = link.badge;
           anchor.append(badge);
         }
@@ -657,35 +657,35 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
       }
       return ul;
     };
-    const node = element("rbui-sidebar-navigation", {
+    const node = element("hkui-sidebar-navigation", {
       size: item.size,
       collapsed: item.collapsed,
     });
     if (data.header) {
-      const header = element("div", { class: "rbui-sidebar-navigation-header" });
+      const header = element("div", { class: "hkui-sidebar-navigation-header" });
       header.textContent = data.header;
       node.append(header);
     }
-    const body = element("div", { class: "rbui-sidebar-navigation-body" });
+    const body = element("div", { class: "hkui-sidebar-navigation-body" });
     for (const group of data.groups) {
       const items = list(group.items);
       if (!group.heading) {
-        const wrapper = element("div", { class: "rbui-sidebar-navigation-group" });
+        const wrapper = element("div", { class: "hkui-sidebar-navigation-group" });
         wrapper.append(items);
         body.append(wrapper);
       } else if (group.collapsible) {
-        const details = element("details", { class: "rbui-sidebar-navigation-group", open: true });
-        const summary = element("summary", { class: "rbui-sidebar-navigation-heading" });
+        const details = element("details", { class: "hkui-sidebar-navigation-group", open: true });
+        const summary = element("summary", { class: "hkui-sidebar-navigation-heading" });
         summary.textContent = group.heading;
         details.append(summary, items);
         body.append(details);
       } else {
         const id = `${prefix}-nav-${group.id}`;
         const section = element("section", {
-          class: "rbui-sidebar-navigation-group",
+          class: "hkui-sidebar-navigation-group",
           "aria-labelledby": id,
         });
-        const heading = element("h2", { id, class: "rbui-sidebar-navigation-heading" });
+        const heading = element("h2", { id, class: "hkui-sidebar-navigation-heading" });
         heading.textContent = group.heading;
         section.append(heading, items);
         body.append(section);
@@ -693,7 +693,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
     }
     node.append(body);
     if (data.footer) {
-      const footer = element("div", { class: "rbui-sidebar-navigation-footer" });
+      const footer = element("div", { class: "hkui-sidebar-navigation-footer" });
       footer.append(list([data.footer]));
       node.append(footer);
     }
@@ -708,7 +708,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
   tabs(values, { icon }) {
     const item = values as unknown as TabsValues;
     const data = tabsData(item);
-    const node = element("rbui-tabs", {
+    const node = element("hkui-tabs", {
       value: data.value,
       label: data.label,
       variant: item.variant,
@@ -720,7 +720,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
       if (tab.icon) button.innerHTML = icon(tab.icon);
       button.append(tab.label);
       if (tab.badge) {
-        const badge = element("rbui-badge", { size: "s", color: "brand" });
+        const badge = element("hkui-badge", { size: "s", color: "brand" });
         badge.textContent = tab.badge;
         button.append(badge);
       }
@@ -737,7 +737,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
 
   breadcrumb(values) {
     const item = values as unknown as BreadcrumbValues;
-    const node = element("rbui-breadcrumb", { size: item.size });
+    const node = element("hkui-breadcrumb", { size: item.size });
     for (const entry of breadcrumbEntries(item)) {
       const link = entry.href ? element("a", { href: entry.href }) : element("span", {});
       link.textContent = entry.label;
@@ -749,7 +749,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
   table(values) {
     const item = values as unknown as TableValues;
     const data = tableData(item);
-    const node = element("rbui-table", {
+    const node = element("hkui-table", {
       size: item.size,
       striped: item.striped,
       "sticky-header": item.stickyHeader,
@@ -772,7 +772,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
       th.setAttribute("scope", "col");
       if (data.sorted === column.key) th.setAttribute("aria-sort", "ascending");
       if (data.sortable.includes(column.key)) {
-        const button = element("button", { type: "button", class: "rbui-table-sort" });
+        const button = element("button", { type: "button", class: "hkui-table-sort" });
         button.textContent = column.label;
         th.append(button);
       } else th.textContent = column.label;
@@ -800,7 +800,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
 
   checkbox(values) {
     const item = values as unknown as CheckboxValues;
-    const host = element("rbui-checkbox", {
+    const host = element("hkui-checkbox", {
       size: item.size,
       indeterminate: item.indeterminate,
       invalid: item.invalid,
@@ -820,7 +820,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
 
   switch(values) {
     const item = values as unknown as SwitchValues;
-    const host = element("rbui-switch", { size: item.size });
+    const host = element("hkui-switch", { size: item.size });
     host.append(
       element("input", {
         type: "checkbox",
@@ -836,7 +836,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
 
   "radio-group"(values) {
     const item = values as unknown as RadioGroupValues;
-    const node = element("rbui-radio-group", {
+    const node = element("hkui-radio-group", {
       label: "공개 범위",
       size: item.size,
       orientation: item.orientation,

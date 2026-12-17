@@ -1,4 +1,4 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import axe from "axe-core";
 import { describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
@@ -16,7 +16,7 @@ describe("SegmentedControl", () => {
     const { container } = await render(
       <SegmentedControl options={OPTIONS} label="보기" size="s" />,
     );
-    const group = container.querySelector<HTMLElement>(".rbui-segmented-control")!;
+    const group = container.querySelector<HTMLElement>(".hkui-segmented-control")!;
     expect(group.getAttribute("role")).toBe("radiogroup");
     expect(group.getAttribute("aria-label")).toBe("보기");
     expect(group.dataset.size).toBe("s");

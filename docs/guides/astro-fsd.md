@@ -22,14 +22,14 @@ FSD v2.1을 따르며 Astro 라우터(`src/pages/`)와 화면 슬라이스(`src/
 
 ## 2. 스타일과 점진적 교체
 
-- **Tailwind 미사용**: 각 `.astro`의 scoped `<style>`과 디자인 시스템 시스템 토큰(`--rbui-sys-*`)만 씁니다. 테마 설정값(`--rbui-thm-*`)과 팔레트(`--rbui-pal-*`)는 화면에서 직접 쓰지 않습니다(테마 편집기 제외).
+- **Tailwind 미사용**: 각 `.astro`의 scoped `<style>`과 디자인 시스템 시스템 토큰(`--hkui-sys-*`)만 씁니다. 테마 설정값(`--hkui-thm-*`)과 팔레트(`--hkui-pal-*`)는 화면에서 직접 쓰지 않습니다(테마 편집기 제외).
 - **바깥 틀(Level 1)**: 셸 `<style>`의 `grid-template-areas`로 짭니다(ADR 0016). Grid 영역 설계도는 Tailwind로 쓰면 임의 값 클래스가 되어 읽기 어렵고, Astro scoped style이 이미 마크업 곁에 스타일을 두며, 레이아웃 작성 방식을 하나로 유지합니다.
-- **디자인 시스템 도그푸딩**: 사이트 UI는 디자인 시스템에 있는 컴포넌트(`.rbui-*` 클래스나 `<rbui-*>` 태그)로 그립니다. 예: 사이드바·드로어 메뉴는 `app/shell/site-nav-list.astro`가 `.rbui-sidebar-navigation` 마크업으로 그리고, 한 페이지에 두 번 놓이므로 묶음 제목 id 앞에 `idPrefix`를 붙입니다.
+- **디자인 시스템 도그푸딩**: 사이트 UI는 디자인 시스템에 있는 컴포넌트(`.hkui-*` 클래스나 `<hkui-*>` 태그)로 그립니다. 예: 사이드바·드로어 메뉴는 `app/shell/site-nav-list.astro`가 `.hkui-sidebar-navigation` 마크업으로 그리고, 한 페이지에 두 번 놓이므로 묶음 제목 id 앞에 `idPrefix`를 붙입니다.
 - **임시 표준 HTML 교체**: 디자인 시스템에 아직 없는 UI는 표준 HTML로 임시 구현하고 컴포넌트가 생기면 순서대로 교체합니다.
 
 ## 3. 보기 설정 초기화와 저장
 
-- 헤더 끝(`app/shell/view-settings.astro`)은 `컬러 스킴 → 테마 → 보기 설정` 순서입니다. 컬러 스킴(`data-rbui-color-scheme`, 아이콘 세그먼트 컨트롤)과 테마(`data-rbui-theme`, 셀렉트)를 바로 고르고, 배율(`data-rbui-scale`)·포인터·글꼴은 보기 설정 팝오버에서 고릅니다. 폰 폭에서는 컬러 스킴과 테마도 같은 순서로 팝오버 맨 앞에 옮깁니다. 고른 값은 루트 속성으로 적용하고, 기본값을 고르면 속성을 지웁니다. 조작 하나는 `app/shell/preference-switch.astro`가 세 모양(`segmented`·`icons`·`select`) 중 하나로 그립니다.
+- 헤더 끝(`app/shell/view-settings.astro`)은 `컬러 스킴 → 테마 → 보기 설정` 순서입니다. 컬러 스킴(`data-hkui-color-scheme`, 아이콘 세그먼트 컨트롤)과 테마(`data-hkui-theme`, 셀렉트)를 바로 고르고, 배율(`data-hkui-scale`)·포인터·글꼴은 보기 설정 팝오버에서 고릅니다. 폰 폭에서는 컬러 스킴과 테마도 같은 순서로 팝오버 맨 앞에 옮깁니다. 고른 값은 루트 속성으로 적용하고, 기본값을 고르면 속성을 지웁니다. 조작 하나는 `app/shell/preference-switch.astro`가 세 모양(`segmented`·`icons`·`select`) 중 하나로 그립니다.
 - 설정마다 저장 키·속성·선택지를 `shared/config/`의 파일 하나(예: `color-scheme.ts`)에 두고, `app/layouts/base-layout.astro`의 `<head>` 인라인 스크립트에는 `define:vars`로 넘겨 첫 그림 전에 적용합니다.
 - 테마 선택지(`shared/config/theme.ts`)는 디자인 시스템 테마 파일(`themes/*.css`)에서 읽습니다. 기본 번들에 없는 테마 파일은 고르면 사이트와 Angular 미리보기에 바로 걸리도록 `app/styles/global.css`와 `apps/preview-angular/angular.json`의 `styles`에서 함께 불러옵니다. 테마 파일을 더하면 두 곳에도 한 줄씩 더합니다.
 
@@ -37,7 +37,7 @@ FSD v2.1을 따르며 Astro 라우터(`src/pages/`)와 화면 슬라이스(`src/
 
 - **사이트 안 이동**: `base-layout.astro`의 `<ClientRouter />`가 사이트 안 링크를 가로채 문서를 다시 불러오지 않고 바꿉니다. 바꾸는 동안 View Transition으로 본문(`site-main`)만 0.15초 겹쳐 바꾸고, 움직임 줄이기 설정에서는 전환 애니메이션을 끕니다(`app/styles/global.css`). 전환 그림을 찍는 동안에는 메뉴·탭의 색 전환을 꺼 이전 강조가 다시 번쩍이지 않게 합니다.
 - **남는 요소(`transition:persist`)**: 헤더는 모든 페이지에서 같은 요소로 남습니다. 그래서 사이드바 없는 화면에서도 메뉴 버튼을 마크업에 두고 CSS로 숨깁니다. 사이드바는 갈래(`SITE_SECTIONS`)마다 이름을 달리해 남겨, 같은 갈래 안에서는 요소와 스크롤 위치가 그대로이고 다른 갈래로 가면 새 목록으로 겹쳐 바뀝니다. 남는 요소의 강조(`aria-current`)는 서버가 그린 값이 아니므로 `site-shell.astro` 스크립트가 주소에 맞춰 고치고, 강조된 사이드바 항목이 사이드바 밖에 있으면 사이드바만 스크롤해 보입니다.
-- **루트 속성 유지**: 사이트 안 이동은 새 문서의 `<html>` 속성으로 루트를 바꿉니다. `astro:before-swap`에서 보기 설정(`data-rbui-*`)과 구현(`data-site-impl`), 고를 때 붙인 외부 글꼴 스타일시트를 새 문서로 옮깁니다. 전체화면 샌드박스 표시는 넘기지 않습니다. 새 보기 설정을 더할 때도 이 규칙(`data-rbui-` 접두어)을 따르면 따로 고칠 곳이 없습니다.
+- **루트 속성 유지**: 사이트 안 이동은 새 문서의 `<html>` 속성으로 루트를 바꿉니다. `astro:before-swap`에서 보기 설정(`data-hkui-*`)과 구현(`data-site-impl`), 고를 때 붙인 외부 글꼴 스타일시트를 새 문서로 옮깁니다. 전체화면 샌드박스 표시는 넘기지 않습니다. 새 보기 설정을 더할 때도 이 규칙(`data-hkui-` 접두어)을 따르면 따로 고칠 곳이 없습니다.
 - **진행 막대**: 이동이 0.15초 안에 끝나면 아무것도 띄우지 않습니다. 더 걸리면 화면 맨 위에 브랜드 색 진행 막대를 띄우고, 최소 0.3초 보인 뒤 0.2초에 걸쳐 지웁니다. 막대도 남는 요소입니다. 움직임 줄이기 설정에서는 막대를 고정된 색으로만 보입니다.
 - **스크립트 생애주기**: 페이지 모듈 스크립트(`<script>`)는 사이트를 연 동안 한 번만 돕니다. 페이지마다 할 일은 `astro:page-load`(처음 열 때도 옴)에서 하고, 이미 연결한 요소는 `data-bound`로 건너뜁니다. 문서·창에 건 리스너나 감시는 `AbortController`로 묶어 `astro:before-swap`에서 끊습니다(예: `sandbox-viewer.astro`). 버튼 복사처럼 단순한 조작은 문서에 한 번 건 위임 리스너로 처리합니다. 같은 내용의 인라인 스크립트(`is:inline`)도 다시 돌지 않으므로, 첫 그림 전에 할 일은 `astro:before-swap`에서 새 문서에 미리 적용합니다(예: `impl-choice.astro`).
 - **방문 기록**: `history.pushState`·`replaceState`를 쓸 때는 라우터가 둔 상태(`history.state`)를 이어 받습니다. 지우면 뒤로가기로 그 기록에 돌아왔을 때 라우터가 이동을 처리하지 못합니다. 같은 페이지 안에서만 주소를 바꾸는 기록(전체화면 샌드박스)은 `popstate`를 라우터보다 먼저(capture) 받아 처리합니다.
@@ -49,5 +49,5 @@ FSD v2.1을 따르며 Astro 라우터(`src/pages/`)와 화면 슬라이스(`src/
 - 개요는 `entities/catalog/ui/preview-card.astro`(디자인 시스템 카드)로 그립니다. 그림 자리 예시는 `entities/catalog/lib/preview.ts`가 첫 프리셋의 웹 컴포넌트 코드로 만들고, 마크업만으로 모습이 안 나오는 컴포넌트는 거기에 따로 적습니다.
 - 컴포넌트 문서(`pages/components/<slug>.astro`)의 예시는 `widgets/component-doc/ui/sandbox-viewer.astro`(단일 샌드박스)가 `entities/catalog/model/examples.ts`의 `buildExamples`로 만든 `기본 → 변형 → 상태 → 활용` 장면을 카드 하나에서 장면 탭으로 골라 보이고, 카드 아래 `<details>`에 장면 × 구현마다 빌드 시점 Shiki 코드를 접어 둡니다(ADR 0040 · 0045). 컴포넌트가 정한 무대 폭·자리·최소 높이(`stageWidth`·`stageAlign`·`stageMinHeight`)는 무대의 `data-align`·`--stage-min`과 Angular iframe 주소로 세 구현에 똑같이 적용합니다. 예전 `/components/<slug>/sandbox/` 주소는 문서로 이동시키는 최소 리다이렉트 페이지가 받습니다.
 - 커스터마이징(`/customize/`)은 ADR 0039의 바텀 시트 규칙을 유지합니다. 좁은 화면에서는 미리보기를 먼저 보이고, 테마 목록(모달)과 편집기(비모달)를 하단 고정 도크 버튼으로 여는 바텀 시트에 담습니다.
-- 구현 고르기는 `widgets/component-doc/ui/impl-choice.astro`(`<rbui-tabs>` 탭 목록)가 맡고, 예시 무대·코드·API 표가 이를 따릅니다. 고르기는 문서 머리(`impl-bar`) 한 곳에 두고, 단일 샌드박스는 머리가 가려지는 전체화면일 때만 샌드박스 맨 위(`.sandbox-fs-bar`)에 같은 고르기를 보입니다. 한 페이지의 고르기는 모두 같은 값을 보입니다.
-- 단일 샌드박스(`widgets/component-doc/ui/sandbox-viewer.astro`)의 툴바는 한 줄(`.sandbox-bar`)로, 왼쪽은 장면 고르기, 오른쪽은 도구(반전·전체화면)입니다. 무대는 구현별 무대 판을 한 칸에 겹쳐 두고, 고른 구현이 다 그려졌다는 신호(React `rbui:react-ready`, Angular iframe `rbui:rendered`)를 받은 뒤 `data-stage-impl`을 바꿔 겹쳐 전환합니다. 그동안 앞 구현을 그대로 보이고, 오래 걸릴 때만 로딩 표시를 띄웁니다. Angular iframe은 `embedded=1`로 바탕을 비워 무대 바탕을 바깥 무대 하나가 그리고, 무대 사각형 전체(여백 포함)를 덮되 안쪽 무대가 같은 여백을 두어 견본이 세 구현에서 같은 좌표에 놓입니다. 배치·방향 비교 장면은 `ExampleSection.divided`로 견본 사이에 `.rbui-divider`를 세 구현에 똑같이 긋습니다.
+- 구현 고르기는 `widgets/component-doc/ui/impl-choice.astro`(`<hkui-tabs>` 탭 목록)가 맡고, 예시 무대·코드·API 표가 이를 따릅니다. 고르기는 문서 머리(`impl-bar`) 한 곳에 두고, 단일 샌드박스는 머리가 가려지는 전체화면일 때만 샌드박스 맨 위(`.sandbox-fs-bar`)에 같은 고르기를 보입니다. 한 페이지의 고르기는 모두 같은 값을 보입니다.
+- 단일 샌드박스(`widgets/component-doc/ui/sandbox-viewer.astro`)의 툴바는 한 줄(`.sandbox-bar`)로, 왼쪽은 장면 고르기, 오른쪽은 도구(반전·전체화면)입니다. 무대는 구현별 무대 판을 한 칸에 겹쳐 두고, 고른 구현이 다 그려졌다는 신호(React `hkui:react-ready`, Angular iframe `hkui:rendered`)를 받은 뒤 `data-stage-impl`을 바꿔 겹쳐 전환합니다. 그동안 앞 구현을 그대로 보이고, 오래 걸릴 때만 로딩 표시를 띄웁니다. Angular iframe은 `embedded=1`로 바탕을 비워 무대 바탕을 바깥 무대 하나가 그리고, 무대 사각형 전체(여백 포함)를 덮되 안쪽 무대가 같은 여백을 두어 견본이 세 구현에서 같은 좌표에 놓입니다. 배치·방향 비교 장면은 `ExampleSection.divided`로 견본 사이에 `.hkui-divider`를 세 구현에 똑같이 긋습니다.

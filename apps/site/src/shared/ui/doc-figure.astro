@@ -40,11 +40,11 @@ const { src, alt, caption, art = "render", eager = false } = Astro.props;
     width: 100%;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
-    border-radius: var(--rbui-sys-radius-l);
-    corner-shape: var(--rbui-sys-corner-box);
-    background: var(--rbui-sys-color-surface-raised);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-l);
+    corner-shape: var(--hkui-sys-corner-box);
+    background: var(--hkui-sys-color-surface-raised);
   }
 
   img {
@@ -61,7 +61,7 @@ const { src, alt, caption, art = "render", eager = false } = Astro.props;
   }
 
   .doc-figure[data-art="drawing"] .frame {
-    background: var(--rbui-sys-color-surface-default);
+    background: var(--hkui-sys-color-surface-default);
   }
 
   .doc-figure[data-art="drawing"] img {
@@ -74,24 +74,24 @@ const { src, alt, caption, art = "render", eager = false } = Astro.props;
    * 가까운 조상의 컬러 스킴이 이기도록 안쪽 영역을 다루는 규칙을 뒤에 둔다(빈 상태 컴포넌트와 같은 순서).
    */
   @media (prefers-color-scheme: dark) {
-    :global(:where(:root:not([data-rbui-color-scheme="light"]))) .doc-figure[data-art="drawing"] {
+    :global(:where(:root:not([data-hkui-color-scheme="light"]))) .doc-figure[data-art="drawing"] {
       --_art-filter: invert(0.92) hue-rotate(180deg);
       --_art-blend: lighten;
     }
 
-    :global(:where(:root:not([data-rbui-color-scheme="light"]) [data-rbui-color-scheme="light"]))
+    :global(:where(:root:not([data-hkui-color-scheme="light"]) [data-hkui-color-scheme="light"]))
       .doc-figure[data-art="drawing"] {
       --_art-filter: none;
       --_art-blend: multiply;
     }
   }
 
-  :global(:where([data-rbui-color-scheme="dark"])) .doc-figure[data-art="drawing"] {
+  :global(:where([data-hkui-color-scheme="dark"])) .doc-figure[data-art="drawing"] {
     --_art-filter: invert(0.92) hue-rotate(180deg);
     --_art-blend: lighten;
   }
 
-  :global(:where([data-rbui-color-scheme="dark"] [data-rbui-color-scheme="light"]))
+  :global(:where([data-hkui-color-scheme="dark"] [data-hkui-color-scheme="light"]))
     .doc-figure[data-art="drawing"] {
     --_art-filter: none;
     --_art-blend: multiply;
@@ -108,6 +108,6 @@ const { src, alt, caption, art = "render", eager = false } = Astro.props;
   figcaption {
     font-size: 0.8125rem;
     line-height: 1.6;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 </style>

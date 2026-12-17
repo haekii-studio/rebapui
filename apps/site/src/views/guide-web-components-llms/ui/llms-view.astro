@@ -1,5 +1,5 @@
 ---
-import llms from "@rebap-ui/web-components/llms.txt?raw";
+import llms from "@haekii-studio/ui-web-components/llms.txt?raw";
 import { CodeBlock, DocPager } from "@/shared/ui";
 
 // 실제 빌드 결과(llms.txt)의 앞부분을 그대로 보여 준다. 머리말과 첫 태그 하나까지만 자른다.
@@ -13,7 +13,7 @@ const STRUCTURE_SNIPPET = (() => {
 })();
 
 const PROMPT_SNIPPET = `첨부한 llms.txt 규칙에 맞춰 단일 HTML 화면을 만들어 주세요.
-스크립트는 rbui.js를 불러오고, 문서에 나온 태그와 속성만 사용합니다.`;
+스크립트는 hkui.js를 불러오고, 문서에 나온 태그와 속성만 사용합니다.`;
 ---
 
 <article class="wc-doc">
@@ -94,7 +94,7 @@ const PROMPT_SNIPPET = `첨부한 llms.txt 규칙에 맞춰 단일 HTML 화면�
     margin: 0;
     font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   h1 {
@@ -109,7 +109,7 @@ const PROMPT_SNIPPET = `첨부한 llms.txt 규칙에 맞춰 단일 HTML 화면�
     margin: 0.25rem 0 0;
     font-size: 1.0625rem;
     line-height: 1.65;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   section {
@@ -117,8 +117,8 @@ const PROMPT_SNIPPET = `첨부한 llms.txt 규칙에 맞춰 단일 HTML 화면�
     grid-template-columns: minmax(0, 1fr);
     gap: 0.875rem;
     padding-top: 2rem;
-    border-top: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
+    border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
   }
 
   .section-index {
@@ -127,7 +127,7 @@ const PROMPT_SNIPPET = `첨부한 llms.txt 규칙에 맞춰 단일 HTML 화면�
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.04em;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   h2 {
@@ -141,7 +141,7 @@ const PROMPT_SNIPPET = `첨부한 llms.txt 규칙에 맞춰 단일 HTML 화면�
   section p {
     margin: 0;
     line-height: 1.75;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   .note {
@@ -154,6 +154,6 @@ const PROMPT_SNIPPET = `첨부한 llms.txt 규칙에 맞춰 단일 HTML 화면�
     margin: 0;
     padding-inline-start: 1.25rem;
     line-height: 1.7;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 </style>

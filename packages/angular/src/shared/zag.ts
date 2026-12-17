@@ -1,4 +1,4 @@
-// Angular(신호·zoneless)에서 @rebap-ui/core의 Zag.js 기계를 돌리는 내부 다리. 공개 내보내기(index.ts)에 넣지 않는다.
+// Angular(신호·zoneless)에서 @haekii-studio/ui-core의 Zag.js 기계를 돌리는 내부 다리. 공개 내보내기(index.ts)에 넣지 않는다.
 import {
   computed,
   DestroyRef,
@@ -112,21 +112,21 @@ export function omitAttrs<T extends object>(attrs: T, keys: readonly string[]): 
 }
 
 /**
- * 템플릿의 요소에 zag 속성·이벤트를 입히는 내부 디렉티브. 컴포넌트 템플릿에서 [rbuiSpread]="attrs()"로 쓴다.
+ * 템플릿의 요소에 zag 속성·이벤트를 입히는 내부 디렉티브. 컴포넌트 템플릿에서 [hkuiSpread]="attrs()"로 쓴다.
  * 같은 요소에 Angular 바인딩과 zag 속성이 함께 쓰는 이름(id·hidden 등)을 두지 않는다.
  */
-@Directive({ selector: "[rbuiSpread]" })
-export class RbuiSpread {
+@Directive({ selector: "[hkuiSpread]" })
+export class HkuiSpread {
   /** 입힐 속성 묶음(api.getXxxProps()). 없으면 입히지 않는다 */
-  readonly rbuiSpread = input<Attrs | null | undefined>();
+  readonly hkuiSpread = input<Attrs | null | undefined>();
   /** 한 요소에 여러 기계가 속성을 입힐 때 나누는 구분 값 */
-  readonly rbuiSpreadScope = input<string>();
+  readonly hkuiSpreadScope = input<string>();
 
   constructor() {
     spreadAttrs(
       inject<ElementRef<Element>>(ElementRef).nativeElement,
-      () => this.rbuiSpread(),
-      () => this.rbuiSpreadScope(),
+      () => this.hkuiSpread(),
+      () => this.hkuiSpreadScope(),
     );
   }
 }

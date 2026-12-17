@@ -1,5 +1,5 @@
 /**
- * rebapui 자체 Soft Squircle SVG 아이콘 묶음(80종).
+ * Haekii UI 자체 Soft Squircle SVG 아이콘 묶음(80종).
  *
  * `viewBox="0 0 24 24"`, 2px 여백, 연속 큐빅 베지어 스퀘어클과 둥근 꼭짓점, `stroke-width="1.5"` 규격으로
  * `linear`(기본) · `duotone`(보조 면 16%) · `solid`(채움 실루엣 + 배경 독립 음각) 세 표현을 지원한다.
@@ -7,8 +7,8 @@
  *
  * @example
  * ```ts
- * import { iconsForCore, renderIconSvg } from "@rebap-ui/assets/icons";
- * import { configureIcons } from "@rebap-ui/core/icons";
+ * import { iconsForCore, renderIconSvg } from "@haekii-studio/ui-assets/icons";
+ * import { configureIcons } from "@haekii-studio/ui-core/icons";
  *
  * const svg = renderIconSvg("calendar", { variant: "duotone", size: 20 });
  *
@@ -117,7 +117,7 @@ const PALETTE_BODY =
 const SPARKLE_BIG =
   "M10.2 3.8c.25-.75 1.35-.75 1.6 0l1.15 3.45a4.5 4.5 0 0 0 2.8 2.8l3.45 1.15c.75.25.75 1.35 0 1.6l-3.45 1.15a4.5 4.5 0 0 0-2.8 2.8l-1.15 3.45c-.25.75-1.35.75-1.6 0L9.05 16.75a4.5 4.5 0 0 0-2.8-2.8L2.8 12.8c-.75-.25-.75-1.35 0-1.6l3.45-1.15a4.5 4.5 0 0 0 2.8-2.8L10.2 3.8Z";
 
-/** rebapui 자체 아이콘 80종 전체 목록. */
+/** Haekii UI 자체 아이콘 80종 전체 목록. */
 export const ICONS = [
   // ---------- 1. 화살표 · 방향 (13) ----------
   {
@@ -991,7 +991,7 @@ export function iconDataUri(name: IconName, options?: RenderIconOptions): string
 }
 
 /**
- * `@rebap-ui/core/icons`의 `configureIcons()`에 바로 넘길 수 있는 10종 묶음을 만든다.
+ * `@haekii-studio/ui-core/icons`의 `configureIcons()`에 바로 넘길 수 있는 10종 묶음을 만든다.
  * 컴포넌트 기본 내장 아이콘 전체를 원하는 표현(`linear` · `duotone` · `solid`)으로 통일할 때 쓴다.
  */
 export function iconsForCore(variant: IconVariant = "linear") {

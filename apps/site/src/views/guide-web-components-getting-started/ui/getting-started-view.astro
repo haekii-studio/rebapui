@@ -1,11 +1,11 @@
 ---
-import stylesPackage from "@rebap-ui/styles/package.json";
-import webComponentsPackage from "@rebap-ui/web-components/package.json";
+import stylesPackage from "@haekii-studio/ui-styles/package.json";
+import webComponentsPackage from "@haekii-studio/ui-web-components/package.json";
 import { CodeBlock, DocPager } from "@/shared/ui";
 
 // 주소의 버전은 패키지 설정에서 읽는다. 배포할 때마다 문서를 고치지 않게 하려는 것이다.
-const SCRIPT_URL = `https://cdn.jsdelivr.net/npm/${webComponentsPackage.name}@${webComponentsPackage.version}/dist/rbui.js`;
-const STYLES_URL = `https://cdn.jsdelivr.net/npm/${stylesPackage.name}@${stylesPackage.version}/dist/rbui.css`;
+const SCRIPT_URL = `https://cdn.jsdelivr.net/npm/${webComponentsPackage.name}@${webComponentsPackage.version}/dist/hkui.js`;
+const STYLES_URL = `https://cdn.jsdelivr.net/npm/${stylesPackage.name}@${stylesPackage.version}/dist/hkui.css`;
 
 const SCRIPT_SNIPPET = `<!doctype html>
 <html lang="ko">
@@ -14,35 +14,35 @@ const SCRIPT_SNIPPET = `<!doctype html>
     <script type="module" src="${SCRIPT_URL}"></script>
   </head>
   <body>
-    <rbui-button>저장</rbui-button>
+    <hkui-button>저장</hkui-button>
   </body>
 </html>`;
 
 const CLOAK_SNIPPET = `<!doctype html>
-<html lang="ko" class="rbui-cloak">
+<html lang="ko" class="hkui-cloak">
   <head>
     <meta charset="utf-8" />
     <link rel="stylesheet" href="${STYLES_URL}" />
     <script type="module" src="${SCRIPT_URL}"></script>
   </head>
   <body>
-    <rbui-button>저장</rbui-button>
+    <hkui-button>저장</hkui-button>
   </body>
 </html>`;
 
 const COMPOSITION_SNIPPET = `<form>
-  <rbui-button type="submit">보내기</rbui-button>
-  <rbui-button variant="outlined" popovertarget="view-options">보기</rbui-button>
+  <hkui-button type="submit">보내기</hkui-button>
+  <hkui-button variant="outlined" popovertarget="view-options">보기</hkui-button>
 </form>
 
-<rbui-popover id="view-options" label="보기 옵션">
+<hkui-popover id="view-options" label="보기 옵션">
   <p>표시 옵션을 고릅니다.</p>
-</rbui-popover>`;
+</hkui-popover>`;
 
 const NPM_SCRIPT_SNIPPET = `pnpm add ${webComponentsPackage.name}
 
 // 컴포넌트 등록 + 기본 스타일 자동 적용
-import "${webComponentsPackage.name}/rbui.js";
+import "${webComponentsPackage.name}/hkui.js";
 
 // 스타일시트나 추가 테마를 CSS에서 먼저 불러오고 싶을 때
 // @import "${webComponentsPackage.name}/styles.css";`;
@@ -74,7 +74,7 @@ const STYLES_NPM_SNIPPET = `npm install ${stylesPackage.name}
       시작할 수 있습니다.
     </p>
     <p>
-      스크립트가 실행되면 스타일이 문서에 한 번만 적용되고 레바푸이 태그가 등록됩니다. 아래 주소는
+      스크립트가 실행되면 스타일이 문서에 한 번만 적용되고 Haekii UI 태그가 등록됩니다. 아래 주소는
       지금 배포된 버전을 가리킵니다.
     </p>
     <CodeBlock code={SCRIPT_SNIPPET} lang="html" />
@@ -105,7 +105,7 @@ const STYLES_NPM_SNIPPET = `npm install ${stylesPackage.name}
     </p>
     <h2 id="native-flow">페이지 스타일과 폼에 자연스럽게 연결</h2>
     <p>
-      레바푸이 웹 컴포넌트는 닫힌 경계를 만들지 않고 표준 HTML 요소를 안쪽에 그대로 그립니다.
+      Haekii UI 웹 컴포넌트는 닫힌 경계를 만들지 않고 표준 HTML 요소를 안쪽에 그대로 그립니다.
       페이지의 전역 스타일이 그대로 닿고, 요소 사이의 연결이나 폼 제출도 브라우저 기본 동작 그대로
       이어집니다.
     </p>
@@ -149,7 +149,7 @@ const STYLES_NPM_SNIPPET = `npm install ${stylesPackage.name}
     margin: 0;
     font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   h1 {
@@ -164,7 +164,7 @@ const STYLES_NPM_SNIPPET = `npm install ${stylesPackage.name}
     margin: 0.25rem 0 0;
     font-size: 1.0625rem;
     line-height: 1.65;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   section {
@@ -172,8 +172,8 @@ const STYLES_NPM_SNIPPET = `npm install ${stylesPackage.name}
     grid-template-columns: minmax(0, 1fr);
     gap: 0.875rem;
     padding-top: 2rem;
-    border-top: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
+    border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
   }
 
   .section-index {
@@ -182,7 +182,7 @@ const STYLES_NPM_SNIPPET = `npm install ${stylesPackage.name}
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.04em;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   h2 {
@@ -196,7 +196,7 @@ const STYLES_NPM_SNIPPET = `npm install ${stylesPackage.name}
   section p {
     margin: 0;
     line-height: 1.75;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   .note {

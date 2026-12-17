@@ -1,4 +1,4 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import axe from "axe-core";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
@@ -18,14 +18,14 @@ describe("Spinner · ProgressBar · Skeleton", () => {
         </section>
       </main>,
     );
-    const spinner = container.querySelector<HTMLElement>(".rbui-spinner")!;
+    const spinner = container.querySelector<HTMLElement>(".hkui-spinner")!;
     expect(spinner.getAttribute("role")).toBe("status");
     expect(spinner.dataset.size).toBe("l");
     const [known, unknown] = container.querySelectorAll("progress");
-    expect(known.className).toBe("rbui-progress-bar");
+    expect(known.className).toBe("hkui-progress-bar");
     expect(known.value).toBe(40);
     expect(unknown.matches(":indeterminate")).toBe(true);
-    const skeleton = container.querySelector<HTMLElement>(".rbui-skeleton")!;
+    const skeleton = container.querySelector<HTMLElement>(".hkui-skeleton")!;
     expect(skeleton.getAttribute("aria-hidden")).toBe("true");
     expect(skeleton.dataset.shape).toBe("circle");
     expect(skeleton.style.width).toBe("3rem");

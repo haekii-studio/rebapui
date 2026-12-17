@@ -20,7 +20,7 @@ const PREFERENCES = [SCALE, POINTER, ...FONTS];
   </div>
   <button
     type="button"
-    class="rbui-button"
+    class="hkui-button"
     data-variant="outlined"
     data-icon-only
     popovertarget="view-settings"
@@ -32,7 +32,7 @@ const PREFERENCES = [SCALE, POINTER, ...FONTS];
 </div>
 
 <!-- 설정 버튼 아래에 뜬다. 바깥을 누르거나 Esc로 닫힌다. -->
-<div id="view-settings" class="rbui-popover settings-panel" popover aria-label="보기 설정">
+<div id="view-settings" class="hkui-popover settings-panel" popover aria-label="보기 설정">
   <div class="narrow-only">
     <PreferenceSwitch preference={COLOR_SCHEME} />
     <PreferenceSwitch preference={THEME} />
@@ -47,7 +47,7 @@ const PREFERENCES = [SCALE, POINTER, ...FONTS];
   .wide-only {
     display: flex;
     align-items: center;
-    gap: calc(0.5rem * var(--rbui-sys-scale));
+    gap: calc(0.5rem * var(--hkui-sys-scale));
   }
 
   .narrow-only {
@@ -68,7 +68,7 @@ const PREFERENCES = [SCALE, POINTER, ...FONTS];
 
   /* 면과 위치는 팝오버가 맡고, 여기서는 폭과 줄 배치만 정한다. */
   .settings-panel {
-    width: min(calc(18rem * var(--rbui-sys-scale)), calc(100vw - 2rem));
+    width: min(calc(18rem * var(--hkui-sys-scale)), calc(100vw - 2rem));
     gap: 1rem;
   }
 

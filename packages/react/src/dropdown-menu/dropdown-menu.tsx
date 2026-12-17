@@ -1,5 +1,5 @@
-import { connect, DROPDOWN_MENU_DEFAULTS, machine } from "@rebap-ui/core/dropdown-menu";
-import type { Contract } from "@rebap-ui/styles/contract";
+import { connect, DROPDOWN_MENU_DEFAULTS, machine } from "@haekii-studio/ui-core/dropdown-menu";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -46,7 +46,7 @@ export interface DropdownMenuProps {
 
 /**
  * 드롭다운 메뉴. 버튼을 누르면 펼쳐지는 동작 목록이다. 열고 닫기·위치 계산·방향키 이동·글자로 찾기·ARIA 연결은
- * `@rebap-ui/core`의 Zag.js 메뉴 기계가 맡고, 생김새는 디자인 시스템 CSS(.rbui-dropdown-menu)가 맡는다.
+ * `@haekii-studio/ui-core`의 Zag.js 메뉴 기계가 맡고, 생김새는 디자인 시스템 CSS(.hkui-dropdown-menu)가 맡는다.
  * 여는 버튼은 버튼 CSS를 그대로 쓴다. 메뉴 면은 문서 끝(부분 영역 테마 안이면 그 영역 끝)에 띄워 그린다.
  */
 export function DropdownMenu({
@@ -66,14 +66,14 @@ export function DropdownMenu({
     onSelect: ({ value }) => onSelect?.(value),
   });
   const api = connect(service, normalizeProps);
-  // 부분 영역 테마([data-rbui-theme]) 안에 있으면 메뉴 면을 그 영역 안에 그려 테마 재질을 물려받게 한다.
+  // 부분 영역 테마([data-hkui-theme]) 안에 있으면 메뉴 면을 그 영역 안에 그려 테마 재질을 물려받게 한다.
   const { ref: anchorRef, mounted, container } = useThemePortal();
 
   const menu = (
-    <div {...api.getPositionerProps()} className="rbui-dropdown-menu-positioner">
+    <div {...api.getPositionerProps()} className="hkui-dropdown-menu-positioner">
       <div
         {...api.getContentProps()}
-        className="rbui-dropdown-menu-content"
+        className="hkui-dropdown-menu-content"
         data-material={material}
       >
         {items.map((item, index) =>
@@ -81,25 +81,25 @@ export function DropdownMenu({
             <div
               key={`separator-${index}`}
               {...api.getSeparatorProps()}
-              className="rbui-dropdown-menu-separator"
+              className="hkui-dropdown-menu-separator"
             />
           ) : (
             <div
               key={item.value}
               {...api.getItemProps({ value: item.value, disabled: item.disabled })}
-              className="rbui-dropdown-menu-item"
+              className="hkui-dropdown-menu-item"
               data-color={item.color}
             >
               {item.icon !== undefined || item.shortcut ? (
                 <>
                   {item.icon !== undefined && (
-                    <span className="rbui-dropdown-menu-icon" aria-hidden="true">
+                    <span className="hkui-dropdown-menu-icon" aria-hidden="true">
                       {item.icon}
                     </span>
                   )}
-                  <span className="rbui-dropdown-menu-label">{item.label}</span>
+                  <span className="hkui-dropdown-menu-label">{item.label}</span>
                   {item.shortcut && (
-                    <span className="rbui-dropdown-menu-shortcut">{item.shortcut}</span>
+                    <span className="hkui-dropdown-menu-shortcut">{item.shortcut}</span>
                   )}
                 </>
               ) : (
@@ -113,10 +113,10 @@ export function DropdownMenu({
   );
 
   return (
-    <div ref={anchorRef} className="rbui-dropdown-menu">
+    <div ref={anchorRef} className="hkui-dropdown-menu">
       <button
         {...api.getTriggerProps()}
-        className="rbui-button"
+        className="hkui-button"
         data-variant={variant}
         data-size={size}
       >

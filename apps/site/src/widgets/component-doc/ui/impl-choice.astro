@@ -1,7 +1,7 @@
 ---
-// 구현(웹 컴포넌트·리액트·앵귤러) 고르기. 디자인 시스템 밑줄 탭(<rbui-tabs>)의 탭 목록만 쓴다.
+// 구현(웹 컴포넌트·리액트·앵귤러) 고르기. 디자인 시스템 밑줄 탭(<hkui-tabs>)의 탭 목록만 쓴다.
 // 고른 값은 루트 data-site-impl과 저장소에 두어 다른 페이지에서도 이어지고,
-// 바뀌면 문서에 rbui:impl-change를 알려 예시 무대와 API 표가 따라간다.
+// 바뀌면 문서에 hkui:impl-change를 알려 예시 무대와 API 표가 따라간다.
 // 한 페이지에 여러 번 놓여도(문서 머리·전체화면 샌드박스 윗줄) 모두 같은 값을 보인다.
 // 밑줄 아래 가는 선은 담는 칸이 긋는다. 칸의 선이 탭 목록 밖까지 이어지도록 탭 목록 자신의 선은 지운다.
 import { IMPL_LABELS } from "../lib/impl-labels";
@@ -19,13 +19,13 @@ const IMPLS = (["wc", "react", "angular"] as const).map((value) => ({
 ---
 
 <div class="impl-choice">
-  <rbui-tabs variant="plain" size={size} label="구현 선택" data-impl-tabs>
+  <hkui-tabs variant="plain" size={size} label="구현 선택" data-impl-tabs>
     {IMPLS.map((impl) => (
       <button slot="tab" value={impl.value}>
         {impl.label}
       </button>
     ))}
-  </rbui-tabs>
+  </hkui-tabs>
   <script is:inline>
     // 첫 그림 전에 기억해 둔 구현을 루트에 적용하고 바로 앞 탭 목록이 그 값을 고르게 해,
     // 다른 구현의 무대·코드나 밑줄이 잠깐 보이지 않게 한다. 앞서 놓인 고르기가 이미 적용했으면 저장소를 다시 읽지 않는다.
@@ -34,7 +34,7 @@ const IMPLS = (["wc", "react", "angular"] as const).map((value) => ({
       const root = document.documentElement;
       if (!root.dataset.siteImpl) {
         try {
-          const saved = localStorage.getItem("rbui-site-impl");
+          const saved = localStorage.getItem("hkui-site-impl");
           if (saved === "react" || saved === "angular") root.dataset.siteImpl = saved;
         } catch {
           // 저장소에 접근할 수 없으면 웹 컴포넌트를 보여 준다.
@@ -52,7 +52,7 @@ const IMPLS = (["wc", "react", "angular"] as const).map((value) => ({
   type TabsElement = HTMLElement & { value?: string };
 
   const root = document.documentElement;
-  const STORAGE_KEY = "rbui-site-impl";
+  const STORAGE_KEY = "hkui-site-impl";
   const allTabs = () => document.querySelectorAll<TabsElement>("[data-impl-tabs]");
   const current = () => root.dataset.siteImpl ?? "wc";
 
@@ -73,7 +73,7 @@ const IMPLS = (["wc", "react", "angular"] as const).map((value) => ({
       // 저장하지 못해도 이번 화면에는 적용된다.
     }
     show();
-    document.dispatchEvent(new Event("rbui:impl-change"));
+    document.dispatchEvent(new Event("hkui:impl-change"));
   };
 
   // 이 스크립트는 처음 한 번만 돈다. 사이트 안 이동으로 들어온 페이지의 고르기는 page-load에서 맞추고 연결한다.
@@ -106,7 +106,7 @@ const IMPLS = (["wc", "react", "angular"] as const).map((value) => ({
     min-width: 0;
   }
 
-  .impl-choice :global(.rbui-tabs-list) {
+  .impl-choice :global(.hkui-tabs-list) {
     box-shadow: none;
   }
 </style>

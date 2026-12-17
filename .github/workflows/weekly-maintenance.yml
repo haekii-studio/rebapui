@@ -41,7 +41,7 @@ jobs:
 
       - name: 브랜치 준비
         run: |
-          git config user.name "rebapui-bot"
+          git config user.name "haekii-ui-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           echo "BRANCH=chore/weekly-maintenance-$(date +%Y%m%d)" >> "$GITHUB_ENV"
           git checkout -B "chore/weekly-maintenance-$(date +%Y%m%d)"

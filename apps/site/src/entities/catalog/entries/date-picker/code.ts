@@ -19,9 +19,9 @@ function block(item: DatePickerValues, impl: Impl, spread: string | null) {
   }
   if (item.disabled) attrs.push("disabled");
   const list = attrs.join(" ");
-  if (impl === "wc") return `<rbui-date-picker ${list}></rbui-date-picker>`;
+  if (impl === "wc") return `<hkui-date-picker ${list}></hkui-date-picker>`;
   if (impl === "react") return `<DatePicker ${list} />`;
-  return `<div rbuiDatePicker ${list}></div>`;
+  return `<div hkuiDatePicker ${list}></div>`;
 }
 
 export const datePickerCode = (items: Values[], impl: Impl, spread: string | null) =>

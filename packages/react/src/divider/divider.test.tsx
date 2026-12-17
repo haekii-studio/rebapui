@@ -1,4 +1,4 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import axe from "axe-core";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
@@ -12,7 +12,7 @@ describe("Divider", () => {
         <Divider decorative />
       </div>,
     );
-    const [line, decorative] = container.querySelectorAll<HTMLElement>(".rbui-divider");
+    const [line, decorative] = container.querySelectorAll<HTMLElement>(".hkui-divider");
     expect(line.localName).toBe("hr");
     expect(line.hasAttribute("aria-hidden")).toBe(false);
     expect(line.getBoundingClientRect().width).toBe(200);
@@ -32,7 +32,7 @@ describe("Divider", () => {
         </Divider>
       </main>,
     );
-    const [vertical, labeled] = container.querySelectorAll<HTMLElement>(".rbui-divider");
+    const [vertical, labeled] = container.querySelectorAll<HTMLElement>(".hkui-divider");
     expect(vertical.getAttribute("role")).toBe("separator");
     expect(vertical.getAttribute("aria-orientation")).toBe("vertical");
     expect(vertical.dataset.orientation).toBe("vertical");
@@ -62,7 +62,7 @@ describe("Divider", () => {
       </div>,
     );
     const [dashed, dotted, wavy, vertical, solid] =
-      container.querySelectorAll<HTMLElement>(".rbui-divider");
+      container.querySelectorAll<HTMLElement>(".hkui-divider");
     expect(dashed.localName).toBe("hr");
     expect(dashed.dataset.variant).toBe("dashed");
     expect(getComputedStyle(dashed).maskImage).toContain("repeating-linear-gradient");

@@ -1,7 +1,7 @@
 // 바텀 시트의 끌어 닫기·막 누르기·비모달 Esc 처리. 웹 컴포넌트·React·Angular가 이 모듈 하나를 함께 쓴다.
 
 const INTERACTIVE = "input, select, textarea, button, a, label, [role='slider'], [contenteditable]";
-const BODY = ".rbui-bottom-sheet-body";
+const BODY = ".hkui-bottom-sheet-body";
 const DISMISS_DISTANCE = 80;
 
 /**

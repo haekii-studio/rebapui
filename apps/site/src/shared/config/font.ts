@@ -14,9 +14,9 @@ const NOTO_SERIF = {
 };
 
 const FONT_BODY = {
-  storageKey: "rbui-site-font-body",
+  storageKey: "hkui-site-font-body",
   attribute: "siteFontBody",
-  slot: "--rbui-thm-font-sans",
+  slot: "--hkui-thm-font-sans",
   fallback: "theme",
   label: "본문 글꼴",
   options: [
@@ -27,9 +27,9 @@ const FONT_BODY = {
 } as const;
 
 const FONT_HEADING = {
-  storageKey: "rbui-site-font-heading",
+  storageKey: "hkui-site-font-heading",
   attribute: "siteFontHeading",
-  slot: "--rbui-thm-font-heading",
+  slot: "--hkui-thm-font-heading",
   fallback: "theme",
   label: "제목 글꼴",
   options: [
@@ -41,9 +41,9 @@ const FONT_HEADING = {
 
 // 영문 글꼴은 한글이 없으므로 목록 맨 앞에 붙어 영문·숫자만 바꾼다(조립은 디자인 시스템 sys 토큰이 한다).
 const FONT_LATIN = {
-  storageKey: "rbui-site-font-latin",
+  storageKey: "hkui-site-font-latin",
   attribute: "siteFontLatin",
-  slot: "--rbui-thm-font-latin",
+  slot: "--hkui-thm-font-latin",
   fallback: "theme",
   label: "영문 글꼴",
   options: [

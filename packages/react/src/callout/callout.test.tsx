@@ -1,5 +1,5 @@
-import "@rebap-ui/styles/css";
-import { configureIcons, resetIcons } from "@rebap-ui/core/icons";
+import "@haekii-studio/ui-styles/css";
+import { configureIcons, resetIcons } from "@haekii-studio/ui-core/icons";
 import axe from "axe-core";
 import { describe, expect, it, vi } from "vitest";
 import { render } from "vitest-browser-react";
@@ -15,7 +15,7 @@ describe("Callout", () => {
         </Callout>
       </main>,
     );
-    const box = container.querySelector<HTMLElement>(".rbui-callout")!;
+    const box = container.querySelector<HTMLElement>(".hkui-callout")!;
     expect(box.dataset.color).toBe("danger");
     expect(box.dataset.variant).toBe("filled");
     expect(box.dataset.size).toBe("l");
@@ -46,7 +46,7 @@ describe("Callout", () => {
     );
     const icon = (id: string) => container.querySelector(`#${id} > [slot="icon"]`);
     const brand = icon("brand")!;
-    expect(brand.hasAttribute("data-rbui-default-icon")).toBe(true);
+    expect(brand.hasAttribute("data-hkui-default-icon")).toBe(true);
     expect(brand.getAttribute("aria-hidden")).toBe("true");
     expect(brand.querySelector("svg")).not.toBeNull();
     expect(icon("warning")!.innerHTML).not.toBe(brand.innerHTML);
@@ -74,7 +74,7 @@ describe("Callout", () => {
     for (const id of ["prop", "child"]) {
       const icons = container.querySelectorAll(`#${id} > [slot="icon"]`);
       expect(icons).toHaveLength(1);
-      expect(container.querySelector(`#${id} [data-rbui-default-icon]`)).toBeNull();
+      expect(container.querySelector(`#${id} [data-hkui-default-icon]`)).toBeNull();
     }
     configureIcons({ success: '<svg class="custom-success" viewBox="0 0 24 24"></svg>' });
     await vi.waitFor(() =>

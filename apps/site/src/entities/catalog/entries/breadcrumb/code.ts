@@ -18,14 +18,14 @@ function block(item: BreadcrumbValues, impl: Impl, spread: string | null) {
     const lines = entries.map((entry) =>
       entry.href ? `  <a href="${entry.href}">${entry.label}</a>` : `  <span>${entry.label}</span>`,
     );
-    return [`<rbui-breadcrumb${attrs}>`, ...lines, "</rbui-breadcrumb>"].join("\n");
+    return [`<hkui-breadcrumb${attrs}>`, ...lines, "</hkui-breadcrumb>"].join("\n");
   }
   const lines = entries.map((entry) =>
     entry.href
       ? `    <li><a routerLink="${entry.href}">${entry.label}</a></li>`
       : `    <li><span aria-current="page">${entry.label}</span></li>`,
   );
-  return [`<nav rbuiBreadcrumb${attrs}>`, "  <ol>", ...lines, "  </ol>", "</nav>"].join("\n");
+  return [`<nav hkuiBreadcrumb${attrs}>`, "  <ol>", ...lines, "  </ol>", "</nav>"].join("\n");
 }
 
 export const breadcrumbCode = (items: Values[], impl: Impl, spread: string | null) =>

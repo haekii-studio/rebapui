@@ -12,18 +12,18 @@ function block(item: ModalDialogValues, impl: Impl, spread: string | null) {
   const close = `command="close" commandfor="${T.id}"`;
   if (impl === "wc")
     return [
-      `<rbui-button variant="filled" ${open}>${T.trigger}</rbui-button>`,
-      `<rbui-modal-dialog id="${T.id}"${attrs} label="${T.title}">`,
+      `<hkui-button variant="filled" ${open}>${T.trigger}</hkui-button>`,
+      `<hkui-modal-dialog id="${T.id}"${attrs} label="${T.title}">`,
       `  <h2>${T.title}</h2>`,
       `  <p>${T.body}</p>`,
-      `  <rbui-text-field>`,
+      `  <hkui-text-field>`,
       `    <input name="name" aria-label="${T.field}" value="${T.value}" />`,
-      `  </rbui-text-field>`,
+      `  </hkui-text-field>`,
       `  <footer>`,
-      `    <rbui-button variant="outlined" ${close}>취소</rbui-button>`,
-      `    <rbui-button ${close}>저장</rbui-button>`,
+      `    <hkui-button variant="outlined" ${close}>취소</hkui-button>`,
+      `    <hkui-button ${close}>저장</hkui-button>`,
       `  </footer>`,
-      `</rbui-modal-dialog>`,
+      `</hkui-modal-dialog>`,
     ].join("\n");
   if (impl === "react")
     return [
@@ -39,14 +39,14 @@ function block(item: ModalDialogValues, impl: Impl, spread: string | null) {
       `</ModalDialog>`,
     ].join("\n");
   return [
-    `<button rbuiButton variant="filled" ${open}>${T.trigger}</button>`,
-    `<dialog rbuiModalDialog id="${T.id}"${attrs} label="${T.title}">`,
+    `<button hkuiButton variant="filled" ${open}>${T.trigger}</button>`,
+    `<dialog hkuiModalDialog id="${T.id}"${attrs} label="${T.title}">`,
     `  <h2>${T.title}</h2>`,
     `  <p>${T.body}</p>`,
-    `  <input rbuiTextField name="name" aria-label="${T.field}" value="${T.value}" />`,
+    `  <input hkuiTextField name="name" aria-label="${T.field}" value="${T.value}" />`,
     `  <footer>`,
-    `    <button rbuiButton variant="outlined" ${close}>취소</button>`,
-    `    <button rbuiButton ${close}>저장</button>`,
+    `    <button hkuiButton variant="outlined" ${close}>취소</button>`,
+    `    <button hkuiButton ${close}>저장</button>`,
     `  </footer>`,
     `</dialog>`,
   ].join("\n");

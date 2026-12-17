@@ -1,4 +1,4 @@
-import type { Contract } from "@rebap-ui/styles/contract";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode, TableHTMLAttributes } from "react";
 
 type TableContract = Contract["table"];
@@ -14,13 +14,13 @@ export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
   striped?: boolean;
   /** 스크롤할 때 머리 줄을 위에 고정. 감싸는 상자에 maxHeight를 주면 상자 안에서 고정된다 */
   stickyHeader?: boolean;
-  /** 감싸는 가로 스크롤 상자(.rbui-table-scroll)에 넘길 속성(style·tabIndex·aria-label 등) */
+  /** 감싸는 가로 스크롤 상자(.hkui-table-scroll)에 넘길 속성(style·tabIndex·aria-label 등) */
   scrollProps?: HTMLAttributes<HTMLDivElement>;
   children?: ReactNode;
 }
 
 /**
- * 표. 웹 컴포넌트와 같이 가로 스크롤 상자(.rbui-table-scroll) 안에 `<table class="rbui-table">`을 그린다.
+ * 표. 웹 컴포넌트와 같이 가로 스크롤 상자(.hkui-table-scroll) 안에 `<table class="hkui-table">`을 그린다.
  * 머리 칸·정렬(aria-sort)·행 선택은 표준 표 마크업(thead·th·tr)으로 children에 적는다.
  */
 export function Table({
@@ -36,11 +36,11 @@ export function Table({
   return (
     <div
       {...scrollRest}
-      className={scrollClassName ? `rbui-table-scroll ${scrollClassName}` : "rbui-table-scroll"}
+      className={scrollClassName ? `hkui-table-scroll ${scrollClassName}` : "hkui-table-scroll"}
     >
       <table
         {...rest}
-        className={className ? `rbui-table ${className}` : "rbui-table"}
+        className={className ? `hkui-table ${className}` : "hkui-table"}
         data-size={size}
         data-striped={striped ? "" : undefined}
         data-sticky-header={stickyHeader ? "" : undefined}
@@ -57,7 +57,7 @@ export interface TableSortButtonProps extends ButtonHTMLAttributes<HTMLButtonEle
 }
 
 /**
- * 표 머리 칸의 정렬 버튼(.rbui-table-sort). 정렬 상태는 버튼이 아니라 감싸는 th의 aria-sort로 알리고,
+ * 표 머리 칸의 정렬 버튼(.hkui-table-sort). 정렬 상태는 버튼이 아니라 감싸는 th의 aria-sort로 알리고,
  * 그 값이 화살표 방향을 정한다.
  */
 export function TableSortButton({ className, type = "button", ...rest }: TableSortButtonProps) {
@@ -65,7 +65,7 @@ export function TableSortButton({ className, type = "button", ...rest }: TableSo
     <button
       {...rest}
       type={type}
-      className={className ? `rbui-table-sort ${className}` : "rbui-table-sort"}
+      className={className ? `hkui-table-sort ${className}` : "hkui-table-sort"}
     />
   );
 }

@@ -1,34 +1,34 @@
 import { booleanAttribute, Component, DestroyRef, ElementRef, inject, input } from "@angular/core";
-import { attachSheetGestures } from "@rebap-ui/core/sheet-gestures";
-import type { Contract } from "@rebap-ui/styles/contract";
+import { attachSheetGestures } from "@haekii-studio/ui-core/sheet-gestures";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 
 type BottomSheetContract = Contract["bottomSheet"];
 
 /**
- * 바텀 시트. 원래 dialog 요소에 붙여 디자인 시스템 CSS(.rbui-bottom-sheet)의 시트로 만든다.
- * 안쪽 내용은 스크롤되는 본문 영역(.rbui-bottom-sheet-body)에 놓인다. 높이는 내용만큼이고,
+ * 바텀 시트. 원래 dialog 요소에 붙여 디자인 시스템 CSS(.hkui-bottom-sheet)의 시트로 만든다.
+ * 안쪽 내용은 스크롤되는 본문 영역(.hkui-bottom-sheet-body)에 놓인다. 높이는 내용만큼이고,
  * 화면 상한을 넘으면 본문만 안에서 스크롤된다.
  * 모달은 command="show-modal" commandfor="id"나 showModal()로 열고, 뒤 화면을 함께 쓰는 비모달은 show()로 연다.
  * 시트를 아래로 끌어 닫고 바깥 막을 눌러 닫을 수 있으며, 비모달 시트는 Esc로도 닫힌다.
  *
  * @example
  * ```html
- * <button rbuiButton command="show-modal" commandfor="share">공유</button>
- * <dialog rbuiBottomSheet id="share" label="공유 방법">…</dialog>
+ * <button hkuiButton command="show-modal" commandfor="share">공유</button>
+ * <dialog hkuiBottomSheet id="share" label="공유 방법">…</dialog>
  * ```
  */
 @Component({
-  selector: "dialog[rbuiBottomSheet]",
+  selector: "dialog[hkuiBottomSheet]",
   host: {
-    class: "rbui-bottom-sheet",
+    class: "hkui-bottom-sheet",
     "[attr.closedby]": 'nonModal() ? "none" : "any"',
     "[attr.data-backdrop]": "backdrop() ?? null",
     "[attr.data-material]": "material() || null",
     "[attr.aria-label]": "label()",
   },
-  template: '<div class="rbui-bottom-sheet-body"><ng-content /></div>',
+  template: '<div class="hkui-bottom-sheet-body"><ng-content /></div>',
 })
-export class RbuiBottomSheet {
+export class HkuiBottomSheet {
   /**
    * 뒤 막의 모양. transparent는 뒤를 어둡게 가리지 않되 바깥 누르기로 닫고 뒤 클릭을 막는다
    * @default "dimmed"

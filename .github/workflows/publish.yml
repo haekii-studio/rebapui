@@ -1,4 +1,4 @@
-# 공개 패키지(@rebap-ui/*)를 npm Trusted Publishing(OIDC)으로 배포한다.
+# 공개 패키지(@haekii-studio/ui-*)를 npm Trusted Publishing(OIDC)으로 배포한다.
 # 최초 1회 배포로 npm 패키지가 생성된 뒤 각 패키지 설정에서 이 워크플로를 Trusted Publisher로 연결해 둔다.
 name: Publish Packages
 on:
@@ -33,7 +33,7 @@ jobs:
         with:
           node-version: 24
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @rebap-ui/web-components exec playwright install --with-deps chromium
+      - run: pnpm --filter @haekii-studio/ui-web-components exec playwright install --with-deps chromium
       - run: pnpm check
       - name: Publish to npm (OIDC + Provenance)
         run: |

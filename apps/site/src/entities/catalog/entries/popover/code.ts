@@ -8,10 +8,10 @@ function block(item: PopoverValues, impl: Impl) {
   const material = item.material ? ` material="${item.material}"` : "";
   if (impl === "wc")
     return [
-      `<rbui-button variant="filled" popovertarget="view-options">${item.trigger}</rbui-button>`,
-      `<rbui-popover id="view-options"${material} label="${item.trigger}">`,
+      `<hkui-button variant="filled" popovertarget="view-options">${item.trigger}</hkui-button>`,
+      `<hkui-popover id="view-options"${material} label="${item.trigger}">`,
       body,
-      `</rbui-popover>`,
+      `</hkui-popover>`,
     ].join("\n");
   if (impl === "react")
     return [
@@ -21,8 +21,8 @@ function block(item: PopoverValues, impl: Impl) {
       `</Popover>`,
     ].join("\n");
   return [
-    `<button rbuiButton variant="filled" popovertarget="view-options">${item.trigger}</button>`,
-    `<div rbuiPopover id="view-options"${material} label="${item.trigger}">`,
+    `<button hkuiButton variant="filled" popovertarget="view-options">${item.trigger}</button>`,
+    `<div hkuiPopover id="view-options"${material} label="${item.trigger}">`,
     body,
     `</div>`,
   ].join("\n");

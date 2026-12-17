@@ -1,16 +1,16 @@
-import { getStatusIconSlot } from "@rebap-ui/core/icons";
+import { getStatusIconSlot } from "@haekii-studio/ui-core/icons";
 import {
   connect,
-  createRbuiToastStore,
+  createHkuiToastStore,
   group,
   machine,
   toZagToastOptions,
   type GroupService,
   type Options,
-  type RbuiToastMeta,
+  type HkuiToastMeta,
   type Store,
-} from "@rebap-ui/core/toast";
-import type { Contract } from "@rebap-ui/styles/contract";
+} from "@haekii-studio/ui-core/toast";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import { normalizeProps, useMachine } from "@zag-js/react";
 import {
   createContext,
@@ -75,17 +75,17 @@ type ToastData = Options<string> & { id: string };
 
 /**
  * 토스트 알림판. 앱을 한 번 감싸 두면 안쪽 어디서든 useToast()로 결과 알림을 띄운다.
- * 웹 컴포넌트(`<rbui-toaster>`)와 같이 알림판(.rbui-toaster)을 처음부터 popover로 띄워 두고 aria-live="polite"로 읽힌다.
+ * 웹 컴포넌트(`<hkui-toaster>`)와 같이 알림판(.hkui-toaster)을 처음부터 popover로 띄워 두고 aria-live="polite"로 읽힌다.
  * 새 토스트는 아래에 쌓이고, 알림판에 마우스를 올리거나 초점이 들어가 있는 동안에는 모든 토스트가 기다린다.
- * 대기열·쌓기·멈추기·닫기는 `@rebap-ui/core`의 Zag.js 토스트 기계가, 생김새는 디자인 시스템 CSS가 맡는다.
+ * 대기열·쌓기·멈추기·닫기는 `@haekii-studio/ui-core`의 Zag.js 토스트 기계가, 생김새는 디자인 시스템 CSS가 맡는다.
  */
 export function ToastProvider({ label = "알림", children }: ToastProviderProps) {
   const [value] = useState<ToastContextValue>(() => ({
-    store: createRbuiToastStore(),
+    store: createHkuiToastStore(),
     icons: new Map(),
   }));
   const { store } = value;
-  // 부분 영역 테마([data-rbui-theme]) 안에 있으면 알림판을 그 영역 안에 그려 테마 재질을 물려받게 한다.
+  // 부분 영역 테마([data-hkui-theme]) 안에 있으면 알림판을 그 영역 안에 그려 테마 재질을 물려받게 한다.
   const { ref: anchorRef, mounted, container } = useThemePortal();
   return (
     <StoreContext.Provider value={value}>
@@ -101,7 +101,7 @@ function Toaster({ store, label }: { store: Store<string>; label: string }) {
   const id = useId();
   const service = useMachine(group.machine, { id, store });
   const api = group.connect(service, normalizeProps);
-  // 알림판 자리와 쌓는 방향은 .rbui-toaster CSS가 정한다. zag의 고정 좌표·z-index와 단축키가 붙은 이름은 쓰지 않는다.
+  // 알림판 자리와 쌓는 방향은 .hkui-toaster CSS가 정한다. zag의 고정 좌표·z-index와 단축키가 붙은 이름은 쓰지 않는다.
   const groupProps = omitProps(api.getGroupProps({ label }), ["style", "aria-label"]);
   const show = useCallback((node: HTMLElement | null) => {
     if (node && !node.matches(":popover-open")) node.showPopover();
@@ -111,7 +111,7 @@ function Toaster({ store, label }: { store: Store<string>; label: string }) {
     <section
       {...groupProps}
       ref={show}
-      className="rbui-toaster"
+      className="hkui-toaster"
       aria-label={label}
       popover="manual"
     >
@@ -142,7 +142,7 @@ function ToastItem({
     translations: { closeTriggerLabel: "알림 닫기" },
   });
   const api = connect(service, normalizeProps);
-  // 겹쳐 쌓는 절대 위치 좌표와 애니메이션 변수(style)는 .rbui-toaster가 세로 flex로 쌓으므로 쓰지 않는다.
+  // 겹쳐 쌓는 절대 위치 좌표와 애니메이션 변수(style)는 .hkui-toaster가 세로 flex로 쌓으므로 쓰지 않는다.
   // 알림판이 이미 aria-live="polite"라 토스트마다 status를 주면 두 번 읽힌다. 위험 토스트만 role="alert"를 준다.
   // 역할이 없는 요소에는 이름(aria-labelledby·aria-describedby)을 붙이지 못한다. 내용은 알림판이 그대로 읽는다.
   // 토스트 면 자체는 Tab 초점을 받지 않는다. 안의 버튼에 초점이 있을 때 Esc로 닫는 것은 그대로 된다.
@@ -153,31 +153,31 @@ function ToastItem({
     "aria-describedby",
     "tabIndex",
   ]);
-  const meta = toast.meta as RbuiToastMeta | undefined;
+  const meta = toast.meta as HkuiToastMeta | undefined;
   const color = meta?.color;
   const custom = useContext(StoreContext)?.icons.get(toast.id);
   const closeIcon = useIconSvg("close");
   return (
     <div
       {...rootProps}
-      className="rbui-toast"
+      className="hkui-toast"
       data-color={color && color !== "neutral" ? color : undefined}
       data-material={meta?.material}
       role={color === "danger" ? "alert" : undefined}
     >
       <ToastIcon custom={custom} meta={meta} />
-      <p {...api.getTitleProps()} className="rbui-toast-title">
+      <p {...api.getTitleProps()} className="hkui-toast-title">
         {toast.title}
       </p>
       {toast.description && (
-        <p {...api.getDescriptionProps()} className="rbui-toast-description">
+        <p {...api.getDescriptionProps()} className="hkui-toast-description">
           {toast.description}
         </p>
       )}
       {toast.action && (
         <button
           {...api.getActionTriggerProps()}
-          className="rbui-toast-action rbui-button"
+          className="hkui-toast-action hkui-button"
           data-variant="outlined"
           data-size="s"
         >
@@ -186,7 +186,7 @@ function ToastItem({
       )}
       <button
         {...api.getCloseTriggerProps()}
-        className="rbui-toast-close"
+        className="hkui-toast-close"
         dangerouslySetInnerHTML={{ __html: closeIcon }}
       />
     </div>
@@ -194,13 +194,13 @@ function ToastItem({
 }
 
 /** 제목 앞 아이콘. 쓰는 쪽 요소, SVG 문자열, 색에 맞는 기본 아이콘 순으로 고른다. 꾸밈이라 aria-hidden으로 둔다. */
-function ToastIcon({ custom, meta }: { custom: ReactNode; meta: RbuiToastMeta | undefined }) {
+function ToastIcon({ custom, meta }: { custom: ReactNode; meta: HkuiToastMeta | undefined }) {
   const slot =
     custom === undefined && meta?.icon === undefined ? getStatusIconSlot(meta?.color) : undefined;
   const markup = useIconSvg(slot);
   if (custom !== undefined)
     return (
-      <span className="rbui-toast-icon" aria-hidden="true">
+      <span className="hkui-toast-icon" aria-hidden="true">
         {custom}
       </span>
     );
@@ -208,7 +208,7 @@ function ToastIcon({ custom, meta }: { custom: ReactNode; meta: RbuiToastMeta | 
   if (!svg) return null;
   return (
     <span
-      className="rbui-toast-icon"
+      className="hkui-toast-icon"
       aria-hidden="true"
       dangerouslySetInnerHTML={{ __html: svg }}
     />
@@ -232,7 +232,7 @@ export function useToast() {
           return store.create(toZagToastOptions({ ...options, icon }));
         if (icon === null || typeof icon === "boolean")
           return store.create(toZagToastOptions({ ...options, icon: false }));
-        const id = `rbui-toast-icon-${++nextIconId}`;
+        const id = `hkui-toast-icon-${++nextIconId}`;
         icons.set(id, icon);
         return store.create(toZagToastOptions({ ...options, id }));
       },

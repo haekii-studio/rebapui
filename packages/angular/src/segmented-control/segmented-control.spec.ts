@@ -1,11 +1,11 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import axe from "axe-core";
-import { RbuiSegmentedControl } from "./segmented-control";
+import { HkuiSegmentedControl } from "./segmented-control";
 
 @Component({
-  imports: [RbuiSegmentedControl],
-  template: `<rbui-segmented-control
+  imports: [HkuiSegmentedControl],
+  template: `<hkui-segmented-control
     label="보기"
     size="s"
     [options]="options"
@@ -21,12 +21,12 @@ class Host {
   readonly value = signal<string | undefined>(undefined);
 }
 
-describe("RbuiSegmentedControl", () => {
+describe("HkuiSegmentedControl", () => {
   it("웹 컴포넌트와 같이 라디오 묶음을 그리고, 고르면 값이 바뀐다", async () => {
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
-    const group = element.querySelector<HTMLElement>(".rbui-segmented-control")!;
+    const group = element.querySelector<HTMLElement>(".hkui-segmented-control")!;
     expect(group.getAttribute("role")).toBe("radiogroup");
     expect(group.dataset["size"]).toBe("s");
     const radios = [...element.querySelectorAll<HTMLInputElement>("input")];

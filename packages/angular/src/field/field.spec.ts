@@ -1,30 +1,30 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import axe from "axe-core";
-import { RbuiDatePicker } from "../date-picker/date-picker";
-import { RbuiSelect } from "../select/select";
-import { RbuiTextField } from "../text-field/text-field";
-import { RbuiTextarea } from "../textarea/textarea";
-import { RbuiField, RbuiFieldGroup } from "./field";
+import { HkuiDatePicker } from "../date-picker/date-picker";
+import { HkuiSelect } from "../select/select";
+import { HkuiTextField } from "../text-field/text-field";
+import { HkuiTextarea } from "../textarea/textarea";
+import { HkuiField, HkuiFieldGroup } from "./field";
 
 @Component({
-  imports: [RbuiField, RbuiFieldGroup, RbuiSelect, RbuiTextField, RbuiTextarea],
+  imports: [HkuiField, HkuiFieldGroup, HkuiSelect, HkuiTextField, HkuiTextarea],
   template: `<main>
-    <div rbuiFieldGroup>
+    <div hkuiFieldGroup>
       <div
-        rbuiField
+        hkuiField
         label="프로젝트 이름"
         description="팀원에게 보이는 이름입니다."
         required
         [error]="error()"
       >
-        <input rbuiTextField name="name" />
+        <input hkuiTextField name="name" />
       </div>
-      <div rbuiField label="설명" orientation="horizontal" disabled>
-        <textarea rbuiTextarea name="summary" aria-describedby="hint"></textarea>
+      <div hkuiField label="설명" orientation="horizontal" disabled>
+        <textarea hkuiTextarea name="summary" aria-describedby="hint"></textarea>
       </div>
-      <div rbuiField label="공개 범위" htmlFor="visibility">
-        <select rbuiSelect name="visibility">
+      <div hkuiField label="공개 범위" htmlFor="visibility">
+        <select hkuiSelect name="visibility">
           <option>팀 전체</option>
         </select>
       </div>
@@ -37,17 +37,17 @@ class Host {
 }
 
 @Component({
-  imports: [RbuiField, RbuiDatePicker],
+  imports: [HkuiField, HkuiDatePicker],
   template: `<main>
     <div
-      rbuiField
+      hkuiField
       label="마감일"
       description="팀 일정에 함께 보입니다."
       required
       [error]="error()"
       [disabled]="disabled()"
     >
-      <div rbuiDatePicker name="due" [(value)]="due"></div>
+      <div hkuiDatePicker name="due" [(value)]="due"></div>
     </div>
   </main>`,
 })
@@ -61,25 +61,25 @@ const render = async () => {
   const fixture = TestBed.createComponent(Host);
   await fixture.whenStable();
   const element = fixture.nativeElement as HTMLElement;
-  const fields = [...element.querySelectorAll<HTMLElement>(".rbui-field")];
+  const fields = [...element.querySelectorAll<HTMLElement>(".hkui-field")];
   return { fixture, element, fields };
 };
 
-describe("RbuiField", () => {
+describe("HkuiField", () => {
   it("라벨·입력 칸·도움말을 한 묶음으로 그리고 for·id·aria-describedby·required로 잇는다", async () => {
     const { element, fields } = await render();
     const [name] = fields;
     const label = name.querySelector("label")!;
     const input = name.querySelector("input")!;
-    const description = name.querySelector(".rbui-field-description")!;
-    expect(element.querySelector(".rbui-field-group")).not.toBeNull();
-    expect(label.className).toBe("rbui-field-label");
+    const description = name.querySelector(".hkui-field-description")!;
+    expect(element.querySelector(".hkui-field-group")).not.toBeNull();
+    expect(label.className).toBe("hkui-field-label");
     expect(input.id).not.toBe("");
     expect(label.htmlFor).toBe(input.id);
     expect(input.getAttribute("aria-describedby")).toBe(description.id);
     expect(input.required).toBe(true);
     expect(name.hasAttribute("data-required")).toBe(true);
-    expect(label.querySelector(".rbui-field-required")?.getAttribute("aria-hidden")).toBe("true");
+    expect(label.querySelector(".hkui-field-required")?.getAttribute("aria-hidden")).toBe("true");
 
     label.click();
     expect(document.activeElement).toBe(input);
@@ -92,8 +92,8 @@ describe("RbuiField", () => {
     const input = name.querySelector("input")!;
     fixture.componentInstance.error.set("프로젝트 이름을 입력해 주세요.");
     await fixture.whenStable();
-    const error = name.querySelector(".rbui-field-error")!;
-    const description = name.querySelector(".rbui-field-description")!;
+    const error = name.querySelector(".hkui-field-error")!;
+    const description = name.querySelector(".hkui-field-description")!;
     expect(name.hasAttribute("data-invalid")).toBe(true);
     expect(error.getAttribute("role")).toBe("alert");
     expect(input.getAttribute("aria-invalid")).toBe("true");
@@ -102,7 +102,7 @@ describe("RbuiField", () => {
 
     fixture.componentInstance.error.set(undefined);
     await fixture.whenStable();
-    expect(name.querySelector(".rbui-field-error")).toBeNull();
+    expect(name.querySelector(".hkui-field-error")).toBeNull();
     expect(input.hasAttribute("aria-invalid")).toBe(false);
     expect(input.getAttribute("aria-describedby")).toBe(description.id);
   });
@@ -126,11 +126,11 @@ describe("RbuiField", () => {
     const fixture = TestBed.createComponent(DateHost);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
-    const field = element.querySelector<HTMLElement>(".rbui-field")!;
-    const trigger = field.querySelector<HTMLButtonElement>(".rbui-date-picker-trigger")!;
+    const field = element.querySelector<HTMLElement>(".hkui-field")!;
+    const trigger = field.querySelector<HTMLButtonElement>(".hkui-date-picker-trigger")!;
     const hidden = field.querySelector<HTMLInputElement>('input[type="hidden"]')!;
     const label = field.querySelector("label")!;
-    const description = field.querySelector(".rbui-field-description")!;
+    const description = field.querySelector(".hkui-field-description")!;
     expect(trigger.id).not.toBe("");
     expect(label.htmlFor).toBe(trigger.id);
     expect(hidden.id).toBe("");
@@ -143,7 +143,7 @@ describe("RbuiField", () => {
     fixture.componentInstance.error.set("마감일을 골라 주세요.");
     fixture.componentInstance.disabled.set(true);
     await fixture.whenStable();
-    const error = field.querySelector(".rbui-field-error")!;
+    const error = field.querySelector(".hkui-field-error")!;
     expect(trigger.getAttribute("aria-invalid")).toBe("true");
     expect(trigger.getAttribute("aria-describedby")).toBe(`${description.id} ${error.id}`);
     expect(trigger.disabled).toBe(true);

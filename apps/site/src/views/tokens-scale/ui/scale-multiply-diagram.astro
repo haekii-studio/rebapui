@@ -1,7 +1,7 @@
 ---
 // 조작 요소 높이가 정해지는 곱셈과, 테마 크기 배수 × 입력 방식 배수에 따른 버튼 높이 비교.
 // 값은 모두 원본 CSS에서 읽는다(버튼 기본 높이는 button.css, 배수는 테마 파일과 scale.css).
-import buttonCss from "@rbui-styles-src/components/button.css?raw";
+import buttonCss from "@hkui-styles-src/components/button.css?raw";
 import { POINTER_FACTORS, THEMES } from "@/shared/lib/design-tokens";
 import { DocDiagram } from "@/shared/ui";
 
@@ -100,7 +100,7 @@ const HEIGHT = GRID_Y + ROW_H * ROWS.length + 36;
             y1={top - 4}
             x2="480"
             y2={top - 4}
-            style="stroke: var(--rbui-sys-color-surface-border)"
+            style="stroke: var(--hkui-sys-color-surface-border)"
           />
           <text class="dg-text" x="0" y={top + 32}>
             {row.theme}

@@ -16,12 +16,12 @@ export interface ProgressBarProps extends Omit<
   label: string;
 }
 
-/** 프로그레스 바. 웹 컴포넌트와 같이 브라우저 기본 `<progress class="rbui-progress-bar">`를 그린다. */
+/** 프로그레스 바. 웹 컴포넌트와 같이 브라우저 기본 `<progress class="hkui-progress-bar">`를 그린다. */
 export function ProgressBar({ value, max = 100, label, className, ...rest }: ProgressBarProps) {
   return (
     <progress
       {...rest}
-      className={className ? `rbui-progress-bar ${className}` : "rbui-progress-bar"}
+      className={className ? `hkui-progress-bar ${className}` : "hkui-progress-bar"}
       value={value}
       max={max}
       aria-label={label}

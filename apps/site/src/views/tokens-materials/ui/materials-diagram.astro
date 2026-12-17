@@ -1,6 +1,6 @@
 ---
 // 재질(뒤가 비치는 정도)과 입체감(그림자 유무), 테마별 그림자 진하기를 한 그림에 둔다.
-// 그림자 진하기 칸은 각 테마 이름을 data-rbui-theme으로 걸어, 그 테마의 실제 그림자 색으로 그린다.
+// 그림자 진하기 칸은 각 테마 이름을 data-hkui-theme으로 걸어, 그 테마의 실제 그림자 색으로 그린다.
 import { THEMES } from "@/shared/lib/design-tokens";
 import { DocDiagram } from "@/shared/ui";
 
@@ -56,25 +56,25 @@ const SHADOWS = THEMES.map((theme, index) => ({
           y="24"
           width="480"
           height="144"
-          style="fill: var(--rbui-sys-color-surface-default)"
+          style="fill: var(--hkui-sys-color-surface-default)"
         ></rect>
         <circle
           cx="120"
           cy="70"
           r="58"
-          style="fill: var(--rbui-sys-color-warning-fill-loud)"
+          style="fill: var(--hkui-sys-color-warning-fill-loud)"
         ></circle>
         <circle
           cx="360"
           cy="140"
           r="64"
-          style="fill: var(--rbui-sys-color-brand-fill-loud)"
+          style="fill: var(--hkui-sys-color-brand-fill-loud)"
         ></circle>
         <circle
           cx="250"
           cy="40"
           r="34"
-          style="fill: var(--rbui-sys-color-success-fill-loud)"
+          style="fill: var(--hkui-sys-color-success-fill-loud)"
         ></circle>
         {Array.from({ length: 13 }, (_, index) => (
           <line
@@ -82,7 +82,7 @@ const SHADOWS = THEMES.map((theme, index) => ({
             y1="168"
             x2={20 + index * 44}
             y2="24"
-            style="stroke: var(--rbui-sys-color-text-normal); stroke-width: 6; stroke-opacity: 0.35"
+            style="stroke: var(--hkui-sys-color-text-normal); stroke-width: 6; stroke-opacity: 0.35"
           />
         ))}
       </g>
@@ -114,7 +114,7 @@ const SHADOWS = THEMES.map((theme, index) => ({
         y={CARD_Y}
         width={CARD_W}
         height={CARD_H}
-        style="fill: var(--rbui-sys-color-surface-raised); fill-opacity: 0.66"
+        style="fill: var(--hkui-sys-color-surface-raised); fill-opacity: 0.66"
       ></rect>
     </g>
     <rect
@@ -123,7 +123,7 @@ const SHADOWS = THEMES.map((theme, index) => ({
       width={CARD_W}
       height={CARD_H}
       rx="12"
-      style="fill: none; stroke: var(--rbui-sys-color-surface-border); stroke-width: 1.5"
+      style="fill: none; stroke: var(--hkui-sys-color-surface-border); stroke-width: 1.5"
     ></rect>
 
     <!-- glass: 더 흐리고 더 비치는 면 + 대각선 광택 + 안쪽 림 -->
@@ -134,7 +134,7 @@ const SHADOWS = THEMES.map((theme, index) => ({
         y={CARD_Y}
         width={CARD_W}
         height={CARD_H}
-        style="fill: var(--rbui-sys-color-surface-raised); fill-opacity: 0.42"
+        style="fill: var(--hkui-sys-color-surface-raised); fill-opacity: 0.42"
       ></rect>
       <rect
         x={MATERIALS[2].x}
@@ -179,7 +179,7 @@ const SHADOWS = THEMES.map((theme, index) => ({
       height="56"
       rx="12"
       filter="url(#mat-shadow)"
-      style="fill: var(--rbui-sys-color-shadow)"
+      style="fill: var(--hkui-sys-color-shadow)"
     ></rect>
     <rect
       class="dg-surface"
@@ -208,7 +208,7 @@ const SHADOWS = THEMES.map((theme, index) => ({
       그림자 진하기 · 테마마다
     </text>
     {SHADOWS.map((shadow) => (
-      <g data-rbui-theme={shadow.theme}>
+      <g data-hkui-theme={shadow.theme}>
         <rect
           x={shadow.x}
           y="336"
@@ -216,7 +216,7 @@ const SHADOWS = THEMES.map((theme, index) => ({
           height="56"
           rx="12"
           filter="url(#mat-shadow)"
-          style="fill: var(--rbui-sys-color-shadow)"
+          style="fill: var(--hkui-sys-color-shadow)"
         />
         <rect
           class="dg-surface"

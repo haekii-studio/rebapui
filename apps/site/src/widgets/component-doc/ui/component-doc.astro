@@ -60,7 +60,7 @@ const shortName = guide.name.replace(/\(.*\)$/, "");
     <h2 id="usage">쓰임</h2>
     {/* 쓰임은 디자인 시스템 콜아웃으로 담는다. 쓸 때·쓰지 않을 때는 나란히, 대신 쓸 것은 한 줄 전체다. */}
     <div class="pair">
-      <div class="rbui-callout usage" data-color="success">
+      <div class="hkui-callout usage" data-color="success">
         <span class="usage-icon" slot="icon" aria-hidden="true">
           <Icon name="check" />
         </span>
@@ -71,7 +71,7 @@ const shortName = guide.name.replace(/\(.*\)$/, "");
           ))}
         </ul>
       </div>
-      <div class="rbui-callout usage" data-color="danger">
+      <div class="hkui-callout usage" data-color="danger">
         <span class="usage-icon" slot="icon" aria-hidden="true">
           <Icon name="close" />
         </span>
@@ -83,7 +83,7 @@ const shortName = guide.name.replace(/\(.*\)$/, "");
         </ul>
       </div>
     </div>
-    <div class="rbui-callout usage" data-color="neutral">
+    <div class="hkui-callout usage" data-color="neutral">
       <span class="usage-icon" slot="icon" aria-hidden="true">
         <Icon name="arrows-horizontal" />
       </span>
@@ -102,9 +102,9 @@ const shortName = guide.name.replace(/\(.*\)$/, "");
   <section aria-labelledby="accessibility">
     <h2 id="accessibility">접근성</h2>
     <div class="pair">
-      <div class="rbui-card a11y-card">
+      <div class="hkui-card a11y-card">
         <h3 slot="header" class="card-title">
-          <span class="rbui-badge card-mark" aria-hidden="true">
+          <span class="hkui-badge card-mark" aria-hidden="true">
             <Icon name="accessibility" />
           </span>
           알아 둘 것
@@ -117,9 +117,9 @@ const shortName = guide.name.replace(/\(.*\)$/, "");
       </div>
       {/* 스피너처럼 조작할 것이 없는 컴포넌트는 키보드 칸을 두지 않는다. */}
       {guide.keyboard.length > 0 && (
-        <div class="rbui-card a11y-card">
+        <div class="hkui-card a11y-card">
           <h3 slot="header" class="card-title">
-            <span class="rbui-badge card-mark" aria-hidden="true">
+            <span class="hkui-badge card-mark" aria-hidden="true">
               <Icon name="keyboard" />
             </span>
             키보드
@@ -171,7 +171,7 @@ const shortName = guide.name.replace(/\(.*\)$/, "");
     margin: 0;
     font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   h1 {
@@ -185,7 +185,7 @@ const shortName = guide.name.replace(/\(.*\)$/, "");
     margin: 0;
     font-size: 1.0625rem;
     line-height: 1.65;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   /*
@@ -199,8 +199,8 @@ const shortName = guide.name.replace(/\(.*\)$/, "");
     gap: 1rem;
     min-width: 0;
     margin-top: 0.5rem;
-    box-shadow: inset 0 calc(var(--rbui-sys-border-width-s) * -1) 0
-      var(--rbui-sys-color-surface-border);
+    box-shadow: inset 0 calc(var(--hkui-sys-border-width-s) * -1) 0
+      var(--hkui-sys-color-surface-border);
   }
 
   .impl-bar-end {
@@ -214,7 +214,7 @@ const shortName = guide.name.replace(/\(.*\)$/, "");
     width: 1.25rem;
     height: 1.25rem;
     /* 브랜드 로고는 채움, HTML 기호(자체 아이콘)는 선으로 그려서 둘 다 같은 흐린 색을 준다. */
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
     fill: currentColor;
   }
 
@@ -248,9 +248,9 @@ const shortName = guide.name.replace(/\(.*\)$/, "");
     width: 1.75rem;
     height: 1.75rem;
     margin: 0;
-    border-radius: var(--rbui-sys-radius-pill);
-    background: var(--rbui-sys-color-fill-normal);
-    color: var(--rbui-sys-color-on-normal);
+    border-radius: var(--hkui-sys-radius-pill);
+    background: var(--hkui-sys-color-fill-normal);
+    color: var(--hkui-sys-color-on-normal);
   }
 
   .usage-icon :global(svg) {
@@ -313,8 +313,8 @@ const shortName = guide.name.replace(/\(.*\)$/, "");
   .rows > * {
     margin: 0;
     padding-block: 0.625rem;
-    border-top: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
+    border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
   }
 
   .rows > :first-child {
@@ -343,7 +343,7 @@ const shortName = guide.name.replace(/\(.*\)$/, "");
 
   dd {
     margin: 0;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   .keys dt {
@@ -357,11 +357,11 @@ const shortName = guide.name.replace(/\(.*\)$/, "");
     display: inline-block;
     min-width: 1.5rem;
     padding: 0.0625rem 0.4375rem;
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
     border-bottom-width: 2px;
-    border-radius: var(--rbui-sys-radius-s);
-    background: var(--rbui-sys-color-neutral-fill-quiet);
+    border-radius: var(--hkui-sys-radius-s);
+    background: var(--hkui-sys-color-neutral-fill-quiet);
     font-size: 0.75rem;
     font-weight: 500;
     line-height: 1.5;

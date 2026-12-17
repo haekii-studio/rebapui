@@ -1,7 +1,7 @@
 /*
  * 옵트인 테마 slate. 기본 CSS(styles.css) 다음에 불러온다.
- * @rebap-ui/styles에 테마가 늘면 같은 이름의 파일을 여기 하나 더 둔다.
+ * @haekii-studio/ui-styles에 테마가 늘면 같은 이름의 파일을 여기 하나 더 둔다.
  *
- *   @import "@rebap-ui/angular/themes/slate.css";
+ *   @import "@haekii-studio/ui-angular/themes/slate.css";
  */
-@import "@rebap-ui/styles/themes/slate.css";
+@import "@haekii-studio/ui-styles/themes/slate.css";

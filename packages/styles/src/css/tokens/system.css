@@ -1,9 +1,9 @@
 /*
- * 시스템 토큰. 컴포넌트에 공개하는 값이고, 컴포넌트는 이 층(--rbui-sys-*)만 읽는다.
+ * 시스템 토큰. 컴포넌트에 공개하는 값이고, 컴포넌트는 이 층(--hkui-sys-*)만 읽는다.
  * 쓰임이 정해진 색(바탕·글자·색 9칸)과 크기 눈금(둥글기·테두리 두께, scale.css의 여백·글자 크기)이 함께 있다.
  * 모든 테마가 같은 규칙 한 벌을 쓰고, 팔레트 색 계단과 테마 설정값만 읽는다.
  *
- * 팔레트 색 칸의 이름은 `--rbui-pal-<색>-<밝기>`이고, 밝기는 oklch 명도(L)를 100배 한 값이다.
+ * 팔레트 색 칸의 이름은 `--hkui-pal-<색>-<밝기>`이고, 밝기는 oklch 명도(L)를 100배 한 값이다.
  * 어느 칸을 어디에 쓸지는 여기서만 정한다. 그래서 테마가 바뀌어도 이 파일과 컴포넌트는 바뀌지 않고,
  * 대비는 밝기 번호로 보장된다. 밝기 차이가 40이면 큰 글자·아이콘(3:1), 50이면 본문 글자(4.5:1)에 쓸 수 있다.
  *
@@ -11,11 +11,11 @@
  * 모양·글꼴·방식(둥글기·곡선·입체감·테두리 진하기·그림자 진하기·글꼴)은 팔레트를 거치지 않고 테마 설정값을 바로 읽는다.
  *
  * 색 역할 토큰
- *   --rbui-sys-color-<색>-<역할>-<세기>
+ *   --hkui-sys-color-<색>-<역할>-<세기>
  *     색     brand · neutral · success · warning · danger   (컴포넌트의 color 값)
  *     역할   fill(면) · border(테두리) · on(fill 위의 글자·아이콘)
  *     세기   quiet · normal · loud   (덜 눈에 띄는 것부터)
- *   컴포넌트는 색 이름이 없는 `--rbui-sys-color-<역할>-<세기>`만 쓰고, color 값이 그 칸을
+ *   컴포넌트는 색 이름이 없는 `--hkui-sys-color-<역할>-<세기>`만 쓰고, color 값이 그 칸을
  *   해당 색 묶음으로 바꿔 끼운다(아래 [data-color] 규칙). color가 없으면 neutral이다.
  *
  * 쓰는 곳 (색 토큰 문서 페이지가 이 목록을 읽는다. 색 9칸은 색 이름 없이 적는다)
@@ -42,84 +42,84 @@
  *   shadow             떠 있는 면 아래 그림자
  *   focus              키보드 초점 고리
  *
- * 선택자에 [data-rbui-theme]을 함께 두는 이유: 변수 안의 var()는 선언한 요소에서 풀린다.
+ * 선택자에 [data-hkui-theme]을 함께 두는 이유: 변수 안의 var()는 선언한 요소에서 풀린다.
  * 영역에 다른 테마 설정값을 걸었을 때 그 요소에서 다시 풀어야 안쪽이 그 값을 쓴다.
  */
 @layer theme {
-  :where(:root, [data-rbui-theme]) {
+  :where(:root, [data-hkui-theme]) {
     /* ---------- 바탕면과 글자 ---------- */
 
     /* 페이지 바탕, 그보다 떠 있는 면(창·메뉴), 그보다 들어간 면(사이드바·트랙), 면을 나누는 선. */
-    --rbui-sys-color-surface-default: light-dark(
-      var(--rbui-pal-neutral-99),
-      var(--rbui-pal-neutral-00)
+    --hkui-sys-color-surface-default: light-dark(
+      var(--hkui-pal-neutral-99),
+      var(--hkui-pal-neutral-00)
     );
-    --rbui-sys-color-surface-raised: light-dark(
-      var(--rbui-pal-neutral-100),
-      var(--rbui-pal-neutral-15)
+    --hkui-sys-color-surface-raised: light-dark(
+      var(--hkui-pal-neutral-100),
+      var(--hkui-pal-neutral-15)
     );
-    --rbui-sys-color-surface-lowered: light-dark(
-      var(--rbui-pal-neutral-98),
-      var(--rbui-pal-neutral-10)
+    --hkui-sys-color-surface-lowered: light-dark(
+      var(--hkui-pal-neutral-98),
+      var(--hkui-pal-neutral-10)
     );
-    --rbui-sys-color-surface-border: light-dark(
-      var(--rbui-pal-neutral-90),
-      var(--rbui-pal-neutral-20)
+    --hkui-sys-color-surface-border: light-dark(
+      var(--hkui-pal-neutral-90),
+      var(--hkui-pal-neutral-20)
     );
 
     /* 본문 글자, 도움말처럼 한 단계 흐린 글자, 링크. */
-    --rbui-sys-color-text-normal: light-dark(
-      var(--rbui-pal-neutral-15),
-      var(--rbui-pal-neutral-95)
+    --hkui-sys-color-text-normal: light-dark(
+      var(--hkui-pal-neutral-15),
+      var(--hkui-pal-neutral-95)
     );
-    --rbui-sys-color-text-quiet: light-dark(var(--rbui-pal-neutral-40), var(--rbui-pal-neutral-70));
-    --rbui-sys-color-text-link: light-dark(var(--rbui-pal-brand-40), var(--rbui-pal-brand-80));
+    --hkui-sys-color-text-quiet: light-dark(var(--hkui-pal-neutral-40), var(--hkui-pal-neutral-70));
+    --hkui-sys-color-text-link: light-dark(var(--hkui-pal-brand-40), var(--hkui-pal-brand-80));
 
     /* 비활성. 투명도(opacity) 대신 불투명한 중립 칸으로 칠해 뒤 배경이 비치지 않게 한다. */
-    --rbui-sys-color-disabled-fill: light-dark(
-      var(--rbui-pal-neutral-95),
-      var(--rbui-pal-neutral-15)
+    --hkui-sys-color-disabled-fill: light-dark(
+      var(--hkui-pal-neutral-95),
+      var(--hkui-pal-neutral-15)
     );
-    --rbui-sys-color-disabled-border: light-dark(
-      var(--rbui-pal-neutral-90),
-      var(--rbui-pal-neutral-20)
+    --hkui-sys-color-disabled-border: light-dark(
+      var(--hkui-pal-neutral-90),
+      var(--hkui-pal-neutral-20)
     );
-    --rbui-sys-color-disabled-text: light-dark(
-      var(--rbui-pal-neutral-60),
-      var(--rbui-pal-neutral-50)
+    --hkui-sys-color-disabled-text: light-dark(
+      var(--hkui-pal-neutral-60),
+      var(--hkui-pal-neutral-50)
     );
 
     /* 모달 뒤 백드롭. 바탕이 비치도록 반투명으로 둔다. */
-    --rbui-sys-color-overlay-modal: light-dark(
-      color-mix(in oklch, var(--rbui-pal-neutral-05) 35%, transparent),
-      color-mix(in oklch, var(--rbui-pal-neutral-05) 60%, transparent)
+    --hkui-sys-color-overlay-modal: light-dark(
+      color-mix(in oklch, var(--hkui-pal-neutral-05) 35%, transparent),
+      color-mix(in oklch, var(--hkui-pal-neutral-05) 60%, transparent)
     );
 
     /*
      * 떠 있는 면 아래 그림자. 테마의 그림자 진하기에 비례한다(100%일 때 라이트 16%, 다크 55% 불투명).
      * 다크에서는 바탕이 어두워 같은 진하기라도 더 짙게 섞어야 보인다.
      */
-    --rbui-sys-color-shadow: light-dark(
+    --hkui-sys-color-shadow: light-dark(
       color-mix(
         in oklch,
-        var(--rbui-pal-neutral-15) calc(var(--rbui-thm-shadow-strength) * 0.16),
+        var(--hkui-pal-neutral-15) calc(var(--hkui-thm-shadow-strength) * 0.16),
         transparent
       ),
       color-mix(
         in oklch,
-        var(--rbui-pal-neutral-05) calc(var(--rbui-thm-shadow-strength) * 0.55),
+        var(--hkui-pal-neutral-05) calc(var(--hkui-thm-shadow-strength) * 0.55),
         transparent
       )
     );
 
     /* 키보드 초점 고리 색. */
-    --rbui-sys-color-focus: light-dark(var(--rbui-pal-focus-50), var(--rbui-pal-focus-70));
+    --hkui-sys-color-focus: light-dark(var(--hkui-pal-focus-50), var(--hkui-pal-focus-70));
 
     /* 호버·눌림 때 면 위에 덮는 글자색의 양. color-mix(in oklch, <글자색> <양>, transparent)로 쓴다. */
-    --rbui-sys-color-mix-hover: 8%;
-    --rbui-sys-color-mix-active: 12%;
+    --hkui-sys-color-mix-hover: 8%;
+    --hkui-sys-color-mix-active: 12%;
     /* 호버 때 테두리 선에 섞는 글자색의 양. color-mix(in oklab, <선 색>, <글자색> <양>)으로 쓴다. */
-    --rbui-sys-color-mix-border-hover: 20%;
+    --hkui-sys-color-mix-border-hover: 20%;
 
     /* ---------- 색 9칸: 면·테두리·글자 × 조용·보통·강함 ---------- */
     /*
@@ -130,192 +130,192 @@
      * 바탕(surface-default) 대신 연한 선을 바닥으로 두어, 순흑 다크 바탕이나 낮은 진하기에서도 구분선보다 흐려지지 않는다.
      * 입력 칸·체크박스처럼 선으로 알아보는 조작 요소에 쓴다. 진하기가 60% 이상이면 바탕과 3:1을 넘긴다.
      */
-    --rbui-sys-color-brand-fill-quiet: light-dark(
-      var(--rbui-pal-brand-95),
-      var(--rbui-pal-brand-20)
+    --hkui-sys-color-brand-fill-quiet: light-dark(
+      var(--hkui-pal-brand-95),
+      var(--hkui-pal-brand-20)
     );
-    --rbui-sys-color-brand-fill-normal: light-dark(
-      var(--rbui-pal-brand-90),
-      var(--rbui-pal-brand-30)
+    --hkui-sys-color-brand-fill-normal: light-dark(
+      var(--hkui-pal-brand-90),
+      var(--hkui-pal-brand-30)
     );
-    --rbui-sys-color-brand-fill-loud: light-dark(
-      var(--rbui-pal-brand-40),
-      var(--rbui-pal-brand-80)
+    --hkui-sys-color-brand-fill-loud: light-dark(
+      var(--hkui-pal-brand-40),
+      var(--hkui-pal-brand-80)
     );
-    --rbui-sys-color-brand-border-quiet: light-dark(
-      var(--rbui-pal-brand-90),
-      var(--rbui-pal-brand-30)
+    --hkui-sys-color-brand-border-quiet: light-dark(
+      var(--hkui-pal-brand-90),
+      var(--hkui-pal-brand-30)
     );
-    --rbui-sys-color-brand-border-normal: light-dark(
-      var(--rbui-pal-brand-80),
-      var(--rbui-pal-brand-40)
+    --hkui-sys-color-brand-border-normal: light-dark(
+      var(--hkui-pal-brand-80),
+      var(--hkui-pal-brand-40)
     );
-    --rbui-sys-color-brand-border-loud: color-mix(
+    --hkui-sys-color-brand-border-loud: color-mix(
       in oklab,
-      light-dark(var(--rbui-pal-brand-30), var(--rbui-pal-brand-80)) var(--rbui-thm-border-strength),
-      var(--rbui-sys-color-brand-border-quiet)
+      light-dark(var(--hkui-pal-brand-30), var(--hkui-pal-brand-80)) var(--hkui-thm-border-strength),
+      var(--hkui-sys-color-brand-border-quiet)
     );
-    --rbui-sys-color-brand-on-quiet: light-dark(var(--rbui-pal-brand-40), var(--rbui-pal-brand-80));
-    --rbui-sys-color-brand-on-normal: light-dark(
-      var(--rbui-pal-brand-30),
-      var(--rbui-pal-brand-90)
+    --hkui-sys-color-brand-on-quiet: light-dark(var(--hkui-pal-brand-40), var(--hkui-pal-brand-80));
+    --hkui-sys-color-brand-on-normal: light-dark(
+      var(--hkui-pal-brand-30),
+      var(--hkui-pal-brand-90)
     );
-    --rbui-sys-color-brand-on-loud: light-dark(var(--rbui-pal-brand-95), var(--rbui-pal-brand-20));
+    --hkui-sys-color-brand-on-loud: light-dark(var(--hkui-pal-brand-95), var(--hkui-pal-brand-20));
 
-    --rbui-sys-color-neutral-fill-quiet: light-dark(
-      var(--rbui-pal-neutral-95),
-      var(--rbui-pal-neutral-15)
+    --hkui-sys-color-neutral-fill-quiet: light-dark(
+      var(--hkui-pal-neutral-95),
+      var(--hkui-pal-neutral-15)
     );
-    --rbui-sys-color-neutral-fill-normal: light-dark(
-      var(--rbui-pal-neutral-90),
-      var(--rbui-pal-neutral-20)
+    --hkui-sys-color-neutral-fill-normal: light-dark(
+      var(--hkui-pal-neutral-90),
+      var(--hkui-pal-neutral-20)
     );
-    --rbui-sys-color-neutral-fill-loud: light-dark(
-      var(--rbui-pal-neutral-20),
-      var(--rbui-pal-neutral-90)
+    --hkui-sys-color-neutral-fill-loud: light-dark(
+      var(--hkui-pal-neutral-20),
+      var(--hkui-pal-neutral-90)
     );
-    --rbui-sys-color-neutral-border-quiet: light-dark(
-      var(--rbui-pal-neutral-90),
-      var(--rbui-pal-neutral-20)
+    --hkui-sys-color-neutral-border-quiet: light-dark(
+      var(--hkui-pal-neutral-90),
+      var(--hkui-pal-neutral-20)
     );
-    --rbui-sys-color-neutral-border-normal: light-dark(
-      var(--rbui-pal-neutral-80),
-      var(--rbui-pal-neutral-30)
+    --hkui-sys-color-neutral-border-normal: light-dark(
+      var(--hkui-pal-neutral-80),
+      var(--hkui-pal-neutral-30)
     );
-    --rbui-sys-color-neutral-border-loud: color-mix(
+    --hkui-sys-color-neutral-border-loud: color-mix(
       in oklab,
-      light-dark(var(--rbui-pal-neutral-30), var(--rbui-pal-neutral-80))
-        var(--rbui-thm-border-strength),
-      var(--rbui-sys-color-neutral-border-quiet)
+      light-dark(var(--hkui-pal-neutral-30), var(--hkui-pal-neutral-80))
+        var(--hkui-thm-border-strength),
+      var(--hkui-sys-color-neutral-border-quiet)
     );
-    --rbui-sys-color-neutral-on-quiet: light-dark(
-      var(--rbui-pal-neutral-40),
-      var(--rbui-pal-neutral-80)
+    --hkui-sys-color-neutral-on-quiet: light-dark(
+      var(--hkui-pal-neutral-40),
+      var(--hkui-pal-neutral-80)
     );
-    --rbui-sys-color-neutral-on-normal: light-dark(
-      var(--rbui-pal-neutral-30),
-      var(--rbui-pal-neutral-90)
+    --hkui-sys-color-neutral-on-normal: light-dark(
+      var(--hkui-pal-neutral-30),
+      var(--hkui-pal-neutral-90)
     );
-    --rbui-sys-color-neutral-on-loud: light-dark(
-      var(--rbui-pal-neutral-95),
-      var(--rbui-pal-neutral-10)
-    );
-
-    --rbui-sys-color-success-fill-quiet: light-dark(
-      var(--rbui-pal-success-95),
-      var(--rbui-pal-success-20)
-    );
-    --rbui-sys-color-success-fill-normal: light-dark(
-      var(--rbui-pal-success-90),
-      var(--rbui-pal-success-30)
-    );
-    --rbui-sys-color-success-fill-loud: light-dark(
-      var(--rbui-pal-success-40),
-      var(--rbui-pal-success-80)
-    );
-    --rbui-sys-color-success-border-quiet: light-dark(
-      var(--rbui-pal-success-90),
-      var(--rbui-pal-success-30)
-    );
-    --rbui-sys-color-success-border-normal: light-dark(
-      var(--rbui-pal-success-80),
-      var(--rbui-pal-success-40)
-    );
-    --rbui-sys-color-success-border-loud: color-mix(
-      in oklab,
-      light-dark(var(--rbui-pal-success-30), var(--rbui-pal-success-80))
-        var(--rbui-thm-border-strength),
-      var(--rbui-sys-color-success-border-quiet)
-    );
-    --rbui-sys-color-success-on-quiet: light-dark(
-      var(--rbui-pal-success-40),
-      var(--rbui-pal-success-80)
-    );
-    --rbui-sys-color-success-on-normal: light-dark(
-      var(--rbui-pal-success-30),
-      var(--rbui-pal-success-90)
-    );
-    --rbui-sys-color-success-on-loud: light-dark(
-      var(--rbui-pal-success-95),
-      var(--rbui-pal-success-20)
+    --hkui-sys-color-neutral-on-loud: light-dark(
+      var(--hkui-pal-neutral-95),
+      var(--hkui-pal-neutral-10)
     );
 
-    --rbui-sys-color-warning-fill-quiet: light-dark(
-      var(--rbui-pal-warning-95),
-      var(--rbui-pal-warning-20)
+    --hkui-sys-color-success-fill-quiet: light-dark(
+      var(--hkui-pal-success-95),
+      var(--hkui-pal-success-20)
     );
-    --rbui-sys-color-warning-fill-normal: light-dark(
-      var(--rbui-pal-warning-90),
-      var(--rbui-pal-warning-30)
+    --hkui-sys-color-success-fill-normal: light-dark(
+      var(--hkui-pal-success-90),
+      var(--hkui-pal-success-30)
     );
-    --rbui-sys-color-warning-fill-loud: light-dark(
-      var(--rbui-pal-warning-40),
-      var(--rbui-pal-warning-80)
+    --hkui-sys-color-success-fill-loud: light-dark(
+      var(--hkui-pal-success-40),
+      var(--hkui-pal-success-80)
     );
-    --rbui-sys-color-warning-border-quiet: light-dark(
-      var(--rbui-pal-warning-90),
-      var(--rbui-pal-warning-30)
+    --hkui-sys-color-success-border-quiet: light-dark(
+      var(--hkui-pal-success-90),
+      var(--hkui-pal-success-30)
     );
-    --rbui-sys-color-warning-border-normal: light-dark(
-      var(--rbui-pal-warning-80),
-      var(--rbui-pal-warning-40)
+    --hkui-sys-color-success-border-normal: light-dark(
+      var(--hkui-pal-success-80),
+      var(--hkui-pal-success-40)
     );
-    --rbui-sys-color-warning-border-loud: color-mix(
+    --hkui-sys-color-success-border-loud: color-mix(
       in oklab,
-      light-dark(var(--rbui-pal-warning-30), var(--rbui-pal-warning-80))
-        var(--rbui-thm-border-strength),
-      var(--rbui-sys-color-warning-border-quiet)
+      light-dark(var(--hkui-pal-success-30), var(--hkui-pal-success-80))
+        var(--hkui-thm-border-strength),
+      var(--hkui-sys-color-success-border-quiet)
     );
-    --rbui-sys-color-warning-on-quiet: light-dark(
-      var(--rbui-pal-warning-40),
-      var(--rbui-pal-warning-80)
+    --hkui-sys-color-success-on-quiet: light-dark(
+      var(--hkui-pal-success-40),
+      var(--hkui-pal-success-80)
     );
-    --rbui-sys-color-warning-on-normal: light-dark(
-      var(--rbui-pal-warning-30),
-      var(--rbui-pal-warning-90)
+    --hkui-sys-color-success-on-normal: light-dark(
+      var(--hkui-pal-success-30),
+      var(--hkui-pal-success-90)
     );
-    --rbui-sys-color-warning-on-loud: light-dark(
-      var(--rbui-pal-warning-95),
-      var(--rbui-pal-warning-20)
+    --hkui-sys-color-success-on-loud: light-dark(
+      var(--hkui-pal-success-95),
+      var(--hkui-pal-success-20)
     );
 
-    --rbui-sys-color-danger-fill-quiet: light-dark(
-      var(--rbui-pal-danger-95),
-      var(--rbui-pal-danger-20)
+    --hkui-sys-color-warning-fill-quiet: light-dark(
+      var(--hkui-pal-warning-95),
+      var(--hkui-pal-warning-20)
     );
-    --rbui-sys-color-danger-fill-normal: light-dark(
-      var(--rbui-pal-danger-90),
-      var(--rbui-pal-danger-30)
+    --hkui-sys-color-warning-fill-normal: light-dark(
+      var(--hkui-pal-warning-90),
+      var(--hkui-pal-warning-30)
     );
-    --rbui-sys-color-danger-fill-loud: light-dark(
-      var(--rbui-pal-danger-40),
-      var(--rbui-pal-danger-80)
+    --hkui-sys-color-warning-fill-loud: light-dark(
+      var(--hkui-pal-warning-40),
+      var(--hkui-pal-warning-80)
     );
-    --rbui-sys-color-danger-border-quiet: light-dark(
-      var(--rbui-pal-danger-90),
-      var(--rbui-pal-danger-30)
+    --hkui-sys-color-warning-border-quiet: light-dark(
+      var(--hkui-pal-warning-90),
+      var(--hkui-pal-warning-30)
     );
-    --rbui-sys-color-danger-border-normal: light-dark(
-      var(--rbui-pal-danger-80),
-      var(--rbui-pal-danger-40)
+    --hkui-sys-color-warning-border-normal: light-dark(
+      var(--hkui-pal-warning-80),
+      var(--hkui-pal-warning-40)
     );
-    --rbui-sys-color-danger-border-loud: color-mix(
+    --hkui-sys-color-warning-border-loud: color-mix(
       in oklab,
-      light-dark(var(--rbui-pal-danger-30), var(--rbui-pal-danger-80))
-        var(--rbui-thm-border-strength),
-      var(--rbui-sys-color-danger-border-quiet)
+      light-dark(var(--hkui-pal-warning-30), var(--hkui-pal-warning-80))
+        var(--hkui-thm-border-strength),
+      var(--hkui-sys-color-warning-border-quiet)
     );
-    --rbui-sys-color-danger-on-quiet: light-dark(
-      var(--rbui-pal-danger-40),
-      var(--rbui-pal-danger-80)
+    --hkui-sys-color-warning-on-quiet: light-dark(
+      var(--hkui-pal-warning-40),
+      var(--hkui-pal-warning-80)
     );
-    --rbui-sys-color-danger-on-normal: light-dark(
-      var(--rbui-pal-danger-30),
-      var(--rbui-pal-danger-90)
+    --hkui-sys-color-warning-on-normal: light-dark(
+      var(--hkui-pal-warning-30),
+      var(--hkui-pal-warning-90)
     );
-    --rbui-sys-color-danger-on-loud: light-dark(
-      var(--rbui-pal-danger-95),
-      var(--rbui-pal-danger-20)
+    --hkui-sys-color-warning-on-loud: light-dark(
+      var(--hkui-pal-warning-95),
+      var(--hkui-pal-warning-20)
+    );
+
+    --hkui-sys-color-danger-fill-quiet: light-dark(
+      var(--hkui-pal-danger-95),
+      var(--hkui-pal-danger-20)
+    );
+    --hkui-sys-color-danger-fill-normal: light-dark(
+      var(--hkui-pal-danger-90),
+      var(--hkui-pal-danger-30)
+    );
+    --hkui-sys-color-danger-fill-loud: light-dark(
+      var(--hkui-pal-danger-40),
+      var(--hkui-pal-danger-80)
+    );
+    --hkui-sys-color-danger-border-quiet: light-dark(
+      var(--hkui-pal-danger-90),
+      var(--hkui-pal-danger-30)
+    );
+    --hkui-sys-color-danger-border-normal: light-dark(
+      var(--hkui-pal-danger-80),
+      var(--hkui-pal-danger-40)
+    );
+    --hkui-sys-color-danger-border-loud: color-mix(
+      in oklab,
+      light-dark(var(--hkui-pal-danger-30), var(--hkui-pal-danger-80))
+        var(--hkui-thm-border-strength),
+      var(--hkui-sys-color-danger-border-quiet)
+    );
+    --hkui-sys-color-danger-on-quiet: light-dark(
+      var(--hkui-pal-danger-40),
+      var(--hkui-pal-danger-80)
+    );
+    --hkui-sys-color-danger-on-normal: light-dark(
+      var(--hkui-pal-danger-30),
+      var(--hkui-pal-danger-90)
+    );
+    --hkui-sys-color-danger-on-loud: light-dark(
+      var(--hkui-pal-danger-95),
+      var(--hkui-pal-danger-20)
     );
 
     /* ---------- 모서리·테두리 ---------- */
@@ -324,24 +324,24 @@
      * 묶음이 없는 안쪽 요소(메뉴 항목·목록 칸·스켈레톤)와 사이트 화면은 s·m·l을 쓰고, 이것은 box를 3등분한 값이다.
      * corner-shape를 모르는 브라우저는 둥근 모서리로 보인다.
      */
-    --rbui-sys-radius-box: var(--rbui-thm-radius-box);
-    --rbui-sys-radius-field: var(--rbui-thm-radius-field);
-    --rbui-sys-radius-selector: var(--rbui-thm-radius-selector);
-    --rbui-sys-corner-box: var(--rbui-thm-corner-box);
-    --rbui-sys-corner-field: var(--rbui-thm-corner-field);
-    --rbui-sys-corner-selector: var(--rbui-thm-corner-selector);
-    --rbui-sys-radius-s: calc(var(--rbui-thm-radius-box) / 3);
-    --rbui-sys-radius-m: calc(var(--rbui-thm-radius-box) * 2 / 3);
-    --rbui-sys-radius-l: var(--rbui-thm-radius-box);
-    --rbui-sys-radius-pill: 9999px;
-    --rbui-sys-radius-circle: 50%;
-    --rbui-sys-radius-square: 0;
+    --hkui-sys-radius-box: var(--hkui-thm-radius-box);
+    --hkui-sys-radius-field: var(--hkui-thm-radius-field);
+    --hkui-sys-radius-selector: var(--hkui-thm-radius-selector);
+    --hkui-sys-corner-box: var(--hkui-thm-corner-box);
+    --hkui-sys-corner-field: var(--hkui-thm-corner-field);
+    --hkui-sys-corner-selector: var(--hkui-thm-corner-selector);
+    --hkui-sys-radius-s: calc(var(--hkui-thm-radius-box) / 3);
+    --hkui-sys-radius-m: calc(var(--hkui-thm-radius-box) * 2 / 3);
+    --hkui-sys-radius-l: var(--hkui-thm-radius-box);
+    --hkui-sys-radius-pill: 9999px;
+    --hkui-sys-radius-circle: 50%;
+    --hkui-sys-radius-square: 0;
 
     /* 테두리 두께는 테마의 얇은 선 두께에 1 · 2 · 3을 곱한다. */
-    --rbui-sys-border-width-s: var(--rbui-thm-border-width);
-    --rbui-sys-border-width-m: calc(var(--rbui-thm-border-width) * 2);
-    --rbui-sys-border-width-l: calc(var(--rbui-thm-border-width) * 3);
-    --rbui-sys-border-style: solid;
+    --hkui-sys-border-width-s: var(--hkui-thm-border-width);
+    --hkui-sys-border-width-m: calc(var(--hkui-thm-border-width) * 2);
+    --hkui-sys-border-width-l: calc(var(--hkui-thm-border-width) * 3);
+    --hkui-sys-border-style: solid;
 
     /* ---------- 글꼴 ---------- */
     /*
@@ -349,98 +349,98 @@
      * 영문·숫자는 그 글꼴로, 그 글꼴에 없는 한글은 다음 글꼴로 넘어가게 한다.
      * 영문 칸이 비면 같은 목록이 두 번 이어질 뿐 결과는 같다.
      */
-    --rbui-sys-font-family-body:
-      var(--rbui-thm-font-latin, var(--rbui-thm-font-sans)), var(--rbui-thm-font-sans);
-    --rbui-sys-font-family-heading:
-      var(--rbui-thm-font-latin, var(--rbui-thm-font-heading, var(--rbui-thm-font-sans))),
-      var(--rbui-thm-font-heading, var(--rbui-thm-font-sans));
-    --rbui-sys-font-family-code: var(--rbui-thm-font-mono);
+    --hkui-sys-font-family-body:
+      var(--hkui-thm-font-latin, var(--hkui-thm-font-sans)), var(--hkui-thm-font-sans);
+    --hkui-sys-font-family-heading:
+      var(--hkui-thm-font-latin, var(--hkui-thm-font-heading, var(--hkui-thm-font-sans))),
+      var(--hkui-thm-font-heading, var(--hkui-thm-font-sans));
+    --hkui-sys-font-family-code: var(--hkui-thm-font-mono);
 
     /*
-     * 입체감과 재질. 컴포넌트는 @container style(--rbui-sys-depth: flat)과
-     * @container style(--rbui-sys-material: frost | glass)로 이 값을 읽는다.
+     * 입체감과 재질. 컴포넌트는 @container style(--hkui-sys-depth: flat)과
+     * @container style(--hkui-sys-material: frost | glass)로 이 값을 읽는다.
      * 모든 요소가 스타일 컨테이너라 따로 container-type을 두지 않아도 된다.
      */
-    --rbui-sys-depth: var(--rbui-thm-depth);
-    --rbui-sys-material: var(--rbui-thm-material);
+    --hkui-sys-depth: var(--hkui-thm-depth);
+    --hkui-sys-material: var(--hkui-thm-material);
 
     /* ---------- 움직임·초점 ---------- */
     /* 움직임. 작은 상태 변화는 fast, 면이 열고 닫히는 것은 normal, 큰 패널은 slow. */
-    --rbui-sys-transition-fast: 100ms;
-    --rbui-sys-transition-normal: 150ms;
-    --rbui-sys-transition-slow: 200ms;
-    --rbui-sys-transition-easing: ease;
+    --hkui-sys-transition-fast: 100ms;
+    --hkui-sys-transition-normal: 150ms;
+    --hkui-sys-transition-slow: 200ms;
+    --hkui-sys-transition-easing: ease;
 
-    /* 키보드 초점 고리. outline: var(--rbui-sys-focus-ring)과 outline-offset으로 쓴다. */
-    --rbui-sys-focus-ring-width: 2px;
-    --rbui-sys-focus-ring-style: solid;
-    --rbui-sys-focus-ring: var(--rbui-sys-focus-ring-style) var(--rbui-sys-focus-ring-width)
-      var(--rbui-sys-color-focus);
-    --rbui-sys-focus-ring-offset: 2px;
+    /* 키보드 초점 고리. outline: var(--hkui-sys-focus-ring)과 outline-offset으로 쓴다. */
+    --hkui-sys-focus-ring-width: 2px;
+    --hkui-sys-focus-ring-style: solid;
+    --hkui-sys-focus-ring: var(--hkui-sys-focus-ring-style) var(--hkui-sys-focus-ring-width)
+      var(--hkui-sys-color-focus);
+    --hkui-sys-focus-ring-offset: 2px;
   }
 
   /*
    * 색 묶음 바꿔 끼우기. 컴포넌트는 색 이름이 없는 칸만 쓰고, 이 규칙이 data-color 값에 맞는 묶음을 끼운다.
    * 값이 없거나 neutral이면 중립 묶음이다. 변수라 안쪽 요소(아이콘·부분)에도 그대로 이어진다.
    */
-  :where(:root, [data-rbui-theme], [data-color="neutral"]) {
-    --rbui-sys-color-fill-quiet: var(--rbui-sys-color-neutral-fill-quiet);
-    --rbui-sys-color-fill-normal: var(--rbui-sys-color-neutral-fill-normal);
-    --rbui-sys-color-fill-loud: var(--rbui-sys-color-neutral-fill-loud);
-    --rbui-sys-color-border-quiet: var(--rbui-sys-color-neutral-border-quiet);
-    --rbui-sys-color-border-normal: var(--rbui-sys-color-neutral-border-normal);
-    --rbui-sys-color-border-loud: var(--rbui-sys-color-neutral-border-loud);
-    --rbui-sys-color-on-quiet: var(--rbui-sys-color-neutral-on-quiet);
-    --rbui-sys-color-on-normal: var(--rbui-sys-color-neutral-on-normal);
-    --rbui-sys-color-on-loud: var(--rbui-sys-color-neutral-on-loud);
+  :where(:root, [data-hkui-theme], [data-color="neutral"]) {
+    --hkui-sys-color-fill-quiet: var(--hkui-sys-color-neutral-fill-quiet);
+    --hkui-sys-color-fill-normal: var(--hkui-sys-color-neutral-fill-normal);
+    --hkui-sys-color-fill-loud: var(--hkui-sys-color-neutral-fill-loud);
+    --hkui-sys-color-border-quiet: var(--hkui-sys-color-neutral-border-quiet);
+    --hkui-sys-color-border-normal: var(--hkui-sys-color-neutral-border-normal);
+    --hkui-sys-color-border-loud: var(--hkui-sys-color-neutral-border-loud);
+    --hkui-sys-color-on-quiet: var(--hkui-sys-color-neutral-on-quiet);
+    --hkui-sys-color-on-normal: var(--hkui-sys-color-neutral-on-normal);
+    --hkui-sys-color-on-loud: var(--hkui-sys-color-neutral-on-loud);
   }
 
   :where([data-color="brand"]) {
-    --rbui-sys-color-fill-quiet: var(--rbui-sys-color-brand-fill-quiet);
-    --rbui-sys-color-fill-normal: var(--rbui-sys-color-brand-fill-normal);
-    --rbui-sys-color-fill-loud: var(--rbui-sys-color-brand-fill-loud);
-    --rbui-sys-color-border-quiet: var(--rbui-sys-color-brand-border-quiet);
-    --rbui-sys-color-border-normal: var(--rbui-sys-color-brand-border-normal);
-    --rbui-sys-color-border-loud: var(--rbui-sys-color-brand-border-loud);
-    --rbui-sys-color-on-quiet: var(--rbui-sys-color-brand-on-quiet);
-    --rbui-sys-color-on-normal: var(--rbui-sys-color-brand-on-normal);
-    --rbui-sys-color-on-loud: var(--rbui-sys-color-brand-on-loud);
+    --hkui-sys-color-fill-quiet: var(--hkui-sys-color-brand-fill-quiet);
+    --hkui-sys-color-fill-normal: var(--hkui-sys-color-brand-fill-normal);
+    --hkui-sys-color-fill-loud: var(--hkui-sys-color-brand-fill-loud);
+    --hkui-sys-color-border-quiet: var(--hkui-sys-color-brand-border-quiet);
+    --hkui-sys-color-border-normal: var(--hkui-sys-color-brand-border-normal);
+    --hkui-sys-color-border-loud: var(--hkui-sys-color-brand-border-loud);
+    --hkui-sys-color-on-quiet: var(--hkui-sys-color-brand-on-quiet);
+    --hkui-sys-color-on-normal: var(--hkui-sys-color-brand-on-normal);
+    --hkui-sys-color-on-loud: var(--hkui-sys-color-brand-on-loud);
   }
 
   :where([data-color="success"]) {
-    --rbui-sys-color-fill-quiet: var(--rbui-sys-color-success-fill-quiet);
-    --rbui-sys-color-fill-normal: var(--rbui-sys-color-success-fill-normal);
-    --rbui-sys-color-fill-loud: var(--rbui-sys-color-success-fill-loud);
-    --rbui-sys-color-border-quiet: var(--rbui-sys-color-success-border-quiet);
-    --rbui-sys-color-border-normal: var(--rbui-sys-color-success-border-normal);
-    --rbui-sys-color-border-loud: var(--rbui-sys-color-success-border-loud);
-    --rbui-sys-color-on-quiet: var(--rbui-sys-color-success-on-quiet);
-    --rbui-sys-color-on-normal: var(--rbui-sys-color-success-on-normal);
-    --rbui-sys-color-on-loud: var(--rbui-sys-color-success-on-loud);
+    --hkui-sys-color-fill-quiet: var(--hkui-sys-color-success-fill-quiet);
+    --hkui-sys-color-fill-normal: var(--hkui-sys-color-success-fill-normal);
+    --hkui-sys-color-fill-loud: var(--hkui-sys-color-success-fill-loud);
+    --hkui-sys-color-border-quiet: var(--hkui-sys-color-success-border-quiet);
+    --hkui-sys-color-border-normal: var(--hkui-sys-color-success-border-normal);
+    --hkui-sys-color-border-loud: var(--hkui-sys-color-success-border-loud);
+    --hkui-sys-color-on-quiet: var(--hkui-sys-color-success-on-quiet);
+    --hkui-sys-color-on-normal: var(--hkui-sys-color-success-on-normal);
+    --hkui-sys-color-on-loud: var(--hkui-sys-color-success-on-loud);
   }
 
   :where([data-color="warning"]) {
-    --rbui-sys-color-fill-quiet: var(--rbui-sys-color-warning-fill-quiet);
-    --rbui-sys-color-fill-normal: var(--rbui-sys-color-warning-fill-normal);
-    --rbui-sys-color-fill-loud: var(--rbui-sys-color-warning-fill-loud);
-    --rbui-sys-color-border-quiet: var(--rbui-sys-color-warning-border-quiet);
-    --rbui-sys-color-border-normal: var(--rbui-sys-color-warning-border-normal);
-    --rbui-sys-color-border-loud: var(--rbui-sys-color-warning-border-loud);
-    --rbui-sys-color-on-quiet: var(--rbui-sys-color-warning-on-quiet);
-    --rbui-sys-color-on-normal: var(--rbui-sys-color-warning-on-normal);
-    --rbui-sys-color-on-loud: var(--rbui-sys-color-warning-on-loud);
+    --hkui-sys-color-fill-quiet: var(--hkui-sys-color-warning-fill-quiet);
+    --hkui-sys-color-fill-normal: var(--hkui-sys-color-warning-fill-normal);
+    --hkui-sys-color-fill-loud: var(--hkui-sys-color-warning-fill-loud);
+    --hkui-sys-color-border-quiet: var(--hkui-sys-color-warning-border-quiet);
+    --hkui-sys-color-border-normal: var(--hkui-sys-color-warning-border-normal);
+    --hkui-sys-color-border-loud: var(--hkui-sys-color-warning-border-loud);
+    --hkui-sys-color-on-quiet: var(--hkui-sys-color-warning-on-quiet);
+    --hkui-sys-color-on-normal: var(--hkui-sys-color-warning-on-normal);
+    --hkui-sys-color-on-loud: var(--hkui-sys-color-warning-on-loud);
   }
 
   :where([data-color="danger"]) {
-    --rbui-sys-color-fill-quiet: var(--rbui-sys-color-danger-fill-quiet);
-    --rbui-sys-color-fill-normal: var(--rbui-sys-color-danger-fill-normal);
-    --rbui-sys-color-fill-loud: var(--rbui-sys-color-danger-fill-loud);
-    --rbui-sys-color-border-quiet: var(--rbui-sys-color-danger-border-quiet);
-    --rbui-sys-color-border-normal: var(--rbui-sys-color-danger-border-normal);
-    --rbui-sys-color-border-loud: var(--rbui-sys-color-danger-border-loud);
-    --rbui-sys-color-on-quiet: var(--rbui-sys-color-danger-on-quiet);
-    --rbui-sys-color-on-normal: var(--rbui-sys-color-danger-on-normal);
-    --rbui-sys-color-on-loud: var(--rbui-sys-color-danger-on-loud);
+    --hkui-sys-color-fill-quiet: var(--hkui-sys-color-danger-fill-quiet);
+    --hkui-sys-color-fill-normal: var(--hkui-sys-color-danger-fill-normal);
+    --hkui-sys-color-fill-loud: var(--hkui-sys-color-danger-fill-loud);
+    --hkui-sys-color-border-quiet: var(--hkui-sys-color-danger-border-quiet);
+    --hkui-sys-color-border-normal: var(--hkui-sys-color-danger-border-normal);
+    --hkui-sys-color-border-loud: var(--hkui-sys-color-danger-border-loud);
+    --hkui-sys-color-on-quiet: var(--hkui-sys-color-danger-on-quiet);
+    --hkui-sys-color-on-normal: var(--hkui-sys-color-danger-on-normal);
+    --hkui-sys-color-on-loud: var(--hkui-sys-color-danger-on-loud);
   }
 
   /*
@@ -452,44 +452,44 @@
    * 테두리·글자만 있는 요소(outlined·plain, 켜지 않은 선택 요소)에는 얹지 않는다.
    * 값은 상속되지 않는다(@property inherits: false). 채움 카드 안의 테두리 입력 칸처럼 안쪽 요소로 번지지 않는다.
    */
-  @container style(--rbui-thm-noise: on) {
+  @container style(--hkui-thm-noise: on) {
     :where(
-      .rbui-button:not([data-variant="outlined"], [data-variant="plain"]),
-      .rbui-text-field[data-variant="filled"],
-      .rbui-textarea[data-variant="filled"],
-      .rbui-select[data-variant="filled"],
-      .rbui-combobox[data-variant="filled"] .rbui-combobox-control,
-      .rbui-date-picker[data-variant="filled"] .rbui-date-picker-trigger,
-      .rbui-checkbox:is(:checked, :indeterminate),
-      .rbui-radio-group input[type="radio"]:checked,
-      .rbui-switch,
-      .rbui-segmented-control > label:has(> input:checked),
-      .rbui-badge:not([data-variant="outlined"]),
-      .rbui-callout:not([data-variant="outlined"], [data-variant="plain"]),
-      .rbui-card:is(
+      .hkui-button:not([data-variant="outlined"], [data-variant="plain"]),
+      .hkui-text-field[data-variant="filled"],
+      .hkui-textarea[data-variant="filled"],
+      .hkui-select[data-variant="filled"],
+      .hkui-combobox[data-variant="filled"] .hkui-combobox-control,
+      .hkui-date-picker[data-variant="filled"] .hkui-date-picker-trigger,
+      .hkui-checkbox:is(:checked, :indeterminate),
+      .hkui-radio-group input[type="radio"]:checked,
+      .hkui-switch,
+      .hkui-segmented-control > label:has(> input:checked),
+      .hkui-badge:not([data-variant="outlined"]),
+      .hkui-callout:not([data-variant="outlined"], [data-variant="plain"]),
+      .hkui-card:is(
         [data-variant="accent"],
         [data-variant="filled"],
         [data-variant="filled-outlined"]
       ),
-      .rbui-tabs[data-variant="filled"] > .rbui-tabs-list > .rbui-tabs-tab[aria-selected="true"],
-      .rbui-sidebar-navigation-item:is([aria-current="page"], [aria-current="true"], [data-active])
+      .hkui-tabs[data-variant="filled"] > .hkui-tabs-list > .hkui-tabs-tab[aria-selected="true"],
+      .hkui-sidebar-navigation-item:is([aria-current="page"], [aria-current="true"], [data-active])
     ) {
-      --rbui-sys-noise-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2' intercept='-0.5'/%3E%3CfeFuncG type='linear' slope='2' intercept='-0.5'/%3E%3CfeFuncB type='linear' slope='2' intercept='-0.5'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+      --hkui-sys-noise-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2' intercept='-0.5'/%3E%3CfeFuncG type='linear' slope='2' intercept='-0.5'/%3E%3CfeFuncB type='linear' slope='2' intercept='-0.5'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
     }
 
     /* 진행 막대는 채운 부분(가상 요소)에만 얹는다. 엔진마다 선택자가 달라 규칙을 나눈다. */
-    :where(.rbui-progress-bar)::-webkit-progress-value {
-      --rbui-sys-noise-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2' intercept='-0.5'/%3E%3CfeFuncG type='linear' slope='2' intercept='-0.5'/%3E%3CfeFuncB type='linear' slope='2' intercept='-0.5'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+    :where(.hkui-progress-bar)::-webkit-progress-value {
+      --hkui-sys-noise-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2' intercept='-0.5'/%3E%3CfeFuncG type='linear' slope='2' intercept='-0.5'/%3E%3CfeFuncB type='linear' slope='2' intercept='-0.5'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
     }
 
-    :where(.rbui-progress-bar)::-moz-progress-bar {
-      --rbui-sys-noise-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2' intercept='-0.5'/%3E%3CfeFuncG type='linear' slope='2' intercept='-0.5'/%3E%3CfeFuncB type='linear' slope='2' intercept='-0.5'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+    :where(.hkui-progress-bar)::-moz-progress-bar {
+      --hkui-sys-noise-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2' intercept='-0.5'/%3E%3CfeFuncG type='linear' slope='2' intercept='-0.5'/%3E%3CfeFuncB type='linear' slope='2' intercept='-0.5'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
     }
   }
 }
 
 /* 노이즈 그림은 그 요소에만 둔다. 상속되면 채움 면 안의 테두리 요소까지 입자가 번진다. */
-@property --rbui-sys-noise-image {
+@property --hkui-sys-noise-image {
   syntax: "*";
   inherits: false;
 }

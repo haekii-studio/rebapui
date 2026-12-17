@@ -77,4 +77,4 @@ export {
   type ConfigureIconsOptions,
   type IconSlot,
   type IconVariant,
-} from "@rebap-ui/core/icons";
+} from "@haekii-studio/ui-core/icons";

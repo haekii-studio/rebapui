@@ -1,4 +1,4 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import axe from "axe-core";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -14,7 +14,7 @@ const ITEMS: TabItem[] = [
 ];
 
 const tabsOf = (container: HTMLElement) => [
-  ...container.querySelectorAll<HTMLButtonElement>(".rbui-tabs-tab"),
+  ...container.querySelectorAll<HTMLButtonElement>(".hkui-tabs-tab"),
 ];
 const selected = (container: HTMLElement) =>
   tabsOf(container).find((tab) => tab.getAttribute("aria-selected") === "true")?.textContent;
@@ -22,8 +22,8 @@ const selected = (container: HTMLElement) =>
 describe("Tabs", () => {
   it("웹 컴포넌트와 같이 탭 목록과 패널을 그리고 서로 잇는다", async () => {
     const { container } = await render(<Tabs items={ITEMS} label="문서 보기" size="s" />);
-    const root = container.querySelector<HTMLElement>(".rbui-tabs")!;
-    const list = container.querySelector<HTMLElement>(".rbui-tabs-list")!;
+    const root = container.querySelector<HTMLElement>(".hkui-tabs")!;
+    const list = container.querySelector<HTMLElement>(".hkui-tabs-list")!;
     expect(root.dataset.size).toBe("s");
     expect(list.getAttribute("role")).toBe("tablist");
     expect(list.getAttribute("aria-label")).toBe("문서 보기");
@@ -37,7 +37,7 @@ describe("Tabs", () => {
     ]);
     expect(tabs[0].tabIndex).toBe(0);
     expect(tabs[1].tabIndex).toBe(-1);
-    const panel = container.querySelector<HTMLElement>(".rbui-tabs-panel:not([hidden])")!;
+    const panel = container.querySelector<HTMLElement>(".hkui-tabs-panel:not([hidden])")!;
     expect(panel.getAttribute("role")).toBe("tabpanel");
     expect(panel.textContent).toBe("프로젝트 목표와 일정을 확인합니다.");
     expect(tabs[0].getAttribute("aria-controls")).toBe(panel.id);
@@ -54,7 +54,7 @@ describe("Tabs", () => {
     expect(onValueChange).toHaveBeenCalledWith("activity");
     await expect.poll(() => selected(container)).toBe("활동");
     await expect
-      .poll(() => container.querySelector(".rbui-tabs-panel:not([hidden])")?.textContent)
+      .poll(() => container.querySelector(".hkui-tabs-panel:not([hidden])")?.textContent)
       .toBe("최근 변경 기록을 시간순으로 봅니다.");
   });
 
@@ -84,8 +84,8 @@ describe("Tabs", () => {
     const { container } = await render(
       <Tabs items={ITEMS} label="문서 보기" orientation="vertical" />,
     );
-    const list = container.querySelector<HTMLElement>(".rbui-tabs-list")!;
-    expect(container.querySelector<HTMLElement>(".rbui-tabs")!.dataset.orientation).toBe(
+    const list = container.querySelector<HTMLElement>(".hkui-tabs-list")!;
+    expect(container.querySelector<HTMLElement>(".hkui-tabs")!.dataset.orientation).toBe(
       "vertical",
     );
     expect(list.getAttribute("aria-orientation")).toBe("vertical");
@@ -128,8 +128,8 @@ describe("Tabs", () => {
         ]}
       />,
     );
-    expect(container.querySelector<HTMLElement>(".rbui-tabs")!.dataset.variant).toBe("filled");
-    expect(container.querySelector(".rbui-tabs-panel")).toBeNull();
+    expect(container.querySelector<HTMLElement>(".hkui-tabs")!.dataset.variant).toBe("filled");
+    expect(container.querySelector(".hkui-tabs-panel")).toBeNull();
     await expect.poll(() => selected(container)).toBe("주간");
     expect(tabsOf(container).some((tab) => tab.hasAttribute("aria-controls"))).toBe(false);
     expect((await axe.run(container)).violations).toEqual([]);
@@ -146,11 +146,11 @@ describe("Tabs", () => {
         <TabsPanel value="b">둘째 내용</TabsPanel>
       </Tabs>,
     );
-    expect(container.querySelector(".rbui-tabs-list")!.getAttribute("aria-label")).toBe(
+    expect(container.querySelector(".hkui-tabs-list")!.getAttribute("aria-label")).toBe(
       "문서 보기",
     );
     await expect.poll(() => selected(container)).toBe("둘째");
-    expect(container.querySelector(".rbui-tabs-panel:not([hidden])")!.textContent).toBe(
+    expect(container.querySelector(".hkui-tabs-panel:not([hidden])")!.textContent).toBe(
       "둘째 내용",
     );
   });

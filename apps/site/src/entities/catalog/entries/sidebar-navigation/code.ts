@@ -7,14 +7,14 @@ import {
   type SidebarNavigationValues,
 } from "./sandbox";
 
-const HTML_ICON = '<svg class="rbui-sidebar-navigation-icon" aria-hidden="true">…</svg>';
+const HTML_ICON = '<svg class="hkui-sidebar-navigation-icon" aria-hidden="true">…</svg>';
 const REACT_ICON = "<svg>…</svg>";
 
 const pad = (depth: number) => "  ".repeat(depth);
 
 /** 웹 컴포넌트·Angular의 항목 하나(li). Angular는 라우터 링크로 적는다. */
 function htmlItem(link: SidebarNavigationLink, impl: Impl, depth: number): string[] {
-  const attrs = ['class="rbui-sidebar-navigation-item"'];
+  const attrs = ['class="hkui-sidebar-navigation-item"'];
   if (link.disabled) attrs.push('role="link"', 'aria-disabled="true"');
   else attrs.push(impl === "angular" ? `routerLink="${link.href}"` : `href="${link.href}"`);
   if (link.current) attrs.push('aria-current="page"');
@@ -22,9 +22,9 @@ function htmlItem(link: SidebarNavigationLink, impl: Impl, depth: number): strin
     `${pad(depth)}<li>`,
     `${pad(depth + 1)}<a ${attrs.join(" ")}>`,
     ...(link.icon ? [`${pad(depth + 2)}${HTML_ICON}`] : []),
-    `${pad(depth + 2)}<span class="rbui-sidebar-navigation-label">${link.label}</span>`,
+    `${pad(depth + 2)}<span class="hkui-sidebar-navigation-label">${link.label}</span>`,
     ...(link.badge
-      ? [`${pad(depth + 2)}<span class="rbui-sidebar-navigation-badge">${link.badge}</span>`]
+      ? [`${pad(depth + 2)}<span class="hkui-sidebar-navigation-badge">${link.badge}</span>`]
       : []),
     `${pad(depth + 1)}</a>`,
   ];
@@ -35,7 +35,7 @@ function htmlItem(link: SidebarNavigationLink, impl: Impl, depth: number): strin
 
 function htmlList(links: readonly SidebarNavigationLink[], impl: Impl, depth: number) {
   return [
-    `${pad(depth)}<ul class="rbui-sidebar-navigation-list">`,
+    `${pad(depth)}<ul class="hkui-sidebar-navigation-list">`,
     ...links.flatMap((link) => htmlItem(link, impl, depth + 1)),
     `${pad(depth)}</ul>`,
   ];
@@ -46,34 +46,34 @@ function htmlBlock(item: SidebarNavigationValues, impl: Impl, attrs: string) {
   const body = data.groups.flatMap((group) => {
     const list = htmlList(group.items, impl, 3);
     if (!group.heading)
-      return ['    <div class="rbui-sidebar-navigation-group">', ...list, "    </div>"];
+      return ['    <div class="hkui-sidebar-navigation-group">', ...list, "    </div>"];
     if (group.collapsible)
       return [
-        '    <details class="rbui-sidebar-navigation-group" open>',
-        `      <summary class="rbui-sidebar-navigation-heading">${group.heading}</summary>`,
+        '    <details class="hkui-sidebar-navigation-group" open>',
+        `      <summary class="hkui-sidebar-navigation-heading">${group.heading}</summary>`,
         ...list,
         "    </details>",
       ];
     return [
-      `    <section class="rbui-sidebar-navigation-group" aria-labelledby="nav-${group.id}">`,
-      `      <h2 id="nav-${group.id}" class="rbui-sidebar-navigation-heading">${group.heading}</h2>`,
+      `    <section class="hkui-sidebar-navigation-group" aria-labelledby="nav-${group.id}">`,
+      `      <h2 id="nav-${group.id}" class="hkui-sidebar-navigation-heading">${group.heading}</h2>`,
       ...list,
       "    </section>",
     ];
   });
   const [open, close] =
     impl === "wc"
-      ? [`<rbui-sidebar-navigation${attrs}>`, "</rbui-sidebar-navigation>"]
-      : [`<nav rbuiSidebarNavigation${attrs}>`, "</nav>"];
+      ? [`<hkui-sidebar-navigation${attrs}>`, "</hkui-sidebar-navigation>"]
+      : [`<nav hkuiSidebarNavigation${attrs}>`, "</nav>"];
   return [
     open,
-    ...(data.header ? [`  <div class="rbui-sidebar-navigation-header">${data.header}</div>`] : []),
-    '  <div class="rbui-sidebar-navigation-body">',
+    ...(data.header ? [`  <div class="hkui-sidebar-navigation-header">${data.header}</div>`] : []),
+    '  <div class="hkui-sidebar-navigation-body">',
     ...body,
     "  </div>",
     ...(data.footer
       ? [
-          '  <div class="rbui-sidebar-navigation-footer">',
+          '  <div class="hkui-sidebar-navigation-footer">',
           ...htmlList([data.footer], impl, 2),
           "  </div>",
         ]
@@ -113,7 +113,7 @@ function reactBlock(item: SidebarNavigationValues, attrs: string) {
     const footer = data.footer;
     props.push(
       "  footer={",
-      '    <ul className="rbui-sidebar-navigation-list">',
+      '    <ul className="hkui-sidebar-navigation-list">',
       `      <SidebarNavigationItem href="${footer.href}" icon={${REACT_ICON}}>`,
       `        ${footer.label}`,
       "      </SidebarNavigationItem>",

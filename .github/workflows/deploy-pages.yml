@@ -1,4 +1,4 @@
-# 확인 사이트(apps/site)를 빌드해 GitHub Pages(https://rbui.haekii.org)로 배포한다.
+# 확인 사이트(apps/site)를 빌드해 GitHub Pages(https://ui.haekii.org)로 배포한다.
 name: Deploy Pages
 on:
   push:

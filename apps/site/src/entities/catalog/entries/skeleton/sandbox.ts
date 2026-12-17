@@ -1,5 +1,5 @@
 // 스켈레톤 작업대. 모양은 디자인 시스템 계약(CSS 머리말)에서 조작을 만들고, 여기서는 이름표와 프리셋만 적는다.
-import contract, { type Contract } from "@rebap-ui/styles/contract";
+import contract, { type Contract } from "@haekii-studio/ui-styles/contract";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
 /** 스켈레톤 예시 하나의 값. 조작 이름과 같다. */

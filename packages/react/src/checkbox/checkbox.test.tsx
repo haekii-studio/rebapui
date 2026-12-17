@@ -1,4 +1,4 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import axe from "axe-core";
 import { describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
@@ -15,7 +15,7 @@ describe("Checkbox", () => {
       </label>,
     );
     const input = container.querySelector("input")!;
-    expect(input.className).toBe("rbui-checkbox");
+    expect(input.className).toBe("hkui-checkbox");
     expect(input.dataset.size).toBe("s");
     expect(input.indeterminate).toBe(true);
     expect(input.getAttribute("aria-invalid")).toBe("true");
@@ -43,7 +43,7 @@ describe("Switch", () => {
       </label>,
     );
     const input = container.querySelector("input")!;
-    expect(input.className).toBe("rbui-switch");
+    expect(input.className).toBe("hkui-switch");
     expect(input.getAttribute("role")).toBe("switch");
     input.focus();
     await userEvent.keyboard(" ");
@@ -71,7 +71,7 @@ describe("RadioGroup", () => {
         onValueChange={onValueChange}
       />,
     );
-    const group = container.querySelector<HTMLElement>(".rbui-radio-group")!;
+    const group = container.querySelector<HTMLElement>(".hkui-radio-group")!;
     expect(group.getAttribute("role")).toBe("radiogroup");
     expect(group.dataset.orientation).toBe("horizontal");
     const radios = [...container.querySelectorAll<HTMLInputElement>("input")];

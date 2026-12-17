@@ -1,4 +1,4 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import { describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
@@ -12,7 +12,7 @@ describe("Drawer", () => {
       </Drawer>,
     );
     const dialog = container.querySelector("dialog")!;
-    expect(dialog.className).toBe("rbui-drawer");
+    expect(dialog.className).toBe("hkui-drawer");
     expect(dialog.dataset.placement).toBe("start");
     expect(dialog.getAttribute("closedby")).toBe("any");
     dialog.showModal();

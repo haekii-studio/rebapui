@@ -18,10 +18,10 @@ function block(item: DropdownMenuValues, impl: Impl, spread: string | null) {
             entry.color ? ` data-color="${entry.color}"` : ""
           }>${entry.label}</option>`,
     ).join("\n");
-    return `<rbui-dropdown-menu ${attrs}>\n${children}\n</rbui-dropdown-menu>`;
+    return `<hkui-dropdown-menu ${attrs}>\n${children}\n</hkui-dropdown-menu>`;
   }
   if (impl === "react") return `<DropdownMenu ${attrs} items={actions} onSelect={run} />`;
-  return `<rbui-dropdown-menu ${attrs} [items]="actions" (itemSelected)="run($event)" />`;
+  return `<hkui-dropdown-menu ${attrs} [items]="actions" (itemSelected)="run($event)" />`;
 }
 
 export const dropdownMenuCode = (items: Values[], impl: Impl, spread: string | null = null) =>

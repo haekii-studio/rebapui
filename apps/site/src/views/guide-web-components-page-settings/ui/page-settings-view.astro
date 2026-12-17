@@ -2,25 +2,25 @@
 import { CodeBlock, DocPager } from "@/shared/ui";
 
 const PAGE_SNIPPET = `<!-- 속성을 생략하면 기본 테마·운영체제 컬러 스킴·기본 배율로 동작합니다 -->
-<html data-rbui-color-scheme="dark" data-rbui-scale="105">
+<html data-hkui-color-scheme="dark" data-hkui-scale="105">
   ...
 </html>`;
 
-const SCOPE_SNIPPET = `<html data-rbui-color-scheme="light">
+const SCOPE_SNIPPET = `<html data-hkui-color-scheme="light">
   <body>
     <main>
-      <rbui-button>기본 영역</rbui-button>
+      <hkui-button>기본 영역</hkui-button>
 
       <!-- 이 구역 안쪽만 테마·컬러 스킴·배율을 따로 전환 -->
-      <section data-rbui-theme="my" data-rbui-color-scheme="dark" data-rbui-scale="95">
-        <rbui-button>강조 구역</rbui-button>
+      <section data-hkui-theme="my" data-hkui-color-scheme="dark" data-hkui-scale="95">
+        <hkui-button>강조 구역</hkui-button>
       </section>
     </main>
   </body>
 </html>`;
 
 const POINTER_SNIPPET = `<!-- 입력 방식을 속성으로 고정할 수도 있습니다 -->
-<html data-rbui-pointer="coarse">
+<html data-hkui-pointer="coarse">
   ...
 </html>`;
 ---
@@ -47,7 +47,7 @@ const POINTER_SNIPPET = `<!-- 입력 방식을 속성으로 고정할 수도 있
     </p>
     <p>
       속성을 생략하면 기본 테마, 운영체제 컬러 스킴, 기본 배율로 동작합니다. 직접 만든 테마는
-      data-rbui-theme에 그 이름을 적어 겁니다.
+      data-hkui-theme에 그 이름을 적어 겁니다.
     </p>
     <CodeBlock code={PAGE_SNIPPET} lang="html" />
   </section>
@@ -109,7 +109,7 @@ const POINTER_SNIPPET = `<!-- 입력 방식을 속성으로 고정할 수도 있
     margin: 0;
     font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   h1 {
@@ -124,7 +124,7 @@ const POINTER_SNIPPET = `<!-- 입력 방식을 속성으로 고정할 수도 있
     margin: 0.25rem 0 0;
     font-size: 1.0625rem;
     line-height: 1.65;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   section {
@@ -132,8 +132,8 @@ const POINTER_SNIPPET = `<!-- 입력 방식을 속성으로 고정할 수도 있
     grid-template-columns: minmax(0, 1fr);
     gap: 0.875rem;
     padding-top: 2rem;
-    border-top: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
+    border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
   }
 
   .section-index {
@@ -142,7 +142,7 @@ const POINTER_SNIPPET = `<!-- 입력 방식을 속성으로 고정할 수도 있
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.04em;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   h2 {
@@ -156,7 +156,7 @@ const POINTER_SNIPPET = `<!-- 입력 방식을 속성으로 고정할 수도 있
   section p {
     margin: 0;
     line-height: 1.75;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   .note {

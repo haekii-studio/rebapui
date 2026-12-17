@@ -1,5 +1,5 @@
-import "@rebap-ui/styles/css";
-import { configureIcons, resetIcons } from "@rebap-ui/core/icons";
+import "@haekii-studio/ui-styles/css";
+import { configureIcons, resetIcons } from "@haekii-studio/ui-core/icons";
 import axe from "axe-core";
 import { describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
@@ -33,7 +33,7 @@ function Many({ list }: { list: ToastOptions[] }) {
   );
 }
 
-const items = () => [...document.querySelectorAll<HTMLElement>(".rbui-toaster > .rbui-toast")];
+const items = () => [...document.querySelectorAll<HTMLElement>(".hkui-toaster > .hkui-toast")];
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const show = async (options: ToastOptions) => {
@@ -49,31 +49,31 @@ const show = async (options: ToastOptions) => {
 describe("ToastProvider · useToast", () => {
   it("재질을 토스트에 단고, 부분 테마 영역 안에 있으면 알림판도 그 안에 그린다", async () => {
     const screen = await render(
-      <div data-rbui-theme="default">
+      <div data-hkui-theme="default">
         <ToastProvider>
           <Trigger options={{ title: "문서를 저장했습니다", material: "glass" }} />
         </ToastProvider>
       </div>,
     );
     await screen.getByRole("button", { name: "띄우기" }).click();
-    const item = await vi.waitFor(() => document.querySelector<HTMLElement>(".rbui-toast")!);
+    const item = await vi.waitFor(() => document.querySelector<HTMLElement>(".hkui-toast")!);
     expect(item.dataset.material).toBe("glass");
-    expect(item.closest("[data-rbui-theme]")).not.toBeNull();
+    expect(item.closest("[data-hkui-theme]")).not.toBeNull();
   });
 
   it("알림판에 제목·설명·닫기를 그리고 접근성 규칙 위반이 없다", async () => {
     await show({ title: "문서를 저장했습니다", description: "방금 고친 내용이 반영되었습니다." });
-    const region = document.querySelector<HTMLElement>(".rbui-toaster")!;
+    const region = document.querySelector<HTMLElement>(".hkui-toaster")!;
     expect(region.getAttribute("aria-label")).toBe("알림");
-    const item = await vi.waitFor(() => region.querySelector<HTMLElement>(".rbui-toast")!);
-    expect(item.querySelector(".rbui-toast-title")!.textContent).toBe("문서를 저장했습니다");
-    expect(item.querySelector(".rbui-toast-description")!.textContent).toBe(
+    const item = await vi.waitFor(() => region.querySelector<HTMLElement>(".hkui-toast")!);
+    expect(item.querySelector(".hkui-toast-title")!.textContent).toBe("문서를 저장했습니다");
+    expect(item.querySelector(".hkui-toast-description")!.textContent).toBe(
       "방금 고친 내용이 반영되었습니다.",
     );
     await vi.waitFor(() => expect(getComputedStyle(item).opacity).toBe("1"));
     expect((await axe.run(region)).violations).toEqual([]);
-    item.querySelector<HTMLButtonElement>(".rbui-toast-close")!.click();
-    await vi.waitFor(() => expect(region.querySelector(".rbui-toast")).toBeNull());
+    item.querySelector<HTMLButtonElement>(".hkui-toast-close")!.click();
+    await vi.waitFor(() => expect(region.querySelector(".hkui-toast")).toBeNull());
   });
 
   it("실패 토스트는 위험 색을 주고, 동작 버튼은 할 일을 한 뒤 닫는다", async () => {
@@ -83,27 +83,27 @@ describe("ToastProvider · useToast", () => {
       color: "danger",
       action: { label: "다시 시도", onClick: undo },
     });
-    const item = await vi.waitFor(() => document.querySelector<HTMLElement>(".rbui-toast")!);
+    const item = await vi.waitFor(() => document.querySelector<HTMLElement>(".hkui-toast")!);
     expect(item.dataset.color).toBe("danger");
-    const action = item.querySelector<HTMLButtonElement>(".rbui-toast-action")!;
+    const action = item.querySelector<HTMLButtonElement>(".hkui-toast-action")!;
     expect(action.textContent).toBe("다시 시도");
     action.click();
     expect(undo).toHaveBeenCalledOnce();
-    await vi.waitFor(() => expect(document.querySelector(".rbui-toast")).toBeNull());
+    await vi.waitFor(() => expect(document.querySelector(".hkui-toast")).toBeNull());
   });
 
   it("알림판을 처음부터 popover로 띄워 두고, 알림판이 읽으므로 보통 토스트에는 역할을 주지 않는다", async () => {
     await show({ title: "문서를 저장했습니다" });
-    const region = document.querySelector<HTMLElement>(".rbui-toaster")!;
+    const region = document.querySelector<HTMLElement>(".hkui-toaster")!;
     expect(region.matches(":popover-open")).toBe(true);
     expect(region.getAttribute("aria-live")).toBe("polite");
     expect(region.getAttribute("style")).toBeNull();
-    const item = await vi.waitFor(() => region.querySelector<HTMLElement>(".rbui-toast")!);
+    const item = await vi.waitFor(() => region.querySelector<HTMLElement>(".hkui-toast")!);
     expect(item.hasAttribute("role")).toBe(false);
     expect(item.hasAttribute("tabindex")).toBe(false);
     expect(item.hasAttribute("data-color")).toBe(false);
     expect(item.dataset.state).toBe("open");
-    expect(item.querySelector(".rbui-toast-close")!.getAttribute("aria-label")).toBe("알림 닫기");
+    expect(item.querySelector(".hkui-toast-close")!.getAttribute("aria-label")).toBe("알림 닫기");
   });
 
   it("여러 토스트는 새것이 아래에 오도록 겹치지 않고 세로로 쌓이고 접근성 규칙 위반이 없다", async () => {
@@ -122,7 +122,7 @@ describe("ToastProvider · useToast", () => {
     await vi.waitFor(() => expect(items()).toHaveLength(3));
     await Promise.all(document.getAnimations().map((animation) => animation.finished));
     const list = items();
-    expect(list.map((item) => item.querySelector(".rbui-toast-title")!.textContent)).toEqual([
+    expect(list.map((item) => item.querySelector(".hkui-toast-title")!.textContent)).toEqual([
       "첫째",
       "둘째",
       "셋째",
@@ -133,7 +133,7 @@ describe("ToastProvider · useToast", () => {
     expect(list.every((item) => getComputedStyle(item).position === "static")).toBe(true);
     expect(list[2].getAttribute("role")).toBe("alert");
     expect(
-      (await axe.run(document.querySelector<HTMLElement>(".rbui-toaster")!)).violations,
+      (await axe.run(document.querySelector<HTMLElement>(".hkui-toaster")!)).violations,
     ).toEqual([]);
   });
 
@@ -183,12 +183,12 @@ describe("ToastProvider · useToast", () => {
     await screen.getByRole("button", { name: "여럿 띄우기" }).click();
     await vi.waitFor(() => expect(items()).toHaveLength(2));
     const [success, neutral] = items();
-    const icon = success.querySelector<HTMLElement>(":scope > .rbui-toast-icon")!;
+    const icon = success.querySelector<HTMLElement>(":scope > .hkui-toast-icon")!;
     expect(icon.getAttribute("aria-hidden")).toBe("true");
     expect(icon.querySelector("svg")).not.toBeNull();
     expect(getComputedStyle(success).gridTemplateColumns.split(" ")).toHaveLength(3);
-    expect(neutral.querySelector(".rbui-toast-icon")).toBeNull();
-    const close = neutral.querySelector<HTMLElement>(".rbui-toast-close")!;
+    expect(neutral.querySelector(".hkui-toast-icon")).toBeNull();
+    const close = neutral.querySelector<HTMLElement>(".hkui-toast-close")!;
     expect(close.querySelector("svg")).not.toBeNull();
     expect(getComputedStyle(close, "::before").content).toBe("none");
     configureIcons({ close: '<svg class="custom-close" viewBox="0 0 24 24"></svg>' });
@@ -211,8 +211,8 @@ describe("ToastProvider · useToast", () => {
     await screen.getByRole("button", { name: "여럿 띄우기" }).click();
     await vi.waitFor(() => expect(items()).toHaveLength(3));
     const [node, text, none] = items();
-    expect(node.querySelector(".rbui-toast-icon svg.node-icon")).not.toBeNull();
-    expect(text.querySelector(".rbui-toast-icon svg.string-icon")).not.toBeNull();
-    expect(none.querySelector(".rbui-toast-icon")).toBeNull();
+    expect(node.querySelector(".hkui-toast-icon svg.node-icon")).not.toBeNull();
+    expect(text.querySelector(".hkui-toast-icon svg.string-icon")).not.toBeNull();
+    expect(none.querySelector(".hkui-toast-icon")).toBeNull();
   });
 });

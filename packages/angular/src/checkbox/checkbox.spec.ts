@@ -1,16 +1,16 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import axe from "axe-core";
-import { RbuiRadioGroup } from "../radio-group/radio-group";
-import { RbuiSwitch } from "../switch/switch";
-import { RbuiCheckbox } from "./checkbox";
+import { HkuiRadioGroup } from "../radio-group/radio-group";
+import { HkuiSwitch } from "../switch/switch";
+import { HkuiCheckbox } from "./checkbox";
 
 @Component({
-  imports: [RbuiCheckbox, RbuiSwitch, RbuiRadioGroup],
+  imports: [HkuiCheckbox, HkuiSwitch, HkuiRadioGroup],
   template: `<main>
-    <label><input type="checkbox" rbuiCheckbox size="s" indeterminate invalid /> 알림 받기</label>
-    <label><input type="checkbox" rbuiSwitch size="s" /> 알림</label>
-    <rbui-radio-group
+    <label><input type="checkbox" hkuiCheckbox size="s" indeterminate invalid /> 알림 받기</label>
+    <label><input type="checkbox" hkuiSwitch size="s" /> 알림</label>
+    <hkui-radio-group
       label="공개 범위"
       orientation="horizontal"
       [options]="options"
@@ -34,14 +34,14 @@ describe("폼 선택 컨트롤", () => {
     const [checkbox, toggle] = [
       ...element.querySelectorAll<HTMLInputElement>("input[type=checkbox]"),
     ];
-    expect(checkbox.className).toBe("rbui-checkbox");
+    expect(checkbox.className).toBe("hkui-checkbox");
     expect(checkbox.dataset["size"]).toBe("s");
     expect(checkbox.indeterminate).toBe(true);
     expect(checkbox.getAttribute("aria-invalid")).toBe("true");
-    expect(toggle.className).toBe("rbui-switch");
+    expect(toggle.className).toBe("hkui-switch");
     expect(toggle.getAttribute("role")).toBe("switch");
 
-    const group = element.querySelector<HTMLElement>(".rbui-radio-group")!;
+    const group = element.querySelector<HTMLElement>(".hkui-radio-group")!;
     expect(group.dataset["orientation"]).toBe("horizontal");
     const radios = [...element.querySelectorAll<HTMLInputElement>("input[type=radio]")];
     expect(radios.map((radio) => radio.checked)).toEqual([false, true]);

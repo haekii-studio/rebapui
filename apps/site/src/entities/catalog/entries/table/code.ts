@@ -11,7 +11,7 @@ function body(item: TableValues, impl: Impl, pad: string) {
   const sortButton = (label: string) =>
     impl === "react"
       ? `<TableSortButton>${label}</TableSortButton>`
-      : `<button type="button" class="rbui-table-sort">${label}</button>`;
+      : `<button type="button" class="hkui-table-sort">${label}</button>`;
   const align = (end: boolean) => (end ? ' data-align="end"' : "");
 
   if (data.caption) lines.push(`<caption>${data.caption}</caption>`);
@@ -61,17 +61,17 @@ function block(item: TableValues, impl: Impl, spread: string | null) {
   if (impl === "wc") {
     const scroll = item.stickyHeader ? ` ${SCROLL_ATTRS}` : "";
     return [
-      `<rbui-table${attrs}${scroll}>`,
+      `<hkui-table${attrs}${scroll}>`,
       "  <table>",
       ...body(item, impl, "    "),
       "  </table>",
-      "</rbui-table>",
+      "</hkui-table>",
     ].join("\n");
   }
   const scroll = item.stickyHeader ? ` ${SCROLL_ATTRS}` : "";
   return [
-    `<div class="rbui-table-scroll"${scroll}>`,
-    `  <table rbuiTable${attrs}>`,
+    `<div class="hkui-table-scroll"${scroll}>`,
+    `  <table hkuiTable${attrs}>`,
     ...body(item, impl, "    "),
     "  </table>",
     "</div>",

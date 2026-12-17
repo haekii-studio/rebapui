@@ -1,4 +1,4 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import axe from "axe-core";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
@@ -13,7 +13,7 @@ describe("Select", () => {
       </Select>,
     );
     const select = container.querySelector("select")!;
-    expect(select.className).toBe("rbui-select");
+    expect(select.className).toBe("hkui-select");
     expect(select.dataset.size).toBe("s");
     expect(select.dataset.variant).toBe("filled");
     expect(select.value).toBe("doing");

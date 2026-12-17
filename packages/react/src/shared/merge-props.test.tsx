@@ -65,14 +65,14 @@ describe("renderWithElement", () => {
     const theirs = createRef<HTMLAnchorElement>();
     const { container } = await render(
       renderWithElement(<Link to="/schedule" className="router" ref={theirs} />, {
-        className: "rbui-sidebar-navigation-item",
+        className: "hkui-sidebar-navigation-item",
         "aria-current": "page",
         ref: own,
         children: "일정",
       }),
     );
     const link = container.querySelector("a")!;
-    expect(link.className).toBe("rbui-sidebar-navigation-item router");
+    expect(link.className).toBe("hkui-sidebar-navigation-item router");
     expect(link.getAttribute("href")).toBe("/schedule");
     expect(link.getAttribute("aria-current")).toBe("page");
     expect(link.textContent).toBe("일정");

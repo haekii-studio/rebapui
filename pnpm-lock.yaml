@@ -80,10 +80,10 @@ importers:
       '@angular/platform-browser':
         specifier: 22.3.2
         version: 22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
-      '@rebap-ui/angular':
+      '@haekii-studio/ui-angular':
         specifier: workspace:*
         version: link:../../packages/angular/dist/package
-      '@rebap-ui/assets':
+      '@haekii-studio/ui-assets':
         specifier: workspace:*
         version: link:../../packages/assets
       rxjs:
@@ -111,27 +111,27 @@ importers:
       '@astrojs/react':
         specifier: 7.1.9
         version: 7.1.9(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
+      '@haekii-studio/ui-angular':
+        specifier: workspace:*
+        version: link:../../packages/angular/dist/package
+      '@haekii-studio/ui-assets':
+        specifier: workspace:*
+        version: link:../../packages/assets
+      '@haekii-studio/ui-react':
+        specifier: workspace:*
+        version: link:../../packages/react
+      '@haekii-studio/ui-styles':
+        specifier: workspace:*
+        version: link:../../packages/styles
+      '@haekii-studio/ui-web-components':
+        specifier: workspace:*
+        version: link:../../packages/web-components
       '@iconify-json/simple-icons':
         specifier: 1.2.106
         version: 1.2.106
       '@iconify/utils':
         specifier: 3.1.7
         version: 3.1.7
-      '@rebap-ui/angular':
-        specifier: workspace:*
-        version: link:../../packages/angular/dist/package
-      '@rebap-ui/assets':
-        specifier: workspace:*
-        version: link:../../packages/assets
-      '@rebap-ui/react':
-        specifier: workspace:*
-        version: link:../../packages/react
-      '@rebap-ui/styles':
-        specifier: workspace:*
-        version: link:../../packages/styles
-      '@rebap-ui/web-components':
-        specifier: workspace:*
-        version: link:../../packages/web-components
       astro:
         specifier: 'catalog:'
         version: 7.4.14(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1)
@@ -163,10 +163,10 @@ importers:
 
   packages/angular:
     dependencies:
-      '@rebap-ui/core':
+      '@haekii-studio/ui-core':
         specifier: workspace:*
         version: link:../core
-      '@rebap-ui/styles':
+      '@haekii-studio/ui-styles':
         specifier: workspace:*
         version: link:../styles
       '@zag-js/vanilla':
@@ -265,10 +265,10 @@ importers:
 
   packages/react:
     dependencies:
-      '@rebap-ui/core':
+      '@haekii-studio/ui-core':
         specifier: workspace:*
         version: link:../core
-      '@rebap-ui/styles':
+      '@haekii-studio/ui-styles':
         specifier: workspace:*
         version: link:../styles
       '@zag-js/react':
@@ -314,14 +314,14 @@ importers:
 
   packages/web-components:
     dependencies:
-      '@rebap-ui/styles':
+      '@haekii-studio/ui-styles':
         specifier: workspace:*
         version: link:../styles
     devDependencies:
       '@custom-elements-manifest/analyzer':
         specifier: 0.11.0
         version: 0.11.0
-      '@rebap-ui/core':
+      '@haekii-studio/ui-core':
         specifier: workspace:*
         version: link:../core
       '@vitest/browser-playwright':

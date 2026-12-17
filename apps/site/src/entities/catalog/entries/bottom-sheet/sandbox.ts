@@ -1,7 +1,7 @@
 // 바텀 시트 작업대. 백드롭·재질은 디자인 시스템 계약(CSS 머리말)에서 조작을 만들고,
 // 여기서는 이름표, 비모달·긴 내용·열어 두기, 예시 문구, 프리셋만 적는다.
 // 시트 높이는 속성이 아니라 내용이 정하므로, 긴 내용 예시로 상한에서 본문만 스크롤되는 모습을 보인다.
-import contract, { type Contract } from "@rebap-ui/styles/contract";
+import contract, { type Contract } from "@haekii-studio/ui-styles/contract";
 import { MATERIAL_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 

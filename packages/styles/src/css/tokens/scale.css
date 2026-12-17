@@ -1,123 +1,123 @@
 /*
  * 배율과 크기 토큰. 컴포넌트 크기(높이·여백·글자)를 비율 그대로 키우거나 줄인다.
  *
- * 배율 숫자 하나(--rbui-sys-scale)가 간격·글자·조작 요소 배수를 한꺼번에 움직인다.
- * 묶음별 배수(--rbui-sys-scale-space 등)를 테마 설정값으로 바꾸면 그 묶음만 키우거나 줄일 수 있다.
+ * 배율 숫자 하나(--hkui-sys-scale)가 간격·글자·조작 요소 배수를 한꺼번에 움직인다.
+ * 묶음별 배수(--hkui-sys-scale-space 등)를 테마 설정값으로 바꾸면 그 묶음만 키우거나 줄일 수 있다.
  * 페이지 루트 글자 크기는 건드리지 않으므로, 쓰는 쪽 앱의 rem 단위 화면은 그대로다.
- * 배율은 보는 사람의 설정이라 모든 비율을 유지한다. 테마의 여백 배수(--rbui-thm-scale-space)는 여백에만 한 번 더 곱한다.
+ * 배율은 보는 사람의 설정이라 모든 비율을 유지한다. 테마의 여백 배수(--hkui-thm-scale-space)는 여백에만 한 번 더 곱한다.
  *
  *   (속성 없음)              100%
- *   data-rbui-scale="90"     90%  (95 · 105 · 110도 같은 방식)
+ *   data-hkui-scale="90"     90%  (95 · 105 · 110도 같은 방식)
  *
  * 입력 방식(포인터)도 보는 사람의 환경이라 조작 요소(field · selector)의 크기에만 한 번 더 곱한다.
  * 터치처럼 손가락으로만 누르는 기기(pointer: coarse이며 정밀 포인터가 없을 때)에서는 자동으로 조금 커지고, 속성으로 고정할 수도 있다.
  * 입력 칸 글자는 터치에서 16px 아래로 내려가지 않게 해, 브라우저가 입력 때 화면을 확대하지 않게 한다.
  *
  *   (속성 없음)                  기기의 입력 방식을 따름
- *   data-rbui-pointer="fine"     마우스 크기로 고정
- *   data-rbui-pointer="coarse"   터치 크기로 고정
+ *   data-hkui-pointer="fine"     마우스 크기로 고정
+ *   data-hkui-pointer="coarse"   터치 크기로 고정
  *
- * 크기 토큰을 [data-rbui-scale]·[data-rbui-theme]·[data-rbui-pointer]에서도 다시 선언하는 이유: 변수 안의 var()는 선언한 요소에서 풀린다.
+ * 크기 토큰을 [data-hkui-scale]·[data-hkui-theme]·[data-hkui-pointer]에서도 다시 선언하는 이유: 변수 안의 var()는 선언한 요소에서 풀린다.
  * 영역에 배율이나 테마, 입력 방식을 걸었을 때 그 요소에서 다시 풀어야 안쪽이 바뀐 값을 쓴다.
  */
 @layer theme {
   :root {
-    --rbui-sys-scale: 1;
-    --rbui-sys-scale-pointer: 1;
-    --rbui-sys-font-size-input-min: 0px;
+    --hkui-sys-scale: 1;
+    --hkui-sys-scale-pointer: 1;
+    --hkui-sys-font-size-input-min: 0px;
   }
 
   @media (pointer: coarse) and (not (any-pointer: fine)) {
     :root {
-      --rbui-sys-scale-pointer: 1.15;
-      --rbui-sys-font-size-input-min: 1rem;
+      --hkui-sys-scale-pointer: 1.15;
+      --hkui-sys-font-size-input-min: 1rem;
     }
   }
 
-  [data-rbui-pointer="fine"] {
-    --rbui-sys-scale-pointer: 1;
-    --rbui-sys-font-size-input-min: 0px;
+  [data-hkui-pointer="fine"] {
+    --hkui-sys-scale-pointer: 1;
+    --hkui-sys-font-size-input-min: 0px;
   }
 
-  [data-rbui-pointer="coarse"] {
-    --rbui-sys-scale-pointer: 1.15;
-    --rbui-sys-font-size-input-min: 1rem;
+  [data-hkui-pointer="coarse"] {
+    --hkui-sys-scale-pointer: 1.15;
+    --hkui-sys-font-size-input-min: 1rem;
   }
 
-  [data-rbui-scale="90"] {
-    --rbui-sys-scale: 0.9;
+  [data-hkui-scale="90"] {
+    --hkui-sys-scale: 0.9;
   }
 
-  [data-rbui-scale="95"] {
-    --rbui-sys-scale: 0.95;
+  [data-hkui-scale="95"] {
+    --hkui-sys-scale: 0.95;
   }
 
-  [data-rbui-scale="100"] {
-    --rbui-sys-scale: 1;
+  [data-hkui-scale="100"] {
+    --hkui-sys-scale: 1;
   }
 
-  [data-rbui-scale="105"] {
-    --rbui-sys-scale: 1.05;
+  [data-hkui-scale="105"] {
+    --hkui-sys-scale: 1.05;
   }
 
-  [data-rbui-scale="110"] {
-    --rbui-sys-scale: 1.1;
+  [data-hkui-scale="110"] {
+    --hkui-sys-scale: 1.1;
   }
 
-  :where(:root, [data-rbui-theme], [data-rbui-scale], [data-rbui-pointer]) {
+  :where(:root, [data-hkui-theme], [data-hkui-scale], [data-hkui-pointer]) {
     /*
      * 묶음·토큰 가족별 배수. 여백은 사용자 배율에 테마의 여백 배수를, 한 줄 조작 요소(field)와 켜고 끄는 요소(selector)의 크기는
      * 테마의 크기 배수와 입력 방식 배수를 한 번 더 곱한다. 글자 크기는 사용자 배율만 따르고, 그림자 배수는 기본 상수 1이다.
      */
-    --rbui-sys-scale-field: calc(
-      var(--rbui-sys-scale) * var(--rbui-thm-scale-field) * var(--rbui-sys-scale-pointer)
+    --hkui-sys-scale-field: calc(
+      var(--hkui-sys-scale) * var(--hkui-thm-scale-field) * var(--hkui-sys-scale-pointer)
     );
-    --rbui-sys-scale-selector: calc(
-      var(--rbui-sys-scale) * var(--rbui-thm-scale-selector) * var(--rbui-sys-scale-pointer)
+    --hkui-sys-scale-selector: calc(
+      var(--hkui-sys-scale) * var(--hkui-thm-scale-selector) * var(--hkui-sys-scale-pointer)
     );
-    --rbui-sys-scale-space: calc(var(--rbui-sys-scale) * var(--rbui-thm-scale-space));
-    --rbui-sys-scale-font-size: var(--rbui-sys-scale);
-    --rbui-sys-scale-shadow: 1;
+    --hkui-sys-scale-space: calc(var(--hkui-sys-scale) * var(--hkui-thm-scale-space));
+    --hkui-sys-scale-font-size: var(--hkui-sys-scale);
+    --hkui-sys-scale-shadow: 1;
 
     /* 간격. 4px(0.25rem) 격자 위에 두고, 큰 쪽으로 갈수록 벌어진다. */
-    --rbui-sys-space-3xs: calc(0.125rem * var(--rbui-sys-scale-space));
-    --rbui-sys-space-2xs: calc(0.25rem * var(--rbui-sys-scale-space));
-    --rbui-sys-space-xs: calc(0.5rem * var(--rbui-sys-scale-space));
-    --rbui-sys-space-s: calc(0.75rem * var(--rbui-sys-scale-space));
-    --rbui-sys-space-m: calc(1rem * var(--rbui-sys-scale-space));
-    --rbui-sys-space-l: calc(1.5rem * var(--rbui-sys-scale-space));
-    --rbui-sys-space-xl: calc(2rem * var(--rbui-sys-scale-space));
-    --rbui-sys-space-2xl: calc(2.5rem * var(--rbui-sys-scale-space));
-    --rbui-sys-space-3xl: calc(3rem * var(--rbui-sys-scale-space));
-    --rbui-sys-space-4xl: calc(4rem * var(--rbui-sys-scale-space));
-    --rbui-sys-space-5xl: calc(5rem * var(--rbui-sys-scale-space));
+    --hkui-sys-space-3xs: calc(0.125rem * var(--hkui-sys-scale-space));
+    --hkui-sys-space-2xs: calc(0.25rem * var(--hkui-sys-scale-space));
+    --hkui-sys-space-xs: calc(0.5rem * var(--hkui-sys-scale-space));
+    --hkui-sys-space-s: calc(0.75rem * var(--hkui-sys-scale-space));
+    --hkui-sys-space-m: calc(1rem * var(--hkui-sys-scale-space));
+    --hkui-sys-space-l: calc(1.5rem * var(--hkui-sys-scale-space));
+    --hkui-sys-space-xl: calc(2rem * var(--hkui-sys-scale-space));
+    --hkui-sys-space-2xl: calc(2.5rem * var(--hkui-sys-scale-space));
+    --hkui-sys-space-3xl: calc(3rem * var(--hkui-sys-scale-space));
+    --hkui-sys-space-4xl: calc(4rem * var(--hkui-sys-scale-space));
+    --hkui-sys-space-5xl: calc(5rem * var(--hkui-sys-scale-space));
 
     /* 글자 크기. m이 본문(1rem)이고, 조작 요소는 보통 s(0.875rem)를 쓴다. */
-    --rbui-sys-font-size-2xs: calc(0.6875rem * var(--rbui-sys-scale-font-size));
-    --rbui-sys-font-size-xs: calc(0.75rem * var(--rbui-sys-scale-font-size));
-    --rbui-sys-font-size-s: calc(0.875rem * var(--rbui-sys-scale-font-size));
-    --rbui-sys-font-size-m: calc(1rem * var(--rbui-sys-scale-font-size));
-    --rbui-sys-font-size-l: calc(1.125rem * var(--rbui-sys-scale-font-size));
-    --rbui-sys-font-size-xl: calc(1.25rem * var(--rbui-sys-scale-font-size));
-    --rbui-sys-font-size-2xl: calc(1.5rem * var(--rbui-sys-scale-font-size));
-    --rbui-sys-font-size-3xl: calc(1.875rem * var(--rbui-sys-scale-font-size));
-    --rbui-sys-font-size-4xl: calc(2.25rem * var(--rbui-sys-scale-font-size));
+    --hkui-sys-font-size-2xs: calc(0.6875rem * var(--hkui-sys-scale-font-size));
+    --hkui-sys-font-size-xs: calc(0.75rem * var(--hkui-sys-scale-font-size));
+    --hkui-sys-font-size-s: calc(0.875rem * var(--hkui-sys-scale-font-size));
+    --hkui-sys-font-size-m: calc(1rem * var(--hkui-sys-scale-font-size));
+    --hkui-sys-font-size-l: calc(1.125rem * var(--hkui-sys-scale-font-size));
+    --hkui-sys-font-size-xl: calc(1.25rem * var(--hkui-sys-scale-font-size));
+    --hkui-sys-font-size-2xl: calc(1.5rem * var(--hkui-sys-scale-font-size));
+    --hkui-sys-font-size-3xl: calc(1.875rem * var(--hkui-sys-scale-font-size));
+    --hkui-sys-font-size-4xl: calc(2.25rem * var(--hkui-sys-scale-font-size));
 
     /*
-     * 그림자. 색은 --rbui-sys-color-shadow 하나를 쓰고, 크기만 세 단계로 둔다.
+     * 그림자. 색은 --hkui-sys-color-shadow 하나를 쓰고, 크기만 세 단계로 둔다.
      * m·l은 두 겹이다. 가장자리에 붙는 얇은 접촉 그림자가 면의 윤곽을 잡고, 음수 퍼짐(spread)을 준 넓은 확산
      * 그림자가 면 안쪽으로 오므라들어 아래로만 부드럽게 번진다. 여러 겹이 같은 자리에 쌓여 탁해지지 않게 한다.
      */
-    --rbui-sys-shadow-s: 0 1px calc(2px * var(--rbui-sys-scale-shadow)) var(--rbui-sys-color-shadow);
-    --rbui-sys-shadow-m:
-      0 1px calc(2px * var(--rbui-sys-scale-shadow))
-        color-mix(in oklch, var(--rbui-sys-color-shadow) 60%, transparent),
-      0 10px calc(24px * var(--rbui-sys-scale-shadow)) calc(-4px * var(--rbui-sys-scale-shadow))
-        var(--rbui-sys-color-shadow);
-    --rbui-sys-shadow-l:
-      0 1px calc(3px * var(--rbui-sys-scale-shadow))
-        color-mix(in oklch, var(--rbui-sys-color-shadow) 60%, transparent),
-      0 20px calc(44px * var(--rbui-sys-scale-shadow)) calc(-8px * var(--rbui-sys-scale-shadow))
-        var(--rbui-sys-color-shadow);
+    --hkui-sys-shadow-s: 0 1px calc(2px * var(--hkui-sys-scale-shadow)) var(--hkui-sys-color-shadow);
+    --hkui-sys-shadow-m:
+      0 1px calc(2px * var(--hkui-sys-scale-shadow))
+        color-mix(in oklch, var(--hkui-sys-color-shadow) 60%, transparent),
+      0 10px calc(24px * var(--hkui-sys-scale-shadow)) calc(-4px * var(--hkui-sys-scale-shadow))
+        var(--hkui-sys-color-shadow);
+    --hkui-sys-shadow-l:
+      0 1px calc(3px * var(--hkui-sys-scale-shadow))
+        color-mix(in oklch, var(--hkui-sys-color-shadow) 60%, transparent),
+      0 20px calc(44px * var(--hkui-sys-scale-shadow)) calc(-8px * var(--hkui-sys-scale-shadow))
+        var(--hkui-sys-color-shadow);
   }
 }

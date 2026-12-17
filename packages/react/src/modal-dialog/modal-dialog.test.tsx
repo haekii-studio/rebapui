@@ -1,4 +1,4 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import { describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
@@ -13,7 +13,7 @@ describe("ModalDialog", () => {
       </ModalDialog>,
     );
     const dialog = container.querySelector("dialog")!;
-    expect(dialog.className).toBe("rbui-modal-dialog");
+    expect(dialog.className).toBe("hkui-modal-dialog");
     expect(dialog.dataset.size).toBe("s");
     expect(dialog.getAttribute("closedby")).toBe("any");
     dialog.showModal();
@@ -32,7 +32,7 @@ describe("AlertDialog", () => {
       </AlertDialog>,
     );
     const dialog = container.querySelector("dialog")!;
-    expect(dialog.className).toBe("rbui-alert-dialog");
+    expect(dialog.className).toBe("hkui-alert-dialog");
     expect(dialog.getAttribute("role")).toBe("alertdialog");
     expect(dialog.getAttribute("closedby")).toBe("closerequest");
     expect(dialog.getAttribute("aria-describedby")).toBe("delete-body");

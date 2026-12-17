@@ -1,17 +1,17 @@
 {
-  "name": "@rebap-ui/styles",
+  "name": "@haekii-studio/ui-styles",
   "version": "0.1.1",
-  "description": "rebapui 디자인 시스템의 일반 CSS(토큰·테마·컴포넌트 스타일). dist/rbui.css 한 파일로 배포하고, 기본 테마 밖의 테마는 dist/themes/에 따로 둔다.",
+  "description": "Haekii UI 디자인 시스템의 일반 CSS(토큰·테마·컴포넌트 스타일). dist/hkui.css 한 파일로 배포하고, 기본 테마 밖의 테마는 dist/themes/에 따로 둔다.",
   "license": "MIT",
   "author": "Haekii Studio",
-  "homepage": "https://rbui.haekii.org",
+  "homepage": "https://ui.haekii.org",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/haekii-studio/rebapui.git",
+    "url": "git+https://github.com/haekii-studio/ui.git",
     "directory": "packages/styles"
   },
   "bugs": {
-    "url": "https://github.com/haekii-studio/rebapui/issues"
+    "url": "https://github.com/haekii-studio/ui/issues"
   },
   "type": "module",
   "files": [
@@ -26,16 +26,16 @@
     },
     "./package.json": "./package.json"
   },
-  "style": "dist/rbui.css",
-  "jsdelivr": "dist/rbui.css",
-  "unpkg": "dist/rbui.css",
+  "style": "dist/hkui.css",
+  "jsdelivr": "dist/hkui.css",
+  "unpkg": "dist/hkui.css",
   "sideEffects": [
     "*.css"
   ],
   "publishConfig": {
     "access": "public",
     "exports": {
-      "./css": "./dist/rbui.css",
+      "./css": "./dist/hkui.css",
       "./themes/*.css": "./dist/themes/*.css",
       "./contract": {
         "types": "./dist/contract.d.ts",

@@ -6,11 +6,11 @@ import type { TooltipValues } from "./sandbox";
 function block(item: TooltipValues, impl: Impl) {
   if (impl === "wc")
     return [
-      `<rbui-tooltip content="${item.text}">`,
-      `  <rbui-button variant="filled" label="${item.text}">`,
+      `<hkui-tooltip content="${item.text}">`,
+      `  <hkui-button variant="filled" label="${item.text}">`,
       `    <svg aria-hidden="true">…</svg>`,
-      `  </rbui-button>`,
-      `</rbui-tooltip>`,
+      `  </hkui-button>`,
+      `</hkui-tooltip>`,
     ].join("\n");
   if (impl === "react")
     return [
@@ -21,7 +21,7 @@ function block(item: TooltipValues, impl: Impl) {
       `</Tooltip>`,
     ].join("\n");
   return [
-    `<button rbuiButton variant="filled" aria-label="${item.text}" rbuiTooltip="${item.text}">`,
+    `<button hkuiButton variant="filled" aria-label="${item.text}" hkuiTooltip="${item.text}">`,
     `  <svg aria-hidden="true">…</svg>`,
     `</button>`,
   ].join("\n");

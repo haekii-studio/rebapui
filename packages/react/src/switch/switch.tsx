@@ -1,4 +1,4 @@
-import type { Contract } from "@rebap-ui/styles/contract";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import type { InputHTMLAttributes } from "react";
 
 type SwitchContract = Contract["switch"];
@@ -16,7 +16,7 @@ export interface SwitchProps extends Omit<
 }
 
 /**
- * 스위치. 웹 컴포넌트와 같이 진짜 `<input type="checkbox" role="switch" class="rbui-switch">`를 그린다.
+ * 스위치. 웹 컴포넌트와 같이 진짜 `<input type="checkbox" role="switch" class="hkui-switch">`를 그린다.
  * 켬·끔으로 읽히고, Space로 켜고 끄기·폼 제출은 브라우저가 맡는다. 글자와 함께 label로 감싼다.
  */
 export function Switch({ size, className, ...rest }: SwitchProps) {
@@ -25,7 +25,7 @@ export function Switch({ size, className, ...rest }: SwitchProps) {
       {...rest}
       type="checkbox"
       role="switch"
-      className={className ? `rbui-switch ${className}` : "rbui-switch"}
+      className={className ? `hkui-switch ${className}` : "hkui-switch"}
       data-size={size}
     />
   );

@@ -1,4 +1,4 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import { describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
@@ -12,7 +12,7 @@ describe("BottomSheet", () => {
       </BottomSheet>,
     );
     const dialog = container.querySelector("dialog")!;
-    expect(dialog.className).toBe("rbui-bottom-sheet");
+    expect(dialog.className).toBe("hkui-bottom-sheet");
     expect(dialog.hasAttribute("data-size")).toBe(false);
     expect(dialog.dataset.material).toBe("frost");
     expect(dialog.getAttribute("closedby")).toBe("any");
@@ -45,7 +45,7 @@ describe("BottomSheet", () => {
     );
     const dialog = container.querySelector("dialog")!;
     expect(dialog.dataset.backdrop).toBe("transparent");
-    expect(dialog.querySelector(":scope > .rbui-bottom-sheet-body > p")).not.toBeNull();
+    expect(dialog.querySelector(":scope > .hkui-bottom-sheet-body > p")).not.toBeNull();
     dialog.showModal();
     const point = { bubbles: true, clientX: 1, clientY: 1 };
     dialog.dispatchEvent(new PointerEvent("pointerdown", point));

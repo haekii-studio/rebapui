@@ -8,26 +8,26 @@ import {
   inject,
   input,
 } from "@angular/core";
-import { isIconOnly } from "@rebap-ui/core/icon-only";
-import type { Contract } from "@rebap-ui/styles/contract";
+import { isIconOnly } from "@haekii-studio/ui-core/icon-only";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 
 type ButtonContract = Contract["button"];
 
 /**
- * 버튼. 원래 button(또는 이동할 때 a) 요소에 붙여 디자인 시스템 CSS(.rbui-button)의 클래스와 data 속성을 단다.
+ * 버튼. 원래 button(또는 이동할 때 a) 요소에 붙여 디자인 시스템 CSS(.hkui-button)의 클래스와 data 속성을 단다.
  * 누르기·초점·폼 제출은 브라우저가 그대로 맡는다. 글자 없이 아이콘만 넣으면 정사각형 아이콘 버튼이 되고,
  * 안쪽 요소에 slot="start"·slot="end"를 주면 글자 앞뒤에 놓인다.
  *
  * @example
  * ```html
- * <button rbuiButton color="danger" variant="outlined">삭제</button>
- * <a rbuiButton href="/docs">문서</a>
+ * <button hkuiButton color="danger" variant="outlined">삭제</button>
+ * <a hkuiButton href="/docs">문서</a>
  * ```
  */
 @Directive({
-  selector: "button[rbuiButton], a[rbuiButton]",
+  selector: "button[hkuiButton], a[hkuiButton]",
   host: {
-    class: "rbui-button",
+    class: "hkui-button",
     "[attr.data-color]": "color() ?? null",
     "[attr.data-variant]": "variant() ?? null",
     "[attr.data-size]": "size() ?? null",
@@ -42,7 +42,7 @@ type ButtonContract = Contract["button"];
     "(click)": "blockDisabledLink($event)",
   },
 })
-export class RbuiButton {
+export class HkuiButton {
   /**
    * 색. 동작의 성격
    * @default "neutral"

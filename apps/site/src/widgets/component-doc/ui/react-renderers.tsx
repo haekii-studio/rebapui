@@ -35,7 +35,7 @@ import {
   TextField,
   Textarea,
   Tooltip,
-} from "@rebap-ui/react";
+} from "@haekii-studio/ui-react";
 import type { ReactNode } from "react";
 import {
   ALERT_DIALOG_TEXT,
@@ -422,7 +422,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         media={item.media ? <div style={media} /> : undefined}
         header={
           item.link ? (
-            <a className="rbui-card-link" href={link}>
+            <a className="hkui-card-link" href={link}>
               {T.title}
             </a>
           ) : (
@@ -611,7 +611,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
           header={data.header ?? undefined}
           footer={
             footer ? (
-              <ul className="rbui-sidebar-navigation-list">
+              <ul className="hkui-sidebar-navigation-list">
                 <SidebarNavigationItem
                   href={footer.href}
                   icon={footer.icon ? <Svg icon={icons[footer.icon]} /> : undefined}

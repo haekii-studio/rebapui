@@ -16,16 +16,16 @@ const DEPTHS = [
 const SETTINGS = ["material", "depth", "shadow-strength", "noise"];
 
 const MATERIAL_SNIPPET = `<!-- 바닥에 놓인 카드·버튼은 고른 한 면만 재질을 입습니다 -->
-<article class="rbui-card" data-material="glass">…</article>
-<button class="rbui-button" data-variant="outlined" data-material="frost">보기</button>
+<article class="hkui-card" data-material="glass">…</article>
+<button class="hkui-button" data-variant="outlined" data-material="frost">보기</button>
 
 <!-- 떠 있는 면(팝오버·메뉴·다이얼로그 등)은 테마 재질을 따르고, 속성을 주면 그 요소만 바꿉니다 -->
-<div class="rbui-popover" popover data-material="solid">…</div>`;
-const THEME_SNIPPET = `[data-rbui-theme="my"] {
-  --rbui-thm-material: frost;     /* solid · frost · glass */
-  --rbui-thm-depth: flat;         /* raised · flat */
-  --rbui-thm-shadow-strength: 60%;
-  --rbui-thm-noise: off;          /* on · off */
+<div class="hkui-popover" popover data-material="solid">…</div>`;
+const THEME_SNIPPET = `[data-hkui-theme="my"] {
+  --hkui-thm-material: frost;     /* solid · frost · glass */
+  --hkui-thm-depth: flat;         /* raised · flat */
+  --hkui-thm-shadow-strength: 60%;
+  --hkui-thm-noise: off;          /* on · off */
 }`;
 ---
 
@@ -53,7 +53,7 @@ const THEME_SNIPPET = `[data-rbui-theme="my"] {
     </p>
     <div class="material-stage">
       {MATERIALS.map((material) => (
-        <article class="rbui-card" data-material={material.value} data-size="s">
+        <article class="hkui-card" data-material={material.value} data-size="s">
           <h3 slot="header">{material.title}</h3>
           <p>{material.text}</p>
           <code slot="footer">{material.value}</code>
@@ -90,15 +90,15 @@ const THEME_SNIPPET = `[data-rbui-theme="my"] {
     </p>
     <div class="depth-grid">
       {DEPTHS.map((depth) => (
-        <div class="depth-cell" style={`--rbui-sys-depth: ${depth.value}`}>
+        <div class="depth-cell" style={`--hkui-sys-depth: ${depth.value}`}>
           <p class="cell-label">
             <code>{depth.value}</code> · {depth.label}
           </p>
-          <div class="rbui-toast">
-            <p class="rbui-toast-title">문서를 저장했습니다</p>
-            <p class="rbui-toast-description">방금 고친 내용이 반영되었습니다.</p>
+          <div class="hkui-toast">
+            <p class="hkui-toast-title">문서를 저장했습니다</p>
+            <p class="hkui-toast-description">방금 고친 내용이 반영되었습니다.</p>
           </div>
-          <div class="rbui-segmented-control" data-size="s" role="radiogroup" aria-label="보기">
+          <div class="hkui-segmented-control" data-size="s" role="radiogroup" aria-label="보기">
             <label>
               <input type="radio" name={`depth-view-${depth.value}`} value="list" checked />
               목록
@@ -125,13 +125,13 @@ const THEME_SNIPPET = `[data-rbui-theme="my"] {
     </p>
     <div class="depth-grid">
       {THEMES.map((theme) => (
-        <div class="depth-cell" data-rbui-theme={theme.value}>
+        <div class="depth-cell" data-hkui-theme={theme.value}>
           <p class="cell-label">
             <code>{theme.value}</code> · {theme.settings.get("shadow-strength")}
           </p>
-          <div class="rbui-toast">
-            <p class="rbui-toast-title">일정을 옮겼습니다</p>
-            <p class="rbui-toast-description">다음 주 화요일로 바뀌었습니다.</p>
+          <div class="hkui-toast">
+            <p class="hkui-toast-title">일정을 옮겼습니다</p>
+            <p class="hkui-toast-description">다음 주 화요일로 바뀌었습니다.</p>
           </div>
         </div>
       ))}
@@ -168,32 +168,32 @@ const THEME_SNIPPET = `[data-rbui-theme="my"] {
     grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
     gap: 1rem;
     padding: clamp(1rem, 4vw, 2rem);
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
-    border-radius: var(--rbui-sys-radius-l);
-    corner-shape: var(--rbui-sys-corner-box);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-l);
+    corner-shape: var(--hkui-sys-corner-box);
     background:
       radial-gradient(
         circle at 18% 30%,
-        var(--rbui-sys-color-warning-fill-loud) 0 18%,
+        var(--hkui-sys-color-warning-fill-loud) 0 18%,
         transparent 19%
       ),
       radial-gradient(
         circle at 82% 75%,
-        var(--rbui-sys-color-brand-fill-loud) 0 22%,
+        var(--hkui-sys-color-brand-fill-loud) 0 22%,
         transparent 23%
       ),
       radial-gradient(
         circle at 55% 10%,
-        var(--rbui-sys-color-success-fill-loud) 0 12%,
+        var(--hkui-sys-color-success-fill-loud) 0 12%,
         transparent 13%
       ),
       repeating-linear-gradient(
         125deg,
-        color-mix(in oklch, var(--rbui-sys-color-text-normal) 30%, transparent) 0 6px,
+        color-mix(in oklch, var(--hkui-sys-color-text-normal) 30%, transparent) 0 6px,
         transparent 6px 22px
       ),
-      var(--rbui-sys-color-surface-default);
+      var(--hkui-sys-color-surface-default);
   }
 
   .material-stage h3 {
@@ -205,9 +205,9 @@ const THEME_SNIPPET = `[data-rbui-theme="my"] {
   }
 
   .material-stage code {
-    font-family: var(--rbui-sys-font-family-code);
+    font-family: var(--hkui-sys-font-family-code);
     font-size: 0.8125rem;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   .depth-grid {
@@ -222,25 +222,25 @@ const THEME_SNIPPET = `[data-rbui-theme="my"] {
     align-content: start;
     justify-items: start;
     padding: 1.25rem;
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
-    border-radius: var(--rbui-sys-radius-l);
-    corner-shape: var(--rbui-sys-corner-box);
-    background: var(--rbui-sys-color-surface-default);
-    color: var(--rbui-sys-color-text-normal);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-l);
+    corner-shape: var(--hkui-sys-corner-box);
+    background: var(--hkui-sys-color-surface-default);
+    color: var(--hkui-sys-color-text-normal);
   }
 
-  .depth-cell .rbui-toast {
+  .depth-cell .hkui-toast {
     width: 100%;
   }
 
   .cell-label {
     margin: 0;
     font-size: 0.8125rem;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   .cell-label code {
-    font-family: var(--rbui-sys-font-family-code);
+    font-family: var(--hkui-sys-font-family-code);
   }
 </style>

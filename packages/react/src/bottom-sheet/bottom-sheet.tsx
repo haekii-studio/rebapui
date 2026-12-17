@@ -1,6 +1,6 @@
-import type { Contract } from "@rebap-ui/styles/contract";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import { useCallback, type DialogHTMLAttributes, type ReactNode, type Ref } from "react";
-import { attachSheetGestures } from "@rebap-ui/core/sheet-gestures";
+import { attachSheetGestures } from "@haekii-studio/ui-core/sheet-gestures";
 
 type BottomSheetContract = Contract["bottomSheet"];
 
@@ -30,7 +30,7 @@ function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
 }
 
 /**
- * 바텀 시트. 웹 컴포넌트와 같이 진짜 `<dialog class="rbui-bottom-sheet">`를 그린다.
+ * 바텀 시트. 웹 컴포넌트와 같이 진짜 `<dialog class="hkui-bottom-sheet">`를 그린다.
  * 모달은 command="show-modal" commandfor={id}나 showModal()로 열고, 비모달은 ref로 show()를 부른다.
  * 높이는 내용만큼이고, 화면 상한을 넘으면 본문만 안에서 스크롤된다.
  * 시트를 아래로 끌어 닫을 수 있고, 비모달 시트는 Esc로도 닫힌다.
@@ -64,14 +64,14 @@ export function BottomSheet({
       {...rest}
       ref={elementRef}
       id={id}
-      className={className ? `rbui-bottom-sheet ${className}` : "rbui-bottom-sheet"}
+      className={className ? `hkui-bottom-sheet ${className}` : "hkui-bottom-sheet"}
       data-backdrop={backdrop}
       data-material={material}
       // React가 아직 모르는 속성이라 소문자 그대로 넘긴다. 비모달은 백드롭이 없어 눌러도 닫히지 않게 한다.
       {...{ closedby: nonModal ? "none" : "any" }}
       aria-label={label}
     >
-      <div className="rbui-bottom-sheet-body">{children}</div>
+      <div className="hkui-bottom-sheet-body">{children}</div>
     </dialog>
   );
 }

@@ -14,8 +14,8 @@ function htmlTabInner(tab: TabsEntry, impl: Impl) {
   if (tab.badge)
     parts.push(
       impl === "wc"
-        ? `<rbui-badge size="s" color="brand">${tab.badge}</rbui-badge>`
-        : `<span rbuiBadge size="s" color="brand">${tab.badge}</span>`,
+        ? `<hkui-badge size="s" color="brand">${tab.badge}</hkui-badge>`
+        : `<span hkuiBadge size="s" color="brand">${tab.badge}</span>`,
     );
   return parts.join("");
 }
@@ -30,10 +30,10 @@ function wcBlock(item: TabsValues, attrs: string) {
     .filter((tab) => tab.content)
     .map((tab) => `  <div data-panel="${tab.value}">${tab.content}</div>`);
   return [
-    `<rbui-tabs value="${data.value}" label="${data.label}"${attrs}>`,
+    `<hkui-tabs value="${data.value}" label="${data.label}"${attrs}>`,
     ...tabs,
     ...panels,
-    "</rbui-tabs>",
+    "</hkui-tabs>",
   ].join("\n");
 }
 
@@ -41,14 +41,14 @@ function angularBlock(item: TabsValues, attrs: string) {
   const data = tabsData(item);
   const tabs = data.tabs.map(
     (tab) =>
-      `    <button rbuiTabsTab value="${tab.value}"${tab.disabled ? " disabled" : ""}>${htmlTabInner(tab, "angular")}</button>`,
+      `    <button hkuiTabsTab value="${tab.value}"${tab.disabled ? " disabled" : ""}>${htmlTabInner(tab, "angular")}</button>`,
   );
   const panels = data.tabs
     .filter((tab) => tab.content)
-    .map((tab) => `  <div rbuiTabsPanel value="${tab.value}">${tab.content}</div>`);
+    .map((tab) => `  <div hkuiTabsPanel value="${tab.value}">${tab.content}</div>`);
   return [
-    `<div rbuiTabs label="${data.label}"${attrs} [(value)]="${item.set === "period" ? "period" : "view"}">`,
-    "  <div rbuiTabsList>",
+    `<div hkuiTabs label="${data.label}"${attrs} [(value)]="${item.set === "period" ? "period" : "view"}">`,
+    "  <div hkuiTabsList>",
     ...tabs,
     "  </div>",
     ...panels,

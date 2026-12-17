@@ -1,4 +1,4 @@
-import type { Contract } from "@rebap-ui/styles/contract";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import type { HTMLAttributes, ReactNode } from "react";
 
 type EmptyStateContract = Contract["emptyState"];
@@ -25,7 +25,7 @@ export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, "t
 
 /**
  * 빈 상태. 보여 줄 내용이 없을 때 그 자리에 이유와 다음 행동을 안내한다.
- * 웹 컴포넌트와 같이 `<div class="rbui-empty-state">`를 그리고 그림 자리(slot="illustration") · 제목 · 설명 ·
+ * 웹 컴포넌트와 같이 `<div class="hkui-empty-state">`를 그리고 그림 자리(slot="illustration") · 제목 · 설명 ·
  * children · 동작 묶음(slot="actions")을 그 순서로 둔다.
  */
 export function EmptyState({
@@ -42,7 +42,7 @@ export function EmptyState({
   return (
     <div
       {...rest}
-      className={className ? `rbui-empty-state ${className}` : "rbui-empty-state"}
+      className={className ? `hkui-empty-state ${className}` : "hkui-empty-state"}
       data-size={size}
     >
       {illustration !== undefined && (
@@ -50,8 +50,8 @@ export function EmptyState({
           {illustration}
         </div>
       )}
-      {title !== undefined && <p className="rbui-empty-state-title">{title}</p>}
-      {description !== undefined && <p className="rbui-empty-state-description">{description}</p>}
+      {title !== undefined && <p className="hkui-empty-state-title">{title}</p>}
+      {description !== undefined && <p className="hkui-empty-state-description">{description}</p>}
       {children}
       {actions !== undefined && <div slot="actions">{actions}</div>}
     </div>

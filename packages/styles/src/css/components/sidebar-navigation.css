@@ -4,35 +4,35 @@
  *
  * 들어가는 레이어: components
  *
- *   <nav class="rbui-sidebar-navigation" aria-label="주 메뉴">
- *     <div class="rbui-sidebar-navigation-header">작업 공간</div>
- *     <div class="rbui-sidebar-navigation-body">
- *       <section class="rbui-sidebar-navigation-group" aria-labelledby="nav-work">
- *         <h2 id="nav-work" class="rbui-sidebar-navigation-heading">업무</h2>
- *         <ul class="rbui-sidebar-navigation-list">
+ *   <nav class="hkui-sidebar-navigation" aria-label="주 메뉴">
+ *     <div class="hkui-sidebar-navigation-header">작업 공간</div>
+ *     <div class="hkui-sidebar-navigation-body">
+ *       <section class="hkui-sidebar-navigation-group" aria-labelledby="nav-work">
+ *         <h2 id="nav-work" class="hkui-sidebar-navigation-heading">업무</h2>
+ *         <ul class="hkui-sidebar-navigation-list">
  *           <li>
- *             <a class="rbui-sidebar-navigation-item" href="/schedule" aria-current="page">
- *               <svg class="rbui-sidebar-navigation-icon" aria-hidden="true">…</svg>
- *               <span class="rbui-sidebar-navigation-label">일정</span>
- *               <span class="rbui-sidebar-navigation-badge">3</span>
+ *             <a class="hkui-sidebar-navigation-item" href="/schedule" aria-current="page">
+ *               <svg class="hkui-sidebar-navigation-icon" aria-hidden="true">…</svg>
+ *               <span class="hkui-sidebar-navigation-label">일정</span>
+ *               <span class="hkui-sidebar-navigation-badge">3</span>
  *             </a>
  *           </li>
  *         </ul>
  *       </section>
- *       <details class="rbui-sidebar-navigation-group" open>
- *         <summary class="rbui-sidebar-navigation-heading">프로젝트</summary>
- *         <ul class="rbui-sidebar-navigation-list">…</ul>
+ *       <details class="hkui-sidebar-navigation-group" open>
+ *         <summary class="hkui-sidebar-navigation-heading">프로젝트</summary>
+ *         <ul class="hkui-sidebar-navigation-list">…</ul>
  *       </details>
  *     </div>
- *     <div class="rbui-sidebar-navigation-footer">…</div>
+ *     <div class="hkui-sidebar-navigation-footer">…</div>
  *   </nav>
  *
  * 속성
  *   data-size        s · m(기본) · l   항목 높이와 글자 크기 단계
  *   data-collapsed   아이콘만 남는 좁은 레일로 접는다
  *
- * 아이콘 자리(.rbui-sidebar-navigation-icon)는 svg에 바로 주거나, 아이콘을 감싸는 요소에 준다.
- * 항목(.rbui-sidebar-navigation-item)은 a나 button이다. 현재 위치는 aria-current="page"(또는 "true"), 라우터가 붙이는 data-active로 알린다.
+ * 아이콘 자리(.hkui-sidebar-navigation-icon)는 svg에 바로 주거나, 아이콘을 감싸는 요소에 준다.
+ * 항목(.hkui-sidebar-navigation-item)은 a나 button이다. 현재 위치는 aria-current="page"(또는 "true"), 라우터가 붙이는 data-active로 알린다.
  * 비활성 항목은 button이면 disabled, 링크면 href를 빼고 role="link"와 aria-disabled="true"를 준다.
  * 목록 안에 목록을 넣으면 하위 메뉴가 되어 들여쓰고 세로 가이드선을 긋는다.
  * 묶음을 접고 펼치려면 묶음을 details로, 제목을 summary로 둔다. 끝의 꺾쇠는 CSS로 그려 읽히지 않는다.
@@ -40,38 +40,38 @@
  * 접힌 레일에서는 이름과 배지를 화면에서만 숨기고(스크린 리더는 그대로 읽는다) 아이콘을 가운데 둔 정사각 항목으로 그린다.
  * 묶음 제목은 숨기고 묶음 사이를 가는 선으로 나눈다. 하위 메뉴는 들여쓸 자리가 없어 숨기므로, 상위 화면에서도 하위 화면으로 갈 수 있게 둔다.
  * 배지가 있는 항목은 아이콘 위에 작은 점을 찍어 알릴 것이 있음을 남긴다.
- * 높이는 담는 칸을 따르고, 목록이 넘치면 본문(.rbui-sidebar-navigation-body)만 세로로 스크롤해 머리말과 푸터는 제자리에 남는다.
+ * 높이는 담는 칸을 따르고, 목록이 넘치면 본문(.hkui-sidebar-navigation-body)만 세로로 스크롤해 머리말과 푸터는 제자리에 남는다.
  *
  * 접근성
  *   - nav에 aria-label로 이름을 주어 다른 탐색 영역과 구분한다.
  *   - 묶음에 제목을 두고 aria-labelledby로 이어 스크린 리더가 묶음 이름을 함께 알린다.
  *   - 현재 화면 항목에 aria-current="page"를 준다. 색만이 아니라 굵기로도 구분한다.
- *   - 아이콘은 aria-hidden="true"로 두고, 이름(.rbui-sidebar-navigation-label)은 접힌 레일에서도 지우지 않는다.
+ *   - 아이콘은 aria-hidden="true"로 두고, 이름(.hkui-sidebar-navigation-label)은 접힌 레일에서도 지우지 않는다.
  *   - 개수 배지만으로 뜻이 모자라면 배지 안에 화면에서 숨긴 설명을 더하거나 항목에 aria-description을 준다.
  */
 @layer components {
-  .rbui-sidebar-navigation {
+  .hkui-sidebar-navigation {
     /* 크기가 채우는 자리. 항목 높이는 입력 방식 배수를 곱해 터치 기기에서 커진다. */
     --_item-height: 2.125rem;
-    --_font-size: var(--rbui-sys-font-size-s);
-    --_heading-size: var(--rbui-sys-font-size-xs);
-    --_padding-x: var(--rbui-sys-space-xs);
-    --_gap: var(--rbui-sys-space-xs);
-    --_line: var(--rbui-sys-color-surface-border);
-    --_item-size: calc(var(--_item-height) * var(--rbui-sys-scale-field));
+    --_font-size: var(--hkui-sys-font-size-s);
+    --_heading-size: var(--hkui-sys-font-size-xs);
+    --_padding-x: var(--hkui-sys-space-xs);
+    --_gap: var(--hkui-sys-space-xs);
+    --_line: var(--hkui-sys-color-surface-border);
+    --_item-size: calc(var(--_item-height) * var(--hkui-sys-scale-field));
 
     display: flex;
     flex-direction: column;
-    gap: var(--rbui-sys-space-xs);
+    gap: var(--hkui-sys-space-xs);
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
-    color: var(--rbui-sys-color-text-normal);
+    color: var(--hkui-sys-color-text-normal);
     font-size: var(--_font-size);
     line-height: 1.4;
   }
 
-  .rbui-sidebar-navigation-header {
+  .hkui-sidebar-navigation-header {
     display: flex;
     flex: none;
     align-items: center;
@@ -84,29 +84,29 @@
   }
 
   /* 묶음 사이를 항목 사이보다 넉넉히 띄워 묶음 경계가 한눈에 드러나게 한다. */
-  .rbui-sidebar-navigation-body {
+  .hkui-sidebar-navigation-body {
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
-    gap: var(--rbui-sys-space-m);
+    gap: var(--hkui-sys-space-m);
     min-height: 0;
     overflow-y: auto;
   }
 
-  .rbui-sidebar-navigation-footer {
+  .hkui-sidebar-navigation-footer {
     display: flex;
     flex: none;
     flex-direction: column;
-    gap: var(--rbui-sys-space-3xs);
+    gap: var(--hkui-sys-space-3xs);
     min-width: 0;
-    padding-block-start: var(--rbui-sys-space-xs);
-    border-block-start: var(--rbui-sys-border-width-s) solid var(--_line);
+    padding-block-start: var(--hkui-sys-space-xs);
+    border-block-start: var(--hkui-sys-border-width-s) solid var(--_line);
   }
 
-  .rbui-sidebar-navigation-group {
+  .hkui-sidebar-navigation-group {
     display: flex;
     flex-direction: column;
-    gap: var(--rbui-sys-space-3xs);
+    gap: var(--hkui-sys-space-3xs);
     min-width: 0;
     margin: 0;
     padding: 0;
@@ -118,15 +118,15 @@
    * 제목은 보조 글자색(text-quiet)과 작은 글자, 조금 넓힌 자간으로 항목보다 한 단계 물러서 보인다.
    * 색을 더 옅게 섞지 않아 라이트·다크 모두 본문 대비 기준을 지킨다.
    */
-  .rbui-sidebar-navigation-heading {
+  .hkui-sidebar-navigation-heading {
     display: flex;
     align-items: center;
-    gap: var(--rbui-sys-space-2xs);
+    gap: var(--hkui-sys-space-2xs);
     box-sizing: border-box;
     min-width: 0;
     margin: 0;
-    padding: var(--rbui-sys-space-2xs) var(--_padding-x);
-    color: var(--rbui-sys-color-text-quiet);
+    padding: var(--hkui-sys-space-2xs) var(--_padding-x);
+    color: var(--hkui-sys-color-text-quiet);
     font-size: var(--_heading-size);
     font-weight: 600;
     letter-spacing: 0.03em;
@@ -134,57 +134,57 @@
   }
 
   /* 접고 펼치는 제목. 기본 삼각형을 지우고 끝에 꺾쇠를 그린다. */
-  summary.rbui-sidebar-navigation-heading {
-    border-radius: var(--rbui-sys-radius-m);
-    corner-shape: var(--rbui-sys-corner-field);
+  summary.hkui-sidebar-navigation-heading {
+    border-radius: var(--hkui-sys-radius-m);
+    corner-shape: var(--hkui-sys-corner-field);
     list-style: none;
     cursor: pointer;
     user-select: none;
-    transition: background-color var(--rbui-sys-transition-fast) var(--rbui-sys-transition-easing);
+    transition: background-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
 
-  summary.rbui-sidebar-navigation-heading::-webkit-details-marker {
+  summary.hkui-sidebar-navigation-heading::-webkit-details-marker {
     display: none;
   }
 
   /* 꺾쇠. 테두리 두 변을 돌려 그려 글꼴과 상관없이 같은 모양이다. 닫혀 있으면 글 방향을, 열려 있으면 아래를 가리킨다. */
-  summary.rbui-sidebar-navigation-heading::after {
+  summary.hkui-sidebar-navigation-heading::after {
     content: "";
     flex: none;
     box-sizing: border-box;
     width: 0.45em;
     height: 0.45em;
     margin-inline: auto 0.2em;
-    border-inline-end: calc(var(--rbui-sys-border-width-s) * 1.5) solid currentColor;
-    border-block-end: calc(var(--rbui-sys-border-width-s) * 1.5) solid currentColor;
+    border-inline-end: calc(var(--hkui-sys-border-width-s) * 1.5) solid currentColor;
+    border-block-end: calc(var(--hkui-sys-border-width-s) * 1.5) solid currentColor;
     rotate: -45deg;
-    transition: rotate var(--rbui-sys-transition-fast) var(--rbui-sys-transition-easing);
+    transition: rotate var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
 
   /* 오른쪽에서 왼쪽으로 쓰는 글에서는 끝 변이 왼쪽이라 반대로 돌려야 글 방향을 가리킨다. */
-  summary.rbui-sidebar-navigation-heading:dir(rtl)::after {
+  summary.hkui-sidebar-navigation-heading:dir(rtl)::after {
     rotate: 45deg;
   }
 
-  details[open] > summary.rbui-sidebar-navigation-heading::after {
+  details[open] > summary.hkui-sidebar-navigation-heading::after {
     rotate: 45deg;
   }
 
-  summary.rbui-sidebar-navigation-heading:hover {
-    background-color: var(--rbui-sys-color-fill-quiet);
-    color: var(--rbui-sys-color-text-normal);
+  summary.hkui-sidebar-navigation-heading:hover {
+    background-color: var(--hkui-sys-color-fill-quiet);
+    color: var(--hkui-sys-color-text-normal);
   }
 
-  summary.rbui-sidebar-navigation-heading:focus-visible {
-    outline: var(--rbui-sys-focus-ring);
-    outline-offset: calc(var(--rbui-sys-focus-ring-width) * -1);
+  summary.hkui-sidebar-navigation-heading:focus-visible {
+    outline: var(--hkui-sys-focus-ring);
+    outline-offset: calc(var(--hkui-sys-focus-ring-width) * -1);
   }
 
   /* ---------- 목록 ---------- */
-  .rbui-sidebar-navigation-list {
+  .hkui-sidebar-navigation-list {
     display: flex;
     flex-direction: column;
-    gap: var(--rbui-sys-space-3xs);
+    gap: var(--hkui-sys-space-3xs);
     min-width: 0;
     margin: 0;
     padding: 0;
@@ -192,18 +192,18 @@
   }
 
   /* 하위 메뉴. 상위 항목의 아이콘 가운데에 세로 가이드선을 긋고 그 안쪽으로 들여쓴다. */
-  .rbui-sidebar-navigation-list .rbui-sidebar-navigation-list {
-    margin-block-start: var(--rbui-sys-space-3xs);
+  .hkui-sidebar-navigation-list .hkui-sidebar-navigation-list {
+    margin-block-start: var(--hkui-sys-space-3xs);
     margin-inline-start: calc(var(--_padding-x) + 0.5625em);
-    padding-inline-start: var(--rbui-sys-space-2xs);
-    border-inline-start: var(--rbui-sys-border-width-s) solid var(--_line);
+    padding-inline-start: var(--hkui-sys-space-2xs);
+    border-inline-start: var(--hkui-sys-border-width-s) solid var(--_line);
   }
 
   /*
    * ---------- 항목 ----------
    * 항목은 본문 글자색에 가깝게 두어 묶음 제목(text-quiet)보다 앞에 읽힌다. 가리키거나 현재 위치면 본문 글자색 그대로다.
    */
-  .rbui-sidebar-navigation-item {
+  .hkui-sidebar-navigation-item {
     position: relative;
     display: flex;
     align-items: center;
@@ -215,55 +215,55 @@
     margin: 0;
     padding: 0 var(--_padding-x);
     border: 0;
-    border-radius: var(--rbui-sys-radius-m);
-    corner-shape: var(--rbui-sys-corner-field);
+    border-radius: var(--hkui-sys-radius-m);
+    corner-shape: var(--hkui-sys-corner-field);
     background: transparent;
-    background-image: var(--rbui-sys-noise-image, none);
+    background-image: var(--hkui-sys-noise-image, none);
     background-blend-mode: soft-light;
     color: color-mix(
       in oklch,
-      var(--rbui-sys-color-text-normal) 88%,
-      var(--rbui-sys-color-text-quiet)
+      var(--hkui-sys-color-text-normal) 88%,
+      var(--hkui-sys-color-text-quiet)
     );
     font: inherit;
     text-align: start;
     text-decoration: none;
     cursor: pointer;
     transition:
-      background-color var(--rbui-sys-transition-fast) var(--rbui-sys-transition-easing),
-      color var(--rbui-sys-transition-fast) var(--rbui-sys-transition-easing);
+      background-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing),
+      color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
 
-  .rbui-sidebar-navigation-item:hover:not(
+  .hkui-sidebar-navigation-item:hover:not(
       [aria-current="page"],
       [aria-current="true"],
       [data-active],
       :disabled,
       [aria-disabled="true"]
     ) {
-    background-color: var(--rbui-sys-color-fill-quiet);
-    color: var(--rbui-sys-color-text-normal);
+    background-color: var(--hkui-sys-color-fill-quiet);
+    color: var(--hkui-sys-color-text-normal);
   }
 
-  .rbui-sidebar-navigation-item:is([aria-current="page"], [aria-current="true"], [data-active]) {
-    background-color: var(--rbui-sys-color-fill-normal);
-    color: var(--rbui-sys-color-text-normal);
+  .hkui-sidebar-navigation-item:is([aria-current="page"], [aria-current="true"], [data-active]) {
+    background-color: var(--hkui-sys-color-fill-normal);
+    color: var(--hkui-sys-color-text-normal);
     font-weight: 600;
   }
 
-  .rbui-sidebar-navigation-item:is(:disabled, [aria-disabled="true"]) {
+  .hkui-sidebar-navigation-item:is(:disabled, [aria-disabled="true"]) {
     background-color: transparent;
-    color: var(--rbui-sys-color-disabled-text);
+    color: var(--hkui-sys-color-disabled-text);
     cursor: not-allowed;
   }
 
   /* 본문이 스크롤 상자라 바깥으로 그린 고리는 잘린다. 고리를 항목 안쪽에 그린다. */
-  .rbui-sidebar-navigation-item:focus-visible {
-    outline: var(--rbui-sys-focus-ring);
-    outline-offset: calc(var(--rbui-sys-focus-ring-width) * -1);
+  .hkui-sidebar-navigation-item:focus-visible {
+    outline: var(--hkui-sys-focus-ring);
+    outline-offset: calc(var(--hkui-sys-focus-ring-width) * -1);
   }
 
-  .rbui-sidebar-navigation-icon {
+  .hkui-sidebar-navigation-icon {
     display: inline-flex;
     flex: none;
     width: 1.125em;
@@ -271,12 +271,12 @@
   }
 
   /* 아이콘 자리를 감싸는 요소로 두었을 때 안쪽 그림이 자리를 채운다. */
-  .rbui-sidebar-navigation-icon > :is(svg, img) {
+  .hkui-sidebar-navigation-icon > :is(svg, img) {
     width: 100%;
     height: 100%;
   }
 
-  .rbui-sidebar-navigation-label {
+  .hkui-sidebar-navigation-label {
     flex: 1 1 auto;
     min-width: 0;
     overflow: hidden;
@@ -284,16 +284,16 @@
     white-space: nowrap;
   }
 
-  .rbui-sidebar-navigation-badge {
+  .hkui-sidebar-navigation-badge {
     flex: none;
     box-sizing: border-box;
     min-width: 1.5em;
     margin-inline-start: auto;
-    padding: 0 var(--rbui-sys-space-2xs);
-    border-radius: var(--rbui-sys-radius-pill);
-    background-color: var(--rbui-sys-color-fill-normal);
-    color: var(--rbui-sys-color-on-normal);
-    font-size: var(--rbui-sys-font-size-xs);
+    padding: 0 var(--hkui-sys-space-2xs);
+    border-radius: var(--hkui-sys-radius-pill);
+    background-color: var(--hkui-sys-color-fill-normal);
+    color: var(--hkui-sys-color-on-normal);
+    font-size: var(--hkui-sys-font-size-xs);
     font-variant-numeric: tabular-nums;
     font-weight: 600;
     line-height: 1.5;
@@ -301,72 +301,72 @@
   }
 
   /* 현재 위치 항목은 바탕이 배지와 같은 칸이라 배지를 바닥 면 색으로 띄운다. */
-  .rbui-sidebar-navigation-item:is([aria-current="page"], [aria-current="true"], [data-active])
-    .rbui-sidebar-navigation-badge {
-    background-color: var(--rbui-sys-color-surface-default);
-    color: var(--rbui-sys-color-text-normal);
+  .hkui-sidebar-navigation-item:is([aria-current="page"], [aria-current="true"], [data-active])
+    .hkui-sidebar-navigation-badge {
+    background-color: var(--hkui-sys-color-surface-default);
+    color: var(--hkui-sys-color-text-normal);
   }
 
-  .rbui-sidebar-navigation-item:is(:disabled, [aria-disabled="true"])
-    .rbui-sidebar-navigation-badge {
-    background-color: var(--rbui-sys-color-disabled-fill);
-    color: var(--rbui-sys-color-disabled-text);
+  .hkui-sidebar-navigation-item:is(:disabled, [aria-disabled="true"])
+    .hkui-sidebar-navigation-badge {
+    background-color: var(--hkui-sys-color-disabled-fill);
+    color: var(--hkui-sys-color-disabled-text);
   }
 
   /* ---------- 크기 ---------- */
-  .rbui-sidebar-navigation[data-size="s"] {
+  .hkui-sidebar-navigation[data-size="s"] {
     --_item-height: 1.75rem;
-    --_font-size: var(--rbui-sys-font-size-xs);
-    --_heading-size: var(--rbui-sys-font-size-xs);
-    --_gap: var(--rbui-sys-space-2xs);
+    --_font-size: var(--hkui-sys-font-size-xs);
+    --_heading-size: var(--hkui-sys-font-size-xs);
+    --_gap: var(--hkui-sys-space-2xs);
   }
 
-  .rbui-sidebar-navigation[data-size="l"] {
+  .hkui-sidebar-navigation[data-size="l"] {
     --_item-height: 2.5rem;
-    --_font-size: var(--rbui-sys-font-size-m);
-    --_heading-size: var(--rbui-sys-font-size-s);
-    --_padding-x: var(--rbui-sys-space-s);
-    --_gap: var(--rbui-sys-space-s);
+    --_font-size: var(--hkui-sys-font-size-m);
+    --_heading-size: var(--hkui-sys-font-size-s);
+    --_padding-x: var(--hkui-sys-space-s);
+    --_gap: var(--hkui-sys-space-s);
   }
 
   /* ---------- 접힌 레일 ---------- */
-  .rbui-sidebar-navigation[data-collapsed] {
+  .hkui-sidebar-navigation[data-collapsed] {
     width: fit-content;
     align-items: center;
   }
 
-  .rbui-sidebar-navigation[data-collapsed]
+  .hkui-sidebar-navigation[data-collapsed]
     :is(
-      .rbui-sidebar-navigation-body,
-      .rbui-sidebar-navigation-footer,
-      .rbui-sidebar-navigation-group,
-      .rbui-sidebar-navigation-list
+      .hkui-sidebar-navigation-body,
+      .hkui-sidebar-navigation-footer,
+      .hkui-sidebar-navigation-group,
+      .hkui-sidebar-navigation-list
     ) {
     align-items: center;
   }
 
-  .rbui-sidebar-navigation[data-collapsed] .rbui-sidebar-navigation-body {
-    gap: var(--rbui-sys-space-xs);
+  .hkui-sidebar-navigation[data-collapsed] .hkui-sidebar-navigation-body {
+    gap: var(--hkui-sys-space-xs);
   }
 
-  .rbui-sidebar-navigation[data-collapsed] .rbui-sidebar-navigation-heading {
+  .hkui-sidebar-navigation[data-collapsed] .hkui-sidebar-navigation-heading {
     display: none;
   }
 
-  .rbui-sidebar-navigation[data-collapsed]
-    .rbui-sidebar-navigation-group
-    + .rbui-sidebar-navigation-group {
-    padding-block-start: var(--rbui-sys-space-xs);
-    border-block-start: var(--rbui-sys-border-width-s) solid var(--_line);
+  .hkui-sidebar-navigation[data-collapsed]
+    .hkui-sidebar-navigation-group
+    + .hkui-sidebar-navigation-group {
+    padding-block-start: var(--hkui-sys-space-xs);
+    border-block-start: var(--hkui-sys-border-width-s) solid var(--_line);
   }
 
-  .rbui-sidebar-navigation[data-collapsed]
-    .rbui-sidebar-navigation-list
-    .rbui-sidebar-navigation-list {
+  .hkui-sidebar-navigation[data-collapsed]
+    .hkui-sidebar-navigation-list
+    .hkui-sidebar-navigation-list {
     display: none;
   }
 
-  .rbui-sidebar-navigation[data-collapsed] .rbui-sidebar-navigation-item {
+  .hkui-sidebar-navigation[data-collapsed] .hkui-sidebar-navigation-item {
     justify-content: center;
     width: var(--_item-size);
     height: var(--_item-size);
@@ -374,8 +374,8 @@
   }
 
   /* 이름과 배지는 지우지 않고 화면에서만 숨겨, 아이콘만 보여도 항목의 이름이 그대로 읽힌다. */
-  .rbui-sidebar-navigation[data-collapsed]
-    :is(.rbui-sidebar-navigation-label, .rbui-sidebar-navigation-badge) {
+  .hkui-sidebar-navigation[data-collapsed]
+    :is(.hkui-sidebar-navigation-label, .hkui-sidebar-navigation-badge) {
     position: absolute;
     width: 1px;
     min-width: 0;
@@ -388,31 +388,31 @@
   }
 
   /* 배지가 있는 항목은 아이콘 끝 위에 점을 찍는다. 꾸밈이라 읽히지 않는다. */
-  .rbui-sidebar-navigation[data-collapsed]
-    .rbui-sidebar-navigation-item:has(.rbui-sidebar-navigation-badge)::after {
+  .hkui-sidebar-navigation[data-collapsed]
+    .hkui-sidebar-navigation-item:has(.hkui-sidebar-navigation-badge)::after {
     content: "";
     position: absolute;
     inset-block-start: 22%;
     inset-inline-end: 22%;
     width: 0.4em;
     height: 0.4em;
-    border-radius: var(--rbui-sys-radius-circle);
+    border-radius: var(--hkui-sys-radius-circle);
     background-color: currentColor;
   }
 
   /* 강제 색 모드(고대비)에서는 면 색이 사라지므로 현재 위치를 시스템 강조색으로, 비활성을 회색 글자로 가른다. */
   @media (forced-colors: active) {
-    .rbui-sidebar-navigation-item:is([aria-current="page"], [aria-current="true"], [data-active]) {
+    .hkui-sidebar-navigation-item:is([aria-current="page"], [aria-current="true"], [data-active]) {
       forced-color-adjust: none;
       background-color: Highlight;
       color: HighlightText;
     }
 
-    .rbui-sidebar-navigation-item:is(:disabled, [aria-disabled="true"]) {
+    .hkui-sidebar-navigation-item:is(:disabled, [aria-disabled="true"]) {
       color: GrayText;
     }
 
-    .rbui-sidebar-navigation-badge {
+    .hkui-sidebar-navigation-badge {
       outline: 1px solid currentColor;
     }
   }

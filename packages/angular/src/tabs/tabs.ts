@@ -9,8 +9,8 @@ import {
   model,
   type Signal,
 } from "@angular/core";
-import { connect, machine, TABS_DEFAULTS } from "@rebap-ui/core/tabs";
-import type { Contract } from "@rebap-ui/styles/contract";
+import { connect, machine, TABS_DEFAULTS } from "@haekii-studio/ui-core/tabs";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import type { Attrs } from "@zag-js/vanilla";
 import { createZagMachine, spreadAttrs } from "../shared/zag";
 
@@ -26,33 +26,33 @@ interface TabsMachineApi {
 let nextId = 0;
 
 /**
- * 탭. 원래 div 요소에 붙여 디자인 시스템 CSS(.rbui-tabs)의 탭 묶음으로 만든다.
- * 안의 탭 목록(rbuiTabsList)·탭(rbuiTabsTab)·패널(rbuiTabsPanel)을 value로 잇고, 고른 탭의 패널만 보인다.
+ * 탭. 원래 div 요소에 붙여 디자인 시스템 CSS(.hkui-tabs)의 탭 묶음으로 만든다.
+ * 안의 탭 목록(hkuiTabsList)·탭(hkuiTabsTab)·패널(hkuiTabsPanel)을 value로 잇고, 고른 탭의 패널만 보인다.
  * 방향키·Home·End로 탭 사이를 옮기며 바로 고르고, 비활성 탭은 건너뛴다. 패널을 두지 않으면 탭 목록만 쓴다.
- * 키보드 이동·고르기·ARIA 연결은 `@rebap-ui/core`의 Zag.js 탭 기계가 맡는다. 웹 컴포넌트·React와 같은 기계다.
+ * 키보드 이동·고르기·ARIA 연결은 `@haekii-studio/ui-core`의 Zag.js 탭 기계가 맡는다. 웹 컴포넌트·React와 같은 기계다.
  *
  * @example
  * ```html
- * <div rbuiTabs label="문서 보기" [(value)]="view">
- *   <div rbuiTabsList>
- *     <button rbuiTabsTab value="overview">개요</button>
- *     <button rbuiTabsTab value="activity">활동</button>
+ * <div hkuiTabs label="문서 보기" [(value)]="view">
+ *   <div hkuiTabsList>
+ *     <button hkuiTabsTab value="overview">개요</button>
+ *     <button hkuiTabsTab value="activity">활동</button>
  *   </div>
- *   <div rbuiTabsPanel value="overview">프로젝트 목표와 일정을 확인합니다.</div>
- *   <div rbuiTabsPanel value="activity">최근 변경 기록을 시간순으로 봅니다.</div>
+ *   <div hkuiTabsPanel value="overview">프로젝트 목표와 일정을 확인합니다.</div>
+ *   <div hkuiTabsPanel value="activity">최근 변경 기록을 시간순으로 봅니다.</div>
  * </div>
  * ```
  */
 @Directive({
-  selector: "div[rbuiTabs]",
+  selector: "div[hkuiTabs]",
   host: {
-    class: "rbui-tabs",
+    class: "hkui-tabs",
     "[attr.data-variant]": "variant() ?? null",
     "[attr.data-size]": "size() ?? null",
     "[attr.data-orientation]": "orientation() ?? null",
   },
 })
-export class RbuiTabs {
+export class HkuiTabs {
   /** 고른 탭의 값. [(value)]로 주고받는다. 없으면 처음 쓸 수 있는 탭 */
   readonly value = model<string>();
   /** 탭 목록의 이름(aria-label) */
@@ -73,9 +73,9 @@ export class RbuiTabs {
    */
   readonly orientation = input<TabsContract["orientation"]>();
 
-  readonly baseId = `rbui-tabs-${++nextId}`;
-  readonly tabs = contentChildren(RbuiTabsTab, { descendants: true });
-  private readonly panels = contentChildren(RbuiTabsPanel, { descendants: true });
+  readonly baseId = `hkui-tabs-${++nextId}`;
+  readonly tabs = contentChildren(HkuiTabsTab, { descendants: true });
+  private readonly panels = contentChildren(HkuiTabsPanel, { descendants: true });
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   /** 고른 값. 주지 않았으면 처음 쓸 수 있는 탭의 값이다. */
@@ -129,19 +129,19 @@ export class RbuiTabs {
     return index < 0 || !hasPanel ? null : `${this.baseId}-panel-${index}`;
   }
 
-  select(tab: RbuiTabsTab) {
+  select(tab: HkuiTabsTab) {
     const value = tab.value();
     if (!tab.disabled() && value !== undefined) this.value.set(value);
   }
 }
 
-/** 탭 목록. rbuiTabs 안의 요소에 붙여 탭을 담는 목록(role="tablist")으로 만들고 방향키 이동을 맡는다. */
+/** 탭 목록. hkuiTabs 안의 요소에 붙여 탭을 담는 목록(role="tablist")으로 만들고 방향키 이동을 맡는다. */
 @Directive({
-  selector: "[rbuiTabsList]",
-  host: { class: "rbui-tabs-list" },
+  selector: "[hkuiTabsList]",
+  host: { class: "hkui-tabs-list" },
 })
-export class RbuiTabsList {
-  protected readonly tabs = inject(RbuiTabs);
+export class HkuiTabsList {
+  protected readonly tabs = inject(HkuiTabs);
 
   constructor() {
     spreadAttrs(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement, () => {
@@ -156,19 +156,19 @@ export class RbuiTabsList {
   }
 }
 
-/** 탭 하나. rbuiTabsList 안의 button에 붙인다. value로 같은 값의 패널과 잇는다. */
+/** 탭 하나. hkuiTabsList 안의 button에 붙인다. value로 같은 값의 패널과 잇는다. */
 @Directive({
-  selector: "button[rbuiTabsTab]",
-  host: { class: "rbui-tabs-tab" },
+  selector: "button[hkuiTabsTab]",
+  host: { class: "hkui-tabs-tab" },
 })
-export class RbuiTabsTab {
+export class HkuiTabsTab {
   // 연결은 형제 사이에 서로의 값을 읽는다. 아직 값을 받기 전에 다른 쪽이 읽어도 되도록 필수 입력으로 두지 않는다.
   /** 탭 값. 고른 값으로 주고받는다(꼭 준다) */
   readonly value = input<string>();
   /** 비활성. 방향키로 옮길 때 건너뛴다 */
   readonly disabled = input(false, { transform: booleanAttribute });
 
-  protected readonly tabs = inject(RbuiTabs);
+  protected readonly tabs = inject(HkuiTabs);
   readonly element = inject<ElementRef<HTMLButtonElement>>(ElementRef).nativeElement;
 
   constructor() {
@@ -188,16 +188,16 @@ export class RbuiTabsTab {
   }
 }
 
-/** 패널. rbuiTabs 안의 요소에 붙인다. 같은 value의 탭을 고르면 보인다. */
+/** 패널. hkuiTabs 안의 요소에 붙인다. 같은 value의 탭을 고르면 보인다. */
 @Directive({
-  selector: "[rbuiTabsPanel]",
-  host: { class: "rbui-tabs-panel" },
+  selector: "[hkuiTabsPanel]",
+  host: { class: "hkui-tabs-panel" },
 })
-export class RbuiTabsPanel {
+export class HkuiTabsPanel {
   /** 이 패널을 보일 탭의 값(꼭 준다) */
   readonly value = input<string>();
 
-  protected readonly tabs = inject(RbuiTabs);
+  protected readonly tabs = inject(HkuiTabs);
 
   constructor() {
     spreadAttrs(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement, () => {

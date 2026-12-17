@@ -1,6 +1,6 @@
 // 카드 작업대. 스타일·크기(여백)는 디자인 시스템 계약(CSS 머리말)에서 조작을 만들고,
 // 여기서는 이름표, 자리(미디어·푸터)와 클릭 가능 카드 켜기, 예시 문구, 프리셋만 적는다.
-import contract, { type Contract } from "@rebap-ui/styles/contract";
+import contract, { type Contract } from "@haekii-studio/ui-styles/contract";
 import { MATERIAL_LABEL, SIZE_LABEL, VARIANT_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
@@ -18,7 +18,7 @@ export interface CardValues {
 }
 
 /** 예시 미디어 자리. 이미지 파일 대신 브랜드 색 면으로 채운다. 세 미리보기가 같은 모양을 쓴다. */
-export const CARD_MEDIA_STYLE = "height: 8rem; background: var(--rbui-sys-color-brand-fill-normal)";
+export const CARD_MEDIA_STYLE = "height: 8rem; background: var(--hkui-sys-color-brand-fill-normal)";
 
 /** 예시 문구. 세 구현의 미리보기와 코드가 같은 글을 쓴다. */
 export const CARD_TEXT = {

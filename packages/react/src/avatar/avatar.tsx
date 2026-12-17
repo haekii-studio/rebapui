@@ -1,5 +1,5 @@
-import { avatarInitials } from "@rebap-ui/core/initials";
-import type { Contract } from "@rebap-ui/styles/contract";
+import { avatarInitials } from "@haekii-studio/ui-core/initials";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import { useEffect, useState, type HTMLAttributes, type ReactNode } from "react";
 
 type AvatarContract = Contract["avatar"];
@@ -49,8 +49,8 @@ function useImageLoaded(src: string | undefined) {
 }
 
 /**
- * 아바타. 웹 컴포넌트와 같이 `<span class="rbui-avatar">`을 그린다. 사진을 다 불러오기 전과 불러오지 못했을 때는
- * 이니셜(.rbui-avatar-fallback)을 보이고, 그동안 겉 요소가 role="img"와 이름을 받는다.
+ * 아바타. 웹 컴포넌트와 같이 `<span class="hkui-avatar">`을 그린다. 사진을 다 불러오기 전과 불러오지 못했을 때는
+ * 이니셜(.hkui-avatar-fallback)을 보이고, 그동안 겉 요소가 role="img"와 이름을 받는다.
  * 사진은 미리 불러 본 뒤 성공했을 때만 `<img>`로 그리고, 주소가 바뀌면 다시 이니셜부터 보인다.
  */
 export function Avatar({
@@ -70,7 +70,7 @@ export function Avatar({
   return (
     <span
       {...rest}
-      className={className ? `rbui-avatar ${className}` : "rbui-avatar"}
+      className={className ? `hkui-avatar ${className}` : "hkui-avatar"}
       data-color={color}
       data-size={size}
       data-shape={shape}
@@ -81,7 +81,7 @@ export function Avatar({
       {loaded ? (
         <img src={src} alt={label} />
       ) : (
-        <span className="rbui-avatar-fallback" aria-hidden="true">
+        <span className="hkui-avatar-fallback" aria-hidden="true">
           {fallback ?? avatarInitials(name ?? alt)}
         </span>
       )}
@@ -96,12 +96,12 @@ export interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
 
-/** 아바타 묶음. 웹 컴포넌트와 같이 role="group"인 `<div class="rbui-avatar-group">`에 아바타를 조금씩 겹쳐 놓는다. */
+/** 아바타 묶음. 웹 컴포넌트와 같이 role="group"인 `<div class="hkui-avatar-group">`에 아바타를 조금씩 겹쳐 놓는다. */
 export function AvatarGroup({ label, className, children, ...rest }: AvatarGroupProps) {
   return (
     <div
       {...rest}
-      className={className ? `rbui-avatar-group ${className}` : "rbui-avatar-group"}
+      className={className ? `hkui-avatar-group ${className}` : "hkui-avatar-group"}
       role="group"
       aria-label={label}
     >

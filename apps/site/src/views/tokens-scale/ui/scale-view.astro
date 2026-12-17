@@ -5,21 +5,21 @@ import ScaleMultiplyDiagram from "./scale-multiply-diagram.astro";
 
 // 배율 단계는 원본 CSS(scale.css)에서 읽는다. 단계마다 같은 버튼을 그 배율로 보여 준다.
 const USAGE_SNIPPET = `.my-chip {
-  height: calc(2rem * var(--rbui-sys-scale));
-  padding-inline: calc(0.75rem * var(--rbui-sys-scale));
-  font-size: calc(0.8125rem * var(--rbui-sys-scale));
+  height: calc(2rem * var(--hkui-sys-scale));
+  padding-inline: calc(0.75rem * var(--hkui-sys-scale));
+  font-size: calc(0.8125rem * var(--hkui-sys-scale));
 }`;
 
 const ATTRIBUTE_SNIPPET = `<!-- 페이지 전체 -->
-<html data-rbui-scale="${SCALE_STEPS[0]?.attribute ?? ""}">
+<html data-hkui-scale="${SCALE_STEPS[0]?.attribute ?? ""}">
 
 <!-- 한 영역만 -->
-<section data-rbui-scale="${SCALE_STEPS.at(-1)?.attribute ?? ""}">...</section>`;
+<section data-hkui-scale="${SCALE_STEPS.at(-1)?.attribute ?? ""}">...</section>`;
 const POINTER_SNIPPET = `<!-- 터치 크기로 고정 -->
-<html data-rbui-pointer="coarse">
+<html data-hkui-pointer="coarse">
 
 <!-- 한 영역만 마우스 크기로 -->
-<section data-rbui-pointer="fine">...</section>`;
+<section data-hkui-pointer="fine">...</section>`;
 ---
 
 <article class="token-doc">
@@ -43,7 +43,7 @@ const POINTER_SNIPPET = `<!-- 터치 크기로 고정 -->
   </section>
 
   <section aria-labelledby="scale-steps">
-    <h2 id="scale-steps">단계 (data-rbui-scale)</h2>
+    <h2 id="scale-steps">단계 (data-hkui-scale)</h2>
     <p class="section-lead">
       배율 속성은 배율 숫자 하나만 바꾸며, 속성을 생략하면 기본 배율로 동작합니다. 페이지 전체뿐
       아니라 특정 영역에만 붙여 안쪽 컴포넌트 크기를 조절할 수 있습니다.
@@ -52,11 +52,11 @@ const POINTER_SNIPPET = `<!-- 터치 크기로 고정 -->
       {SCALE_STEPS.map((step) => (
         <li>
           <span class="scale-meta">
-            <code class="token-name">data-rbui-scale="{step.attribute}"</code>
-            <span class="token-refs">--rbui-sys-scale: {step.factor}</span>
+            <code class="token-name">data-hkui-scale="{step.attribute}"</code>
+            <span class="token-refs">--hkui-sys-scale: {step.factor}</span>
           </span>
-          <span data-rbui-scale={step.attribute}>
-            <button type="button" class="rbui-button">
+          <span data-hkui-scale={step.attribute}>
+            <button type="button" class="hkui-button">
               저장
             </button>
           </span>
@@ -69,13 +69,13 @@ const POINTER_SNIPPET = `<!-- 터치 크기로 고정 -->
   <section aria-labelledby="scale-usage">
     <h2 id="scale-usage">곱해 쓰기 (calc)</h2>
     <p class="section-lead">
-      프로젝트에서 직접 만드는 요소도 높이·여백·글자 크기에 배율 변수를 곱해 두면 레바푸이
+      프로젝트에서 직접 만드는 요소도 높이·여백·글자 크기에 배율 변수를 곱해 두면 Haekii UI
       컴포넌트와 같은 비율로 함께 반응합니다.
     </p>
     <CodeBlock code={USAGE_SNIPPET} lang="css" />
   </section>
   <section aria-labelledby="scale-pointer">
-    <h2 id="scale-pointer">입력 방식 (data-rbui-pointer)</h2>
+    <h2 id="scale-pointer">입력 방식 (data-hkui-pointer)</h2>
     <p class="section-lead">
       손가락으로 누르는 터치 화면에서는 조작 요소가 자동으로 조금 커지고, 입력 칸의 글자도
       브라우저가 화면을 확대하지 않는 크기를 지킵니다. 마우스와 터치 중 하나로 고정해 미리 볼 수도
@@ -101,7 +101,7 @@ const POINTER_SNIPPET = `<!-- 터치 크기로 고정 -->
     margin: 0;
     font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   h1 {
@@ -114,7 +114,7 @@ const POINTER_SNIPPET = `<!-- 터치 크기로 고정 -->
   .lead,
   .section-lead {
     margin: 0;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   .lead {
@@ -136,10 +136,10 @@ const POINTER_SNIPPET = `<!-- 터치 크기로 고정 -->
 
   .specimen {
     padding: 1.5rem;
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
-    border-radius: var(--rbui-sys-radius-l);
-    corner-shape: var(--rbui-sys-corner-box);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-l);
+    corner-shape: var(--hkui-sys-corner-box);
   }
 
   .token-name {
@@ -148,7 +148,7 @@ const POINTER_SNIPPET = `<!-- 터치 크기로 고정 -->
 
   .token-refs {
     font-size: 0.75rem;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   .scale-list {

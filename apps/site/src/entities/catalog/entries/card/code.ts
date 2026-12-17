@@ -1,5 +1,5 @@
 // 미리보기에 놓인 카드 예시를 구현마다 옮겨 쓸 코드로 바꾼다.
-import contract from "@rebap-ui/styles/contract";
+import contract from "@haekii-studio/ui-styles/contract";
 import type { Values } from "../../model/sandbox";
 import type { Impl } from "../../model/types";
 import { CARD_TEXT, type CardValues } from "./sandbox";
@@ -16,7 +16,7 @@ function block(item: CardValues, impl: Impl, spread: string | null) {
     if (spread === name || item[name] !== defaultOf(name)) look.push(`${name}="${item[name]}"`);
   }
   const hostAttrs = look.length > 0 ? ` ${look.join(" ")}` : "";
-  const linkClass = impl === "react" ? 'className="rbui-card-link"' : 'class="rbui-card-link"';
+  const linkClass = impl === "react" ? 'className="hkui-card-link"' : 'class="hkui-card-link"';
   const title = item.link ? `<a ${linkClass} href="${T.href}">${T.title}</a>` : T.title;
   if (impl === "react") {
     const props = [...look];
@@ -31,8 +31,8 @@ function block(item: CardValues, impl: Impl, spread: string | null) {
   if (item.media) lines.push(`  <img slot="media" src="cover.jpg" alt="" />`);
   lines.push(`  <h3 slot="header">${title}</h3>`, `  <p>${T.body}</p>`);
   if (item.footer) lines.push(`  <div slot="footer">${T.footer}</div>`);
-  if (impl === "wc") return [`<rbui-card${hostAttrs}>`, ...lines, `</rbui-card>`].join("\n");
-  return [`<article rbuiCard${hostAttrs}>`, ...lines, `</article>`].join("\n");
+  if (impl === "wc") return [`<hkui-card${hostAttrs}>`, ...lines, `</hkui-card>`].join("\n");
+  return [`<article hkuiCard${hostAttrs}>`, ...lines, `</article>`].join("\n");
 }
 
 export const cardCode = (items: Values[], impl: Impl, spread: string | null) =>

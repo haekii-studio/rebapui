@@ -1,5 +1,5 @@
 // 미리보기에 놓인 배지 예시를 구현마다 옮겨 쓸 코드로 바꾼다.
-import contract from "@rebap-ui/styles/contract";
+import contract from "@haekii-studio/ui-styles/contract";
 import type { Values } from "../../model/sandbox";
 import type { Impl } from "../../model/types";
 import { badgeText, type BadgeValues } from "./sandbox";
@@ -24,8 +24,8 @@ function line(item: BadgeValues, impl: Impl, spread: string | null) {
   }
   const attrs = parts.length > 0 ? ` ${parts.join(" ")}` : "";
   const icon = item.icon ? `<svg slot="start" aria-hidden="true">…</svg>` : "";
-  if (impl === "wc") return `<rbui-badge${attrs}>${icon}${text}</rbui-badge>`;
-  return `<span rbuiBadge${attrs}>${icon}${text}</span>`;
+  if (impl === "wc") return `<hkui-badge${attrs}>${icon}${text}</hkui-badge>`;
+  return `<span hkuiBadge${attrs}>${icon}${text}</span>`;
 }
 
 export const badgeCode = (items: Values[], impl: Impl, spread: string | null) =>

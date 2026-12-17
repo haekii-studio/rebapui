@@ -1,6 +1,6 @@
 // 폼 필드 작업대. 배치와 상태(필수·오류 상태·비활성)는 디자인 시스템 계약(CSS 머리말)에서 조작을 만들고,
 // 여기서는 이름표, 안에 넣을 입력 칸 종류, 묶음 켜기, 예시 문구, 프리셋만 적는다.
-import contract, { type Contract } from "@rebap-ui/styles/contract";
+import contract, { type Contract } from "@haekii-studio/ui-styles/contract";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
 type ControlKind = "text-field" | "textarea" | "select";

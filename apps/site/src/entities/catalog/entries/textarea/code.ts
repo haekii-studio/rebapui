@@ -23,9 +23,9 @@ function block(item: TextareaValues, impl: Impl, spread: string | null) {
   const textarea = (attrs: string) => `<textarea ${attrs}>${item.value}</textarea>`;
   if (impl === "wc") {
     const host = look.length > 0 ? ` ${look.join(" ")}` : "";
-    return `<rbui-textarea${host}>\n  ${textarea(native.join(" "))}\n</rbui-textarea>`;
+    return `<hkui-textarea${host}>\n  ${textarea(native.join(" "))}\n</hkui-textarea>`;
   }
-  return textarea(["rbuiTextarea", ...look, ...native].join(" "));
+  return textarea(["hkuiTextarea", ...look, ...native].join(" "));
 }
 
 export const textareaCode = (items: Values[], impl: Impl, spread: string | null) =>

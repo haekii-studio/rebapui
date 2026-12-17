@@ -4,7 +4,7 @@
  *
  * 들어가는 레이어: components
  *
- *   <label><input type="checkbox" role="switch" class="rbui-switch" checked /> 알림</label>
+ *   <label><input type="checkbox" role="switch" class="hkui-switch" checked /> 알림</label>
  *
  * 속성
  *   data-size        xs · s · m(기본) · l · xl
@@ -20,143 +20,143 @@
  * 켜고 끌 때 핸들이 미끄러진다. 움직임 줄이기 설정에서는 바로 옮긴다.
  */
 @layer components {
-  :where(label:has(.rbui-switch)) {
+  :where(label:has(.hkui-switch)) {
     display: inline-flex;
     align-items: center;
-    gap: calc(0.5rem * var(--rbui-sys-scale-selector));
+    gap: calc(0.5rem * var(--hkui-sys-scale-selector));
     cursor: pointer;
   }
 
-  .rbui-switch {
+  .hkui-switch {
     --_width: 2.25rem;
     --_height: 1.25rem;
     --_gap: 0.1875rem;
-    --_thumb: calc((var(--_height) - var(--_gap) * 2) * var(--rbui-sys-scale-selector));
+    --_thumb: calc((var(--_height) - var(--_gap) * 2) * var(--hkui-sys-scale-selector));
 
     position: relative;
     flex: none;
     box-sizing: border-box;
-    width: calc(var(--_width) * var(--rbui-sys-scale-selector));
-    height: calc(var(--_height) * var(--rbui-sys-scale-selector));
+    width: calc(var(--_width) * var(--hkui-sys-scale-selector));
+    height: calc(var(--_height) * var(--hkui-sys-scale-selector));
     margin: 0;
     border: 0;
     /* 선택 요소 둥글기를 따르되, 스위치는 체크박스보다 커서 4배로 키운다(기본값이면 알약 모양이 된다). */
-    border-radius: calc(var(--rbui-sys-radius-selector) * 4);
-    corner-shape: var(--rbui-sys-corner-selector);
+    border-radius: calc(var(--hkui-sys-radius-selector) * 4);
+    corner-shape: var(--hkui-sys-corner-selector);
     background-color: color-mix(
       in oklch,
-      var(--rbui-sys-color-text-normal) 28%,
-      var(--rbui-sys-color-surface-default)
+      var(--hkui-sys-color-text-normal) 28%,
+      var(--hkui-sys-color-surface-default)
     );
-    background-image: var(--rbui-sys-noise-image, none);
+    background-image: var(--hkui-sys-noise-image, none);
     background-blend-mode: soft-light;
     cursor: pointer;
     appearance: none;
-    transition: background-color var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing);
+    transition: background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
   }
 
   /* 핸들. 꺼지면 시작 쪽, 켜지면 끝 쪽에 놓인다(글 방향을 따른다). */
-  .rbui-switch::before {
+  .hkui-switch::before {
     content: "";
     position: absolute;
-    inset-block-start: calc(var(--_gap) * var(--rbui-sys-scale-selector));
-    inset-inline-start: calc(var(--_gap) * var(--rbui-sys-scale-selector));
+    inset-block-start: calc(var(--_gap) * var(--hkui-sys-scale-selector));
+    inset-inline-start: calc(var(--_gap) * var(--hkui-sys-scale-selector));
     width: var(--_thumb);
     height: var(--_thumb);
-    border-radius: calc(var(--rbui-sys-radius-selector) * 4);
-    corner-shape: var(--rbui-sys-corner-selector);
-    background: var(--rbui-sys-color-surface-default);
-    box-shadow: var(--rbui-sys-shadow-s);
-    transition: inset-inline-start var(--rbui-sys-transition-normal)
-      var(--rbui-sys-transition-easing);
+    border-radius: calc(var(--hkui-sys-radius-selector) * 4);
+    corner-shape: var(--hkui-sys-corner-selector);
+    background: var(--hkui-sys-color-surface-default);
+    box-shadow: var(--hkui-sys-shadow-s);
+    transition: inset-inline-start var(--hkui-sys-transition-normal)
+      var(--hkui-sys-transition-easing);
   }
 
-  .rbui-switch:checked {
-    background-color: var(--rbui-sys-color-brand-fill-loud);
+  .hkui-switch:checked {
+    background-color: var(--hkui-sys-color-brand-fill-loud);
   }
 
-  .rbui-switch:checked::before {
-    inset-inline-start: calc(100% - var(--_thumb) - var(--_gap) * var(--rbui-sys-scale-selector));
-    background: var(--rbui-sys-color-brand-on-loud);
+  .hkui-switch:checked::before {
+    inset-inline-start: calc(100% - var(--_thumb) - var(--_gap) * var(--hkui-sys-scale-selector));
+    background: var(--hkui-sys-color-brand-on-loud);
   }
 
-  .rbui-switch:focus-visible {
-    outline: var(--rbui-sys-focus-ring);
-    outline-offset: var(--rbui-sys-focus-ring-offset);
+  .hkui-switch:focus-visible {
+    outline: var(--hkui-sys-focus-ring);
+    outline-offset: var(--hkui-sys-focus-ring-offset);
   }
 
-  .rbui-switch:disabled {
-    background-color: var(--rbui-sys-color-disabled-fill);
-    box-shadow: inset 0 0 0 var(--rbui-sys-border-width-s) var(--rbui-sys-color-disabled-border);
+  .hkui-switch:disabled {
+    background-color: var(--hkui-sys-color-disabled-fill);
+    box-shadow: inset 0 0 0 var(--hkui-sys-border-width-s) var(--hkui-sys-color-disabled-border);
     cursor: not-allowed;
   }
 
-  .rbui-switch:disabled::before {
-    background: var(--rbui-sys-color-disabled-text);
+  .hkui-switch:disabled::before {
+    background: var(--hkui-sys-color-disabled-text);
     box-shadow: none;
   }
 
-  .rbui-switch:checked:disabled {
-    background-color: var(--rbui-sys-color-disabled-text);
+  .hkui-switch:checked:disabled {
+    background-color: var(--hkui-sys-color-disabled-text);
     box-shadow: none;
   }
 
-  .rbui-switch:checked:disabled::before {
-    background: var(--rbui-sys-color-surface-default);
+  .hkui-switch:checked:disabled::before {
+    background: var(--hkui-sys-color-surface-default);
   }
 
-  :where(label:has(.rbui-switch:disabled)) {
-    color: var(--rbui-sys-color-disabled-text);
+  :where(label:has(.hkui-switch:disabled)) {
+    color: var(--hkui-sys-color-disabled-text);
     cursor: not-allowed;
   }
 
   /* ---------- 크기 ---------- */
-  .rbui-switch[data-size="xs"] {
+  .hkui-switch[data-size="xs"] {
     --_width: 1.5rem;
     --_height: 0.875rem;
     --_gap: 0.125rem;
   }
 
-  .rbui-switch[data-size="s"] {
+  .hkui-switch[data-size="s"] {
     --_width: 1.75rem;
     --_height: 1rem;
     --_gap: 0.125rem;
   }
 
-  .rbui-switch[data-size="l"] {
+  .hkui-switch[data-size="l"] {
     --_width: 2.75rem;
     --_height: 1.5rem;
     --_gap: 0.1875rem;
   }
 
-  .rbui-switch[data-size="xl"] {
+  .hkui-switch[data-size="xl"] {
     --_width: 3.25rem;
     --_height: 1.75rem;
     --_gap: 0.25rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .rbui-switch,
-    .rbui-switch::before {
+    .hkui-switch,
+    .hkui-switch::before {
       transition: none;
     }
   }
 
   /* 강제 색 모드(고대비)에서는 트랙과 핸들 색이 사라지므로 테두리와 시스템 글자색으로 그린다. */
   @media (forced-colors: active) {
-    .rbui-switch {
+    .hkui-switch {
       border: 1px solid CanvasText;
     }
 
-    .rbui-switch::before {
+    .hkui-switch::before {
       background: CanvasText;
     }
 
-    .rbui-switch:disabled {
+    .hkui-switch:disabled {
       border-color: GrayText;
     }
 
-    .rbui-switch:disabled::before {
+    .hkui-switch:disabled::before {
       background: GrayText;
     }
   }

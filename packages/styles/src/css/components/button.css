@@ -3,9 +3,9 @@
  *
  * 들어가는 레이어: components
  *
- *   <button type="button" class="rbui-button">저장</button>
- *   <button type="button" class="rbui-button" data-color="danger" data-variant="outlined">삭제</button>
- *   <button type="button" class="rbui-button" data-variant="plain" data-icon-only aria-label="검색">
+ *   <button type="button" class="hkui-button">저장</button>
+ *   <button type="button" class="hkui-button" data-color="danger" data-variant="outlined">삭제</button>
+ *   <button type="button" class="hkui-button" data-variant="plain" data-icon-only aria-label="검색">
  *     <svg aria-hidden="true">…</svg>
  *   </button>
  *
@@ -29,22 +29,22 @@
  *   - 로딩 중에는 aria-busy="true"로 알리고, 글자는 남겨 두어(보이지만 않게) 이름이 그대로 읽힌다.
  *   - 링크(<a>)에 쓸 때 비활성은 aria-disabled="true"로 표시하고 href를 지운다.
  *
- * 색은 색 이름이 없는 칸(--rbui-sys-color-fill-loud 등)만 쓴다. data-color가 그 칸을 바꿔 끼운다.
+ * 색은 색 이름이 없는 칸(--hkui-sys-color-fill-loud 등)만 쓴다. data-color가 그 칸을 바꿔 끼운다.
  * 마우스를 올리거나 누르면 글자색을 면 위에 옅게 덮어 상태를 알린다.
  * 투명도를 낮추는 방식은 배경이 비쳐 보여 쓰지 않는다.
  */
 @layer components {
-  .rbui-button {
+  .hkui-button {
     /* 스타일이 채우는 자리. 아래 variant 규칙들이 이 값만 바꾼다. accent가 기본이다. */
-    --_bg: var(--rbui-sys-color-fill-loud);
-    --_fg: var(--rbui-sys-color-on-loud);
+    --_bg: var(--hkui-sys-color-fill-loud);
+    --_fg: var(--hkui-sys-color-on-loud);
     --_border: transparent;
 
     /* 크기. m을 기본으로 두고 data-size가 바꾼다. 배수는 토큰 쪽에서 곱해 둔 값을 쓴다. */
     --_height: 2.5rem;
-    --_padding-x: var(--rbui-sys-space-m);
-    --_font-size: var(--rbui-sys-font-size-s);
-    --_gap: var(--rbui-sys-space-xs);
+    --_padding-x: var(--hkui-sys-space-m);
+    --_font-size: var(--hkui-sys-font-size-s);
+    --_gap: var(--hkui-sys-space-xs);
     --_icon: 1.125rem;
 
     position: relative;
@@ -53,17 +53,17 @@
     justify-content: center;
     gap: var(--_gap);
     box-sizing: border-box;
-    height: calc(var(--_height) * var(--rbui-sys-scale-field));
+    height: calc(var(--_height) * var(--hkui-sys-scale-field));
     margin: 0;
     padding: 0 var(--_padding-x);
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style) var(--_border);
-    border-radius: var(--rbui-sys-radius-field);
-    corner-shape: var(--rbui-sys-corner-field);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) var(--_border);
+    border-radius: var(--hkui-sys-radius-field);
+    corner-shape: var(--hkui-sys-corner-field);
     background-color: var(--_bg);
     /* 상태 덧칠(평소에는 투명, 마우스를 올리거나 누를 때 글자색을 옅게 덮음) 아래에 테마의 노이즈를 깐다. */
     background-image:
       linear-gradient(var(--_layer, transparent), var(--_layer, transparent)),
-      var(--rbui-sys-noise-image, none);
+      var(--hkui-sys-noise-image, none);
     /* 노이즈는 soft-light로 섞어 면 색의 명도를 바꾸지 않는다. 겹 수에 맞춰 마지막 겹에만 준다. */
     background-blend-mode: normal, soft-light;
     color: var(--_fg);
@@ -77,177 +77,177 @@
     user-select: none;
     -webkit-tap-highlight-color: transparent;
     transition:
-      background-color var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing),
-      border-color var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing),
-      color var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing);
+      background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
+      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
+      color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
   }
 
-  .rbui-button:hover {
-    --_layer: color-mix(in oklch, var(--_fg) var(--rbui-sys-color-mix-hover), transparent);
+  .hkui-button:hover {
+    --_layer: color-mix(in oklch, var(--_fg) var(--hkui-sys-color-mix-hover), transparent);
   }
 
-  .rbui-button:active {
-    --_layer: color-mix(in oklch, var(--_fg) var(--rbui-sys-color-mix-active), transparent);
+  .hkui-button:active {
+    --_layer: color-mix(in oklch, var(--_fg) var(--hkui-sys-color-mix-active), transparent);
   }
 
-  .rbui-button:focus-visible {
-    outline: var(--rbui-sys-focus-ring);
-    outline-offset: var(--rbui-sys-focus-ring-offset);
+  .hkui-button:focus-visible {
+    outline: var(--hkui-sys-focus-ring);
+    outline-offset: var(--hkui-sys-focus-ring-offset);
   }
 
-  .rbui-button svg {
+  .hkui-button svg {
     flex: none;
-    width: calc(var(--_icon) * var(--rbui-sys-scale-field));
-    height: calc(var(--_icon) * var(--rbui-sys-scale-field));
+    width: calc(var(--_icon) * var(--hkui-sys-scale-field));
+    height: calc(var(--_icon) * var(--hkui-sys-scale-field));
   }
 
   /* 앞뒤 장식. 마크업 순서와 상관없이 글자 앞·뒤에 놓는다. */
-  .rbui-button > [slot="start"] {
+  .hkui-button > [slot="start"] {
     order: -1;
   }
 
-  .rbui-button > [slot="end"] {
+  .hkui-button > [slot="end"] {
     order: 1;
   }
 
   /* ---------- 스타일: 자리를 칠한다. 모든 스타일이 같은 두께의 선을 가져 바꿔도 크기가 같다 ---------- */
-  .rbui-button[data-variant="filled"] {
-    --_bg: var(--rbui-sys-color-fill-normal);
-    --_fg: var(--rbui-sys-color-on-normal);
+  .hkui-button[data-variant="filled"] {
+    --_bg: var(--hkui-sys-color-fill-normal);
+    --_fg: var(--hkui-sys-color-on-normal);
   }
 
-  .rbui-button[data-variant="outlined"] {
+  .hkui-button[data-variant="outlined"] {
     --_bg: transparent;
-    --_fg: var(--rbui-sys-color-on-quiet);
-    --_border: var(--rbui-sys-color-border-loud);
+    --_fg: var(--hkui-sys-color-on-quiet);
+    --_border: var(--hkui-sys-color-border-loud);
   }
 
-  .rbui-button[data-variant="filled-outlined"] {
-    --_bg: var(--rbui-sys-color-fill-normal);
-    --_fg: var(--rbui-sys-color-on-normal);
-    --_border: var(--rbui-sys-color-border-normal);
+  .hkui-button[data-variant="filled-outlined"] {
+    --_bg: var(--hkui-sys-color-fill-normal);
+    --_fg: var(--hkui-sys-color-on-normal);
+    --_border: var(--hkui-sys-color-border-normal);
   }
 
-  .rbui-button[data-variant="plain"] {
+  .hkui-button[data-variant="plain"] {
     --_bg: transparent;
-    --_fg: var(--rbui-sys-color-on-quiet);
+    --_fg: var(--hkui-sys-color-on-quiet);
   }
 
   /* ---------- 크기 ---------- */
-  .rbui-button[data-size="xs"] {
+  .hkui-button[data-size="xs"] {
     --_height: 1.75rem;
-    --_padding-x: var(--rbui-sys-space-xs);
-    --_font-size: var(--rbui-sys-font-size-xs);
-    --_gap: var(--rbui-sys-space-2xs);
+    --_padding-x: var(--hkui-sys-space-xs);
+    --_font-size: var(--hkui-sys-font-size-xs);
+    --_gap: var(--hkui-sys-space-2xs);
     --_icon: 0.875rem;
   }
 
-  .rbui-button[data-size="s"] {
+  .hkui-button[data-size="s"] {
     --_height: 2rem;
-    --_padding-x: var(--rbui-sys-space-s);
-    --_font-size: calc(0.8125rem * var(--rbui-sys-scale-font-size));
-    --_gap: calc(0.375rem * var(--rbui-sys-scale-space));
+    --_padding-x: var(--hkui-sys-space-s);
+    --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
+    --_gap: calc(0.375rem * var(--hkui-sys-scale-space));
     --_icon: 1rem;
   }
 
-  .rbui-button[data-size="l"] {
+  .hkui-button[data-size="l"] {
     --_height: 3rem;
-    --_padding-x: calc(1.25rem * var(--rbui-sys-scale-space));
-    --_font-size: var(--rbui-sys-font-size-m);
+    --_padding-x: calc(1.25rem * var(--hkui-sys-scale-space));
+    --_font-size: var(--hkui-sys-font-size-m);
     --_icon: 1.25rem;
   }
 
-  .rbui-button[data-size="xl"] {
+  .hkui-button[data-size="xl"] {
     --_height: 3.5rem;
-    --_padding-x: var(--rbui-sys-space-l);
-    --_font-size: var(--rbui-sys-font-size-l);
-    --_gap: calc(0.625rem * var(--rbui-sys-scale-space));
+    --_padding-x: var(--hkui-sys-space-l);
+    --_font-size: var(--hkui-sys-font-size-l);
+    --_gap: calc(0.625rem * var(--hkui-sys-scale-space));
     --_icon: 1.5rem;
   }
 
   /* ---------- 아이콘 전용: 높이와 같은 정사각형 ---------- */
-  .rbui-button[data-icon-only] {
-    width: calc(var(--_height) * var(--rbui-sys-scale-field));
+  .hkui-button[data-icon-only] {
+    width: calc(var(--_height) * var(--hkui-sys-scale-field));
     padding: 0;
   }
 
   /* ---------- 끝 화살표: 메뉴·팝오버를 여는 버튼 ---------- */
-  .rbui-button[data-with-caret]::after {
+  .hkui-button[data-with-caret]::after {
     content: "";
     order: 2;
     flex: none;
     width: 0.4em;
     height: 0.4em;
     margin-inline-start: 0.125em;
-    border-inline-end: max(1px, calc(var(--rbui-sys-border-width-s) * 1.5))
-      var(--rbui-sys-border-style) currentColor;
-    border-block-end: max(1px, calc(var(--rbui-sys-border-width-s) * 1.5))
-      var(--rbui-sys-border-style) currentColor;
+    border-inline-end: max(1px, calc(var(--hkui-sys-border-width-s) * 1.5))
+      var(--hkui-sys-border-style) currentColor;
+    border-block-end: max(1px, calc(var(--hkui-sys-border-width-s) * 1.5))
+      var(--hkui-sys-border-style) currentColor;
     translate: 0 -20%;
     rotate: 45deg;
   }
 
   /* ---------- 로딩 중: 글자·장식은 숨겨 폭만 남기고 가운데에 도는 고리를 그린다 ---------- */
-  .rbui-button[data-loading] {
+  .hkui-button[data-loading] {
     color: transparent;
     pointer-events: none;
   }
 
-  .rbui-button[data-loading] > * {
+  .hkui-button[data-loading] > * {
     visibility: hidden;
   }
 
-  .rbui-button[data-loading]::after {
+  .hkui-button[data-loading]::after {
     content: "";
     position: absolute;
-    width: calc(var(--_icon) * var(--rbui-sys-scale-field));
-    height: calc(var(--_icon) * var(--rbui-sys-scale-field));
+    width: calc(var(--_icon) * var(--hkui-sys-scale-field));
+    height: calc(var(--_icon) * var(--hkui-sys-scale-field));
     margin: 0;
     border: 2px solid color-mix(in oklch, var(--_fg) 25%, transparent);
     border-top-color: var(--_fg);
     border-radius: 50%;
     translate: none;
     rotate: 0deg;
-    animation: rbui-button-spin 0.8s linear infinite;
+    animation: hkui-button-spin 0.8s linear infinite;
   }
 
-  @keyframes rbui-button-spin {
+  @keyframes hkui-button-spin {
     to {
       rotate: 1turn;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .rbui-button[data-loading]::after {
+    .hkui-button[data-loading]::after {
       animation-duration: 2.4s;
     }
   }
 
   /* ---------- 비활성: 투명도 대신 불투명한 비활성 색으로 칠하고 덧칠을 끈다 ---------- */
-  .rbui-button:disabled,
-  .rbui-button[aria-disabled="true"] {
-    --_bg: var(--rbui-sys-color-disabled-fill);
-    --_fg: var(--rbui-sys-color-disabled-text);
-    --_border: var(--rbui-sys-color-disabled-border);
+  .hkui-button:disabled,
+  .hkui-button[aria-disabled="true"] {
+    --_bg: var(--hkui-sys-color-disabled-fill);
+    --_fg: var(--hkui-sys-color-disabled-text);
+    --_border: var(--hkui-sys-color-disabled-border);
     --_layer: transparent;
     cursor: not-allowed;
   }
 
-  .rbui-button[data-variant="outlined"]:is(:disabled, [aria-disabled="true"]) {
+  .hkui-button[data-variant="outlined"]:is(:disabled, [aria-disabled="true"]) {
     --_bg: transparent;
   }
 
-  .rbui-button[data-variant="plain"]:is(:disabled, [aria-disabled="true"]) {
+  .hkui-button[data-variant="plain"]:is(:disabled, [aria-disabled="true"]) {
     --_bg: transparent;
     --_border: transparent;
   }
 
   @media (forced-colors: active) {
-    .rbui-button {
+    .hkui-button {
       border-color: ButtonText;
     }
 
-    .rbui-button:is(:disabled, [aria-disabled="true"]) {
+    .hkui-button:is(:disabled, [aria-disabled="true"]) {
       border-color: GrayText;
       color: GrayText;
     }

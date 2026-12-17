@@ -4,10 +4,10 @@
  *
  * 들어가는 레이어: components
  *
- *   <fieldset class="rbui-radio-group">
+ *   <fieldset class="hkui-radio-group">
  *     <legend>공개 범위</legend>
- *     <label><input type="radio" class="rbui-radio" name="visibility" value="team" checked /> 팀</label>
- *     <label><input type="radio" class="rbui-radio" name="visibility" value="all" /> 전체</label>
+ *     <label><input type="radio" class="hkui-radio" name="visibility" value="team" checked /> 팀</label>
+ *     <label><input type="radio" class="hkui-radio" name="visibility" value="all" /> 전체</label>
  *   </fieldset>
  *
  * 속성
@@ -22,147 +22,147 @@
  *   - 단추 테두리는 바탕과 3:1 이상 대비가 나도록 폼 컨트롤 선 색(텍스트 필드와 같음)으로 그린다.
  */
 @layer components {
-  .rbui-radio-group {
+  .hkui-radio-group {
     --_size: 1rem;
 
     display: grid;
     justify-items: start;
-    gap: calc(0.625rem * var(--rbui-sys-scale-selector));
+    gap: calc(0.625rem * var(--hkui-sys-scale-selector));
     min-width: 0;
     margin: 0;
     padding: 0;
     border: 0;
   }
 
-  .rbui-radio-group[data-orientation="horizontal"] {
+  .hkui-radio-group[data-orientation="horizontal"] {
     display: flex;
     flex-wrap: wrap;
-    gap: calc(0.625rem * var(--rbui-sys-scale-selector))
-      calc(1.25rem * var(--rbui-sys-scale-selector));
+    gap: calc(0.625rem * var(--hkui-sys-scale-selector))
+      calc(1.25rem * var(--hkui-sys-scale-selector));
   }
 
-  .rbui-radio-group > legend {
+  .hkui-radio-group > legend {
     padding: 0;
-    margin-bottom: calc(0.5rem * var(--rbui-sys-scale-selector));
+    margin-bottom: calc(0.5rem * var(--hkui-sys-scale-selector));
     font-weight: 600;
   }
 
-  .rbui-radio-group > label {
+  .hkui-radio-group > label {
     display: inline-flex;
     align-items: center;
-    gap: calc(0.5rem * var(--rbui-sys-scale-selector));
+    gap: calc(0.5rem * var(--hkui-sys-scale-selector));
     cursor: pointer;
   }
 
-  .rbui-radio-group input[type="radio"] {
+  .hkui-radio-group input[type="radio"] {
     display: inline-grid;
     place-content: center;
     flex: none;
     box-sizing: border-box;
-    width: calc(var(--_size) * var(--rbui-sys-scale-selector));
-    height: calc(var(--_size) * var(--rbui-sys-scale-selector));
+    width: calc(var(--_size) * var(--hkui-sys-scale-selector));
+    height: calc(var(--_size) * var(--hkui-sys-scale-selector));
     margin: 0;
-    border: max(1px, calc(var(--rbui-sys-border-width-s) * 1.5)) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-neutral-border-loud);
-    border-radius: var(--rbui-sys-radius-pill);
-    background-color: var(--rbui-sys-color-surface-default);
-    background-image: var(--rbui-sys-noise-image, none);
+    border: max(1px, calc(var(--hkui-sys-border-width-s) * 1.5)) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-neutral-border-loud);
+    border-radius: var(--hkui-sys-radius-pill);
+    background-color: var(--hkui-sys-color-surface-default);
+    background-image: var(--hkui-sys-noise-image, none);
     background-blend-mode: soft-light;
     cursor: pointer;
     appearance: none;
-    transition: border-color var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing);
+    transition: border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
   }
 
   /* 고른 단추 안의 점. 강조색으로 칠한다. */
-  .rbui-radio-group input[type="radio"]::before {
+  .hkui-radio-group input[type="radio"]::before {
     content: "";
-    width: calc(var(--_size) * 0.5 * var(--rbui-sys-scale-selector));
-    height: calc(var(--_size) * 0.5 * var(--rbui-sys-scale-selector));
-    border-radius: var(--rbui-sys-radius-pill);
-    background: var(--rbui-sys-color-brand-fill-loud);
+    width: calc(var(--_size) * 0.5 * var(--hkui-sys-scale-selector));
+    height: calc(var(--_size) * 0.5 * var(--hkui-sys-scale-selector));
+    border-radius: var(--hkui-sys-radius-pill);
+    background: var(--hkui-sys-color-brand-fill-loud);
     scale: 0;
-    transition: scale var(--rbui-sys-transition-fast) var(--rbui-sys-transition-easing);
+    transition: scale var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
 
-  .rbui-radio-group input[type="radio"]:checked {
-    border-color: var(--rbui-sys-color-brand-fill-loud);
+  .hkui-radio-group input[type="radio"]:checked {
+    border-color: var(--hkui-sys-color-brand-fill-loud);
   }
 
-  .rbui-radio-group input[type="radio"]:checked::before {
+  .hkui-radio-group input[type="radio"]:checked::before {
     scale: 1;
   }
 
-  .rbui-radio-group input[type="radio"]:hover:not(:disabled, :checked) {
+  .hkui-radio-group input[type="radio"]:hover:not(:disabled, :checked) {
     border-color: color-mix(
       in oklab,
-      var(--rbui-sys-color-neutral-border-loud),
-      var(--rbui-sys-color-text-normal) var(--rbui-sys-color-mix-border-hover)
+      var(--hkui-sys-color-neutral-border-loud),
+      var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
     );
   }
 
-  .rbui-radio-group input[type="radio"]:focus-visible {
-    outline: var(--rbui-sys-focus-ring);
-    outline-offset: var(--rbui-sys-focus-ring-offset);
+  .hkui-radio-group input[type="radio"]:focus-visible {
+    outline: var(--hkui-sys-focus-ring);
+    outline-offset: var(--hkui-sys-focus-ring-offset);
   }
 
-  .rbui-radio-group:disabled > legend,
-  .rbui-radio-group:disabled > label,
-  .rbui-radio-group > label:has(:disabled) {
-    color: var(--rbui-sys-color-disabled-text);
+  .hkui-radio-group:disabled > legend,
+  .hkui-radio-group:disabled > label,
+  .hkui-radio-group > label:has(:disabled) {
+    color: var(--hkui-sys-color-disabled-text);
     cursor: not-allowed;
   }
 
-  .rbui-radio-group input[type="radio"]:disabled {
-    border-color: var(--rbui-sys-color-disabled-border);
-    background-color: var(--rbui-sys-color-disabled-fill);
+  .hkui-radio-group input[type="radio"]:disabled {
+    border-color: var(--hkui-sys-color-disabled-border);
+    background-color: var(--hkui-sys-color-disabled-fill);
     cursor: not-allowed;
   }
 
-  .rbui-radio-group input[type="radio"]:disabled:checked {
-    border-color: var(--rbui-sys-color-disabled-text);
+  .hkui-radio-group input[type="radio"]:disabled:checked {
+    border-color: var(--hkui-sys-color-disabled-text);
   }
 
-  .rbui-radio-group input[type="radio"]:disabled::before {
-    background: var(--rbui-sys-color-disabled-text);
+  .hkui-radio-group input[type="radio"]:disabled::before {
+    background: var(--hkui-sys-color-disabled-text);
   }
 
   /* ---------- 크기 ---------- */
-  .rbui-radio-group[data-size="xs"] {
+  .hkui-radio-group[data-size="xs"] {
     --_size: 0.75rem;
   }
 
-  .rbui-radio-group[data-size="s"] {
+  .hkui-radio-group[data-size="s"] {
     --_size: 0.875rem;
   }
 
-  .rbui-radio-group[data-size="l"] {
+  .hkui-radio-group[data-size="l"] {
     --_size: 1.25rem;
   }
 
-  .rbui-radio-group[data-size="xl"] {
+  .hkui-radio-group[data-size="xl"] {
     --_size: 1.5rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .rbui-radio-group input[type="radio"]::before {
+    .hkui-radio-group input[type="radio"]::before {
       transition: none;
     }
   }
 
   @media (forced-colors: active) {
-    .rbui-radio-group input[type="radio"] {
+    .hkui-radio-group input[type="radio"] {
       border-color: CanvasText;
     }
 
-    .rbui-radio-group input[type="radio"]::before {
+    .hkui-radio-group input[type="radio"]::before {
       background: CanvasText;
     }
 
-    .rbui-radio-group input[type="radio"]:disabled {
+    .hkui-radio-group input[type="radio"]:disabled {
       border-color: GrayText;
     }
 
-    .rbui-radio-group input[type="radio"]:disabled::before {
+    .hkui-radio-group input[type="radio"]:disabled::before {
       background: GrayText;
     }
   }

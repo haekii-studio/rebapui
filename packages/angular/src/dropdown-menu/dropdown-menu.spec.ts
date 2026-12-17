@@ -2,12 +2,12 @@ import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import axe from "axe-core";
 import { userEvent } from "vitest/browser";
-import { RbuiDropdownMenu, type DropdownMenuItem } from "./dropdown-menu";
+import { HkuiDropdownMenu, type DropdownMenuItem } from "./dropdown-menu";
 
 @Component({
-  imports: [RbuiDropdownMenu],
+  imports: [HkuiDropdownMenu],
   template: `<main>
-    <rbui-dropdown-menu
+    <hkui-dropdown-menu
       label="작업"
       material="frost"
       [items]="items"
@@ -26,8 +26,8 @@ class Host {
 }
 
 @Component({
-  imports: [RbuiDropdownMenu],
-  template: `<main><rbui-dropdown-menu label="작업" [items]="items" /></main>`,
+  imports: [HkuiDropdownMenu],
+  template: `<main><hkui-dropdown-menu label="작업" [items]="items" /></main>`,
 })
 class IconHost {
   readonly items: (DropdownMenuItem | "separator")[] = [
@@ -57,18 +57,18 @@ async function setup() {
     fixture,
     element,
     trigger: element.querySelector("button")!,
-    positioner: element.querySelector<HTMLElement>(".rbui-dropdown-menu-positioner")!,
-    content: element.querySelector<HTMLElement>(".rbui-dropdown-menu-content")!,
-    items: () => [...element.querySelectorAll<HTMLElement>(".rbui-dropdown-menu-item")],
+    positioner: element.querySelector<HTMLElement>(".hkui-dropdown-menu-positioner")!,
+    content: element.querySelector<HTMLElement>(".hkui-dropdown-menu-content")!,
+    items: () => [...element.querySelectorAll<HTMLElement>(".hkui-dropdown-menu-item")],
   };
 }
 
-describe("RbuiDropdownMenu", () => {
+describe("HkuiDropdownMenu", () => {
   afterEach(() => document.body.replaceChildren());
 
   it("웹 컴포넌트와 같은 마크업으로 항목·구분선을 그리고 메뉴 역할을 준다", async () => {
     const { element, trigger, content, items } = await setup();
-    expect(trigger.className).toContain("rbui-button");
+    expect(trigger.className).toContain("hkui-button");
     expect(trigger.dataset["variant"]).toBe("outlined");
     expect(trigger.getAttribute("aria-haspopup")).toBe("menu");
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
@@ -82,7 +82,7 @@ describe("RbuiDropdownMenu", () => {
     ]);
     expect(items()[1].hasAttribute("data-disabled")).toBe(true);
     expect(items()[2].dataset["color"]).toBe("danger");
-    expect(element.querySelector(".rbui-dropdown-menu-separator")!.getAttribute("role")).toBe(
+    expect(element.querySelector(".hkui-dropdown-menu-separator")!.getAttribute("role")).toBe(
       "separator",
     );
   });
@@ -122,12 +122,12 @@ describe("RbuiDropdownMenu", () => {
     document.body.append(fixture.nativeElement);
     await settle(fixture);
     const element = fixture.nativeElement as HTMLElement;
-    const [rename, copy] = element.querySelectorAll<HTMLElement>(".rbui-dropdown-menu-item");
-    const icon = rename.querySelector<HTMLElement>(".rbui-dropdown-menu-icon")!;
+    const [rename, copy] = element.querySelectorAll<HTMLElement>(".hkui-dropdown-menu-item");
+    const icon = rename.querySelector<HTMLElement>(".hkui-dropdown-menu-icon")!;
     expect(icon.getAttribute("aria-hidden")).toBe("true");
     expect(icon.querySelector("svg.mine")).not.toBeNull();
-    expect(rename.querySelector(".rbui-dropdown-menu-label")!.textContent).toBe("이름 바꾸기");
-    expect(rename.querySelector(".rbui-dropdown-menu-shortcut")!.textContent).toBe("F2");
+    expect(rename.querySelector(".hkui-dropdown-menu-label")!.textContent).toBe("이름 바꾸기");
+    expect(rename.querySelector(".hkui-dropdown-menu-shortcut")!.textContent).toBe("F2");
     expect(copy.children).toHaveLength(0);
     expect(copy.textContent?.trim()).toBe("복사");
     fixture.destroy();

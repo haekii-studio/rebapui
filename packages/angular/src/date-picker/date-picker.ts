@@ -28,11 +28,11 @@ import {
   sameMonth,
   toIso,
   today,
-} from "@rebap-ui/core/date";
-import { connect, DATE_PICKER_POPOVER_DEFAULTS, machine } from "@rebap-ui/core/popover";
-import type { Contract } from "@rebap-ui/styles/contract";
+} from "@haekii-studio/ui-core/date";
+import { connect, DATE_PICKER_POPOVER_DEFAULTS, machine } from "@haekii-studio/ui-core/popover";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import { injectIcons } from "../shared/icons";
-import { createZagMachine, omitAttrs, RbuiSpread } from "../shared/zag";
+import { createZagMachine, omitAttrs, HkuiSpread } from "../shared/zag";
 
 type DatePickerContract = Contract["datePicker"];
 
@@ -41,26 +41,26 @@ let nextId = 0;
 // 달력 한 장. 인라인과 팝업이 같은 마크업을 쓴다.
 const CALENDAR = `
     <div
-      class="rbui-date-picker-calendar"
+      class="hkui-date-picker-calendar"
       [attr.role]="inline() && label() ? 'group' : null"
       [attr.aria-label]="inline() && label() ? label() : null"
     >
-      <div class="rbui-date-picker-header">
+      <div class="hkui-date-picker-header">
         <button
           type="button"
-          class="rbui-date-picker-nav"
+          class="hkui-date-picker-nav"
           data-direction="prev"
           aria-label="이전 달"
           [disabled]="disabled() || atMin()"
           [innerHTML]="previousIcon()"
           (click)="moveMonth(-1)"
         ></button>
-        <div [id]="baseId + '-title'" class="rbui-date-picker-title" aria-live="polite">
+        <div [id]="baseId + '-title'" class="hkui-date-picker-title" aria-live="polite">
           {{ format().title(month()) }}
         </div>
         <button
           type="button"
-          class="rbui-date-picker-nav"
+          class="hkui-date-picker-nav"
           data-direction="next"
           aria-label="다음 달"
           [disabled]="disabled() || atMax()"
@@ -69,7 +69,7 @@ const CALENDAR = `
         ></button>
       </div>
       <table
-        class="rbui-date-picker-grid"
+        class="hkui-date-picker-grid"
         role="grid"
         [attr.aria-labelledby]="baseId + '-title'"
         (keydown)="onGridKeydown($event)"
@@ -88,7 +88,7 @@ const CALENDAR = `
                 <td [attr.aria-selected]="isSelected(cell.date) ? 'true' : null">
                   <button
                     type="button"
-                    class="rbui-date-picker-day"
+                    class="hkui-date-picker-day"
                     [attr.tabindex]="isFocused(cell.date) && !disabled() ? 0 : -1"
                     [attr.data-date]="cell.iso"
                     [attr.data-outside]="cell.outside ? '' : null"
@@ -97,7 +97,7 @@ const CALENDAR = `
                     (click)="choose(cell.date)"
                   >
                     <span aria-hidden="true">{{ cell.date.day }}</span>
-                    <span class="rbui-date-picker-day-label">{{ format().full(cell.date) }}</span>
+                    <span class="hkui-date-picker-day-label">{{ format().full(cell.date) }}</span>
                   </button>
                 </td>
               }
@@ -109,24 +109,24 @@ const CALENDAR = `
 `;
 
 /**
- * 날짜 선택기. 원래 div 요소에 붙여 디자인 시스템 CSS(.rbui-date-picker)의 여는 칸과 달력 팝업을 그린다.
+ * 날짜 선택기. 원래 div 요소에 붙여 디자인 시스템 CSS(.hkui-date-picker)의 여는 칸과 달력 팝업을 그린다.
  * 누르거나 ↓를 누르면 달력이 열리고, 방향키·Home·End·PageUp·PageDown으로 날짜를 옮겨 Enter·Space로 고른다.
  * Esc와 바깥 누르기로 닫는다. inline을 주면 여는 칸 없이 달력을 바로 그린다.
- * 팝업의 열고 닫기·위치 계산(Floating UI)·바깥 누르기와 Esc로 닫기·초점 되돌리기는 `@rebap-ui/core`의 Zag.js 팝오버 기계가,
- * 날짜 계산과 표시는 `@rebap-ui/core/date`(표준 Date와 Intl)가 맡는다. 값은 "YYYY-MM-DD" 문자열로 주고받는다.
+ * 팝업의 열고 닫기·위치 계산(Floating UI)·바깥 누르기와 Esc로 닫기·초점 되돌리기는 `@haekii-studio/ui-core`의 Zag.js 팝오버 기계가,
+ * 날짜 계산과 표시는 `@haekii-studio/ui-core/date`(표준 Date와 Intl)가 맡는다. 값은 "YYYY-MM-DD" 문자열로 주고받는다.
  *
  * @example
  * ```html
- * <div rbuiDatePicker label="마감일" name="due" [(value)]="due"></div>
- * <div rbuiDatePicker label="회의 날짜" inline min="2026-06-01" max="2026-06-30" [(value)]="day"></div>
- * <div rbuiDatePicker label="마감일" [icon]="calendarSvg" [(value)]="due"></div>
+ * <div hkuiDatePicker label="마감일" name="due" [(value)]="due"></div>
+ * <div hkuiDatePicker label="회의 날짜" inline min="2026-06-01" max="2026-06-30" [(value)]="day"></div>
+ * <div hkuiDatePicker label="마감일" [icon]="calendarSvg" [(value)]="due"></div>
  * ```
  */
 @Component({
-  selector: "div[rbuiDatePicker]",
-  imports: [RbuiSpread],
+  selector: "div[hkuiDatePicker]",
+  imports: [HkuiSpread],
   host: {
-    class: "rbui-date-picker",
+    class: "hkui-date-picker",
     "[attr.data-variant]": "variant() ?? null",
     "[attr.data-size]": "size() ?? null",
     "[attr.data-inline]": 'inline() ? "" : null',
@@ -138,26 +138,26 @@ const CALENDAR = `
     } @else {
       <button
         type="button"
-        class="rbui-date-picker-trigger"
-        [rbuiSpread]="parts()?.trigger"
+        class="hkui-date-picker-trigger"
+        [hkuiSpread]="parts()?.trigger"
         [attr.aria-label]="label() ? label() + ', ' + text() : null"
         [attr.aria-invalid]="invalid() ? 'true' : null"
         [disabled]="disabled()"
         (keydown)="onTriggerKeydown($event)"
       >
-        <span class="rbui-date-picker-value" [attr.data-placeholder]="selected() ? null : ''">
+        <span class="hkui-date-picker-value" [attr.data-placeholder]="selected() ? null : ''">
           {{ text() }}
         </span>
-        <span class="rbui-date-picker-icon" aria-hidden="true" [innerHTML]="calendarIcon()"></span>
+        <span class="hkui-date-picker-icon" aria-hidden="true" [innerHTML]="calendarIcon()"></span>
       </button>
-      <div class="rbui-date-picker-positioner" [rbuiSpread]="parts()?.positioner">
+      <div class="hkui-date-picker-positioner" [hkuiSpread]="parts()?.positioner">
         <!-- 팝업 이름은 aria-label로 준다. zag의 제목·설명 연결은 쓰지 않는다. -->
         <div
-          class="rbui-date-picker-popup"
+          class="hkui-date-picker-popup"
           [attr.aria-label]="label() ? label() + ' 선택' : '날짜 선택'"
           [attr.data-material]="material() ?? null"
           hidden
-          [rbuiSpread]="parts()?.content"
+          [hkuiSpread]="parts()?.content"
           (keydown)="onPopupKeydown($event)"
         >
           @if (open()) {
@@ -171,7 +171,7 @@ const CALENDAR = `
     }
   `,
 })
-export class RbuiDatePicker {
+export class HkuiDatePicker {
   /** 고른 날짜(YYYY-MM-DD). [(value)]로 주고받는다 */
   readonly value = model<string | undefined>();
   /** 고를 수 있는 가장 이른 날짜(YYYY-MM-DD) */
@@ -218,7 +218,7 @@ export class RbuiDatePicker {
   /** 여는 칸 끝의 달력 아이콘으로 쓸 SVG 문자열. 믿을 수 있는 값만 넘긴다. 생략하면 기본 아이콘(전역 교체는 configureIcons)을 쓴다 */
   readonly icon = input<string>();
 
-  protected readonly baseId = `rbui-date-picker-${++nextId}`;
+  protected readonly baseId = `hkui-date-picker-${++nextId}`;
   /** 팝업이 열려 있는지. */
   readonly open = signal(false);
   protected readonly month = signal<CalendarDate>(firstOfMonth(today()));
@@ -279,7 +279,7 @@ export class RbuiDatePicker {
       // 팝업 안에 초점이 없었으면(스크립트로 닫거나 다른 칸을 눌러 닫음) 지금 초점을 그대로 둔다.
       finalFocusEl: () =>
         this.returnFocus
-          ? this.host.querySelector<HTMLElement>(".rbui-date-picker-trigger")
+          ? this.host.querySelector<HTMLElement>(".hkui-date-picker-trigger")
           : (document.activeElement as HTMLElement | null),
     }),
   ).api;
@@ -315,7 +315,7 @@ export class RbuiDatePicker {
       this.pendingFocus = false;
       this.host
         .querySelector<HTMLButtonElement>(
-          `.rbui-date-picker-day[data-date="${toIso(this.focused())}"]`,
+          `.hkui-date-picker-day[data-date="${toIso(this.focused())}"]`,
         )
         ?.focus({ preventScroll: !this.inline() });
     });

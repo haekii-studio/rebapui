@@ -1,4 +1,4 @@
-import type { Contract } from "@rebap-ui/styles/contract";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import { useId, type HTMLAttributes, type ReactElement, type ReactNode } from "react";
 import { mergeProps, renderWithElement } from "../shared/merge-props.js";
 
@@ -109,17 +109,17 @@ export function SidebarNavigationItem({
 }: SidebarNavigationItemProps) {
   const link = href !== undefined || render !== undefined;
   const own: Record<string, unknown> = {
-    className: cx("rbui-sidebar-navigation-item", className),
+    className: cx("hkui-sidebar-navigation-item", className),
     "aria-current": current ? "page" : undefined,
     children: (
       <>
         {icon !== undefined && (
-          <span className="rbui-sidebar-navigation-icon" aria-hidden="true">
+          <span className="hkui-sidebar-navigation-icon" aria-hidden="true">
             {icon}
           </span>
         )}
-        <span className="rbui-sidebar-navigation-label">{children}</span>
-        {badge !== undefined && <span className="rbui-sidebar-navigation-badge">{badge}</span>}
+        <span className="hkui-sidebar-navigation-label">{children}</span>
+        {badge !== undefined && <span className="hkui-sidebar-navigation-badge">{badge}</span>}
       </>
     ),
   };
@@ -132,7 +132,7 @@ export function SidebarNavigationItem({
   return (
     <li>
       {element}
-      {items !== undefined && <ul className="rbui-sidebar-navigation-list">{items}</ul>}
+      {items !== undefined && <ul className="hkui-sidebar-navigation-list">{items}</ul>}
     </li>
   );
 }
@@ -147,12 +147,12 @@ export function SidebarNavigationGroup({
   ...rest
 }: SidebarNavigationGroupProps) {
   const id = useId();
-  const list = <ul className="rbui-sidebar-navigation-list">{children}</ul>;
-  const classes = cx("rbui-sidebar-navigation-group", className);
+  const list = <ul className="hkui-sidebar-navigation-list">{children}</ul>;
+  const classes = cx("hkui-sidebar-navigation-group", className);
   if (collapsible && label !== undefined)
     return (
       <details {...rest} className={classes} open={defaultOpen}>
-        <summary className="rbui-sidebar-navigation-heading">{label}</summary>
+        <summary className="hkui-sidebar-navigation-heading">{label}</summary>
         {list}
       </details>
     );
@@ -164,7 +164,7 @@ export function SidebarNavigationGroup({
     );
   return (
     <section aria-labelledby={id} {...rest} className={classes}>
-      <h2 id={id} className="rbui-sidebar-navigation-heading">
+      <h2 id={id} className="hkui-sidebar-navigation-heading">
         {label}
       </h2>
       {list}
@@ -189,7 +189,7 @@ function renderItems(items: readonly SidebarNavigationItemData[]) {
 }
 
 /**
- * 사이드바. 웹 컴포넌트와 같이 `<nav class="rbui-sidebar-navigation">`을 그린다.
+ * 사이드바. 웹 컴포넌트와 같이 `<nav class="hkui-sidebar-navigation">`을 그린다.
  * groups로 간단히 그리거나, 라우터 링크를 쓸 때는 children에 SidebarNavigationGroup · SidebarNavigationItem을 직접 넣는다.
  */
 export function SidebarNavigation({
@@ -207,12 +207,12 @@ export function SidebarNavigation({
     <nav
       aria-label={label}
       {...rest}
-      className={cx("rbui-sidebar-navigation", className)}
+      className={cx("hkui-sidebar-navigation", className)}
       data-size={size}
       data-collapsed={collapsed ? "" : undefined}
     >
-      {header !== undefined && <div className="rbui-sidebar-navigation-header">{header}</div>}
-      <div className="rbui-sidebar-navigation-body">
+      {header !== undefined && <div className="hkui-sidebar-navigation-header">{header}</div>}
+      <div className="hkui-sidebar-navigation-body">
         {groups
           ? groups.map((group, index) => (
               <SidebarNavigationGroup
@@ -226,7 +226,7 @@ export function SidebarNavigation({
             ))
           : children}
       </div>
-      {footer !== undefined && <div className="rbui-sidebar-navigation-footer">{footer}</div>}
+      {footer !== undefined && <div className="hkui-sidebar-navigation-footer">{footer}</div>}
     </nav>
   );
 }

@@ -10,15 +10,15 @@ function block(item: AlertDialogValues, impl: Impl) {
   const material = item.material ? ` material="${item.material}"` : "";
   if (impl === "wc")
     return [
-      `<rbui-button color="danger" variant="filled" ${open}>${T.trigger}</rbui-button>`,
-      `<rbui-alert-dialog id="${T.id}"${material} label="${T.label}">`,
+      `<hkui-button color="danger" variant="filled" ${open}>${T.trigger}</hkui-button>`,
+      `<hkui-alert-dialog id="${T.id}"${material} label="${T.label}">`,
       `  <h2>${T.title}</h2>`,
       `  <p>${T.body}</p>`,
       `  <footer>`,
-      `    <rbui-button variant="outlined" ${close}>취소</rbui-button>`,
-      `    <rbui-button color="danger" ${close}>${T.confirm}</rbui-button>`,
+      `    <hkui-button variant="outlined" ${close}>취소</hkui-button>`,
+      `    <hkui-button color="danger" ${close}>${T.confirm}</hkui-button>`,
       `  </footer>`,
-      `</rbui-alert-dialog>`,
+      `</hkui-alert-dialog>`,
     ].join("\n");
   if (impl === "react")
     return [
@@ -33,13 +33,13 @@ function block(item: AlertDialogValues, impl: Impl) {
       `</AlertDialog>`,
     ].join("\n");
   return [
-    `<button rbuiButton color="danger" variant="filled" ${open}>${T.trigger}</button>`,
-    `<dialog rbuiAlertDialog id="${T.id}"${material} label="${T.label}" describedBy="${T.bodyId}">`,
+    `<button hkuiButton color="danger" variant="filled" ${open}>${T.trigger}</button>`,
+    `<dialog hkuiAlertDialog id="${T.id}"${material} label="${T.label}" describedBy="${T.bodyId}">`,
     `  <h2>${T.title}</h2>`,
     `  <p id="${T.bodyId}">${T.body}</p>`,
     `  <footer>`,
-    `    <button rbuiButton variant="outlined" ${close}>취소</button>`,
-    `    <button rbuiButton color="danger" ${close}>${T.confirm}</button>`,
+    `    <button hkuiButton variant="outlined" ${close}>취소</button>`,
+    `    <button hkuiButton color="danger" ${close}>${T.confirm}</button>`,
     `  </footer>`,
     `</dialog>`,
   ].join("\n");

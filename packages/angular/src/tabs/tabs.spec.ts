@@ -1,7 +1,7 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import axe from "axe-core";
-import { RbuiTabs, RbuiTabsList, RbuiTabsPanel, RbuiTabsTab } from "./tabs";
+import { HkuiTabs, HkuiTabsList, HkuiTabsPanel, HkuiTabsTab } from "./tabs";
 
 const TABS = [
   { value: "overview", label: "개요", content: "프로젝트 목표와 일정을 확인합니다." },
@@ -11,18 +11,18 @@ const TABS = [
 ];
 
 @Component({
-  imports: [RbuiTabs, RbuiTabsList, RbuiTabsTab, RbuiTabsPanel],
+  imports: [HkuiTabs, HkuiTabsList, HkuiTabsTab, HkuiTabsPanel],
   template: `
-    <div rbuiTabs label="문서 보기" size="s" [orientation]="orientation()" [(value)]="value">
-      <div rbuiTabsList>
+    <div hkuiTabs label="문서 보기" size="s" [orientation]="orientation()" [(value)]="value">
+      <div hkuiTabsList>
         @for (tab of tabs; track tab.value) {
-          <button rbuiTabsTab [value]="tab.value" [disabled]="!!tab.disabled">
+          <button hkuiTabsTab [value]="tab.value" [disabled]="!!tab.disabled">
             {{ tab.label }}
           </button>
         }
       </div>
       @for (tab of tabs; track tab.value) {
-        <div rbuiTabsPanel [value]="tab.value">{{ tab.content }}</div>
+        <div hkuiTabsPanel [value]="tab.value">{{ tab.content }}</div>
       }
     </div>
   `,
@@ -34,13 +34,13 @@ class Host {
 }
 
 @Component({
-  imports: [RbuiTabs, RbuiTabsList, RbuiTabsTab],
+  imports: [HkuiTabs, HkuiTabsList, HkuiTabsTab],
   template: `
-    <div rbuiTabs label="기간" variant="filled" [(value)]="value">
-      <div rbuiTabsList>
-        <button rbuiTabsTab value="day">일간</button>
-        <button rbuiTabsTab value="week">주간</button>
-        <button rbuiTabsTab value="month">월간</button>
+    <div hkuiTabs label="기간" variant="filled" [(value)]="value">
+      <div hkuiTabsList>
+        <button hkuiTabsTab value="day">일간</button>
+        <button hkuiTabsTab value="week">주간</button>
+        <button hkuiTabsTab value="month">월간</button>
       </div>
     </div>
   `,
@@ -57,14 +57,14 @@ const settle = async (fixture: { detectChanges(): void; whenStable(): Promise<un
 };
 
 @Component({
-  imports: [RbuiTabs, RbuiTabsList, RbuiTabsTab],
+  imports: [HkuiTabs, HkuiTabsList, HkuiTabsTab],
   template: `
     <div dir="rtl">
-      <div rbuiTabs label="기간" [(value)]="value">
-        <div rbuiTabsList>
-          <button rbuiTabsTab value="day">일간</button>
-          <button rbuiTabsTab value="week">주간</button>
-          <button rbuiTabsTab value="month">월간</button>
+      <div hkuiTabs label="기간" [(value)]="value">
+        <div hkuiTabsList>
+          <button hkuiTabsTab value="day">일간</button>
+          <button hkuiTabsTab value="week">주간</button>
+          <button hkuiTabsTab value="month">월간</button>
         </div>
       </div>
     </div>
@@ -78,8 +78,8 @@ async function setup() {
   const fixture = TestBed.createComponent(Host);
   await settle(fixture);
   const element = fixture.nativeElement as HTMLElement;
-  const tabs = [...element.querySelectorAll<HTMLButtonElement>(".rbui-tabs-tab")];
-  const panels = [...element.querySelectorAll<HTMLElement>(".rbui-tabs-panel")];
+  const tabs = [...element.querySelectorAll<HTMLButtonElement>(".hkui-tabs-tab")];
+  const panels = [...element.querySelectorAll<HTMLElement>(".hkui-tabs-panel")];
   const press = async (key: string) => {
     (document.activeElement as HTMLElement).dispatchEvent(
       new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
@@ -89,11 +89,11 @@ async function setup() {
   return { fixture, element, tabs, panels, press };
 }
 
-describe("RbuiTabs", () => {
+describe("HkuiTabs", () => {
   it("웹 컴포넌트와 같이 탭 목록과 패널을 잇고 처음 쓸 수 있는 탭을 고른다", async () => {
     const { element, tabs, panels } = await setup();
-    const root = element.querySelector<HTMLElement>(".rbui-tabs")!;
-    const list = element.querySelector<HTMLElement>(".rbui-tabs-list")!;
+    const root = element.querySelector<HTMLElement>(".hkui-tabs")!;
+    const list = element.querySelector<HTMLElement>(".hkui-tabs-list")!;
     expect(root.dataset["size"]).toBe("s");
     expect(list.getAttribute("role")).toBe("tablist");
     expect(list.getAttribute("aria-label")).toBe("문서 보기");
@@ -154,10 +154,10 @@ describe("RbuiTabs", () => {
     fixture.componentInstance.orientation.set("vertical");
     await settle(fixture);
     const value = () => fixture.componentInstance.value();
-    expect(element.querySelector<HTMLElement>(".rbui-tabs")!.dataset["orientation"]).toBe(
+    expect(element.querySelector<HTMLElement>(".hkui-tabs")!.dataset["orientation"]).toBe(
       "vertical",
     );
-    expect(element.querySelector(".rbui-tabs-list")!.getAttribute("aria-orientation")).toBe(
+    expect(element.querySelector(".hkui-tabs-list")!.getAttribute("aria-orientation")).toBe(
       "vertical",
     );
     tabs[0].focus();
@@ -182,8 +182,8 @@ describe("RbuiTabs", () => {
     const fixture = TestBed.createComponent(ListOnlyHost);
     await settle(fixture);
     const element = fixture.nativeElement as HTMLElement;
-    const tabs = [...element.querySelectorAll<HTMLButtonElement>(".rbui-tabs-tab")];
-    expect(element.querySelector<HTMLElement>(".rbui-tabs")!.dataset["variant"]).toBe("filled");
+    const tabs = [...element.querySelectorAll<HTMLButtonElement>(".hkui-tabs-tab")];
+    expect(element.querySelector<HTMLElement>(".hkui-tabs")!.dataset["variant"]).toBe("filled");
     expect(tabs.map((tab) => tab.getAttribute("aria-selected"))).toEqual([
       "false",
       "true",
@@ -200,7 +200,7 @@ describe("RbuiTabs", () => {
     const fixture = TestBed.createComponent(RtlHost);
     await settle(fixture);
     const element = fixture.nativeElement as HTMLElement;
-    const tabs = [...element.querySelectorAll<HTMLButtonElement>(".rbui-tabs-tab")];
+    const tabs = [...element.querySelectorAll<HTMLButtonElement>(".hkui-tabs-tab")];
     tabs[0].focus();
     const press = async (key: string) => {
       (document.activeElement as HTMLElement).dispatchEvent(

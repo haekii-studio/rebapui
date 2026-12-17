@@ -1,36 +1,36 @@
 import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import axe from "axe-core";
-import { RbuiTextField, RbuiTextFieldControl } from "./text-field";
+import { HkuiTextField, HkuiTextFieldControl } from "./text-field";
 
 @Component({
-  imports: [RbuiTextField],
+  imports: [HkuiTextField],
   template: `<main>
     <label for="title">제목</label>
-    <input rbuiTextField id="title" size="s" variant="filled" invalid value="주간 회의" />
+    <input hkuiTextField id="title" size="s" variant="filled" invalid value="주간 회의" />
   </main>`,
 })
 class Host {}
 
 @Component({
-  imports: [RbuiTextField, RbuiTextFieldControl],
+  imports: [HkuiTextField, HkuiTextFieldControl],
   template: `<main>
-    <div rbuiTextFieldControl size="l" variant="filled">
+    <div hkuiTextFieldControl size="l" variant="filled">
       <span slot="start" aria-hidden="true">#</span>
-      <input rbuiTextField aria-label="태그" value="회의" />
+      <input hkuiTextField aria-label="태그" value="회의" />
       <span slot="end"><button type="button" aria-label="지우기">×</button></span>
     </div>
   </main>`,
 })
 class ControlHost {}
 
-describe("RbuiTextField", () => {
+describe("HkuiTextField", () => {
   it("원래 input에 디자인 시스템 클래스와 data 속성을 단다", async () => {
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
     const input = element.querySelector("input")!;
-    expect(input.className).toBe("rbui-text-field");
+    expect(input.className).toBe("hkui-text-field");
     expect(input.dataset["size"]).toBe("s");
     expect(input.dataset["variant"]).toBe("filled");
     expect(input.getAttribute("aria-invalid")).toBe("true");
@@ -43,11 +43,11 @@ describe("RbuiTextField", () => {
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
     const control = element.querySelector<HTMLElement>("div")!;
-    expect(control.className).toBe("rbui-text-field-control");
+    expect(control.className).toBe("hkui-text-field-control");
     expect(control.dataset["size"]).toBe("l");
     expect(control.dataset["variant"]).toBe("filled");
     const input = control.querySelector("input")!;
-    expect(input.className).toBe("rbui-text-field");
+    expect(input.className).toBe("hkui-text-field");
     expect(input.hasAttribute("data-size")).toBe(false);
     expect(control.querySelector('[slot="start"]')!.nextElementSibling).toBe(input);
     expect((await axe.run(element)).violations).toEqual([]);

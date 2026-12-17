@@ -4,8 +4,8 @@
  *
  * 들어가는 레이어: components
  *
- *   <progress class="rbui-progress-bar" value="40" max="100" aria-label="파일 올리는 중"></progress>
- *   <progress class="rbui-progress-bar" aria-label="불러오는 중"></progress>   (값을 모를 때)
+ *   <progress class="hkui-progress-bar" value="40" max="100" aria-label="파일 올리는 중"></progress>
+ *   <progress class="hkui-progress-bar" aria-label="불러오는 중"></progress>   (값을 모를 때)
  *
  * 두께는 기본 0.5rem(배율 반영)이며, 더 얇거나 두꺼운 막대가 필요하면 일반 CSS height로 준다.
  *
@@ -15,60 +15,60 @@
  *   - 값을 모를 때 오가는 움직임은 움직임 줄이기 설정에서 멈추고 옅은 막대만 남긴다.
  */
 @layer components {
-  .rbui-progress-bar {
+  .hkui-progress-bar {
     --_height: 0.5rem;
-    --_track: var(--rbui-sys-color-neutral-fill-quiet);
-    --_fill: var(--rbui-sys-color-brand-fill-loud);
+    --_track: var(--hkui-sys-color-neutral-fill-quiet);
+    --_fill: var(--hkui-sys-color-brand-fill-loud);
 
     appearance: none;
     display: block;
     box-sizing: border-box;
     width: 100%;
-    height: calc(var(--_height) * var(--rbui-sys-scale));
+    height: calc(var(--_height) * var(--hkui-sys-scale));
     margin: 0;
     border: 0;
-    border-radius: var(--rbui-sys-radius-pill);
+    border-radius: var(--hkui-sys-radius-pill);
     background: var(--_track);
     color: var(--_fill);
     overflow: hidden;
   }
 
-  .rbui-progress-bar::-webkit-progress-bar {
+  .hkui-progress-bar::-webkit-progress-bar {
     background: var(--_track);
   }
 
-  .rbui-progress-bar::-webkit-progress-value {
-    border-radius: var(--rbui-sys-radius-pill);
+  .hkui-progress-bar::-webkit-progress-value {
+    border-radius: var(--hkui-sys-radius-pill);
     background: var(--_fill);
-    background-image: var(--rbui-sys-noise-image, none);
+    background-image: var(--hkui-sys-noise-image, none);
     background-blend-mode: soft-light;
-    transition: inline-size var(--rbui-sys-transition-slow) var(--rbui-sys-transition-easing);
+    transition: inline-size var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing);
   }
 
-  .rbui-progress-bar::-moz-progress-bar {
-    border-radius: var(--rbui-sys-radius-pill);
+  .hkui-progress-bar::-moz-progress-bar {
+    border-radius: var(--hkui-sys-radius-pill);
     background: var(--_fill);
-    background-image: var(--rbui-sys-noise-image, none);
+    background-image: var(--hkui-sys-noise-image, none);
     background-blend-mode: soft-light;
   }
 
   /* 값을 모를 때. 채운 토막 하나가 왼쪽에서 오른쪽으로 오간다. */
-  .rbui-progress-bar:indeterminate {
+  .hkui-progress-bar:indeterminate {
     background-image: linear-gradient(var(--_fill), var(--_fill));
     background-repeat: no-repeat;
     background-size: 35% 100%;
-    animation: rbui-progress-bar-slide 1.4s ease-in-out infinite;
+    animation: hkui-progress-bar-slide 1.4s ease-in-out infinite;
   }
 
-  .rbui-progress-bar:indeterminate::-webkit-progress-bar {
+  .hkui-progress-bar:indeterminate::-webkit-progress-bar {
     background: transparent;
   }
 
-  .rbui-progress-bar:indeterminate::-moz-progress-bar {
+  .hkui-progress-bar:indeterminate::-moz-progress-bar {
     background: transparent;
   }
 
-  @keyframes rbui-progress-bar-slide {
+  @keyframes hkui-progress-bar-slide {
     from {
       background-position: -60% 0;
     }
@@ -79,7 +79,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .rbui-progress-bar:indeterminate {
+    .hkui-progress-bar:indeterminate {
       background-size: 100% 100%;
       background-image: linear-gradient(
         color-mix(in oklch, var(--_fill) 35%, transparent),
@@ -90,7 +90,7 @@
   }
 
   @media (forced-colors: active) {
-    .rbui-progress-bar {
+    .hkui-progress-bar {
       border: 1px solid CanvasText;
     }
   }

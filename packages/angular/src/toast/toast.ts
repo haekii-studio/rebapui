@@ -11,20 +11,20 @@ import {
   type OnDestroy,
   type Signal,
 } from "@angular/core";
-import { getStatusIconSlot } from "@rebap-ui/core/icons";
+import { getStatusIconSlot } from "@haekii-studio/ui-core/icons";
 import {
   connect,
-  createRbuiToastStore,
+  createHkuiToastStore,
   group,
   machine,
   toZagToastOptions,
   type GroupService,
   type Options,
-  type RbuiToastMeta,
-} from "@rebap-ui/core/toast";
-import type { Contract } from "@rebap-ui/styles/contract";
+  type HkuiToastMeta,
+} from "@haekii-studio/ui-core/toast";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import { injectIcons } from "../shared/icons";
-import { createZagMachine, omitAttrs, RbuiSpread, spreadAttrs } from "../shared/zag";
+import { createZagMachine, omitAttrs, HkuiSpread, spreadAttrs } from "../shared/zag";
 
 /** 띄울 토스트 하나. */
 export interface ToastOptions {
@@ -54,13 +54,13 @@ export interface ToastOptions {
 type ToastData = Options<string> & { id: string };
 
 /**
- * 토스트를 띄우고 닫는 서비스. 앱 어디서든 주입해 show()를 부르면 `<rbui-toaster>`가 그린다.
- * 토스트는 `@rebap-ui/core`의 Zag.js 토스트 저장소에 담기고, 대기열·남은 시간·멈추기는 그 기계가 맡는다.
+ * 토스트를 띄우고 닫는 서비스. 앱 어디서든 주입해 show()를 부르면 `<hkui-toaster>`가 그린다.
+ * 토스트는 `@haekii-studio/ui-core`의 Zag.js 토스트 저장소에 담기고, 대기열·남은 시간·멈추기는 그 기계가 맡는다.
  */
 @Injectable({ providedIn: "root" })
-export class RbuiToastService implements OnDestroy {
+export class HkuiToastService implements OnDestroy {
   /** 알림판이 읽는 zag 토스트 저장소. */
-  readonly store = createRbuiToastStore();
+  readonly store = createHkuiToastStore();
   /** 지금 떠 있는 토스트. 닫는 중인 토스트는 지워질 때까지 남는다. */
   readonly toasts = signal<ToastData[]>([]);
   private readonly unsubscribe = this.store.subscribe(() =>
@@ -94,54 +94,54 @@ export class RbuiToastService implements OnDestroy {
 
 /**
  * 토스트 하나(알림판 안 전용). 쌓는 배치·역할·이름은 디자인 시스템 CSS와 알림판이 정하므로 zag의 것 중 일부를 뺀다.
- * 겹쳐 쌓는 절대 위치 좌표와 애니메이션 변수(style)는 .rbui-toaster가 세로 flex로 쌓으므로 쓰지 않는다.
+ * 겹쳐 쌓는 절대 위치 좌표와 애니메이션 변수(style)는 .hkui-toaster가 세로 flex로 쌓으므로 쓰지 않는다.
  * 알림판이 이미 aria-live="polite"라 토스트마다 status를 주면 두 번 읽힌다. 위험 토스트만 role="alert"를 준다.
  * 역할이 없는 요소에는 이름(aria-labelledby·aria-describedby)을 붙이지 못한다. 내용은 알림판이 그대로 읽는다.
  * 토스트 면 자체는 Tab 초점을 받지 않는다. 안의 버튼에 초점이 있을 때 Esc로 닫는 것은 그대로 된다.
  */
 @Component({
-  selector: "div[rbuiToastItem]",
-  imports: [RbuiSpread],
+  selector: "div[hkuiToastItem]",
+  imports: [HkuiSpread],
   host: {
-    class: "rbui-toast",
+    class: "hkui-toast",
     "[attr.data-color]": 'color() && color() !== "neutral" ? color() : null',
     "[attr.data-material]": "meta()?.material ?? null",
     "[attr.role]": 'color() === "danger" ? "alert" : null',
   },
   template: `
     @if (icon(); as mark) {
-      <span class="rbui-toast-icon" aria-hidden="true" [innerHTML]="mark"></span>
+      <span class="hkui-toast-icon" aria-hidden="true" [innerHTML]="mark"></span>
     }
-    <p class="rbui-toast-title" [rbuiSpread]="parts()?.title">{{ toast().title }}</p>
+    <p class="hkui-toast-title" [hkuiSpread]="parts()?.title">{{ toast().title }}</p>
     @if (toast().description) {
-      <p class="rbui-toast-description" [rbuiSpread]="parts()?.description">
+      <p class="hkui-toast-description" [hkuiSpread]="parts()?.description">
         {{ toast().description }}
       </p>
     }
     @if (toast().action; as action) {
       <button
-        class="rbui-toast-action rbui-button"
+        class="hkui-toast-action hkui-button"
         data-variant="outlined"
         data-size="s"
-        [rbuiSpread]="parts()?.action"
+        [hkuiSpread]="parts()?.action"
       >
         {{ action.label }}
       </button>
     }
     <button
-      class="rbui-toast-close"
-      [rbuiSpread]="parts()?.close"
+      class="hkui-toast-close"
+      [hkuiSpread]="parts()?.close"
       [innerHTML]="closeIcon()"
     ></button>
   `,
 })
-class RbuiToastItem {
+class HkuiToastItem {
   readonly toast = input.required<ToastData>();
   /** 저장소 순서(새것이 0). */
   readonly index = input.required<number>();
   readonly parent = input.required<GroupService>();
 
-  protected readonly meta = computed(() => this.toast().meta as RbuiToastMeta | undefined);
+  protected readonly meta = computed(() => this.toast().meta as HkuiToastMeta | undefined);
   protected readonly color = computed(() => this.meta()?.color);
 
   private readonly icons = injectIcons();
@@ -196,46 +196,46 @@ class RbuiToastItem {
 let nextId = 0;
 
 /**
- * 토스트 알림판. 페이지에 하나 두고 RbuiToastService.show()로 결과 알림을 띄운다.
+ * 토스트 알림판. 페이지에 하나 두고 HkuiToastService.show()로 결과 알림을 띄운다.
  * 웹 컴포넌트와 같이 알림판을 처음부터 popover로 띄워 두고 aria-live="polite"를 주어, 첫 토스트도 스크린 리더가 읽는다.
  * 새 토스트는 아래에 쌓이고, 알림판에 마우스를 올리거나 초점이 들어가 있는 동안에는 모든 토스트가 기다린다.
- * 대기열·쌓기·멈추기·닫기는 `@rebap-ui/core`의 Zag.js 토스트 기계가, 생김새는 디자인 시스템 CSS가 맡는다.
+ * 대기열·쌓기·멈추기·닫기는 `@haekii-studio/ui-core`의 Zag.js 토스트 기계가, 생김새는 디자인 시스템 CSS가 맡는다.
  *
  * @example
  * ```tsx
- * <rbui-toaster />
- * inject(RbuiToastService).show({ title: "문서를 저장했습니다" });
+ * <hkui-toaster />
+ * inject(HkuiToastService).show({ title: "문서를 저장했습니다" });
  * ```
  */
 @Component({
-  selector: "rbui-toaster",
-  imports: [RbuiSpread, RbuiToastItem],
+  selector: "hkui-toaster",
+  imports: [HkuiSpread, HkuiToastItem],
   host: { style: "display: contents" },
   template: `
     <section
       #region
-      class="rbui-toaster"
+      class="hkui-toaster"
       [attr.aria-label]="label()"
       aria-live="polite"
       popover="manual"
-      [rbuiSpread]="groupAttrs()"
+      [hkuiSpread]="groupAttrs()"
     >
       @for (item of stack(); track item.toast.id) {
-        <div rbuiToastItem [toast]="item.toast" [index]="item.index" [parent]="parent()!"></div>
+        <div hkuiToastItem [toast]="item.toast" [index]="item.index" [parent]="parent()!"></div>
       }
     </section>
   `,
 })
-export class RbuiToaster {
+export class HkuiToaster {
   /**
    * 알림판 이름(aria-label)
    * @default "알림"
    */
   readonly label = input("알림");
 
-  private readonly service = inject(RbuiToastService);
+  private readonly service = inject(HkuiToastService);
   private readonly region = viewChild.required<ElementRef<HTMLElement>>("region");
-  private readonly machineId = `rbui-toaster-${++nextId}`;
+  private readonly machineId = `hkui-toaster-${++nextId}`;
 
   private readonly group = createZagMachine(
     group.machine,
@@ -244,7 +244,7 @@ export class RbuiToaster {
   );
   protected readonly parent: Signal<GroupService | undefined> = this.group.service;
 
-  /** 알림판 자리와 쌓는 방향은 .rbui-toaster CSS가 정한다. zag의 고정 좌표·z-index와 단축키가 붙은 이름은 쓰지 않는다. */
+  /** 알림판 자리와 쌓는 방향은 .hkui-toaster CSS가 정한다. zag의 고정 좌표·z-index와 단축키가 붙은 이름은 쓰지 않는다. */
   protected readonly groupAttrs = computed(() => {
     const api = this.group.api();
     return api

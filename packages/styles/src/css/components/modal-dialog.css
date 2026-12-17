@@ -5,7 +5,7 @@
  * 들어가는 레이어: components
  *
  *   <button type="button" command="show-modal" commandfor="rename">이름 바꾸기</button>
- *   <dialog id="rename" class="rbui-modal-dialog" closedby="any" aria-labelledby="rename-title">
+ *   <dialog id="rename" class="hkui-modal-dialog" closedby="any" aria-labelledby="rename-title">
  *     <h2 id="rename-title">이름 바꾸기</h2>
  *     <p>…</p>
  *     <footer>
@@ -23,9 +23,9 @@
  *   - Esc로 닫히고, closedby="any"면 뒤 백드롭을 눌러도 닫힌다. 닫거나 취소하는 버튼도 함께 둔다.
  *   - 창 제목을 aria-labelledby로 연결한다.
  *
- * 얼럿 다이얼로그(.rbui-alert-dialog)도 이 파일의 창 모양을 그대로 쓰고, 다른 점만 alert-dialog.css에 둔다.
+ * 얼럿 다이얼로그(.hkui-alert-dialog)도 이 파일의 창 모양을 그대로 쓰고, 다른 점만 alert-dialog.css에 둔다.
  * 바로 아래의 첫 제목은 창 제목으로, footer는 오른쪽 끝에 모인 동작 줄로 그린다.
- * 면은 테마의 입체감(--rbui-sys-depth)을 따른다. raised면 그림자로 띄우고, flat이면 경계선만 둔다.
+ * 면은 테마의 입체감(--hkui-sys-depth)을 따른다. raised면 그림자로 띄우고, flat이면 경계선만 둔다.
  *
  * xl은 조작판·미리보기처럼 넓은 내용을 담는 큰 창이다. 큰 창을 폰에서 뜬 창으로 두면 답답하므로
  * 좁은 화면에서는 여백·모서리 없이 화면 전체를 채운다(Material 3의 전체 화면 다이얼로그와 같은 생각).
@@ -33,27 +33,27 @@
  * 열 때 살짝 커지며 나타난다. 움직임 줄이기 설정에서는 투명도만 바꾼다.
  */
 @layer components {
-  :is(.rbui-modal-dialog, .rbui-alert-dialog) {
+  :is(.hkui-modal-dialog, .hkui-alert-dialog) {
     --_width: 32rem;
-    --_bg: var(--rbui-sys-color-surface-raised);
-    --_border: var(--rbui-sys-color-surface-border);
-    --_shadow: var(--rbui-sys-shadow-l);
+    --_bg: var(--hkui-sys-color-surface-raised);
+    --_border: var(--hkui-sys-color-surface-border);
+    --_shadow: var(--hkui-sys-shadow-l);
 
     position: fixed;
     inset: 0;
     display: none;
-    gap: calc(1rem * var(--rbui-sys-scale));
+    gap: calc(1rem * var(--hkui-sys-scale));
     box-sizing: border-box;
-    width: min(calc(var(--_width) * var(--rbui-sys-scale)), calc(100vw - 2rem));
+    width: min(calc(var(--_width) * var(--hkui-sys-scale)), calc(100vw - 2rem));
     max-width: none;
     max-height: calc(100dvh - 2rem);
     margin: auto;
-    padding: calc(1.5rem * var(--rbui-sys-scale));
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style) var(--_border);
-    border-radius: var(--rbui-sys-radius-box);
-    corner-shape: var(--rbui-sys-corner-box);
+    padding: calc(1.5rem * var(--hkui-sys-scale));
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) var(--_border);
+    border-radius: var(--hkui-sys-radius-box);
+    corner-shape: var(--hkui-sys-corner-box);
     background-color: var(--_bg);
-    color: var(--rbui-sys-color-text-normal);
+    color: var(--hkui-sys-color-text-normal);
     font: inherit;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -62,39 +62,39 @@
     opacity: 0;
     scale: 0.96;
     transition:
-      opacity var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing),
-      scale var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing),
-      overlay var(--rbui-sys-transition-normal) allow-discrete,
-      display var(--rbui-sys-transition-normal) allow-discrete;
+      opacity var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
+      scale var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
+      overlay var(--hkui-sys-transition-normal) allow-discrete,
+      display var(--hkui-sys-transition-normal) allow-discrete;
   }
 
-  :is(.rbui-modal-dialog, .rbui-alert-dialog)[open] {
+  :is(.hkui-modal-dialog, .hkui-alert-dialog)[open] {
     display: grid;
     opacity: 1;
     scale: 1;
   }
 
   @starting-style {
-    :is(.rbui-modal-dialog, .rbui-alert-dialog)[open] {
+    :is(.hkui-modal-dialog, .hkui-alert-dialog)[open] {
       opacity: 0;
       scale: 0.96;
     }
   }
 
-  .rbui-modal-dialog[data-size="s"] {
+  .hkui-modal-dialog[data-size="s"] {
     --_width: 24rem;
   }
 
-  .rbui-modal-dialog[data-size="l"] {
+  .hkui-modal-dialog[data-size="l"] {
     --_width: 40rem;
   }
 
-  .rbui-modal-dialog[data-size="xl"] {
+  .hkui-modal-dialog[data-size="xl"] {
     --_width: 72rem;
   }
 
   @media (width < 40rem) {
-    .rbui-modal-dialog[data-size="xl"] {
+    .hkui-modal-dialog[data-size="xl"] {
       width: 100vw;
       height: 100dvh;
       max-height: none;
@@ -103,63 +103,63 @@
     }
   }
 
-  @container style(--rbui-sys-depth: flat) {
-    :is(.rbui-modal-dialog, .rbui-alert-dialog) {
+  @container style(--hkui-sys-depth: flat) {
+    :is(.hkui-modal-dialog, .hkui-alert-dialog) {
       --_shadow: 0 0 0 0 transparent;
     }
   }
 
-  :is(.rbui-modal-dialog, .rbui-alert-dialog) > :is(h1, h2, h3):first-child {
+  :is(.hkui-modal-dialog, .hkui-alert-dialog) > :is(h1, h2, h3):first-child {
     margin: 0;
-    font-size: calc(1.125rem * var(--rbui-sys-scale));
+    font-size: calc(1.125rem * var(--hkui-sys-scale));
     font-weight: 600;
     line-height: 1.4;
   }
 
-  :is(.rbui-modal-dialog, .rbui-alert-dialog) > p {
+  :is(.hkui-modal-dialog, .hkui-alert-dialog) > p {
     margin: 0;
     line-height: 1.6;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
     text-wrap: pretty;
   }
 
-  :is(.rbui-modal-dialog, .rbui-alert-dialog) > footer {
+  :is(.hkui-modal-dialog, .hkui-alert-dialog) > footer {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: calc(0.5rem * var(--rbui-sys-scale));
-    margin-top: calc(0.5rem * var(--rbui-sys-scale));
+    gap: calc(0.5rem * var(--hkui-sys-scale));
+    margin-top: calc(0.5rem * var(--hkui-sys-scale));
   }
 
   /* 백드롭은 컬러 스킴과 상관없이 뒤를 어둡게 덮는다(글자색으로 섞으면 다크에서 오히려 밝아진다). */
-  :is(.rbui-modal-dialog, .rbui-alert-dialog)::backdrop {
-    background: var(--rbui-sys-color-overlay-modal);
+  :is(.hkui-modal-dialog, .hkui-alert-dialog)::backdrop {
+    background: var(--hkui-sys-color-overlay-modal);
     opacity: 0;
     transition:
-      opacity var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing),
-      overlay var(--rbui-sys-transition-normal) allow-discrete,
-      display var(--rbui-sys-transition-normal) allow-discrete;
+      opacity var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
+      overlay var(--hkui-sys-transition-normal) allow-discrete,
+      display var(--hkui-sys-transition-normal) allow-discrete;
   }
 
-  :is(.rbui-modal-dialog, .rbui-alert-dialog)[open]::backdrop {
+  :is(.hkui-modal-dialog, .hkui-alert-dialog)[open]::backdrop {
     opacity: 1;
   }
 
   @starting-style {
-    :is(.rbui-modal-dialog, .rbui-alert-dialog)[open]::backdrop {
+    :is(.hkui-modal-dialog, .hkui-alert-dialog)[open]::backdrop {
       opacity: 0;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :is(.rbui-modal-dialog, .rbui-alert-dialog),
-    :is(.rbui-modal-dialog, .rbui-alert-dialog)[open] {
+    :is(.hkui-modal-dialog, .hkui-alert-dialog),
+    :is(.hkui-modal-dialog, .hkui-alert-dialog)[open] {
       scale: 1;
     }
   }
 
   @media (forced-colors: active) {
-    :is(.rbui-modal-dialog, .rbui-alert-dialog) {
+    :is(.hkui-modal-dialog, .hkui-alert-dialog) {
       border-color: CanvasText;
     }
   }

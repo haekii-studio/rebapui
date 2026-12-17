@@ -1,21 +1,21 @@
 /*
  * field · 폼 필드. 라벨·입력 칸·도움말·오류 문구를 한 묶음으로 배치한다.
- * 입력 칸은 텍스트 필드·텍스트 영역·셀렉트 등을 그대로 넣고, 여러 필드는 필드 묶음(.rbui-field-group)으로 쌓는다.
+ * 입력 칸은 텍스트 필드·텍스트 영역·셀렉트 등을 그대로 넣고, 여러 필드는 필드 묶음(.hkui-field-group)으로 쌓는다.
  *
  * 들어가는 레이어: components
  *
- *   <div class="rbui-field" data-required>
- *     <label class="rbui-field-label" for="project-name">
- *       프로젝트 이름<span class="rbui-field-required" aria-hidden="true">*</span>
+ *   <div class="hkui-field" data-required>
+ *     <label class="hkui-field-label" for="project-name">
+ *       프로젝트 이름<span class="hkui-field-required" aria-hidden="true">*</span>
  *     </label>
- *     <input id="project-name" class="rbui-text-field" required aria-describedby="project-name-desc" />
- *     <p class="rbui-field-description" id="project-name-desc">팀원에게 보이는 이름입니다.</p>
+ *     <input id="project-name" class="hkui-text-field" required aria-describedby="project-name-desc" />
+ *     <p class="hkui-field-description" id="project-name-desc">팀원에게 보이는 이름입니다.</p>
  *   </div>
  *
- *   <div class="rbui-field" data-invalid>
- *     <label class="rbui-field-label" for="due">마감일</label>
- *     <input id="due" class="rbui-text-field" aria-invalid="true" aria-describedby="due-error" />
- *     <p class="rbui-field-error" id="due-error" role="alert">시작일보다 뒤 날짜를 고릅니다.</p>
+ *   <div class="hkui-field" data-invalid>
+ *     <label class="hkui-field-label" for="due">마감일</label>
+ *     <input id="due" class="hkui-text-field" aria-invalid="true" aria-describedby="due-error" />
+ *     <p class="hkui-field-error" id="due-error" role="alert">시작일보다 뒤 날짜를 고릅니다.</p>
  *   </div>
  *
  * 속성
@@ -25,11 +25,11 @@
  *   data-required     필수 입력
  *
  * 안쪽 요소
- *   .rbui-field-label        라벨. 입력 칸과 for·id로 잇는다
- *   .rbui-field-required     필수 표시(*). 입력 칸의 required가 이미 읽히므로 aria-hidden으로 둔다
- *   .rbui-field-description  도움말
- *   .rbui-field-error        오류 문구. 나타날 때 읽히도록 role="alert"을 준다
- *   .rbui-field-group        여러 필드를 세로로 쌓는 묶음
+ *   .hkui-field-label        라벨. 입력 칸과 for·id로 잇는다
+ *   .hkui-field-required     필수 표시(*). 입력 칸의 required가 이미 읽히므로 aria-hidden으로 둔다
+ *   .hkui-field-description  도움말
+ *   .hkui-field-error        오류 문구. 나타날 때 읽히도록 role="alert"을 준다
+ *   .hkui-field-group        여러 필드를 세로로 쌓는 묶음
  *
  * horizontal은 라벨을 첫 열에, 나머지 자식(입력 칸·도움말·오류)을 둘째 열에 놓는다. 감싸는 칸 없이 줄이 맞는다.
  *
@@ -41,73 +41,73 @@
  *   - data-invalid·data-disabled·data-required는 겉모양만 바꾼다. 입력 칸의 상태는 입력 칸 속성으로 준다.
  */
 @layer components {
-  .rbui-field-group {
+  .hkui-field-group {
     display: flex;
     flex-direction: column;
-    gap: var(--rbui-sys-space-m);
+    gap: var(--hkui-sys-space-m);
   }
 
-  .rbui-field {
+  .hkui-field {
     display: flex;
     flex-direction: column;
-    gap: var(--rbui-sys-space-2xs);
+    gap: var(--hkui-sys-space-2xs);
     min-width: 0;
   }
 
   /* ---------- 배치: 라벨은 첫 열, 나머지는 둘째 열 ---------- */
-  .rbui-field[data-orientation="horizontal"] {
+  .hkui-field[data-orientation="horizontal"] {
     display: grid;
     grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr);
-    column-gap: var(--rbui-sys-space-m);
-    row-gap: var(--rbui-sys-space-2xs);
+    column-gap: var(--hkui-sys-space-m);
+    row-gap: var(--hkui-sys-space-2xs);
     align-items: start;
   }
 
-  .rbui-field[data-orientation="horizontal"] > .rbui-field-label {
+  .hkui-field[data-orientation="horizontal"] > .hkui-field-label {
     grid-column: 1;
     /* 라벨 한 줄(1.4em)을 기본 크기(m) 입력 칸 높이의 가운데에 맞춘다. */
-    padding-block-start: calc((2.5rem * var(--rbui-sys-scale-field) - 1.4em) / 2);
+    padding-block-start: calc((2.5rem * var(--hkui-sys-scale-field) - 1.4em) / 2);
   }
 
-  .rbui-field[data-orientation="horizontal"] > :not(.rbui-field-label) {
+  .hkui-field[data-orientation="horizontal"] > :not(.hkui-field-label) {
     grid-column: 2;
   }
 
   /* ---------- 글자 ---------- */
-  .rbui-field-label {
-    color: var(--rbui-sys-color-text-normal);
-    font-size: var(--rbui-sys-font-size-s);
+  .hkui-field-label {
+    color: var(--hkui-sys-color-text-normal);
+    font-size: var(--hkui-sys-font-size-s);
     font-weight: 500;
     line-height: 1.4;
   }
 
-  .rbui-field-required {
+  .hkui-field-required {
     margin-inline-start: 0.125em;
-    color: var(--rbui-sys-color-danger-on-quiet);
+    color: var(--hkui-sys-color-danger-on-quiet);
   }
 
-  .rbui-field-description,
-  .rbui-field-error {
+  .hkui-field-description,
+  .hkui-field-error {
     margin: 0;
-    font-size: var(--rbui-sys-font-size-xs);
+    font-size: var(--hkui-sys-font-size-xs);
     line-height: 1.5;
   }
 
-  .rbui-field-description {
-    color: var(--rbui-sys-color-text-quiet);
+  .hkui-field-description {
+    color: var(--hkui-sys-color-text-quiet);
   }
 
-  .rbui-field-error {
-    color: var(--rbui-sys-color-danger-on-quiet);
+  .hkui-field-error {
+    color: var(--hkui-sys-color-danger-on-quiet);
   }
 
   /* ---------- 비활성: 라벨과 도움말도 함께 물러난다 ---------- */
-  .rbui-field[data-disabled] :is(.rbui-field-label, .rbui-field-description, .rbui-field-required) {
-    color: var(--rbui-sys-color-disabled-text);
+  .hkui-field[data-disabled] :is(.hkui-field-label, .hkui-field-description, .hkui-field-required) {
+    color: var(--hkui-sys-color-disabled-text);
   }
 
   @media (forced-colors: active) {
-    .rbui-field[data-disabled] :is(.rbui-field-label, .rbui-field-description) {
+    .hkui-field[data-disabled] :is(.hkui-field-label, .hkui-field-description) {
       color: GrayText;
     }
   }

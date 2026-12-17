@@ -3,9 +3,9 @@
 import { DocDiagram } from "@/shared/ui";
 
 const PICKS = [
-  { title: "웹 컴포넌트", code: "@rebap-ui/web-components", sub: "HTML에서 바로" },
-  { title: "리액트", code: "@rebap-ui/react", sub: "React 컴포넌트" },
-  { title: "앵귤러", code: "@rebap-ui/angular", sub: "Angular 디렉티브" },
+  { title: "웹 컴포넌트", code: "@haekii-studio/ui-web-components", sub: "HTML에서 바로" },
+  { title: "리액트", code: "@haekii-studio/ui-react", sub: "React 컴포넌트" },
+  { title: "앵귤러", code: "@haekii-studio/ui-angular", sub: "Angular 디렉티브" },
 ];
 const PICK_W = 176;
 const PICK_GAP = 16;
@@ -62,7 +62,7 @@ const WIDTH = PICKS.length * PICK_W + (PICKS.length - 1) * PICK_GAP;
       공통 스타일과 토큰
     </text>
     <text class="dg-quiet dg-on-brand" x={WIDTH / 2} y="188" text-anchor="middle">
-      @rebap-ui/styles · 같은 디자인 · 테마 · 접근성
+      @haekii-studio/ui-styles · 같은 디자인 · 테마 · 접근성
     </text>
 
     <rect class="dg-lowered dg-dash" x="0" y="220" width={WIDTH} height="64" rx="10"></rect>
@@ -70,7 +70,7 @@ const WIDTH = PICKS.length * PICK_W + (PICKS.length - 1) * PICK_GAP;
       선택 일러스트 · 아바타
     </text>
     <text class="dg-quiet" x={WIDTH / 2} y="268" text-anchor="middle">
-      @rebap-ui/assets · 필요할 때 추가
+      @haekii-studio/ui-assets · 필요할 때 추가
     </text>
   </svg>
 </DocDiagram>

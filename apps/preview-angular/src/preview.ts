@@ -10,46 +10,46 @@ import {
 } from "@angular/core";
 import { DomSanitizer, type SafeHtml } from "@angular/platform-browser";
 import {
-  RbuiAlertDialog,
-  RbuiAvatar,
-  RbuiAvatarGroup,
-  RbuiBadge,
-  RbuiBottomSheet,
-  RbuiBreadcrumb,
-  RbuiButton,
-  RbuiSidebarNavigation,
-  RbuiCallout,
-  RbuiCard,
-  RbuiCheckbox,
-  RbuiCombobox,
-  RbuiDatePicker,
-  RbuiDivider,
-  RbuiDrawer,
-  RbuiDropdownMenu,
-  RbuiEmptyState,
-  RbuiField,
-  RbuiFieldGroup,
-  RbuiModalDialog,
-  RbuiPopover,
-  RbuiProgressBar,
-  RbuiRadioGroup,
-  RbuiSegmentedControl,
-  RbuiSelect,
-  RbuiSkeleton,
-  RbuiSpinner,
-  RbuiSwitch,
-  RbuiTable,
-  RbuiTabs,
-  RbuiTabsList,
-  RbuiTabsPanel,
-  RbuiTabsTab,
-  RbuiTextField,
-  RbuiTextarea,
-  RbuiToaster,
-  RbuiToastService,
-  RbuiTooltip,
-} from "@rebap-ui/angular";
-import { iconBody, type IconName } from "@rebap-ui/assets/icons";
+  HkuiAlertDialog,
+  HkuiAvatar,
+  HkuiAvatarGroup,
+  HkuiBadge,
+  HkuiBottomSheet,
+  HkuiBreadcrumb,
+  HkuiButton,
+  HkuiSidebarNavigation,
+  HkuiCallout,
+  HkuiCard,
+  HkuiCheckbox,
+  HkuiCombobox,
+  HkuiDatePicker,
+  HkuiDivider,
+  HkuiDrawer,
+  HkuiDropdownMenu,
+  HkuiEmptyState,
+  HkuiField,
+  HkuiFieldGroup,
+  HkuiModalDialog,
+  HkuiPopover,
+  HkuiProgressBar,
+  HkuiRadioGroup,
+  HkuiSegmentedControl,
+  HkuiSelect,
+  HkuiSkeleton,
+  HkuiSpinner,
+  HkuiSwitch,
+  HkuiTable,
+  HkuiTabs,
+  HkuiTabsList,
+  HkuiTabsPanel,
+  HkuiTabsTab,
+  HkuiTextField,
+  HkuiTextarea,
+  HkuiToaster,
+  HkuiToastService,
+  HkuiTooltip,
+} from "@haekii-studio/ui-angular";
+import { iconBody, type IconName } from "@haekii-studio/ui-assets/icons";
 import {
   AVATAR_BROKEN,
   AVATAR_GROUP_LABEL,
@@ -106,56 +106,56 @@ import type { StageDivided, StageItem } from "../../site/src/entities/catalog/mo
  * 무대 배치(stage.css)와 연결(stage-bridge)은 웹 컴포넌트·React 무대와 같은 것을 쓴다.
  */
 @Component({
-  selector: "rbui-preview",
+  selector: "hkui-preview",
   imports: [
     NgTemplateOutlet,
-    RbuiAlertDialog,
-    RbuiAvatar,
-    RbuiAvatarGroup,
-    RbuiBadge,
-    RbuiBottomSheet,
-    RbuiBreadcrumb,
-    RbuiSidebarNavigation,
-    RbuiButton,
-    RbuiCallout,
-    RbuiCard,
-    RbuiCheckbox,
-    RbuiCombobox,
-    RbuiDatePicker,
-    RbuiDivider,
-    RbuiDrawer,
-    RbuiDropdownMenu,
-    RbuiEmptyState,
-    RbuiField,
-    RbuiFieldGroup,
-    RbuiModalDialog,
-    RbuiPopover,
-    RbuiProgressBar,
-    RbuiRadioGroup,
-    RbuiSegmentedControl,
-    RbuiSelect,
-    RbuiSkeleton,
-    RbuiSpinner,
-    RbuiSwitch,
-    RbuiTable,
-    RbuiTabs,
-    RbuiTabsList,
-    RbuiTabsPanel,
-    RbuiTabsTab,
-    RbuiTextField,
-    RbuiTextarea,
-    RbuiToaster,
-    RbuiTooltip,
+    HkuiAlertDialog,
+    HkuiAvatar,
+    HkuiAvatarGroup,
+    HkuiBadge,
+    HkuiBottomSheet,
+    HkuiBreadcrumb,
+    HkuiSidebarNavigation,
+    HkuiButton,
+    HkuiCallout,
+    HkuiCard,
+    HkuiCheckbox,
+    HkuiCombobox,
+    HkuiDatePicker,
+    HkuiDivider,
+    HkuiDrawer,
+    HkuiDropdownMenu,
+    HkuiEmptyState,
+    HkuiField,
+    HkuiFieldGroup,
+    HkuiModalDialog,
+    HkuiPopover,
+    HkuiProgressBar,
+    HkuiRadioGroup,
+    HkuiSegmentedControl,
+    HkuiSelect,
+    HkuiSkeleton,
+    HkuiSpinner,
+    HkuiSwitch,
+    HkuiTable,
+    HkuiTabs,
+    HkuiTabsList,
+    HkuiTabsPanel,
+    HkuiTabsTab,
+    HkuiTextField,
+    HkuiTextarea,
+    HkuiToaster,
+    HkuiTooltip,
   ],
   templateUrl: "./preview.html",
 })
 export class Preview {
   private readonly sanitizer = inject(DomSanitizer);
   private readonly injector = inject(Injector);
-  private readonly toasts = inject(RbuiToastService);
+  private readonly toasts = inject(HkuiToastService);
   // 띄워 두는 툴팁 견본. 같은 순서로 디렉티브와 그 요소를 함께 찾아, 요소에 data-open-on-render가 있으면 show()를 부른다.
-  private readonly tooltips = viewChildren(RbuiTooltip);
-  private readonly tooltipHosts = viewChildren(RbuiTooltip, { read: ElementRef });
+  private readonly tooltips = viewChildren(HkuiTooltip);
+  private readonly tooltipHosts = viewChildren(HkuiTooltip, { read: ElementRef });
 
   protected readonly component = new URLSearchParams(location.search).get("component") ?? "button";
   // 견본 값은 컴포넌트마다 모양이 달라 템플릿에서 이름으로 꺼내 쓴다.
@@ -199,7 +199,7 @@ export class Preview {
   protected readonly tableData = tableData;
   protected readonly tabsData = tabsData;
   protected readonly emptyStateText = emptyStateText;
-  // 빈 상태 일러스트는 angular.json이 @rebap-ui/assets의 그림 폴더를 assets/empty-state로 옮겨 둔 것을 쓴다.
+  // 빈 상태 일러스트는 angular.json이 @haekii-studio/ui-assets의 그림 폴더를 assets/empty-state로 옮겨 둔 것을 쓴다.
   protected readonly emptyStateArt = (values: Parameters<typeof emptyStateArtPath>[0]) => {
     const path = emptyStateArtPath(values);
     return path ? `assets/empty-state/${path}` : null;
@@ -290,7 +290,7 @@ export class Preview {
   }
 
   /**
-   * 사이트와 같은 자체 아이콘(@rebap-ui/assets/icons). 패키지에 든 고정 데이터라 그대로 믿고 넣는다.
+   * 사이트와 같은 자체 아이콘(@haekii-studio/ui-assets/icons). 패키지에 든 고정 데이터라 그대로 믿고 넣는다.
    * 템플릿이 <svg viewBox>만 그리므로 선 속성은 사이트의 iconSvg와 같이 안쪽 <g>에 싣는다.
    */
   private icon(name: IconName) {

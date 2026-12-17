@@ -1,6 +1,6 @@
 // 카드에 놓을 컴포넌트 기본 모습. 작업대 첫 프리셋의 웹 컴포넌트 코드를 그대로 HTML로 쓴다(카드는 iframe 없이 문서에 바로 그린다).
 // 코드가 스크립트로 띄우는 컴포넌트(토스트)처럼 마크업만으로 모습이 안 나오는 것은 여기서 따로 적는다.
-import type { IconName } from "@rebap-ui/assets/icons";
+import type { IconName } from "@haekii-studio/ui-assets/icons";
 import { emptyStateArtUrl } from "@/shared/lib/empty-state-art";
 import { iconSvg } from "@/shared/lib/icon-svg";
 import { SANDBOXES } from "../client";
@@ -22,7 +22,7 @@ const iconMarkup = (name: IconName) => {
 
 /** 개요 카드와 커스터마이징 타일이 함께 쓰는 모습. */
 const OVERRIDES: Partial<Record<Slug, string>> = {
-  toast: `<div class="rbui-toast"><p class="rbui-toast-title">문서를 저장했습니다</p><p class="rbui-toast-description">방금 고친 내용이 반영되었습니다.</p></div>`,
+  toast: `<div class="hkui-toast"><p class="hkui-toast-title">문서를 저장했습니다</p><p class="hkui-toast-description">방금 고친 내용이 반영되었습니다.</p></div>`,
 };
 
 // 개요 카드의 미니 화면. 페이지 자리를 흐린 줄 몇 개로 그리고, 위에 백드롭과 열린 면을 얹는다.
@@ -30,7 +30,7 @@ const stage = (placement: string, panel: string) =>
   `<div class="preview-stage" data-placement="${placement}"><div class="preview-stage-page"><i></i><i></i><i></i></div><div class="preview-stage-backdrop"></div>${panel}</div>`;
 
 const option = (label: string, checked = false) =>
-  `<label><input type="checkbox" class="rbui-checkbox" data-size="s"${checked ? " checked" : ""} /> ${label}</label>`;
+  `<label><input type="checkbox" class="hkui-checkbox" data-size="s"${checked ? " checked" : ""} /> ${label}</label>`;
 
 /**
  * 개요 카드에만 쓰는 모습. 여는 버튼만으로는 무엇인지 알 수 없는 띄우는 컴포넌트를 열린 모습으로 그린다.
@@ -38,24 +38,24 @@ const option = (label: string, checked = false) =>
  */
 const PREVIEW_OVERRIDES: Partial<Record<Slug, string>> = {
   ...OVERRIDES,
-  popover: `<div class="preview-anchored"><button type="button" class="rbui-button" data-variant="filled" data-size="s">보기 옵션</button><div class="rbui-popover"><p>표시할 열을 고릅니다.</p>${option("담당자", true)}<label><input type="checkbox" role="switch" class="rbui-switch" data-size="s" /> 진행률</label></div></div>`,
-  "dropdown-menu": `<div class="preview-anchored"><button type="button" class="rbui-button" data-variant="outlined" data-size="s">작업</button><div class="rbui-dropdown-menu-content" role="menu"><div class="rbui-dropdown-menu-item" role="menuitem">이름 바꾸기</div><div class="rbui-dropdown-menu-item" role="menuitem">복제</div><div class="rbui-dropdown-menu-separator" role="separator"></div><div class="rbui-dropdown-menu-item" role="menuitem" data-color="danger">삭제</div></div></div>`,
-  tooltip: `<div class="preview-tooltip"><div class="rbui-tooltip" role="tooltip">이름 바꾸기</div><button type="button" class="rbui-button" data-variant="filled" data-icon-only aria-label="이름 바꾸기">${iconMarkup("edit")}</button></div>`,
+  popover: `<div class="preview-anchored"><button type="button" class="hkui-button" data-variant="filled" data-size="s">보기 옵션</button><div class="hkui-popover"><p>표시할 열을 고릅니다.</p>${option("담당자", true)}<label><input type="checkbox" role="switch" class="hkui-switch" data-size="s" /> 진행률</label></div></div>`,
+  "dropdown-menu": `<div class="preview-anchored"><button type="button" class="hkui-button" data-variant="outlined" data-size="s">작업</button><div class="hkui-dropdown-menu-content" role="menu"><div class="hkui-dropdown-menu-item" role="menuitem">이름 바꾸기</div><div class="hkui-dropdown-menu-item" role="menuitem">복제</div><div class="hkui-dropdown-menu-separator" role="separator"></div><div class="hkui-dropdown-menu-item" role="menuitem" data-color="danger">삭제</div></div></div>`,
+  tooltip: `<div class="preview-tooltip"><div class="hkui-tooltip" role="tooltip">이름 바꾸기</div><button type="button" class="hkui-button" data-variant="filled" data-icon-only aria-label="이름 바꾸기">${iconMarkup("edit")}</button></div>`,
   drawer: stage(
     "end",
-    `<div class="rbui-drawer"><h2>필터</h2>${option("진행 중", true)}${option("검토 중", true)}${option("완료")}</div>`,
+    `<div class="hkui-drawer"><h2>필터</h2>${option("진행 중", true)}${option("검토 중", true)}${option("완료")}</div>`,
   ),
   "modal-dialog": stage(
     "center",
-    `<div class="rbui-modal-dialog" data-size="s"><h2>이름 바꾸기</h2><input class="rbui-text-field" data-size="s" value="분기 계획" aria-label="이름" /><footer><button type="button" class="rbui-button" data-variant="outlined" data-size="s">취소</button><button type="button" class="rbui-button" data-size="s">저장</button></footer></div>`,
+    `<div class="hkui-modal-dialog" data-size="s"><h2>이름 바꾸기</h2><input class="hkui-text-field" data-size="s" value="분기 계획" aria-label="이름" /><footer><button type="button" class="hkui-button" data-variant="outlined" data-size="s">취소</button><button type="button" class="hkui-button" data-size="s">저장</button></footer></div>`,
   ),
   "alert-dialog": stage(
     "center",
-    `<div class="rbui-alert-dialog" role="alertdialog"><h2>프로젝트를 삭제할까요?</h2><p>삭제한 프로젝트는 되돌릴 수 없습니다.</p><footer><button type="button" class="rbui-button" data-variant="outlined" data-size="s">취소</button><button type="button" class="rbui-button" data-color="danger" data-size="s">삭제</button></footer></div>`,
+    `<div class="hkui-alert-dialog" role="alertdialog"><h2>프로젝트를 삭제할까요?</h2><p>삭제한 프로젝트는 되돌릴 수 없습니다.</p><footer><button type="button" class="hkui-button" data-variant="outlined" data-size="s">취소</button><button type="button" class="hkui-button" data-color="danger" data-size="s">삭제</button></footer></div>`,
   ),
   "bottom-sheet": stage(
     "bottom",
-    `<div class="rbui-bottom-sheet"><div class="rbui-bottom-sheet-body"><h2>공유 방법</h2><button type="button" class="rbui-button" data-variant="plain" data-size="s">링크 복사</button><button type="button" class="rbui-button" data-variant="plain" data-size="s">메일로 보내기</button></div></div>`,
+    `<div class="hkui-bottom-sheet"><div class="hkui-bottom-sheet-body"><h2>공유 방법</h2><button type="button" class="hkui-button" data-variant="plain" data-size="s">링크 복사</button><button type="button" class="hkui-button" data-variant="plain" data-size="s">메일로 보내기</button></div></div>`,
   ),
 };
 
@@ -181,7 +181,7 @@ function scopeHtmlIds(html: string, prefix: string) {
   );
   // 라디오 묶음 요소는 하나가 한 묶음이라 나올 때마다 다른 이름을, 낱개 라디오는 같은 이름끼리 한 묶음으로 둔다.
   let group = 0;
-  return withIds.replace(/<(rbui-radio-group|input)\b[^>]*>/g, (tag: string, name: string) => {
+  return withIds.replace(/<(hkui-radio-group|input)\b[^>]*>/g, (tag: string, name: string) => {
     if (name === "input" && !/\stype="radio"/.test(tag)) return tag;
     const suffix = name === "input" || group++ === 0 ? "" : `-${group}`;
     return tag.replace(/(\s)name="([^"]*)"/, `$1name="${prefix}$2${suffix}"`);

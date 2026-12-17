@@ -3,16 +3,16 @@ import {
   AVATAR_PRESET_STYLES,
   avatarPresetDataUri,
   listAvatarPresets,
-} from "@rebap-ui/assets/avatars";
+} from "@haekii-studio/ui-assets/avatars";
 import { AVATAR_GUIDE } from "@/entities/catalog";
 import { CodeBlock } from "@/shared/ui";
 import { ComponentDoc } from "@/widgets/component-doc";
 
-// 아바타 문서. 틀과 예시는 공통 위젯이 그리고, 그 아래에 @rebap-ui/assets의 기본 아바타 프리셋 36종을 늘어놓는다.
+// 아바타 문서. 틀과 예시는 공통 위젯이 그리고, 그 아래에 @haekii-studio/ui-assets의 기본 아바타 프리셋 36종을 늘어놓는다.
 const IMPLS = {
-  wc: { name: "rbui-avatar" },
+  wc: { name: "hkui-avatar" },
   react: { name: "Avatar" },
-  angular: { name: "RbuiAvatar" },
+  angular: { name: "HkuiAvatar" },
 };
 
 const STYLE_LABELS = {
@@ -31,7 +31,7 @@ const GROUPS = AVATAR_PRESET_STYLES.map((style) => ({
   })),
 }));
 
-const USAGE = `import { avatarPresetDataUri, pickAvatar } from "@rebap-ui/assets/avatars";
+const USAGE = `import { avatarPresetDataUri, pickAvatar } from "@haekii-studio/ui-assets/avatars";
 
 // 사진이 없는 사람에게 시드(사용자 id 등)로 프리셋을 고른다. 같은 시드는 늘 같은 그림이다.
 const src = avatarPresetDataUri({ style: "pastel", seed: member.id });
@@ -40,13 +40,13 @@ const src = avatarPresetDataUri({ style: "pastel", seed: member.id });
 const { name, index, svg } = pickAvatar(member.id, "tile");`;
 
 const MARKUP = `<!-- 웹 컴포넌트: 위에서 만든 data URI를 src로 준다 -->
-<rbui-avatar src="data:image/svg+xml;charset=utf-8,…" name="김지현" size="l"></rbui-avatar>
+<hkui-avatar src="data:image/svg+xml;charset=utf-8,…" name="김지현" size="l"></hkui-avatar>
 
 <!-- React -->
 <Avatar src={src} name="김지현" size="l" />
 
 <!-- Angular -->
-<span rbuiAvatar [src]="src" name="김지현" size="l"></span>`;
+<span hkuiAvatar [src]="src" name="김지현" size="l"></span>`;
 ---
 
 <ComponentDoc guide={{ ...AVATAR_GUIDE, slug: "avatar" }} impls={IMPLS} />
@@ -54,9 +54,9 @@ const MARKUP = `<!-- 웹 컴포넌트: 위에서 만든 data URI를 src로 준�
 <section class="preset-gallery" aria-labelledby="avatar-presets">
   <h2 id="avatar-presets">기본 아바타 프리셋</h2>
   <p class="lead">
-    선택 패키지 <code>@rebap-ui/assets/avatars</code>가 사진 대신 쓸 그림을 세 스타일 × 12종, 모두
-    36종 냅니다. 외부 이미지 없이 SVG 글자로 만들어 data URI로 바로 넣고, 시드(FNV-1a 해시)로 고르면
-    같은 사람에게 늘 같은 그림이 붙습니다.
+    선택 패키지 <code>@haekii-studio/ui-assets/avatars</code>가 사진 대신 쓸 그림을 세 스타일 ×
+    12종, 모두 36종 냅니다. 외부 이미지 없이 SVG 글자로 만들어 data URI로 바로 넣고, 시드(FNV-1a
+    해시)로 고르면 같은 사람에게 늘 같은 그림이 붙습니다.
   </p>
   <CodeBlock code={USAGE} lang="ts" />
   <CodeBlock code={MARKUP} lang="html" />
@@ -70,7 +70,7 @@ const MARKUP = `<!-- 웹 컴포넌트: 위에서 만든 data URI를 src로 준�
       <ul class="preset-grid">
         {group.presets.map((preset) => (
           <li>
-            <span class="rbui-avatar" data-size="xl">
+            <span class="hkui-avatar" data-size="xl">
               <img src={preset.src} alt="" />
             </span>
             <span class="preset-name">{preset.name}</span>
@@ -101,13 +101,13 @@ const MARKUP = `<!-- 웹 컴포넌트: 위에서 만든 data URI를 src로 준�
   .group-note {
     margin: 0;
     max-width: 72ch;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
     font-size: 0.9375rem;
     line-height: 1.65;
   }
 
   .preset-gallery code {
-    font-family: var(--rbui-sys-font-family-code);
+    font-family: var(--hkui-sys-font-family-code);
   }
 
   .preset-group {
@@ -124,7 +124,7 @@ const MARKUP = `<!-- 웹 컴포넌트: 위에서 만든 data URI를 src로 준�
 
   .preset-group h3 code {
     margin-inline-start: 0.25rem;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
     font-size: 0.8125rem;
     font-weight: 400;
   }
@@ -143,11 +143,11 @@ const MARKUP = `<!-- 웹 컴포넌트: 위에서 만든 data URI를 src로 준�
     justify-items: center;
     gap: 0.375rem;
     padding: 0.875rem 0.5rem;
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
-    border-radius: var(--rbui-sys-radius-l);
-    corner-shape: var(--rbui-sys-corner-box);
-    background: var(--rbui-sys-color-surface-raised);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-l);
+    corner-shape: var(--hkui-sys-corner-box);
+    background: var(--hkui-sys-color-surface-raised);
     text-align: center;
   }
 
@@ -156,7 +156,7 @@ const MARKUP = `<!-- 웹 컴포넌트: 위에서 만든 data URI를 src로 준�
   }
 
   .preset-grid code {
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
     font-size: 0.6875rem;
   }
 </style>

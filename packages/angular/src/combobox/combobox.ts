@@ -6,9 +6,9 @@ import {
   filterComboboxItems,
   machine,
   type Props,
-} from "@rebap-ui/core/combobox";
-import type { Contract } from "@rebap-ui/styles/contract";
-import { createZagMachine, omitAttrs, RbuiSpread } from "../shared/zag";
+} from "@haekii-studio/ui-core/combobox";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
+import { createZagMachine, omitAttrs, HkuiSpread } from "../shared/zag";
 
 type ComboboxContract = Contract["combobox"];
 
@@ -22,57 +22,57 @@ export interface ComboboxOption {
 let nextId = 0;
 
 /**
- * 콤보박스. 입력하며 목록을 좁혀 고르는 자동완성이다. 생김새는 디자인 시스템 CSS(.rbui-combobox)가,
- * 키보드 이동·강조·열고 닫기·위치 계산·ARIA 연결은 `@rebap-ui/core`의 Zag.js 콤보박스 기계가 맡는다.
+ * 콤보박스. 입력하며 목록을 좁혀 고르는 자동완성이다. 생김새는 디자인 시스템 CSS(.hkui-combobox)가,
+ * 키보드 이동·강조·열고 닫기·위치 계산·ARIA 연결은 `@haekii-studio/ui-core`의 Zag.js 콤보박스 기계가 맡는다.
  * 웹 컴포넌트·React와 같은 기계와 같은 마크업이다.
  *
  * @example
  * ```html
- * <rbui-combobox label="담당자" [options]="owners" [(value)]="owner" />
+ * <hkui-combobox label="담당자" [options]="owners" [(value)]="owner" />
  * ```
  */
 @Component({
-  selector: "rbui-combobox",
-  imports: [RbuiSpread],
+  selector: "hkui-combobox",
+  imports: [HkuiSpread],
   host: { style: "display: contents" },
   template: `
     <div
-      class="rbui-combobox"
+      class="hkui-combobox"
       [attr.data-variant]="variant() ?? null"
       [attr.data-size]="size() ?? null"
-      [rbuiSpread]="parts()?.root"
+      [hkuiSpread]="parts()?.root"
     >
-      <div class="rbui-combobox-control" [rbuiSpread]="parts()?.control">
-        <input class="rbui-combobox-input" [rbuiSpread]="parts()?.input" />
+      <div class="hkui-combobox-control" [hkuiSpread]="parts()?.control">
+        <input class="hkui-combobox-input" [hkuiSpread]="parts()?.input" />
         <button
-          class="rbui-combobox-trigger"
+          class="hkui-combobox-trigger"
           type="button"
-          [rbuiSpread]="parts()?.trigger"
+          [hkuiSpread]="parts()?.trigger"
         ></button>
         @if (name()) {
           <input type="hidden" [name]="name()" [value]="value() ?? ''" />
         }
       </div>
       <!-- 목록을 뿌리 요소 안에 두어 크기 변수를 그대로 물려받게 한다. 위치는 기계가 Floating UI로 계산한다. -->
-      <div class="rbui-combobox-positioner" [rbuiSpread]="parts()?.positioner">
-        <ul class="rbui-combobox-content" [rbuiSpread]="parts()?.content">
+      <div class="hkui-combobox-positioner" [hkuiSpread]="parts()?.positioner">
+        <ul class="hkui-combobox-content" [hkuiSpread]="parts()?.content">
           @for (option of visible(); track option.value) {
             <li
-              class="rbui-combobox-item"
+              class="hkui-combobox-item"
               [attr.data-value]="option.value"
-              [rbuiSpread]="parts()?.items?.get(option.value)"
+              [hkuiSpread]="parts()?.items?.get(option.value)"
             >
               {{ option.label }}
             </li>
           } @empty {
-            <li class="rbui-combobox-empty" role="presentation">맞는 항목이 없습니다</li>
+            <li class="hkui-combobox-empty" role="presentation">맞는 항목이 없습니다</li>
           }
         </ul>
       </div>
     </div>
   `,
 })
-export class RbuiCombobox {
+export class HkuiCombobox {
   /** 보기 목록 */
   readonly options = input.required<ComboboxOption[]>();
   /** 입력의 이름(aria-label) */
@@ -96,7 +96,7 @@ export class RbuiCombobox {
   /** 비활성 */
   readonly disabled = input(false, { transform: booleanAttribute });
 
-  private readonly machineId = `rbui-combobox-${++nextId}`;
+  private readonly machineId = `hkui-combobox-${++nextId}`;
   /** 입력한 글자. 이 글자로 목록을 좁히고, 비우면 다시 전부 보인다. */
   private readonly query = signal("");
 

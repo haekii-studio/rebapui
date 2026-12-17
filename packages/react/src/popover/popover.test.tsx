@@ -1,4 +1,4 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import axe from "axe-core";
 import { describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
@@ -13,7 +13,7 @@ describe("Popover", () => {
         내용
       </Popover>,
     );
-    expect(container.querySelector<HTMLElement>(".rbui-popover")!.dataset.material).toBe("glass");
+    expect(container.querySelector<HTMLElement>(".hkui-popover")!.dataset.material).toBe("glass");
   });
 
   it("여는 버튼이 popover 면을 열고 Esc로 닫는다", async () => {
@@ -25,7 +25,7 @@ describe("Popover", () => {
         </Popover>
       </>,
     );
-    const panel = container.querySelector<HTMLElement>(".rbui-popover")!;
+    const panel = container.querySelector<HTMLElement>(".hkui-popover")!;
     expect(panel.getAttribute("popover")).toBe("auto");
     expect(panel.getAttribute("aria-label")).toBe("보기 옵션");
     await userEvent.click(container.querySelector("button")!);

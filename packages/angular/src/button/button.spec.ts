@@ -1,17 +1,17 @@
 import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import axe from "axe-core";
-import { RbuiButton } from "./button";
+import { HkuiButton } from "./button";
 
 @Component({
-  imports: [RbuiButton],
+  imports: [HkuiButton],
   template: `
-    <button rbuiButton color="danger" variant="filled" size="s" material="frost">삭제</button>
-    <button rbuiButton withCaret loading aria-label="검색">
+    <button hkuiButton color="danger" variant="filled" size="s" material="frost">삭제</button>
+    <button hkuiButton withCaret loading aria-label="검색">
       <svg aria-hidden="true"></svg>
     </button>
-    <button rbuiButton disabled>저장</button>
-    <a rbuiButton href="/docs" disabled>문서</a>
+    <button hkuiButton disabled>저장</button>
+    <a hkuiButton href="/docs" disabled>문서</a>
   `,
 })
 class Host {}
@@ -22,10 +22,10 @@ const render = async () => {
   return fixture.nativeElement as HTMLElement;
 };
 
-describe("RbuiButton", () => {
+describe("HkuiButton", () => {
   it("웹 컴포넌트와 같은 클래스와 data 속성을 단다", async () => {
     const button = (await render()).querySelector("button")!;
-    expect(button.className).toBe("rbui-button");
+    expect(button.className).toBe("hkui-button");
     expect(button.dataset["color"]).toBe("danger");
     expect(button.dataset["variant"]).toBe("filled");
     expect(button.dataset["size"]).toBe("s");

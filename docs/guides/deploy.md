@@ -1,6 +1,6 @@
 # 배포
 
-확인 사이트(`apps/site`)는 GitHub Pages(`https://rbui.haekii.org`)로, 공개 패키지(`@rebap-ui/*`)는 npm으로 배포합니다. 패키지 이름·스코프·메타데이터 기준은 ADR 0022 · 0052를 봅니다.
+확인 사이트(`apps/site`)는 GitHub Pages(`https://ui.haekii.org`)로, 공개 패키지(`@haekii-studio/ui-*`)는 npm으로 배포합니다. 패키지 이름·스코프·메타데이터 기준은 ADR 0022 · 0052 · 0053을 봅니다.
 
 ## 사이트 배포 방식 (GitHub Pages)
 
@@ -10,23 +10,23 @@
 - **수동 실행**: GitHub 저장소의 Actions 탭에서 `Deploy Pages` 워크플로를 직접 실행(`workflow_dispatch`)할 수 있습니다.
 - **푸시 원칙**: 원격 푸시(`git push`)는 사용자 요청 시에만 합니다.
 
-### 커스텀 도메인 설정 (`rbui.haekii.org`)
+### 커스텀 도메인 설정 (`ui.haekii.org`)
 
-- `apps/site/public/CNAME` 파일에 `rbui.haekii.org`를 두어 매 빌드 결과(`apps/site/dist/CNAME`)에 포함시킵니다.
-- `apps/site/astro.config.mjs`의 `site`도 `"https://rbui.haekii.org"`로 맞춥니다.
+- `apps/site/public/CNAME` 파일에 `ui.haekii.org`를 두어 매 빌드 결과(`apps/site/dist/CNAME`)에 포함시킵니다.
+- `apps/site/astro.config.mjs`의 `site`도 `"https://ui.haekii.org"`로 맞춥니다.
 - 도메인 DNS(`haekii.org`)에는 아래 `CNAME` 레코드를 둡니다.
 
-| 타입    | 이름   | 대상                      |
-| ------- | ------ | ------------------------- |
-| `CNAME` | `rbui` | `haekii-studio.github.io` |
+| 타입    | 이름 | 대상                      |
+| ------- | ---- | ------------------------- |
+| `CNAME` | `ui` | `haekii-studio.github.io` |
 
-- GitHub 저장소 설정 → Pages에서 Source를 **GitHub Actions**로 두고, Custom domain에 `rbui.haekii.org`와 **Enforce HTTPS**를 켭니다.
+- GitHub 저장소 설정 → Pages에서 Source를 **GitHub Actions**로 두고, Custom domain에 `ui.haekii.org`와 **Enforce HTTPS**를 켭니다.
 
 ### 사이트 되돌리기
 
 문제가 생기면 문제 커밋을 `git revert`해 `main`에 푸시하거나, GitHub Actions의 이전 성공 `Deploy Pages` 실행을 다시 배포합니다.
 
-## npm 패키지 배포 (`@rebap-ui/*`)
+## npm 패키지 배포 (`@haekii-studio/ui-*`)
 
 공개 대상 패키지(`packages/*`)는 `.github/workflows/publish.yml`이 **npm Trusted Publishing(GitHub Actions OIDC)**과 Provenance를 사용해 장기 토큰 없이 배포합니다.
 
@@ -37,7 +37,7 @@
 | 항목                 | 값              |
 | -------------------- | --------------- |
 | Organization or user | `haekii-studio` |
-| Repository           | `rebapui`       |
+| Repository           | `ui`            |
 | Workflow filename    | `publish.yml`   |
 | Environment name     | _(비워 둠)_     |
 

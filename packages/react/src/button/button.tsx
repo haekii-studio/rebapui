@@ -1,5 +1,5 @@
-import { isIconOnly } from "@rebap-ui/core/icon-only";
-import type { Contract } from "@rebap-ui/styles/contract";
+import { isIconOnly } from "@haekii-studio/ui-core/icon-only";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import {
   useCallback,
   type AnchorHTMLAttributes,
@@ -83,7 +83,7 @@ function useIconOnly(ref: Ref<HTMLElement> | undefined) {
 }
 
 /**
- * 버튼. 누르면 바로 동작을 실행한다. 생김새는 디자인 시스템 CSS(.rbui-button)가 맡고,
+ * 버튼. 누르면 바로 동작을 실행한다. 생김새는 디자인 시스템 CSS(.hkui-button)가 맡고,
  * 누르기·초점·비활성 처리는 브라우저의 `<button>`이 맡는다. 글자 없이 아이콘만 넣으면 정사각형 아이콘 버튼이 된다.
  */
 export function Button({
@@ -106,7 +106,7 @@ export function Button({
 }: ButtonProps) {
   const elementRef = useIconOnly(ref);
   const shared = {
-    className: className ? `rbui-button ${className}` : "rbui-button",
+    className: className ? `hkui-button ${className}` : "hkui-button",
     "data-color": color,
     "data-variant": variant,
     "data-size": size,

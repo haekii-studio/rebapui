@@ -1,7 +1,7 @@
 // 사이트가 기억하는 배율 선택. 기본값("100")은 저장하지 않고 루트 속성을 지운다.
 export const SCALE = {
-  storageKey: "rbui-site-scale",
-  attribute: "rbuiScale",
+  storageKey: "hkui-site-scale",
+  attribute: "hkuiScale",
   fallback: "100",
   label: "배율",
   options: [

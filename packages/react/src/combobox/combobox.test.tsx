@@ -1,4 +1,4 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import axe from "axe-core";
 import { describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
@@ -19,12 +19,12 @@ describe("Combobox", () => {
     const { container } = await render(
       <Combobox options={OPTIONS} label="담당자" placeholder="이름으로 찾기" size="s" />,
     );
-    const root = container.querySelector<HTMLElement>(".rbui-combobox")!;
-    const input = container.querySelector<HTMLInputElement>(".rbui-combobox-input")!;
+    const root = container.querySelector<HTMLElement>(".hkui-combobox")!;
+    const input = container.querySelector<HTMLInputElement>(".hkui-combobox-input")!;
     expect(root.dataset.size).toBe("s");
     expect(input.getAttribute("role")).toBe("combobox");
     expect(input.getAttribute("aria-label")).toBe("담당자");
-    expect(container.querySelector(".rbui-combobox-trigger")!.getAttribute("data-state")).toBe(
+    expect(container.querySelector(".hkui-combobox-trigger")!.getAttribute("data-state")).toBe(
       "closed",
     );
   });
@@ -34,19 +34,19 @@ describe("Combobox", () => {
     const { container } = await render(
       <Combobox options={OPTIONS} label="담당자" onValueChange={onValueChange} />,
     );
-    const input = container.querySelector<HTMLInputElement>(".rbui-combobox-input")!;
+    const input = container.querySelector<HTMLInputElement>(".hkui-combobox-input")!;
     await userEvent.click(input);
     await userEvent.keyboard("바다");
     await settle();
-    const items = () => [...container.querySelectorAll<HTMLElement>(".rbui-combobox-item")];
+    const items = () => [...container.querySelectorAll<HTMLElement>(".hkui-combobox-item")];
     expect(items().map((item) => item.textContent)).toEqual(["이바다"]);
-    expect(container.querySelector(".rbui-combobox-trigger")!.getAttribute("data-state")).toBe(
+    expect(container.querySelector(".hkui-combobox-trigger")!.getAttribute("data-state")).toBe(
       "open",
     );
     await userEvent.click(items()[0]);
     expect(onValueChange).toHaveBeenCalledWith("lee");
     expect(input.value).toBe("이바다");
-    await userEvent.click(container.querySelector(".rbui-combobox-trigger")!);
+    await userEvent.click(container.querySelector(".hkui-combobox-trigger")!);
     await settle();
     const checked = items().find((item) => item.dataset.state === "checked");
     expect(checked?.textContent).toBe("이바다");
@@ -54,10 +54,10 @@ describe("Combobox", () => {
 
   it("목록 안에 크기 변수를 물려받도록 뿌리 요소 안에 그린다", async () => {
     const { container } = await render(<Combobox options={OPTIONS} label="담당자" />);
-    await userEvent.click(container.querySelector(".rbui-combobox-trigger")!);
+    await userEvent.click(container.querySelector(".hkui-combobox-trigger")!);
     await settle();
-    const content = container.querySelector(".rbui-combobox-content")!;
-    expect(content.closest(".rbui-combobox")).not.toBeNull();
+    const content = container.querySelector(".hkui-combobox-content")!;
+    expect(content.closest(".hkui-combobox")).not.toBeNull();
     expect((await axe.run(container)).violations).toEqual([]);
   });
 });

@@ -4,7 +4,7 @@
  *
  * 들어가는 레이어: components
  *
- *   <span class="rbui-spinner" role="status" aria-label="불러오는 중"></span>
+ *   <span class="hkui-spinner" role="status" aria-label="불러오는 중"></span>
  *
  * 속성
  *   data-size   s · m(기본) · l   고리 지름
@@ -16,50 +16,50 @@
  * 고리 색은 글자색을 따라, 버튼 안이나 색 있는 면 위에서도 그대로 보인다.
  */
 @layer components {
-  .rbui-spinner {
+  .hkui-spinner {
     --_size: 1.25rem;
 
     display: inline-block;
     flex: none;
     box-sizing: border-box;
-    width: calc(var(--_size) * var(--rbui-sys-scale));
-    height: calc(var(--_size) * var(--rbui-sys-scale));
-    border: calc(var(--_size) * var(--rbui-sys-scale) / 8) solid
+    width: calc(var(--_size) * var(--hkui-sys-scale));
+    height: calc(var(--_size) * var(--hkui-sys-scale));
+    border: calc(var(--_size) * var(--hkui-sys-scale) / 8) solid
       color-mix(in oklch, currentColor 20%, transparent);
     border-top-color: currentColor;
     border-radius: 50%;
     vertical-align: middle;
-    animation: rbui-spinner-turn 0.8s linear infinite;
+    animation: hkui-spinner-turn 0.8s linear infinite;
   }
 
-  .rbui-spinner[data-size="s"] {
+  .hkui-spinner[data-size="s"] {
     --_size: 1rem;
   }
 
-  .rbui-spinner[data-size="l"] {
+  .hkui-spinner[data-size="l"] {
     --_size: 2rem;
   }
 
-  @keyframes rbui-spinner-turn {
+  @keyframes hkui-spinner-turn {
     to {
       rotate: 1turn;
     }
   }
 
-  @keyframes rbui-spinner-pulse {
+  @keyframes hkui-spinner-pulse {
     50% {
       opacity: 0.4;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .rbui-spinner {
-      animation: rbui-spinner-pulse 1.6s ease-in-out infinite;
+    .hkui-spinner {
+      animation: hkui-spinner-pulse 1.6s ease-in-out infinite;
     }
   }
 
   @media (forced-colors: active) {
-    .rbui-spinner {
+    .hkui-spinner {
       border-color: GrayText;
       border-top-color: CanvasText;
     }

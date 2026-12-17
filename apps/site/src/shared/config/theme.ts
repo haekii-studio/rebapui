@@ -9,8 +9,8 @@ const LABELS: Record<string, string> = {
 };
 
 export const THEME = {
-  storageKey: "rbui-site-theme",
-  attribute: "rbuiTheme",
+  storageKey: "hkui-site-theme",
+  attribute: "hkuiTheme",
   fallback: "default",
   label: "테마",
   options: THEMES.map(({ value }) => ({ value, label: LABELS[value] ?? value })),

@@ -1,30 +1,30 @@
 import { Directive, input } from "@angular/core";
-import type { Contract } from "@rebap-ui/styles/contract";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 
 type DrawerContract = Contract["drawer"];
 
 /**
- * 드로어. 원래 dialog 요소에 붙여 디자인 시스템 CSS(.rbui-drawer)의 패널로 만든다.
+ * 드로어. 원래 dialog 요소에 붙여 디자인 시스템 CSS(.hkui-drawer)의 패널로 만든다.
  * 여는 버튼에 command="show-modal" commandfor="id"를 주거나 dialog의 showModal()을 부른다.
  * 초점 가두기·뒤 화면 비활성·Esc 닫기는 브라우저 dialog가 맡는다.
  *
  * @example
  * ```html
- * <button rbuiButton command="show-modal" commandfor="filters">필터</button>
- * <dialog rbuiDrawer id="filters" label="필터">…</dialog>
+ * <button hkuiButton command="show-modal" commandfor="filters">필터</button>
+ * <dialog hkuiDrawer id="filters" label="필터">…</dialog>
  * ```
  */
 @Directive({
-  selector: "dialog[rbuiDrawer]",
+  selector: "dialog[hkuiDrawer]",
   host: {
-    class: "rbui-drawer",
+    class: "hkui-drawer",
     closedby: "any",
     "[attr.data-placement]": "placement() ?? null",
     "[attr.data-material]": "material() || null",
     "[attr.aria-label]": "label()",
   },
 })
-export class RbuiDrawer {
+export class HkuiDrawer {
   /**
    * 밀려 나오는 가장자리(글 방향 기준)
    * @default "end"

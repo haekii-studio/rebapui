@@ -1,12 +1,12 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import axe from "axe-core";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { Field } from "../field/field";
-import { formatter, parseIso, toIso, today } from "@rebap-ui/core/date";
-import { configureIcons, resetIcons } from "@rebap-ui/core/icons";
+import { formatter, parseIso, toIso, today } from "@haekii-studio/ui-core/date";
+import { configureIcons, resetIcons } from "@haekii-studio/ui-core/icons";
 import { DatePicker } from "./date-picker";
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 50));
@@ -15,12 +15,12 @@ const settle = () => new Promise((resolve) => setTimeout(resolve, 50));
 const shown = (iso: string) => formatter("ko-KR").value(parseIso(iso)!);
 
 const parts = (container: HTMLElement) => ({
-  trigger: () => container.querySelector<HTMLButtonElement>(".rbui-date-picker-trigger")!,
-  value: () => container.querySelector<HTMLElement>(".rbui-date-picker-value")!,
-  popup: () => container.querySelector<HTMLElement>(".rbui-date-picker-popup"),
-  title: () => container.querySelector<HTMLElement>(".rbui-date-picker-title")!,
+  trigger: () => container.querySelector<HTMLButtonElement>(".hkui-date-picker-trigger")!,
+  value: () => container.querySelector<HTMLElement>(".hkui-date-picker-value")!,
+  popup: () => container.querySelector<HTMLElement>(".hkui-date-picker-popup"),
+  title: () => container.querySelector<HTMLElement>(".hkui-date-picker-title")!,
   day: (iso: string) =>
-    container.querySelector<HTMLButtonElement>(`.rbui-date-picker-day[data-date="${iso}"]`)!,
+    container.querySelector<HTMLButtonElement>(`.hkui-date-picker-day[data-date="${iso}"]`)!,
   focusedDate: () => (document.activeElement as HTMLElement | null)?.dataset.date,
 });
 
@@ -30,7 +30,7 @@ describe("DatePicker", () => {
       <DatePicker label="마감일" defaultValue="2026-06-15" size="s" variant="filled" />,
     );
     const { trigger, value } = parts(container);
-    const root = container.querySelector<HTMLElement>(".rbui-date-picker")!;
+    const root = container.querySelector<HTMLElement>(".hkui-date-picker")!;
     expect(root.dataset.size).toBe("s");
     expect(root.dataset.variant).toBe("filled");
     expect(value().textContent).toBe(shown("2026-06-15"));
@@ -64,7 +64,7 @@ describe("DatePicker", () => {
     expect(popup()?.getAttribute("role")).toBe("dialog");
     expect(popup()?.dataset.material).toBe("frost");
     // 부분 영역 테마와 크기 변수를 물려받도록 뿌리 요소 안에 그린다.
-    expect(popup()?.closest(".rbui-date-picker")).not.toBeNull();
+    expect(popup()?.closest(".hkui-date-picker")).not.toBeNull();
     expect(title().textContent).toBe("2026년 6월");
     expect(focusedDate()).toBe("2026-06-15");
     expect(day("2026-06-15").parentElement!.getAttribute("aria-selected")).toBe("true");
@@ -187,10 +187,10 @@ describe("DatePicker", () => {
       );
     }
     const { container } = await render(<Inline />);
-    const root = container.querySelector<HTMLElement>(".rbui-date-picker")!;
+    const root = container.querySelector<HTMLElement>(".hkui-date-picker")!;
     expect(root.hasAttribute("data-inline")).toBe(true);
-    expect(container.querySelector(".rbui-date-picker-trigger")).toBeNull();
-    expect(container.querySelector(".rbui-date-picker-calendar")!.getAttribute("aria-label")).toBe(
+    expect(container.querySelector(".hkui-date-picker-trigger")).toBeNull();
+    expect(container.querySelector(".hkui-date-picker-calendar")!.getAttribute("aria-label")).toBe(
       "회의 날짜",
     );
     await userEvent.click(parts(container).day("2026-06-18"));
@@ -215,15 +215,15 @@ describe("DatePicker", () => {
         </Field>
       </main>,
     );
-    const [first, second] = [...container.querySelectorAll<HTMLElement>(".rbui-field")];
-    const trigger = first.querySelector<HTMLButtonElement>(".rbui-date-picker-trigger")!;
+    const [first, second] = [...container.querySelectorAll<HTMLElement>(".hkui-field")];
+    const trigger = first.querySelector<HTMLButtonElement>(".hkui-date-picker-trigger")!;
     const label = first.querySelector("label")!;
     expect(label.htmlFor).toBe(trigger.id);
     expect(trigger.getAttribute("aria-invalid")).toBe("true");
     const describedBy = trigger.getAttribute("aria-describedby")!.split(" ");
-    expect(describedBy).toContain(first.querySelector(".rbui-field-description")!.id);
-    expect(describedBy).toContain(first.querySelector(".rbui-field-error")!.id);
-    expect(second.querySelector<HTMLButtonElement>(".rbui-date-picker-trigger")!.disabled).toBe(
+    expect(describedBy).toContain(first.querySelector(".hkui-field-description")!.id);
+    expect(describedBy).toContain(first.querySelector(".hkui-field-error")!.id);
+    expect(second.querySelector<HTMLButtonElement>(".hkui-date-picker-trigger")!.disabled).toBe(
       true,
     );
     expect((await axe.run(container)).violations).toEqual([]);
@@ -237,29 +237,29 @@ describe("DatePicker", () => {
       </div>,
     );
     const [invalid, disabled] = [
-      ...container.querySelectorAll<HTMLButtonElement>(".rbui-date-picker-trigger"),
+      ...container.querySelectorAll<HTMLButtonElement>(".hkui-date-picker-trigger"),
     ];
     expect(invalid.getAttribute("aria-invalid")).toBe("true");
     expect(disabled.disabled).toBe(true);
     await userEvent.click(disabled, { force: true });
     await settle();
-    expect(container.querySelector<HTMLElement>(".rbui-date-picker-popup")!.hidden).toBe(true);
+    expect(container.querySelector<HTMLElement>(".hkui-date-picker-popup")!.hidden).toBe(true);
   });
 
   it("기본 달력·꺾쇠 아이콘을 그리고 전역 아이콘 설정을 따른다", async () => {
     const { container } = await render(<DatePicker label="마감일" value="2026-06-15" />);
-    const icon = container.querySelector<HTMLElement>(".rbui-date-picker-icon")!;
+    const icon = container.querySelector<HTMLElement>(".hkui-date-picker-icon")!;
     expect(icon.localName).toBe("span");
     expect(icon.getAttribute("aria-hidden")).toBe("true");
     expect(icon.querySelector("svg")).not.toBeNull();
     await userEvent.click(parts(container).trigger());
     await settle();
-    const [previous] = container.querySelectorAll<HTMLElement>(".rbui-date-picker-nav");
+    const [previous] = container.querySelectorAll<HTMLElement>(".hkui-date-picker-nav");
     expect(previous.querySelector("svg[data-flip-rtl]")).not.toBeNull();
     expect(getComputedStyle(previous, "::before").content).toBe("none");
     configureIcons({ calendar: '<svg viewBox="0 0 24 24" class="custom-calendar"></svg>' });
     await vi.waitFor(() =>
-      expect(container.querySelector(".rbui-date-picker-icon svg.custom-calendar")).not.toBeNull(),
+      expect(container.querySelector(".hkui-date-picker-icon svg.custom-calendar")).not.toBeNull(),
     );
     resetIcons();
     await vi.waitFor(() => expect(container.querySelector(".custom-calendar")).toBeNull());
@@ -269,7 +269,7 @@ describe("DatePicker", () => {
     const { container } = await render(
       <DatePicker label="마감일" icon={<svg className="my-icon" viewBox="0 0 24 24" />} />,
     );
-    const icon = container.querySelector<HTMLElement>(".rbui-date-picker-icon")!;
+    const icon = container.querySelector<HTMLElement>(".hkui-date-picker-icon")!;
     expect(icon.getAttribute("aria-hidden")).toBe("true");
     expect(icon.querySelectorAll("svg")).toHaveLength(1);
     expect(icon.querySelector("svg.my-icon")).not.toBeNull();

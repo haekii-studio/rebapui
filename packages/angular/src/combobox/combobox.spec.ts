@@ -1,11 +1,11 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { userEvent } from "vitest/browser";
-import { RbuiCombobox } from "./combobox";
+import { HkuiCombobox } from "./combobox";
 
 @Component({
-  imports: [RbuiCombobox],
-  template: `<rbui-combobox
+  imports: [HkuiCombobox],
+  template: `<hkui-combobox
     label="담당자"
     name="owner"
     size="s"
@@ -29,15 +29,15 @@ const settle = async (fixture: { detectChanges(): void; whenStable(): Promise<un
   await fixture.whenStable();
 };
 
-describe("RbuiCombobox", () => {
+describe("HkuiCombobox", () => {
   it("웹 컴포넌트와 같은 마크업과 이름을 갖고, 여는 버튼으로 목록이 열린다", async () => {
     const fixture = TestBed.createComponent(Host);
     await settle(fixture);
     const element = fixture.nativeElement as HTMLElement;
     document.body.append(element);
-    const input = element.querySelector<HTMLInputElement>(".rbui-combobox-input")!;
-    const trigger = element.querySelector<HTMLButtonElement>(".rbui-combobox-trigger")!;
-    expect(element.querySelector<HTMLElement>(".rbui-combobox")!.dataset["size"]).toBe("s");
+    const input = element.querySelector<HTMLInputElement>(".hkui-combobox-input")!;
+    const trigger = element.querySelector<HTMLButtonElement>(".hkui-combobox-trigger")!;
+    expect(element.querySelector<HTMLElement>(".hkui-combobox")!.dataset["size"]).toBe("s");
     expect(input.getAttribute("role")).toBe("combobox");
     expect(input.getAttribute("aria-label")).toBe("담당자");
     expect(input.hasAttribute("aria-labelledby")).toBe(false);
@@ -48,11 +48,11 @@ describe("RbuiCombobox", () => {
     expect(trigger.dataset["state"]).toBe("open");
     expect(input.getAttribute("aria-expanded")).toBe("true");
     expect(trigger.getAttribute("aria-label")).toBe("목록 닫기");
-    expect(element.querySelectorAll(".rbui-combobox-item").length).toBe(3);
+    expect(element.querySelectorAll(".hkui-combobox-item").length).toBe(3);
     // 목록 위치는 기계가 Floating UI로 계산해 틀에 넣는다.
-    const positioner = element.querySelector<HTMLElement>(".rbui-combobox-positioner")!;
+    const positioner = element.querySelector<HTMLElement>(".hkui-combobox-positioner")!;
     expect(positioner.style.position).not.toBe("");
-    expect(element.querySelector<HTMLElement>(".rbui-combobox-content")!.hidden).toBe(false);
+    expect(element.querySelector<HTMLElement>(".hkui-combobox-content")!.hidden).toBe(false);
   });
 
   it("입력하면 목록이 좁혀지고, 고르면 값이 바뀌어 입력에 이름이 보인다", async () => {
@@ -60,11 +60,11 @@ describe("RbuiCombobox", () => {
     await settle(fixture);
     const element = fixture.nativeElement as HTMLElement;
     document.body.append(element);
-    const input = element.querySelector<HTMLInputElement>(".rbui-combobox-input")!;
+    const input = element.querySelector<HTMLInputElement>(".hkui-combobox-input")!;
     await userEvent.click(input);
     await userEvent.keyboard("바다");
     await settle(fixture);
-    const items = [...element.querySelectorAll<HTMLElement>(".rbui-combobox-item")];
+    const items = [...element.querySelectorAll<HTMLElement>(".hkui-combobox-item")];
     expect(items.map((item) => item.textContent?.trim())).toEqual(["이바다"]);
     await userEvent.click(items[0]);
     await settle(fixture);
@@ -80,6 +80,6 @@ describe("RbuiCombobox", () => {
     document.body.append(element);
     fixture.componentInstance.value.set("park");
     await settle(fixture);
-    expect(element.querySelector<HTMLInputElement>(".rbui-combobox-input")!.value).toBe("박구름");
+    expect(element.querySelector<HTMLInputElement>(".hkui-combobox-input")!.value).toBe("박구름");
   });
 });

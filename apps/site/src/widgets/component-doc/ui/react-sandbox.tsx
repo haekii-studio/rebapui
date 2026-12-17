@@ -27,11 +27,11 @@ const readStageImpl = (slug: string) =>
     "wc") as Impl;
 
 /**
- * 단일 샌드박스의 React 무대. 샌드박스가 장면을 바꿀 때 보내는 rbui:sandbox-scene을 듣고 그 장면만 그린다.
+ * 단일 샌드박스의 React 무대. 샌드박스가 장면을 바꿀 때 보내는 hkui:sandbox-scene을 듣고 그 장면만 그린다.
  *
- * 무대에 무엇을 보일지는 샌드박스가 정한다(data-stage-impl, rbui:sandbox-stage). React는 고른 구현이 React이거나
+ * 무대에 무엇을 보일지는 샌드박스가 정한다(data-stage-impl, hkui:sandbox-stage). React는 고른 구현이 React이거나
  * 무대가 아직 React를 보이는 동안 그려 두어, 다른 구현이 준비될 때까지 화면이 비지 않게 한다.
- * 무대가 넘어가면 겹침 전환이 끝난 뒤 비운다. React 탭으로 다 그리면 rbui:react-ready를 알리고,
+ * 무대가 넘어가면 겹침 전환이 끝난 뒤 비운다. React 탭으로 다 그리면 hkui:react-ready를 알리고,
  * 카드에 data-react-scene(그려 둔 장면)을 남겨 샌드박스가 늦게 붙어도 바로 바꿀 수 있게 한다.
  */
 export function ReactSandbox({ slug, scenes, icons, link }: Props) {
@@ -61,14 +61,14 @@ export function ReactSandbox({ slug, scenes, icons, link }: Props) {
       if (leaving) fadeTimer = window.setTimeout(() => setFadingOut(false), FADE_OUT_MS);
     };
 
-    document.addEventListener("rbui:sandbox-scene", syncScene);
-    document.addEventListener("rbui:impl-change", syncImpl);
-    document.addEventListener("rbui:sandbox-stage", syncStage);
+    document.addEventListener("hkui:sandbox-scene", syncScene);
+    document.addEventListener("hkui:impl-change", syncImpl);
+    document.addEventListener("hkui:sandbox-stage", syncStage);
     return () => {
       clearTimeout(fadeTimer);
-      document.removeEventListener("rbui:sandbox-scene", syncScene);
-      document.removeEventListener("rbui:impl-change", syncImpl);
-      document.removeEventListener("rbui:sandbox-stage", syncStage);
+      document.removeEventListener("hkui:sandbox-scene", syncScene);
+      document.removeEventListener("hkui:impl-change", syncImpl);
+      document.removeEventListener("hkui:sandbox-stage", syncStage);
     };
   }, [slug]);
 
@@ -89,7 +89,7 @@ export function ReactSandbox({ slug, scenes, icons, link }: Props) {
     if (card) card.dataset.reactScene = sceneIdForReady;
     if (readSiteImpl() !== "react") return;
     document.dispatchEvent(
-      new CustomEvent("rbui:react-ready", { detail: { slug, scene: sceneIdForReady } }),
+      new CustomEvent("hkui:react-ready", { detail: { slug, scene: sceneIdForReady } }),
     );
   }, [slug, sceneIdForReady]);
 

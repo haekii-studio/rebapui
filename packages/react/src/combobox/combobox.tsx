@@ -4,8 +4,8 @@ import {
   createComboboxCollection,
   filterComboboxItems,
   machine,
-} from "@rebap-ui/core/combobox";
-import type { Contract } from "@rebap-ui/styles/contract";
+} from "@haekii-studio/ui-core/combobox";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId, useMemo, useState } from "react";
 
@@ -49,8 +49,8 @@ export interface ComboboxProps {
 }
 
 /**
- * 콤보박스. 입력하며 목록을 좁혀 고르는 자동완성이다. 웹 컴포넌트와 같은 마크업(.rbui-combobox)을 그리고,
- * 키보드 이동·강조·열고 닫기·ARIA 연결은 `@rebap-ui/core`의 Zag.js 콤보박스 기계가, 생김새는 디자인 시스템 CSS가 맡는다.
+ * 콤보박스. 입력하며 목록을 좁혀 고르는 자동완성이다. 웹 컴포넌트와 같은 마크업(.hkui-combobox)을 그리고,
+ * 키보드 이동·강조·열고 닫기·ARIA 연결은 `@haekii-studio/ui-core`의 Zag.js 콤보박스 기계가, 생김새는 디자인 시스템 CSS가 맡는다.
  * 폼 이름이 있으면 고른 값을 숨은 입력으로 제출한다.
  */
 export function Combobox({
@@ -86,38 +86,38 @@ export function Combobox({
   const api = connect(service, normalizeProps);
 
   return (
-    <div {...api.getRootProps()} className="rbui-combobox" data-variant={variant} data-size={size}>
-      <div {...api.getControlProps()} className="rbui-combobox-control">
+    <div {...api.getRootProps()} className="hkui-combobox" data-variant={variant} data-size={size}>
+      <div {...api.getControlProps()} className="hkui-combobox-control">
         {/* 보이는 label 요소를 두지 않으므로 이름은 aria-label로 준다. */}
         <input
           {...api.getInputProps()}
-          className="rbui-combobox-input"
+          className="hkui-combobox-input"
           aria-label={label}
           aria-labelledby={undefined}
         />
         <button
           {...api.getTriggerProps()}
-          className="rbui-combobox-trigger"
+          className="hkui-combobox-trigger"
           aria-label={api.open ? "목록 닫기" : "목록 열기"}
         />
         {name && <input type="hidden" name={name} value={api.value[0] ?? ""} />}
       </div>
       {/* 목록을 뿌리 요소 안에 두어 크기 변수(--_height 등)를 그대로 물려받게 한다. */}
-      <div {...api.getPositionerProps()} className="rbui-combobox-positioner">
-        <ul {...api.getContentProps()} className="rbui-combobox-content">
+      <div {...api.getPositionerProps()} className="hkui-combobox-positioner">
+        <ul {...api.getContentProps()} className="hkui-combobox-content">
           {visible.length ? (
             visible.map((item) => (
               <li
                 key={item.value}
                 {...api.getItemProps({ item })}
-                className="rbui-combobox-item"
+                className="hkui-combobox-item"
                 data-value={item.value}
               >
                 {item.label}
               </li>
             ))
           ) : (
-            <li className="rbui-combobox-empty" role="presentation">
+            <li className="hkui-combobox-empty" role="presentation">
               맞는 항목이 없습니다
             </li>
           )}

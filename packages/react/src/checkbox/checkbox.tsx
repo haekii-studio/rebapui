@@ -1,4 +1,4 @@
-import type { Contract } from "@rebap-ui/styles/contract";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import { useEffect, useRef, type InputHTMLAttributes } from "react";
 
 type CheckboxContract = Contract["checkbox"];
@@ -20,7 +20,7 @@ export interface CheckboxProps extends Omit<
 }
 
 /**
- * 체크박스. 웹 컴포넌트와 같이 진짜 `<input type="checkbox" class="rbui-checkbox">`를 그린다.
+ * 체크박스. 웹 컴포넌트와 같이 진짜 `<input type="checkbox" class="hkui-checkbox">`를 그린다.
  * Space로 켜고 끄기·폼 제출은 브라우저가, 생김새는 디자인 시스템 CSS가 맡는다. 글자와 함께 label로 감싼다.
  */
 export function Checkbox({
@@ -42,7 +42,7 @@ export function Checkbox({
       {...rest}
       ref={input}
       type="checkbox"
-      className={className ? `rbui-checkbox ${className}` : "rbui-checkbox"}
+      className={className ? `hkui-checkbox ${className}` : "hkui-checkbox"}
       data-size={size}
       aria-invalid={invalid ? true : undefined}
     />

@@ -1,28 +1,28 @@
 import { booleanAttribute, Directive, input } from "@angular/core";
-import type { Contract } from "@rebap-ui/styles/contract";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 
 type TextareaContract = Contract["textarea"];
 
 /**
- * 텍스트 영역. 원래 textarea 요소에 붙여 디자인 시스템 CSS(.rbui-textarea)의 클래스와 data 속성을 단다.
+ * 텍스트 영역. 원래 textarea 요소에 붙여 디자인 시스템 CSS(.hkui-textarea)의 클래스와 data 속성을 단다.
  * 입력·폼 제출·폼 연결(ngModel 등)은 브라우저와 Angular 기본 동작 그대로다. 폭은 담는 칸을 채운다.
  *
  * @example
  * ```html
- * <textarea rbuiTextarea resize="auto" aria-label="회의 메모"></textarea>
+ * <textarea hkuiTextarea resize="auto" aria-label="회의 메모"></textarea>
  * ```
  */
 @Directive({
-  selector: "textarea[rbuiTextarea]",
+  selector: "textarea[hkuiTextarea]",
   host: {
-    class: "rbui-textarea",
+    class: "hkui-textarea",
     "[attr.data-variant]": "variant() ?? null",
     "[attr.data-size]": "size() ?? null",
     "[attr.data-resize]": "resize() ?? null",
     "[attr.aria-invalid]": 'invalid() ? "true" : null',
   },
 })
-export class RbuiTextarea {
+export class HkuiTextarea {
   /**
    * 스타일
    * @default "outlined"

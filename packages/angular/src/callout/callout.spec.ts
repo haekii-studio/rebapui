@@ -1,13 +1,13 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { configureIcons, resetIcons } from "@rebap-ui/core/icons";
-import type { Contract } from "@rebap-ui/styles/contract";
-import { RbuiCallout } from "./callout";
+import { configureIcons, resetIcons } from "@haekii-studio/ui-core/icons";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
+import { HkuiCallout } from "./callout";
 
 @Component({
-  imports: [RbuiCallout],
+  imports: [HkuiCallout],
   template: `
-    <div rbuiCallout color="success" variant="plain" size="xs">
+    <div hkuiCallout color="success" variant="plain" size="xs">
       <strong>보고서를 보냈습니다</strong>
     </div>
   `,
@@ -15,16 +15,16 @@ import { RbuiCallout } from "./callout";
 class Host {}
 
 @Component({
-  imports: [RbuiCallout],
+  imports: [HkuiCallout],
   template: `
-    <div rbuiCallout id="auto" [color]="color()" [hideIcon]="hidden()">
+    <div hkuiCallout id="auto" [color]="color()" [hideIcon]="hidden()">
       <strong>자동</strong>
     </div>
-    <div rbuiCallout id="custom" color="danger">
+    <div hkuiCallout id="custom" color="danger">
       <svg slot="icon" class="mine" aria-hidden="true"></svg>
       <strong>직접</strong>
     </div>
-    <div rbuiCallout id="later" color="warning">
+    <div hkuiCallout id="later" color="warning">
       @if (custom()) {
         <svg slot="icon" class="later" aria-hidden="true"></svg>
       }
@@ -44,12 +44,12 @@ const settle = async (fixture: { detectChanges(): void; whenStable(): Promise<un
   await fixture.whenStable();
 };
 
-describe("RbuiCallout", () => {
+describe("HkuiCallout", () => {
   it("원래 div를 웹 컴포넌트와 같은 마크업으로 만든다", async () => {
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
     const box = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>("div")!;
-    expect(box.className).toBe("rbui-callout");
+    expect(box.className).toBe("hkui-callout");
     expect(box.dataset["color"]).toBe("success");
     expect(box.dataset["variant"]).toBe("plain");
     expect(box.dataset["size"]).toBe("xs");
@@ -61,7 +61,7 @@ describe("RbuiCallout", () => {
     await settle(fixture);
     const element = fixture.nativeElement as HTMLElement;
     const auto = element.querySelector<HTMLElement>("#auto")!;
-    const icon = () => auto.querySelector(":scope > [data-rbui-default-icon]");
+    const icon = () => auto.querySelector(":scope > [data-hkui-default-icon]");
     expect(auto.firstElementChild).toBe(icon());
     expect(icon()!.getAttribute("slot")).toBe("icon");
     expect(icon()!.getAttribute("aria-hidden")).toBe("true");
@@ -70,7 +70,7 @@ describe("RbuiCallout", () => {
 
     fixture.componentInstance.color.set("success");
     await settle(fixture);
-    expect(auto.querySelectorAll("[data-rbui-default-icon]")).toHaveLength(1);
+    expect(auto.querySelectorAll("[data-hkui-default-icon]")).toHaveLength(1);
     expect(icon()!.innerHTML).not.toBe(info);
 
     fixture.componentInstance.color.set("neutral");
@@ -90,18 +90,18 @@ describe("RbuiCallout", () => {
     await settle(fixture);
     const element = fixture.nativeElement as HTMLElement;
     const custom = element.querySelector<HTMLElement>("#custom")!;
-    expect(custom.querySelector("[data-rbui-default-icon]")).toBeNull();
+    expect(custom.querySelector("[data-hkui-default-icon]")).toBeNull();
     expect(custom.querySelectorAll('[slot="icon"]')).toHaveLength(1);
 
     const later = element.querySelector<HTMLElement>("#later")!;
-    expect(later.querySelector("[data-rbui-default-icon]")).not.toBeNull();
+    expect(later.querySelector("[data-hkui-default-icon]")).not.toBeNull();
     fixture.componentInstance.custom.set(true);
     await settle(fixture);
-    await vi.waitFor(() => expect(later.querySelector("[data-rbui-default-icon]")).toBeNull());
+    await vi.waitFor(() => expect(later.querySelector("[data-hkui-default-icon]")).toBeNull());
     expect(later.querySelectorAll('[slot="icon"]')).toHaveLength(1);
     fixture.componentInstance.custom.set(false);
     await settle(fixture);
-    await vi.waitFor(() => expect(later.querySelector("[data-rbui-default-icon]")).not.toBeNull());
+    await vi.waitFor(() => expect(later.querySelector("[data-hkui-default-icon]")).not.toBeNull());
     fixture.destroy();
   });
 
@@ -111,7 +111,7 @@ describe("RbuiCallout", () => {
     const auto = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>("#auto")!;
     configureIcons({ info: '<svg class="custom-info" viewBox="0 0 24 24"></svg>' });
     await settle(fixture);
-    expect(auto.querySelector("[data-rbui-default-icon] svg.custom-info")).not.toBeNull();
+    expect(auto.querySelector("[data-hkui-default-icon] svg.custom-info")).not.toBeNull();
     resetIcons();
     await settle(fixture);
     expect(auto.querySelector(".custom-info")).toBeNull();

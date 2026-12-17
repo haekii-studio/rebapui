@@ -4,14 +4,14 @@
  *
  * 들어가는 레이어: components
  *
- *   <div class="rbui-combobox">
- *     <div class="rbui-combobox-control">
- *       <input class="rbui-combobox-input" />
- *       <button class="rbui-combobox-trigger" aria-label="목록 열기">…</button>
+ *   <div class="hkui-combobox">
+ *     <div class="hkui-combobox-control">
+ *       <input class="hkui-combobox-input" />
+ *       <button class="hkui-combobox-trigger" aria-label="목록 열기">…</button>
  *     </div>
- *     <div class="rbui-combobox-positioner">
- *       <ul class="rbui-combobox-content">
- *         <li class="rbui-combobox-item">…</li>
+ *     <div class="hkui-combobox-positioner">
+ *       <ul class="hkui-combobox-content">
+ *         <li class="hkui-combobox-item">…</li>
  *       </ul>
  *     </div>
  *   </div>
@@ -26,107 +26,107 @@
  *   data-variant  outlined(기본) · filled   스타일
  *   data-size     xs · s · m(기본) · l · xl
  *
- * 폭: 담는 칸의 폭을 채운다. 좁히려면 감싸는 칸이나 .rbui-combobox에 CSS로 width를 준다.
+ * 폭: 담는 칸의 폭을 채운다. 좁히려면 감싸는 칸이나 .hkui-combobox에 CSS로 width를 준다.
  *
- * 목록 면은 테마의 입체감(--rbui-sys-depth)을 따른다.
+ * 목록 면은 테마의 입체감(--hkui-sys-depth)을 따른다.
  * 생김새·크기·스타일은 텍스트 필드·셀렉트와 같다.
  */
 @layer components {
-  .rbui-combobox {
+  .hkui-combobox {
     /* 스타일이 채우는 자리. outlined가 기본이다. */
-    --_bg: var(--rbui-sys-color-surface-default);
-    --_border: var(--rbui-sys-color-neutral-border-loud);
+    --_bg: var(--hkui-sys-color-surface-default);
+    --_border: var(--hkui-sys-color-neutral-border-loud);
 
     /* 크기. m을 기본으로 두고 data-size가 바꾼다. */
     --_height: 2.5rem;
-    --_padding-x: var(--rbui-sys-space-s);
-    --_font-size: var(--rbui-sys-font-size-s);
+    --_padding-x: var(--hkui-sys-space-s);
+    --_font-size: var(--hkui-sys-font-size-s);
 
     display: grid;
     /* 열이 0까지 줄어들게 해, 입력 칸의 기본 폭(글자 수)이 좁은 담는 칸 밖으로 밀고 나가지 않게 한다. */
     grid-template-columns: minmax(0, 1fr);
     width: 100%;
-    font-size: max(var(--rbui-sys-font-size-input-min), var(--_font-size));
+    font-size: max(var(--hkui-sys-font-size-input-min), var(--_font-size));
   }
 
   /* ---------- 스타일 ---------- */
-  .rbui-combobox[data-variant="filled"] {
-    --_bg: var(--rbui-sys-color-neutral-fill-quiet);
-    --_border: var(--rbui-sys-color-surface-border);
+  .hkui-combobox[data-variant="filled"] {
+    --_bg: var(--hkui-sys-color-neutral-fill-quiet);
+    --_border: var(--hkui-sys-color-surface-border);
   }
 
   /* ---------- 크기 ---------- */
-  .rbui-combobox[data-size="xs"] {
+  .hkui-combobox[data-size="xs"] {
     --_height: 1.75rem;
-    --_padding-x: var(--rbui-sys-space-xs);
-    --_font-size: var(--rbui-sys-font-size-xs);
+    --_padding-x: var(--hkui-sys-space-xs);
+    --_font-size: var(--hkui-sys-font-size-xs);
   }
 
-  .rbui-combobox[data-size="s"] {
+  .hkui-combobox[data-size="s"] {
     --_height: 2rem;
-    --_padding-x: calc(0.625rem * var(--rbui-sys-scale-space));
-    --_font-size: calc(0.8125rem * var(--rbui-sys-scale-font-size));
+    --_padding-x: calc(0.625rem * var(--hkui-sys-scale-space));
+    --_font-size: calc(0.8125rem * var(--hkui-sys-scale-font-size));
   }
 
-  .rbui-combobox[data-size="l"] {
+  .hkui-combobox[data-size="l"] {
     --_height: 3rem;
-    --_padding-x: var(--rbui-sys-space-m);
-    --_font-size: var(--rbui-sys-font-size-m);
+    --_padding-x: var(--hkui-sys-space-m);
+    --_font-size: var(--hkui-sys-font-size-m);
   }
 
-  .rbui-combobox[data-size="xl"] {
+  .hkui-combobox[data-size="xl"] {
     --_height: 3.5rem;
-    --_padding-x: calc(1.25rem * var(--rbui-sys-scale-space));
-    --_font-size: var(--rbui-sys-font-size-l);
+    --_padding-x: calc(1.25rem * var(--hkui-sys-scale-space));
+    --_font-size: var(--hkui-sys-font-size-l);
   }
 
   /* 입력과 여는 버튼을 한 상자로 묶는다. 생김새는 셀렉트 상자와 같게 둔다. */
-  .rbui-combobox-control {
+  .hkui-combobox-control {
     display: flex;
     align-items: center;
     box-sizing: border-box;
-    height: calc(var(--_height) * var(--rbui-sys-scale-field));
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style) var(--_border);
-    border-radius: var(--rbui-sys-radius-field);
-    corner-shape: var(--rbui-sys-corner-field);
+    height: calc(var(--_height) * var(--hkui-sys-scale-field));
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) var(--_border);
+    border-radius: var(--hkui-sys-radius-field);
+    corner-shape: var(--hkui-sys-corner-field);
     background: var(--_bg);
-    background-image: var(--rbui-sys-noise-image, none);
+    background-image: var(--hkui-sys-noise-image, none);
     background-blend-mode: soft-light;
-    color: var(--rbui-sys-color-text-normal);
-    transition: border-color var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing);
+    color: var(--hkui-sys-color-text-normal);
+    transition: border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
   }
 
-  .rbui-combobox-control:hover:not([data-disabled]) {
+  .hkui-combobox-control:hover:not([data-disabled]) {
     border-color: color-mix(
       in oklab,
       var(--_border),
-      var(--rbui-sys-color-text-normal) var(--rbui-sys-color-mix-border-hover)
+      var(--hkui-sys-color-text-normal) var(--hkui-sys-color-mix-border-hover)
     );
   }
 
-  .rbui-combobox-control:focus-within {
-    outline: var(--rbui-sys-focus-ring);
-    outline-offset: var(--rbui-sys-focus-ring-offset);
+  .hkui-combobox-control:focus-within {
+    outline: var(--hkui-sys-focus-ring);
+    outline-offset: var(--hkui-sys-focus-ring-offset);
   }
 
-  .rbui-combobox-control[data-disabled] {
-    --_bg: var(--rbui-sys-color-disabled-fill);
-    --_border: var(--rbui-sys-color-disabled-border);
-    color: var(--rbui-sys-color-disabled-text);
+  .hkui-combobox-control[data-disabled] {
+    --_bg: var(--hkui-sys-color-disabled-fill);
+    --_border: var(--hkui-sys-color-disabled-border);
+    color: var(--hkui-sys-color-disabled-text);
     cursor: not-allowed;
   }
 
-  .rbui-combobox-control[data-disabled] .rbui-combobox-input::placeholder,
-  .rbui-combobox-control[data-disabled] .rbui-combobox-trigger {
-    color: var(--rbui-sys-color-disabled-text);
+  .hkui-combobox-control[data-disabled] .hkui-combobox-input::placeholder,
+  .hkui-combobox-control[data-disabled] .hkui-combobox-trigger {
+    color: var(--hkui-sys-color-disabled-text);
   }
 
-  .rbui-combobox-control[data-disabled] .rbui-combobox-input,
-  .rbui-combobox-control[data-disabled] .rbui-combobox-trigger {
+  .hkui-combobox-control[data-disabled] .hkui-combobox-input,
+  .hkui-combobox-control[data-disabled] .hkui-combobox-trigger {
     cursor: not-allowed;
   }
 
-  .rbui-combobox-input {
+  .hkui-combobox-input {
     flex: 1 1 auto;
     min-width: 0;
     height: 100%;
@@ -139,81 +139,81 @@
     outline: none;
   }
 
-  .rbui-combobox-input::placeholder {
-    color: var(--rbui-sys-color-text-quiet);
+  .hkui-combobox-input::placeholder {
+    color: var(--hkui-sys-color-text-quiet);
   }
 
-  .rbui-combobox-trigger {
+  .hkui-combobox-trigger {
     display: grid;
     place-items: center;
     flex: none;
-    width: calc(var(--_height) * var(--rbui-sys-scale-field));
+    width: calc(var(--_height) * var(--hkui-sys-scale-field));
     height: 100%;
     margin: 0;
     padding: 0;
     border: 0;
     background: transparent;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
     cursor: pointer;
   }
 
   /* 글자색으로 그린 꺾쇠. 열리면 뒤집는다. */
-  .rbui-combobox-trigger::before {
+  .hkui-combobox-trigger::before {
     content: "";
-    width: calc(0.4rem * var(--rbui-sys-scale-field));
-    height: calc(0.4rem * var(--rbui-sys-scale-field));
-    border-right: max(1px, calc(var(--rbui-sys-border-width-s) * 1.5)) var(--rbui-sys-border-style)
+    width: calc(0.4rem * var(--hkui-sys-scale-field));
+    height: calc(0.4rem * var(--hkui-sys-scale-field));
+    border-right: max(1px, calc(var(--hkui-sys-border-width-s) * 1.5)) var(--hkui-sys-border-style)
       currentColor;
-    border-bottom: max(1px, calc(var(--rbui-sys-border-width-s) * 1.5)) var(--rbui-sys-border-style)
+    border-bottom: max(1px, calc(var(--hkui-sys-border-width-s) * 1.5)) var(--hkui-sys-border-style)
       currentColor;
     translate: 0 -25%;
     rotate: 45deg;
-    transition: rotate var(--rbui-sys-transition-normal) var(--rbui-sys-transition-easing);
+    transition: rotate var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
   }
 
-  .rbui-combobox-trigger[data-state="open"]::before {
+  .hkui-combobox-trigger[data-state="open"]::before {
     translate: 0 25%;
     rotate: 225deg;
   }
 
   /* 목록 면. 위치는 동작을 붙이는 쪽이 positioner에 계산해 넣는다. */
-  .rbui-combobox-positioner {
+  .hkui-combobox-positioner {
     z-index: 50;
   }
 
-  .rbui-combobox-content {
-    --_bg: var(--rbui-sys-color-surface-raised);
-    --_border: var(--rbui-sys-color-surface-border);
-    --_shadow: var(--rbui-sys-shadow-m);
+  .hkui-combobox-content {
+    --_bg: var(--hkui-sys-color-surface-raised);
+    --_border: var(--hkui-sys-color-surface-border);
+    --_shadow: var(--hkui-sys-shadow-m);
 
     box-sizing: border-box;
     max-height: min(18rem, 50vh);
     margin: 0;
-    padding: var(--rbui-sys-space-2xs);
+    padding: var(--hkui-sys-space-2xs);
     overflow-y: auto;
     /* 스크롤바는 숨긴다. 휠·터치·키보드로는 그대로 스크롤된다. */
     scrollbar-width: none;
     list-style: none;
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style) var(--_border);
-    border-radius: var(--rbui-sys-radius-box);
-    corner-shape: var(--rbui-sys-corner-box);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) var(--_border);
+    border-radius: var(--hkui-sys-radius-box);
+    corner-shape: var(--hkui-sys-corner-box);
     background-color: var(--_bg);
-    color: var(--rbui-sys-color-text-normal);
+    color: var(--hkui-sys-color-text-normal);
     box-shadow: var(--_shadow);
   }
 
-  .rbui-combobox-content[hidden] {
+  .hkui-combobox-content[hidden] {
     display: none;
   }
 
-  .rbui-combobox-item {
+  .hkui-combobox-item {
     display: flex;
     align-items: center;
-    gap: var(--rbui-sys-space-xs);
-    min-height: calc(2.25rem * var(--rbui-sys-scale-field));
-    padding: var(--rbui-sys-space-xs) var(--rbui-sys-space-s);
-    border-radius: var(--rbui-sys-radius-s);
-    corner-shape: var(--rbui-sys-corner-box);
+    gap: var(--hkui-sys-space-xs);
+    min-height: calc(2.25rem * var(--hkui-sys-scale-field));
+    padding: var(--hkui-sys-space-xs) var(--hkui-sys-space-s);
+    border-radius: var(--hkui-sys-radius-s);
+    corner-shape: var(--hkui-sys-corner-box);
     cursor: pointer;
   }
 
@@ -221,21 +221,21 @@
    * 가리킨 항목과 고른 항목의 면은 글자색을 투명하게 섞어 칠한다. 목록 면(surface-raised)이나 반투명 재질 위에서도
    * 라이트·다크 모두 바탕과 겹치지 않고 드러난다. 고른 항목은 한 단계 진하게 두고, 가리키면 한 단계 더 진해진다.
    */
-  .rbui-combobox-item[data-highlighted]:not([data-disabled]) {
-    background-color: color-mix(in oklch, var(--rbui-sys-color-text-normal) 10%, transparent);
+  .hkui-combobox-item[data-highlighted]:not([data-disabled]) {
+    background-color: color-mix(in oklch, var(--hkui-sys-color-text-normal) 10%, transparent);
   }
 
-  .rbui-combobox-item[data-state="checked"] {
-    background-color: color-mix(in oklch, var(--rbui-sys-color-text-normal) 14%, transparent);
+  .hkui-combobox-item[data-state="checked"] {
+    background-color: color-mix(in oklch, var(--hkui-sys-color-text-normal) 14%, transparent);
     font-weight: 600;
   }
 
-  .rbui-combobox-item[data-highlighted][data-state="checked"]:not([data-disabled]) {
-    background-color: color-mix(in oklch, var(--rbui-sys-color-text-normal) 18%, transparent);
+  .hkui-combobox-item[data-highlighted][data-state="checked"]:not([data-disabled]) {
+    background-color: color-mix(in oklch, var(--hkui-sys-color-text-normal) 18%, transparent);
   }
 
   /* 고른 항목은 줄 끝에 글자색 체크 표시를 둔다. 항목 글자는 체크 유무와 상관없이 같은 자리에서 시작한다. */
-  .rbui-combobox-item[data-state="checked"]::after {
+  .hkui-combobox-item[data-state="checked"]::after {
     content: "";
     flex: none;
     box-sizing: border-box;
@@ -248,34 +248,34 @@
     rotate: 45deg;
   }
 
-  .rbui-combobox-item[data-disabled] {
-    color: var(--rbui-sys-color-disabled-text);
+  .hkui-combobox-item[data-disabled] {
+    color: var(--hkui-sys-color-disabled-text);
     cursor: not-allowed;
   }
 
-  .rbui-combobox-empty {
-    padding: var(--rbui-sys-space-xs) var(--rbui-sys-space-s);
-    color: var(--rbui-sys-color-text-quiet);
+  .hkui-combobox-empty {
+    padding: var(--hkui-sys-space-xs) var(--hkui-sys-space-s);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   /* 판판한 테마는 목록 면에 그림자를 두지 않는다. */
-  @container style(--rbui-sys-depth: flat) {
-    .rbui-combobox-content {
+  @container style(--hkui-sys-depth: flat) {
+    .hkui-combobox-content {
       --_shadow: 0 0 0 0 transparent;
     }
   }
 
   @media (forced-colors: active) {
-    .rbui-combobox-control {
+    .hkui-combobox-control {
       border-color: ButtonText;
     }
 
-    .rbui-combobox-item[data-highlighted] {
+    .hkui-combobox-item[data-highlighted] {
       outline: 2px solid Highlight;
       outline-offset: -2px;
     }
 
-    .rbui-combobox-control[data-disabled] {
+    .hkui-combobox-control[data-disabled] {
       border-color: GrayText;
       color: GrayText;
     }

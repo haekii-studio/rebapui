@@ -1,4 +1,4 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import axe from "axe-core";
 import { describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
@@ -15,14 +15,14 @@ const ITEMS: (DropdownMenuItem | "separator")[] = [
 describe("DropdownMenu", () => {
   it("재질을 메뉴 면에 단고, 부분 테마 영역 안에 있으면 면도 그 안에 그린다", async () => {
     const screen = await render(
-      <div data-rbui-theme="default">
+      <div data-hkui-theme="default">
         <DropdownMenu label="작업" items={ITEMS} material="frost" />
       </div>,
     );
     await screen.getByRole("button", { name: "작업" }).click();
     const menu = screen.getByRole("menu").element() as HTMLElement;
     expect(menu.dataset.material).toBe("frost");
-    expect(menu.closest("[data-rbui-theme]")).not.toBeNull();
+    expect(menu.closest("[data-hkui-theme]")).not.toBeNull();
   });
 
   it("버튼을 눌러 열고, 항목을 고르면 값을 알리고 닫힌다", async () => {
@@ -31,17 +31,17 @@ describe("DropdownMenu", () => {
       <DropdownMenu label="작업" items={ITEMS} onSelect={(value) => picked.push(value)} />,
     );
     const trigger = screen.getByRole("button", { name: "작업" });
-    expect(trigger.element().className).toBe("rbui-button");
+    expect(trigger.element().className).toBe("hkui-button");
     await trigger.click();
     const menu = screen.getByRole("menu");
     await expect.element(menu).toBeVisible();
-    expect(menu.element().className).toBe("rbui-dropdown-menu-content");
+    expect(menu.element().className).toBe("hkui-dropdown-menu-content");
     const archive = screen.getByRole("menuitem", { name: "보관" }).element();
     expect(archive.hasAttribute("data-disabled")).toBe(true);
     const remove = screen.getByRole("menuitem", { name: "삭제" });
     expect(remove.element().getAttribute("data-color")).toBe("danger");
     expect(document.querySelector('[role="separator"]')!.className).toBe(
-      "rbui-dropdown-menu-separator",
+      "hkui-dropdown-menu-separator",
     );
     // 메뉴 면은 body 바로 아래에 그려지므로 그 면과 여는 버튼을 따로 검사한다.
     expect((await axe.run(menu.element())).violations).toEqual([]);
@@ -77,12 +77,12 @@ describe("DropdownMenu", () => {
     );
     await screen.getByRole("button", { name: "작업" }).click();
     const menu = screen.getByRole("menu").element() as HTMLElement;
-    const [rename, copy] = menu.querySelectorAll<HTMLElement>(".rbui-dropdown-menu-item");
-    const icon = rename.querySelector<HTMLElement>(".rbui-dropdown-menu-icon")!;
+    const [rename, copy] = menu.querySelectorAll<HTMLElement>(".hkui-dropdown-menu-item");
+    const icon = rename.querySelector<HTMLElement>(".hkui-dropdown-menu-icon")!;
     expect(icon.getAttribute("aria-hidden")).toBe("true");
     expect(icon.querySelector("svg.my-icon")).not.toBeNull();
-    expect(rename.querySelector(".rbui-dropdown-menu-label")!.textContent).toBe("이름 바꾸기");
-    expect(rename.querySelector(".rbui-dropdown-menu-shortcut")!.textContent).toBe("F2");
+    expect(rename.querySelector(".hkui-dropdown-menu-label")!.textContent).toBe("이름 바꾸기");
+    expect(rename.querySelector(".hkui-dropdown-menu-shortcut")!.textContent).toBe("F2");
     expect(copy.children).toHaveLength(0);
     expect(copy.textContent).toBe("복사");
     expect((await axe.run(menu)).violations).toEqual([]);

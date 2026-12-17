@@ -1,5 +1,5 @@
 ---
-import angularPackage from "@rebap-ui/angular/package.json";
+import angularPackage from "@haekii-studio/ui-angular/package.json";
 import { CodeBlock, DocArticle } from "@/shared/ui";
 
 // 패키지 이름과 지원하는 앵귤러 버전 범위는 패키지 설정에서 읽는다.
@@ -10,23 +10,23 @@ const INSTALL = `pnpm add ${ANGULAR}`;
 const CSS_IMPORT = `/* src/styles.css: angular.json의 styles에 걸린 전역 스타일 */
 @import "${ANGULAR}/styles.css";`;
 const DIRECTIVES = `<!-- 원래 요소에 디렉티브를 붙입니다 -->
-<button rbuiButton variant="outlined" size="s">취소</button>
+<button hkuiButton variant="outlined" size="s">취소</button>
 
 <!-- 이 마크업이 됩니다(웹 컴포넌트·리액트와 같은 마크업) -->
-<button class="rbui-button" data-variant="outlined" data-size="s" type="button">취소</button>`;
+<button class="hkui-button" data-variant="outlined" data-size="s" type="button">취소</button>`;
 const COMPONENT = `import { Component } from "@angular/core";
-import { RbuiButton, RbuiField, RbuiTextField, RbuiTooltip } from "${ANGULAR}";
+import { HkuiButton, HkuiField, HkuiTextField, HkuiTooltip } from "${ANGULAR}";
 
 @Component({
   selector: "app-project-form",
-  imports: [RbuiButton, RbuiField, RbuiTextField, RbuiTooltip],
+  imports: [HkuiButton, HkuiField, HkuiTextField, HkuiTooltip],
   template: \`
     <form>
-      <div rbuiField label="프로젝트 이름" description="팀원에게 보이는 이름입니다." required>
-        <input rbuiTextField name="title" placeholder="예: 3분기 일정 정리" />
+      <div hkuiField label="프로젝트 이름" description="팀원에게 보이는 이름입니다." required>
+        <input hkuiTextField name="title" placeholder="예: 3분기 일정 정리" />
       </div>
-      <button rbuiButton type="submit" color="brand">만들기</button>
-      <button rbuiButton variant="plain" aria-label="도움말" rbuiTooltip="이름은 나중에 바꿀 수 있습니다">
+      <button hkuiButton type="submit" color="brand">만들기</button>
+      <button hkuiButton variant="plain" aria-label="도움말" hkuiTooltip="이름은 나중에 바꿀 수 있습니다">
         <svg aria-hidden="true">…</svg>
       </button>
     </form>
@@ -34,34 +34,34 @@ import { RbuiButton, RbuiField, RbuiTextField, RbuiTooltip } from "${ANGULAR}";
 })
 export class ProjectForm {}`;
 const DIALOG = `<!-- 여는 버튼은 브라우저의 command 속성으로 창을 가리킵니다 -->
-<button rbuiButton variant="filled" command="show-modal" commandfor="rename">이름 바꾸기</button>
+<button hkuiButton variant="filled" command="show-modal" commandfor="rename">이름 바꾸기</button>
 
-<dialog rbuiModalDialog id="rename" label="이름 바꾸기">
+<dialog hkuiModalDialog id="rename" label="이름 바꾸기">
   <h2>이름 바꾸기</h2>
-  <input rbuiTextField name="name" aria-label="새 이름" value="주간 회의록" />
+  <input hkuiTextField name="name" aria-label="새 이름" value="주간 회의록" />
   <footer>
-    <button rbuiButton variant="outlined" command="close" commandfor="rename">취소</button>
-    <button rbuiButton command="close" commandfor="rename">저장</button>
+    <button hkuiButton variant="outlined" command="close" commandfor="rename">취소</button>
+    <button hkuiButton command="close" commandfor="rename">저장</button>
   </footer>
 </dialog>`;
 const SIGNALS = `import { Component, signal } from "@angular/core";
 import {
-  RbuiCombobox,
-  RbuiDropdownMenu,
+  HkuiCombobox,
+  HkuiDropdownMenu,
   type ComboboxOption,
   type DropdownMenuItem,
 } from "${ANGULAR}";
 
 @Component({
   selector: "app-task-toolbar",
-  imports: [RbuiCombobox, RbuiDropdownMenu],
+  imports: [HkuiCombobox, HkuiDropdownMenu],
   template: \`
     <!-- [size] 같은 input()은 값을 받고, [(value)] model()은 양방향으로 묶습니다 -->
-    <rbui-combobox label="담당자" size="s" [options]="owners" [(value)]="owner" />
+    <hkui-combobox label="담당자" size="s" [options]="owners" [(value)]="owner" />
     <p>담당자: {{ owner() ?? "없음" }}</p>
 
     <!-- output()은 이벤트로 받습니다 -->
-    <rbui-dropdown-menu label="작업" [items]="actions" (itemSelected)="run($event)" />
+    <hkui-dropdown-menu label="작업" [items]="actions" (itemSelected)="run($event)" />
   \`,
 })
 export class TaskToolbar {
@@ -80,19 +80,19 @@ export class TaskToolbar {
     console.log(value);
   }
 }`;
-const TOASTER = `<!-- app.html: 앱 템플릿에 한 번 둡니다(RbuiToaster를 imports에 추가) -->
+const TOASTER = `<!-- app.html: 앱 템플릿에 한 번 둡니다(HkuiToaster를 imports에 추가) -->
 <router-outlet />
-<rbui-toaster />`;
+<hkui-toaster />`;
 const TOAST_USE = `import { Component, inject } from "@angular/core";
-import { RbuiButton, RbuiToastService } from "${ANGULAR}";
+import { HkuiButton, HkuiToastService } from "${ANGULAR}";
 
 @Component({
   selector: "app-save-button",
-  imports: [RbuiButton],
-  template: \`<button rbuiButton (click)="save()">저장</button>\`,
+  imports: [HkuiButton],
+  template: \`<button hkuiButton (click)="save()">저장</button>\`,
 })
 export class SaveButton {
-  private readonly toast = inject(RbuiToastService);
+  private readonly toast = inject(HkuiToastService);
 
   save() {
     this.toast.show({
@@ -180,7 +180,7 @@ export class SaveButton {
 </DocArticle>
 
 <style>
-  .rbui-callout p {
+  .hkui-callout p {
     margin: 0;
   }
 </style>

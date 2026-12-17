@@ -75,21 +75,21 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
     </div>
 
     <div class="sandbox-bar">
-      {/* rbui-tabs는 display: contents라 폭을 받지 못한다. 감싸는 칸이 줄의 폭을 맡고, 넘치는 탭은 탭 목록 안에서 가로로 민다. */}
+      {/* hkui-tabs는 display: contents라 폭을 받지 못한다. 감싸는 칸이 줄의 폭을 맡고, 넘치는 탭은 탭 목록 안에서 가로로 민다. */}
       <div class="sandbox-scenes">
-        <rbui-tabs variant="filled" size="m" label="장면 선택" value={first.id} data-sandbox-scenes>
+        <hkui-tabs variant="filled" size="m" label="장면 선택" value={first.id} data-sandbox-scenes>
           {sections.map((section) => (
             <button slot="tab" value={section.id}>
               {section.title}
             </button>
           ))}
-        </rbui-tabs>
+        </hkui-tabs>
       </div>
       <div class="sandbox-tools">
-        <rbui-tooltip content="예시만 반대 컬러 스킴으로 보기">
+        <hkui-tooltip content="예시만 반대 컬러 스킴으로 보기">
           <button
             type="button"
-            class="rbui-button"
+            class="hkui-button"
             data-variant="plain"
             data-size="s"
             data-icon-only
@@ -110,11 +110,11 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
               <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path>
             </svg>
           </button>
-        </rbui-tooltip>
-        <rbui-tooltip content="전체화면으로 확대" data-sandbox-fullscreen-tip>
+        </hkui-tooltip>
+        <hkui-tooltip content="전체화면으로 확대" data-sandbox-fullscreen-tip>
           <button
             type="button"
-            class="rbui-button"
+            class="hkui-button"
             data-variant="plain"
             data-size="s"
             data-icon-only
@@ -129,7 +129,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
               <Icon name="minimize" />
             </span>
           </button>
-        </rbui-tooltip>
+        </hkui-tooltip>
       </div>
     </div>
 
@@ -141,7 +141,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
       class="sandbox-stage"
       data-example-stage
       data-stage-impl="wc"
-      data-rbui-theme=""
+      data-hkui-theme=""
       data-material-stage={first.materialBackdrop ? "" : undefined}
       data-align={first.align}
       style={first.minHeight ? `--stage-min: ${first.minHeight}` : undefined}
@@ -172,7 +172,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
         />
       </div>
       <div class="stage-loading" data-stage-loading hidden>
-        <rbui-spinner size="s" label="미리보기 불러오는 중"></rbui-spinner>
+        <hkui-spinner size="s" label="미리보기 불러오는 중"></hkui-spinner>
       </div>
     </div>
 
@@ -211,8 +211,8 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
   const root = document.documentElement;
   const currentImpl = () => (root.dataset.siteImpl ?? "wc") as Impl;
   const isRootDark = () =>
-    root.dataset.rbuiColorScheme === "dark" ||
-    (!root.dataset.rbuiColorScheme && matchMedia("(prefers-color-scheme: dark)").matches);
+    root.dataset.hkuiColorScheme === "dark" ||
+    (!root.dataset.hkuiColorScheme && matchMedia("(prefers-color-scheme: dark)").matches);
 
   /** 열린 전체화면 샌드박스의 닫기 함수. 한 번에 하나만 연다. */
   let closeOpenFullscreen: (() => void) | null = null;
@@ -266,8 +266,8 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
 
     const setScheme = (element: HTMLElement) => {
       const scheme = invertedScheme();
-      if (scheme) element.dataset.rbuiColorScheme = scheme;
-      else delete element.dataset.rbuiColorScheme;
+      if (scheme) element.dataset.hkuiColorScheme = scheme;
+      else delete element.dataset.hkuiColorScheme;
     };
 
     // Angular iframe 문서에 사이트 보기 설정(테마·배율·글꼴)과 지금 장면의 무대 배경·폭을 옮긴다.
@@ -288,7 +288,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
           doc.documentElement.setAttribute(name, value);
       }
       const scheme = invertedScheme();
-      if (scheme) doc.documentElement.dataset.rbuiColorScheme = scheme;
+      if (scheme) doc.documentElement.dataset.hkuiColorScheme = scheme;
       for (const node of document.head.querySelectorAll<HTMLElement>(
         'link[rel="stylesheet"][href^="https:"], style[data-site-fonts]',
       )) {
@@ -334,7 +334,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
 
     const getToaster = () => {
       if (!sharedToaster) {
-        sharedToaster = document.createElement("rbui-toaster") as ToasterElement;
+        sharedToaster = document.createElement("hkui-toaster") as ToasterElement;
         document.body.append(sharedToaster);
         setScheme(sharedToaster);
       }
@@ -345,11 +345,11 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
     const divider = (divided: StageDivided) => {
       if (divided === "horizontal") {
         const line = document.createElement("hr");
-        line.className = "rbui-divider";
+        line.className = "hkui-divider";
         return line;
       }
       const line = document.createElement("div");
-      line.className = "rbui-divider";
+      line.className = "hkui-divider";
       line.setAttribute("role", "separator");
       line.setAttribute("aria-orientation", "vertical");
       line.dataset.orientation = "vertical";
@@ -398,7 +398,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
       if (!frameReady) return;
       frame?.contentWindow?.postMessage(
         {
-          type: "rbui:stage",
+          type: "hkui:stage",
           component: slug,
           items: scene.items,
           scene: scene.id,
@@ -421,7 +421,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
       renderWc();
       postFrameScene();
       document.dispatchEvent(
-        new CustomEvent("rbui:sandbox-scene", { detail: { slug, scene: scene.id } }),
+        new CustomEvent("hkui:sandbox-scene", { detail: { slug, scene: scene.id } }),
       );
     };
 
@@ -481,7 +481,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
       stageImpl = impl;
       stage.dataset.stageImpl = impl;
       for (const panel of stagePanels) panel.inert = panel.dataset.stagePanel !== impl;
-      document.dispatchEvent(new CustomEvent("rbui:sandbox-stage", { detail: { slug, impl } }));
+      document.dispatchEvent(new CustomEvent("hkui:sandbox-stage", { detail: { slug, impl } }));
     };
 
     const waitFor = (impl: Impl) => {
@@ -525,14 +525,14 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
         if (!frame || event.source !== frame.contentWindow || event.origin !== location.origin)
           return;
         const data = event.data;
-        if (data?.type === "rbui:ready") {
+        if (data?.type === "hkui:ready") {
           frameReady = true;
           postFrameScene();
-        } else if (data?.type === "rbui:rendered") {
+        } else if (data?.type === "hkui:rendered") {
           // 기다림을 버린 뒤 늦게 온 신호는 그린 장면만 적고 무대를 빼앗지 않는다.
           frameRenderedScene = data.scene ?? null;
           if (pendingImpl === "angular" && data.scene === scene.id) showStage("angular");
-        } else if (data?.type === "rbui:height") {
+        } else if (data?.type === "hkui:height") {
           frame.parentElement?.style.setProperty("--angular-height", `${data.height}px`);
         }
       },
@@ -540,7 +540,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
     );
 
     document.addEventListener(
-      "rbui:react-ready",
+      "hkui:react-ready",
       (event) => {
         const detail = (event as CustomEvent<{ slug: string; scene: string }>).detail;
         if (detail?.slug === slug && pendingImpl === "react" && detail.scene === scene.id)
@@ -549,10 +549,10 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
       { signal },
     );
 
-    document.addEventListener("rbui:impl-change", () => requestImpl(currentImpl()), { signal });
+    document.addEventListener("hkui:impl-change", () => requestImpl(currentImpl()), { signal });
 
     // 페이지의 Angular 탭(문서 머리·전체화면 윗줄)에 포인터나 초점이 오면 iframe을 미리 불러 둔다. 무대는 바꾸지 않는다.
-    // <rbui-tabs>는 탭 버튼을 자기 탭 목록 안으로 옮기지만 같은 요소라 처음 찾은 버튼에 단 리스너가 그대로 남는다.
+    // <hkui-tabs>는 탭 버튼을 자기 탭 목록 안으로 옮기지만 같은 요소라 처음 찾은 버튼에 단 리스너가 그대로 남는다.
     for (const tab of document.querySelectorAll<HTMLButtonElement>(
       '[data-impl-tabs] button[value="angular"]',
     )) {
@@ -584,7 +584,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
     const isFullscreenInUrl = () => new URL(location.href).searchParams.has(FULLSCREEN_PARAM);
     /** 주소의 전체화면이 이 카드 것인지. 기록에 적은 slug를 보고, 없으면(주소로 바로 들어옴) 페이지의 첫 샌드박스가 맡는다. */
     const ownsFullscreenUrl = () => {
-      const owner = (history.state as { rbuiFullscreen?: string } | null)?.rbuiFullscreen;
+      const owner = (history.state as { hkuiFullscreen?: string } | null)?.hkuiFullscreen;
       return owner ? owner === slug : card === document.querySelector("[data-sandbox]");
     };
     const fullscreenUrl = (open: boolean) => {
@@ -599,7 +599,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
       closeOpenFullscreen?.();
       if (!isFullscreenInUrl()) {
         // 사이트 안 이동(ClientRouter)이 기록에 둔 상태(순번·스크롤)를 이어 받아 쌓는다.
-        history.pushState({ ...history.state, rbuiFullscreen: slug }, "", fullscreenUrl(true));
+        history.pushState({ ...history.state, hkuiFullscreen: slug }, "", fullscreenUrl(true));
         pushedFullscreen = true;
       }
       setFullscreen(true);
@@ -719,12 +719,12 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
     min-width: 0;
     max-width: 100%;
     overflow: visible;
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
-    border-radius: var(--rbui-sys-radius-box);
-    corner-shape: var(--rbui-sys-corner-box);
-    background: var(--rbui-sys-color-surface-raised);
-    color: var(--rbui-sys-color-text-normal);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-box);
+    corner-shape: var(--hkui-sys-corner-box);
+    background: var(--hkui-sys-color-surface-raised);
+    color: var(--hkui-sys-color-text-normal);
   }
 
   /*
@@ -740,8 +740,8 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
     align-items: center;
     min-width: 0;
     padding: 0.25rem 0.75rem 0;
-    box-shadow: inset 0 calc(var(--rbui-sys-border-width-s) * -1) 0
-      var(--rbui-sys-color-surface-border);
+    box-shadow: inset 0 calc(var(--hkui-sys-border-width-s) * -1) 0
+      var(--hkui-sys-color-surface-border);
   }
 
   /* 툴바: 왼쪽은 장면 탭(좁으면 탭 목록 안에서 가로로 밀림), 오른쪽은 도구 버튼 묶음(줄지 않음). */
@@ -751,8 +751,8 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
     gap: 0.5rem;
     min-width: 0;
     padding: 0.5rem 0.5rem 0.5rem 0.75rem;
-    border-bottom: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
+    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
   }
 
   .sandbox-scenes {
@@ -779,10 +779,10 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
   .sandbox-note {
     margin: 0;
     padding: 0.5rem 1rem;
-    border-bottom: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
+    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
     font-size: 0.8125rem;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   /*
@@ -801,13 +801,13 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
     --stage-height: max(16rem, var(--stage-min, 0px));
     min-height: var(--stage-height);
     padding: var(--stage-pad-block) var(--stage-pad-inline);
-    background-color: var(--rbui-sys-color-surface-default);
+    background-color: var(--hkui-sys-color-surface-default);
     background-image: radial-gradient(
-      color-mix(in srgb, var(--rbui-sys-color-text-normal) 10%, transparent) 1px,
+      color-mix(in srgb, var(--hkui-sys-color-text-normal) 10%, transparent) 1px,
       transparent 1px
     );
     background-size: 16px 16px;
-    color: var(--rbui-sys-color-text-normal);
+    color: var(--hkui-sys-color-text-normal);
   }
 
   /*
@@ -885,9 +885,9 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
     z-index: 2;
     display: flex;
     padding: 0.375rem;
-    border-radius: var(--rbui-sys-radius-pill);
-    background: color-mix(in srgb, var(--rbui-sys-color-surface-raised) 85%, transparent);
-    color: var(--rbui-sys-color-text-quiet);
+    border-radius: var(--hkui-sys-radius-pill);
+    background: color-mix(in srgb, var(--hkui-sys-color-surface-raised) 85%, transparent);
+    color: var(--hkui-sys-color-text-quiet);
     pointer-events: none;
   }
 
@@ -903,29 +903,29 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
    * 무대 밖으로 펼쳐지는 팝오버를 자르지 않도록 overflow는 건드리지 않고 배경 위치만 움직인다.
    */
   .sandbox-stage[data-material-stage] {
-    background-color: var(--rbui-sys-color-surface-default);
+    background-color: var(--hkui-sys-color-surface-default);
     background-image:
       radial-gradient(
         circle closest-side,
         light-dark(
-          color-mix(in oklch, var(--rbui-sys-color-focus) 50%, transparent),
-          color-mix(in oklch, var(--rbui-sys-color-focus) 46%, transparent)
+          color-mix(in oklch, var(--hkui-sys-color-focus) 50%, transparent),
+          color-mix(in oklch, var(--hkui-sys-color-focus) 46%, transparent)
         ),
         transparent
       ),
       radial-gradient(
         circle closest-side,
         light-dark(
-          color-mix(in oklch, var(--rbui-sys-color-danger-fill-loud) 42%, transparent),
-          color-mix(in oklch, var(--rbui-sys-color-danger-fill-loud) 40%, transparent)
+          color-mix(in oklch, var(--hkui-sys-color-danger-fill-loud) 42%, transparent),
+          color-mix(in oklch, var(--hkui-sys-color-danger-fill-loud) 40%, transparent)
         ),
         transparent
       ),
       radial-gradient(
         circle closest-side,
         light-dark(
-          color-mix(in oklch, var(--rbui-sys-color-success-fill-loud) 42%, transparent),
-          color-mix(in oklch, var(--rbui-sys-color-success-fill-loud) 38%, transparent)
+          color-mix(in oklch, var(--hkui-sys-color-success-fill-loud) 42%, transparent),
+          color-mix(in oklch, var(--hkui-sys-color-success-fill-loud) 38%, transparent)
         ),
         transparent
       ),
@@ -934,61 +934,61 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
         light-dark(
           color-mix(
             in oklch,
-            var(--rbui-sys-color-focus) 30%,
-            var(--rbui-sys-color-surface-default)
+            var(--hkui-sys-color-focus) 30%,
+            var(--hkui-sys-color-surface-default)
           ),
           color-mix(
             in oklch,
-            var(--rbui-sys-color-focus) 42%,
-            var(--rbui-sys-color-surface-default)
+            var(--hkui-sys-color-focus) 42%,
+            var(--hkui-sys-color-surface-default)
           )
         ),
         light-dark(
           color-mix(
             in oklch,
-            var(--rbui-sys-color-warning-fill-loud) 30%,
-            var(--rbui-sys-color-surface-default)
+            var(--hkui-sys-color-warning-fill-loud) 30%,
+            var(--hkui-sys-color-surface-default)
           ),
           color-mix(
             in oklch,
-            var(--rbui-sys-color-warning-fill-loud) 34%,
-            var(--rbui-sys-color-surface-default)
+            var(--hkui-sys-color-warning-fill-loud) 34%,
+            var(--hkui-sys-color-surface-default)
           )
         ),
         light-dark(
           color-mix(
             in oklch,
-            var(--rbui-sys-color-danger-fill-loud) 28%,
-            var(--rbui-sys-color-surface-default)
+            var(--hkui-sys-color-danger-fill-loud) 28%,
+            var(--hkui-sys-color-surface-default)
           ),
           color-mix(
             in oklch,
-            var(--rbui-sys-color-danger-fill-loud) 38%,
-            var(--rbui-sys-color-surface-default)
+            var(--hkui-sys-color-danger-fill-loud) 38%,
+            var(--hkui-sys-color-surface-default)
           )
         ),
         light-dark(
           color-mix(
             in oklch,
-            var(--rbui-sys-color-success-fill-loud) 28%,
-            var(--rbui-sys-color-surface-default)
+            var(--hkui-sys-color-success-fill-loud) 28%,
+            var(--hkui-sys-color-surface-default)
           ),
           color-mix(
             in oklch,
-            var(--rbui-sys-color-success-fill-loud) 36%,
-            var(--rbui-sys-color-surface-default)
+            var(--hkui-sys-color-success-fill-loud) 36%,
+            var(--hkui-sys-color-surface-default)
           )
         ),
         light-dark(
           color-mix(
             in oklch,
-            var(--rbui-sys-color-focus) 30%,
-            var(--rbui-sys-color-surface-default)
+            var(--hkui-sys-color-focus) 30%,
+            var(--hkui-sys-color-surface-default)
           ),
           color-mix(
             in oklch,
-            var(--rbui-sys-color-focus) 42%,
-            var(--rbui-sys-color-surface-default)
+            var(--hkui-sys-color-focus) 42%,
+            var(--hkui-sys-color-surface-default)
           )
         )
       );
@@ -1096,7 +1096,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
       align-items: center;
     }
 
-    .sandbox-stage :global(.example-items[data-divided="vertical"] > .rbui-divider) {
+    .sandbox-stage :global(.example-items[data-divided="vertical"] > .hkui-divider) {
       display: none;
     }
   }
@@ -1118,17 +1118,17 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
 
   .sandbox-stage :global(.example-caption) {
     font-size: 0.75rem;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
     text-align: center;
   }
 
   /* 재질 장면의 움직이는 그라데이션 위에서도 이름표가 또렷이 읽히게 본문 글자색을 쓴다. */
   .sandbox-stage[data-material-stage] :global(.example-caption) {
-    color: var(--rbui-sys-color-text-normal);
+    color: var(--hkui-sys-color-text-normal);
   }
 
   .sandbox-stage :global(.example-caption code) {
-    font-family: var(--rbui-sys-font-family-code);
+    font-family: var(--hkui-sys-font-family-code);
   }
 
   /*
@@ -1146,8 +1146,8 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
   }
 
   .example-code {
-    border-top: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
+    border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
   }
 
   .example-code summary {
@@ -1157,7 +1157,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
     padding: 0.625rem 1rem;
     font-size: 0.8125rem;
     font-weight: 500;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
     cursor: pointer;
     user-select: none;
     list-style: none;
@@ -1174,7 +1174,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
     border-inline-end: 1.5px solid currentColor;
     border-bottom: 1.5px solid currentColor;
     transform: rotate(-45deg);
-    transition: transform var(--rbui-sys-transition-fast) var(--rbui-sys-transition-easing);
+    transition: transform var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
   }
 
   .example-code[open] summary::before {
@@ -1182,7 +1182,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
   }
 
   .example-code summary:hover {
-    color: var(--rbui-sys-color-text-normal);
+    color: var(--hkui-sys-color-text-normal);
   }
 
   .example-code-body {
@@ -1200,7 +1200,7 @@ const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ?
     height: 100dvh;
     border: 0;
     border-radius: 0;
-    background: var(--rbui-sys-color-surface-raised);
+    background: var(--hkui-sys-color-surface-raised);
   }
 
   /* 견본이 무대보다 높아지면 위쪽이 잘리지 않게 safe center로 둔다. */

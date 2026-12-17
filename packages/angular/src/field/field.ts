@@ -8,7 +8,7 @@ import {
   inject,
   input,
 } from "@angular/core";
-import type { Contract } from "@rebap-ui/styles/contract";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 
 type FieldContract = Contract["field"];
 type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLButtonElement;
@@ -18,26 +18,26 @@ type Synced = "invalid" | "required" | "disabled";
  * 필드가 찾아 잇는 입력 칸. 처음 나오는 하나만 잇는다.
  * 날짜 선택기는 폼 값을 숨은 input에 담고 실제로 누르는 칸은 여는 버튼이라, 숨은 input을 빼고 그 버튼을 잇는다.
  */
-const CONTROL = "input:not([type='hidden']), textarea, select, .rbui-date-picker-trigger";
+const CONTROL = "input:not([type='hidden']), textarea, select, .hkui-date-picker-trigger";
 
 let count = 0;
 
 /**
- * 폼 필드. 원래 div 요소에 붙여 디자인 시스템 CSS(.rbui-field)의 라벨·입력 칸·도움말·오류 문구 묶음으로 만든다.
+ * 폼 필드. 원래 div 요소에 붙여 디자인 시스템 CSS(.hkui-field)의 라벨·입력 칸·도움말·오류 문구 묶음으로 만든다.
  * 안에 넣은 입력 칸(input·textarea·select)을 찾아 라벨의 for, 도움말·오류 문구의 aria-describedby,
  * 오류의 aria-invalid, 필수(required)·비활성(disabled)을 잇는다. 입력 칸에 id가 없으면 htmlFor나 새 id를 붙인다.
  *
  * @example
  * ```html
- * <div rbuiField label="프로젝트 이름" description="팀원에게 보이는 이름입니다." required>
- *   <input rbuiTextField name="name" />
+ * <div hkuiField label="프로젝트 이름" description="팀원에게 보이는 이름입니다." required>
+ *   <input hkuiTextField name="name" />
  * </div>
  * ```
  */
 @Component({
-  selector: "div[rbuiField]",
+  selector: "div[hkuiField]",
   host: {
-    class: "rbui-field",
+    class: "hkui-field",
     "[attr.data-orientation]": "orientation() ?? null",
     "[attr.data-invalid]": 'isInvalid() ? "" : null',
     "[attr.data-disabled]": 'disabled() ? "" : null',
@@ -45,23 +45,23 @@ let count = 0;
   },
   template: `
     @if (label()) {
-      <label class="rbui-field-label">
+      <label class="hkui-field-label">
         {{ label() }}
         @if (required()) {
-          <span class="rbui-field-required" aria-hidden="true">*</span>
+          <span class="hkui-field-required" aria-hidden="true">*</span>
         }
       </label>
     }
     <ng-content />
     @if (description()) {
-      <p class="rbui-field-description" [id]="ownDescriptionId()">{{ description() }}</p>
+      <p class="hkui-field-description" [id]="ownDescriptionId()">{{ description() }}</p>
     }
     @if (error()) {
-      <p class="rbui-field-error" role="alert" [id]="ownErrorId()">{{ error() }}</p>
+      <p class="hkui-field-error" role="alert" [id]="ownErrorId()">{{ error() }}</p>
     }
   `,
 })
-export class RbuiField {
+export class HkuiField {
   /** 라벨 */
   readonly label = input<string>();
   /** 도움말. 입력 칸의 aria-describedby로 잇는다 */
@@ -87,7 +87,7 @@ export class RbuiField {
   readonly errorId = input<string>();
 
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  private readonly baseId = `rbui-field-${++count}`;
+  private readonly baseId = `hkui-field-${++count}`;
   // 필드가 입력 칸에 직접 준 상태. 쓰는 쪽이 입력 칸에 따로 준 상태는 필드가 거두지 않는다.
   private readonly applied: Record<Synced, boolean> = {
     invalid: false,
@@ -110,7 +110,7 @@ export class RbuiField {
     const control = this.element.querySelector<Control>(CONTROL);
     if (!control) return;
     if (!control.id) control.id = this.htmlFor() ?? `${this.baseId}-control`;
-    const label = this.element.querySelector<HTMLLabelElement>(":scope > .rbui-field-label");
+    const label = this.element.querySelector<HTMLLabelElement>(":scope > .hkui-field-label");
     if (label) label.htmlFor = control.id;
 
     // 쓰는 쪽이 준 aria-describedby는 남기고, 필드의 도움말·오류 id만 바꿔 끼운다.
@@ -159,14 +159,14 @@ export class RbuiField {
  *
  * @example
  * ```html
- * <div rbuiFieldGroup>
- *   <div rbuiField label="프로젝트 이름">…</div>
- *   <div rbuiField label="설명">…</div>
+ * <div hkuiFieldGroup>
+ *   <div hkuiField label="프로젝트 이름">…</div>
+ *   <div hkuiField label="설명">…</div>
  * </div>
  * ```
  */
 @Directive({
-  selector: "[rbuiFieldGroup]",
-  host: { class: "rbui-field-group" },
+  selector: "[hkuiFieldGroup]",
+  host: { class: "hkui-field-group" },
 })
-export class RbuiFieldGroup {}
+export class HkuiFieldGroup {}

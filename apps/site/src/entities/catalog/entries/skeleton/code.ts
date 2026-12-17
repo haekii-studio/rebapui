@@ -9,9 +9,9 @@ function line(item: SkeletonValues, impl: Impl, spread: string | null) {
   const width = skeletonWidth(item.shape);
   if (width) parts.push(`width="${width}"`);
   const attrs = parts.length > 0 ? ` ${parts.join(" ")}` : "";
-  if (impl === "wc") return `  <rbui-skeleton${attrs}></rbui-skeleton>`;
+  if (impl === "wc") return `  <hkui-skeleton${attrs}></hkui-skeleton>`;
   if (impl === "react") return `  <Skeleton${attrs} />`;
-  return `  <div rbuiSkeleton${attrs}></div>`;
+  return `  <div hkuiSkeleton${attrs}></div>`;
 }
 
 export const skeletonCode = (items: Values[], impl: Impl, spread: string | null) =>

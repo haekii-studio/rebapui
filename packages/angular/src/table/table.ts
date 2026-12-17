@@ -1,17 +1,17 @@
 import { booleanAttribute, Directive, input } from "@angular/core";
-import type { Contract } from "@rebap-ui/styles/contract";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 
 type TableContract = Contract["table"];
 
 /**
- * 표. 원래 table 요소에 붙여 디자인 시스템 CSS(.rbui-table)의 표로 만든다.
- * 담는 칸보다 넓어질 수 있으면 class="rbui-table-scroll"을 준 상자로 감싼다. 정렬할 수 있는 열은
- * 머리 칸(th)에 aria-sort를 주고 안에 class="rbui-table-sort" 버튼을 둔다.
+ * 표. 원래 table 요소에 붙여 디자인 시스템 CSS(.hkui-table)의 표로 만든다.
+ * 담는 칸보다 넓어질 수 있으면 class="hkui-table-scroll"을 준 상자로 감싼다. 정렬할 수 있는 열은
+ * 머리 칸(th)에 aria-sort를 주고 안에 class="hkui-table-sort" 버튼을 둔다.
  *
  * @example
  * ```html
- * <div class="rbui-table-scroll">
- *   <table rbuiTable striped>
+ * <div class="hkui-table-scroll">
+ *   <table hkuiTable striped>
  *     <caption>프로젝트 목록</caption>
  *     <thead><tr><th scope="col">이름</th><th scope="col" data-align="end">진행률</th></tr></thead>
  *     <tbody><tr><td>디자인 시스템</td><td data-align="end">85%</td></tr></tbody>
@@ -20,15 +20,15 @@ type TableContract = Contract["table"];
  * ```
  */
 @Directive({
-  selector: "table[rbuiTable]",
+  selector: "table[hkuiTable]",
   host: {
-    class: "rbui-table",
+    class: "hkui-table",
     "[attr.data-size]": "size() ?? null",
     "[attr.data-striped]": "striped() ? '' : null",
     "[attr.data-sticky-header]": "stickyHeader() ? '' : null",
   },
 })
-export class RbuiTable {
+export class HkuiTable {
   /**
    * 칸 여백과 글자 크기
    * @default "m"

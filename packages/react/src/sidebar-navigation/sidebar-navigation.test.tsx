@@ -1,4 +1,4 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import axe from "axe-core";
 import type { AnchorHTMLAttributes } from "react";
 import { describe, expect, it } from "vitest";
@@ -51,7 +51,7 @@ describe("SidebarNavigation", () => {
           groups={GROUPS}
           header="작업 공간"
           footer={
-            <ul className="rbui-sidebar-navigation-list">
+            <ul className="hkui-sidebar-navigation-list">
               <SidebarNavigationItem href="/settings" icon={<Icon />}>
                 팀 설정
               </SidebarNavigationItem>
@@ -60,29 +60,29 @@ describe("SidebarNavigation", () => {
         />
       </main>,
     );
-    const nav = container.querySelector<HTMLElement>(".rbui-sidebar-navigation")!;
+    const nav = container.querySelector<HTMLElement>(".hkui-sidebar-navigation")!;
     expect(nav.localName).toBe("nav");
     expect(nav.getAttribute("aria-label")).toBe("주 메뉴");
     expect(nav.dataset.size).toBe("l");
     expect(nav.hasAttribute("data-collapsed")).toBe(false);
     expect([...nav.children].map((child) => child.className)).toEqual([
-      "rbui-sidebar-navigation-header",
-      "rbui-sidebar-navigation-body",
-      "rbui-sidebar-navigation-footer",
+      "hkui-sidebar-navigation-header",
+      "hkui-sidebar-navigation-body",
+      "hkui-sidebar-navigation-footer",
     ]);
     // 제목 있는 묶음은 제목으로 이름을 잇고, 접는 묶음은 details로 그린다.
-    const [section, details] = nav.querySelectorAll<HTMLElement>(".rbui-sidebar-navigation-group");
+    const [section, details] = nav.querySelectorAll<HTMLElement>(".hkui-sidebar-navigation-group");
     expect(section.localName).toBe("section");
     const heading = section.querySelector("h2")!;
     expect(section.getAttribute("aria-labelledby")).toBe(heading.id);
     expect(details.localName).toBe("details");
     expect((details as HTMLDetailsElement).open).toBe(true);
-    expect(details.querySelector("summary")!.className).toBe("rbui-sidebar-navigation-heading");
+    expect(details.querySelector("summary")!.className).toBe("hkui-sidebar-navigation-heading");
 
     const current = nav.querySelectorAll("[aria-current]");
     expect(current).toHaveLength(1);
     expect(current[0].getAttribute("aria-current")).toBe("page");
-    expect(current[0].querySelector(".rbui-sidebar-navigation-badge")!.textContent).toBe("3");
+    expect(current[0].querySelector(".hkui-sidebar-navigation-badge")!.textContent).toBe("3");
     expect(getComputedStyle(current[0]).fontWeight).toBe("600");
 
     const disabled = nav.querySelector<HTMLElement>('[aria-disabled="true"]')!;
@@ -91,7 +91,7 @@ describe("SidebarNavigation", () => {
     expect(getComputedStyle(disabled).cursor).toBe("not-allowed");
 
     const nested = nav.querySelector(
-      ".rbui-sidebar-navigation-list .rbui-sidebar-navigation-list",
+      ".hkui-sidebar-navigation-list .hkui-sidebar-navigation-list",
     )!;
     expect(nested.querySelector("a")!.getAttribute("href")).toBe(
       "/projects/design-system/components",
@@ -115,7 +115,7 @@ describe("SidebarNavigation", () => {
     const nav = container.querySelector<HTMLElement>("nav")!;
     expect(nav.getAttribute("aria-label")).toBe("작업 메뉴");
     expect(nav.hasAttribute("data-collapsed")).toBe(true);
-    const label = nav.querySelector<HTMLElement>(".rbui-sidebar-navigation-label")!;
+    const label = nav.querySelector<HTMLElement>(".hkui-sidebar-navigation-label")!;
     expect(getComputedStyle(label).position).toBe("absolute");
     expect(label.getBoundingClientRect().width).toBeLessThanOrEqual(1);
     expect(getComputedStyle(nav.querySelector("h2")!).display).toBe("none");
@@ -141,14 +141,14 @@ describe("SidebarNavigation", () => {
         </SidebarNavigation>
       </main>,
     );
-    const group = container.querySelector(".rbui-sidebar-navigation-group")!;
+    const group = container.querySelector(".hkui-sidebar-navigation-group")!;
     expect(group.localName).toBe("div");
     const link = group.querySelector<HTMLAnchorElement>("a[data-router]")!;
-    expect(link.className).toBe("rbui-sidebar-navigation-item");
+    expect(link.className).toBe("hkui-sidebar-navigation-item");
     expect(link.getAttribute("href")).toBe("/schedule");
     expect(link.getAttribute("aria-current")).toBe("page");
     const button = group.querySelector("button")!;
-    expect(button.className).toBe("rbui-sidebar-navigation-item");
+    expect(button.className).toBe("hkui-sidebar-navigation-item");
     expect(button.disabled).toBe(true);
     expect(button.type).toBe("button");
     expect(await violations(container)).toEqual([]);

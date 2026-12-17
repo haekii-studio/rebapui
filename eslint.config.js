@@ -58,7 +58,7 @@ export default tseslint.config(
       "wc/guard-super-call": "off",
     },
     // HTMLElement 대신 이 클래스들을 상속해도 커스텀 엘리먼트로 알아보고 규칙을 적용한다.
-    settings: { wc: { elementBaseClasses: ["LitElement", "RbuiElement"] } },
+    settings: { wc: { elementBaseClasses: ["LitElement", "HkuiElement"] } },
   },
   {
     // 어댑터 컴포넌트 파일은 컴포넌트와 그 Props 타입을 함께 내보낸다.

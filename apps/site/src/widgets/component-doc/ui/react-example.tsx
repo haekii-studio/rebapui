@@ -1,4 +1,4 @@
-import { ToastProvider } from "@rebap-ui/react";
+import { ToastProvider } from "@haekii-studio/ui-react";
 import { Fragment, useLayoutEffect, useRef } from "react";
 import type { StageDivided, StageItem } from "@/entities/catalog/client";
 import { RENDERERS } from "./react-renderers";
@@ -59,10 +59,10 @@ export function ReactExample({
     >
       {items.map((item, index) => (
         <Fragment key={index}>
-          {index > 0 && divided === "horizontal" && <hr className="rbui-divider" />}
+          {index > 0 && divided === "horizontal" && <hr className="hkui-divider" />}
           {index > 0 && divided === "vertical" && (
             <div
-              className="rbui-divider"
+              className="hkui-divider"
               role="separator"
               aria-orientation="vertical"
               data-orientation="vertical"

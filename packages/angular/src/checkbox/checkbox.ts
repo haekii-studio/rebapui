@@ -1,27 +1,27 @@
 import { booleanAttribute, Directive, input } from "@angular/core";
-import type { Contract } from "@rebap-ui/styles/contract";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 
 type CheckboxContract = Contract["checkbox"];
 
 /**
- * 체크박스. 원래 체크박스 요소에 붙여 디자인 시스템 CSS(.rbui-checkbox)의 클래스와 data 속성을 단다.
+ * 체크박스. 원래 체크박스 요소에 붙여 디자인 시스템 CSS(.hkui-checkbox)의 클래스와 data 속성을 단다.
  * Space로 켜고 끄기·폼 제출·폼 연결(ngModel 등)은 브라우저와 Angular 기본 동작 그대로다. 글자와 함께 label로 감싼다.
  *
  * @example
  * ```html
- * <label><input type="checkbox" rbuiCheckbox size="s" /> 알림 받기</label>
+ * <label><input type="checkbox" hkuiCheckbox size="s" /> 알림 받기</label>
  * ```
  */
 @Directive({
-  selector: "input[type=checkbox][rbuiCheckbox]",
+  selector: "input[type=checkbox][hkuiCheckbox]",
   host: {
-    class: "rbui-checkbox",
+    class: "hkui-checkbox",
     "[attr.data-size]": "size() ?? null",
     "[attr.aria-invalid]": 'invalid() ? "true" : null',
     "[indeterminate]": "indeterminate()",
   },
 })
-export class RbuiCheckbox {
+export class HkuiCheckbox {
   /**
    * 크기
    * @default "m"

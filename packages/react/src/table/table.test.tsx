@@ -1,4 +1,4 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import axe from "axe-core";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
@@ -33,14 +33,14 @@ describe("Table", () => {
         </Table>
       </main>,
     );
-    const scroll = container.querySelector<HTMLElement>(".rbui-table-scroll")!;
+    const scroll = container.querySelector<HTMLElement>(".hkui-table-scroll")!;
     expect(scroll.style.maxHeight).toBe("10rem");
     expect(getComputedStyle(scroll).overflowX).toBe("auto");
-    const table = scroll.querySelector<HTMLElement>(":scope > table.rbui-table")!;
+    const table = scroll.querySelector<HTMLElement>(":scope > table.hkui-table")!;
     expect(table.dataset.size).toBe("s");
     expect(table.hasAttribute("data-striped")).toBe(true);
     expect(table.hasAttribute("data-sticky-header")).toBe(true);
-    const sort = table.querySelector<HTMLButtonElement>(".rbui-table-sort")!;
+    const sort = table.querySelector<HTMLButtonElement>(".hkui-table-sort")!;
     expect(sort.type).toBe("button");
     expect(getComputedStyle(sort, "::after").rotate).toBe("45deg");
     const rows = table.querySelectorAll("tbody tr");

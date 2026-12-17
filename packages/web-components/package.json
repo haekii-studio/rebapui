@@ -1,17 +1,17 @@
 {
-  "name": "@rebap-ui/web-components",
+  "name": "@haekii-studio/ui-web-components",
   "version": "0.1.1",
-  "description": "Shadow DOM 없이 진짜 HTML 요소를 그리는 rbui 웹 컴포넌트. rbui.js 하나로 디자인 시스템 CSS까지 적용된다.",
+  "description": "Shadow DOM 없이 진짜 HTML 요소를 그리는 hkui 웹 컴포넌트. hkui.js 하나로 디자인 시스템 CSS까지 적용된다.",
   "license": "MIT",
   "author": "Haekii Studio",
-  "homepage": "https://rbui.haekii.org",
+  "homepage": "https://ui.haekii.org",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/haekii-studio/rebapui.git",
+    "url": "git+https://github.com/haekii-studio/ui.git",
     "directory": "packages/web-components"
   },
   "bugs": {
-    "url": "https://github.com/haekii-studio/rebapui/issues"
+    "url": "https://github.com/haekii-studio/ui/issues"
   },
   "type": "module",
   "files": [
@@ -27,14 +27,14 @@
     "./themes/*.css": "./src/themes/*.css",
     "./package.json": "./package.json"
   },
-  "jsdelivr": "dist/rbui.js",
-  "unpkg": "dist/rbui.js",
+  "jsdelivr": "dist/hkui.js",
+  "unpkg": "dist/hkui.js",
   "customElements": "dist/custom-elements.json",
   "sideEffects": true,
   "publishConfig": {
     "access": "public",
     "exports": {
-      "./rbui.js": "./dist/rbui.js",
+      "./hkui.js": "./dist/hkui.js",
       "./api.json": "./dist/api.json",
       "./llms.txt": "./dist/llms.txt",
       "./custom-elements.json": "./dist/custom-elements.json",
@@ -47,15 +47,15 @@
     "build": "vite build && pnpm manifest && node scripts/llms.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "manifest": "custom-elements-manifest analyze --litelement --globs \"src/**/rbui-*.ts\" --exclude \"src/**/*.test.ts\" --outdir dist",
+    "manifest": "custom-elements-manifest analyze --litelement --globs \"src/**/hkui-*.ts\" --exclude \"src/**/*.test.ts\" --outdir dist",
     "prepublishOnly": "pnpm build"
   },
   "dependencies": {
-    "@rebap-ui/styles": "workspace:*"
+    "@haekii-studio/ui-styles": "workspace:*"
   },
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "0.11.0",
-    "@rebap-ui/core": "workspace:*",
+    "@haekii-studio/ui-core": "workspace:*",
     "@vitest/browser-playwright": "5.1.1",
     "@zag-js/vanilla": "1.49.0",
     "axe-core": "4.14.1",

@@ -6,9 +6,9 @@
  * 들어가는 레이어: components
  *
  *   <button type="button" command="show-modal" commandfor="share">공유</button>
- *   <dialog id="share" class="rbui-bottom-sheet" closedby="any" aria-labelledby="share-title">
+ *   <dialog id="share" class="hkui-bottom-sheet" closedby="any" aria-labelledby="share-title">
  *     <h2 id="share-title">공유 방법</h2>
- *     <div class="rbui-bottom-sheet-body">
+ *     <div class="hkui-bottom-sheet-body">
  *       …
  *       <footer>
  *         <button type="button" command="close" commandfor="share">닫기</button>
@@ -25,10 +25,10 @@
  *     뒤 화면을 어둡게 가리고 싶지 않으면 data-backdrop="transparent"를 준다. 막은 그대로 있어 뒤 화면의 누르기는 시트를 닫기만 한다.
  *   - 비모달: show()로 연다. 뒤 화면을 함께 쓰므로 closedby="none"으로 두고 닫기 버튼으로 닫는다.
  *
- * 높이: 내용 높이만큼 올라오고, 화면 상한(화면 높이의 85%, 위쪽에 3rem 이상 여유)을 넘으면 본문(.rbui-bottom-sheet-body)만
+ * 높이: 내용 높이만큼 올라오고, 화면 상한(화면 높이의 85%, 위쪽에 3rem 이상 여유)을 넘으면 본문(.hkui-bottom-sheet-body)만
  * 안에서 스크롤된다. 높이를 고정하려면 쓰는 쪽이 이 요소에 CSS로 height·max-height를 준다.
  *
- * 구조: 맨 위의 손잡이 막대는 시트에 고정되고, 내용(.rbui-bottom-sheet-body)만 그 아래에서 스크롤된다.
+ * 구조: 맨 위의 손잡이 막대는 시트에 고정되고, 내용(.hkui-bottom-sheet-body)만 그 아래에서 스크롤된다.
  * 내용을 감싸지 않고 dialog에 바로 두어도 같은 모양이지만, 이때는 손잡이 막대도 내용과 함께 스크롤된다.
  *
  * 접근성
@@ -36,19 +36,19 @@
  *   - 시트에 aria-label이나 aria-labelledby로 이름을 주고, 끌어서 닫지 못하는 사람을 위해 닫기 버튼도 함께 둔다.
  *   - 맨 위의 손잡이 막대는 꾸밈이다. 끌어서 닫는 동작은 동작을 붙이는 쪽이 맡는다.
  *
- * 면은 테마의 입체감(--rbui-sys-depth)을 따른다. raised면 위쪽으로 그림자를 드리우고, flat이면 경계선만 둔다.
+ * 면은 테마의 입체감(--hkui-sys-depth)을 따른다. raised면 위쪽으로 그림자를 드리우고, flat이면 경계선만 둔다.
  * 아래쪽 여백에는 기기의 안전 영역(홈 바)을 더한다. 열고 닫을 때 아래에서 올라온다. 움직임 줄이기 설정에서는 투명도만 바꾼다.
  */
 @layer components {
-  .rbui-bottom-sheet {
-    --_bg: var(--rbui-sys-color-surface-raised);
-    --_border: var(--rbui-sys-color-surface-border);
+  .hkui-bottom-sheet {
+    --_bg: var(--hkui-sys-color-surface-raised);
+    --_border: var(--hkui-sys-color-surface-border);
     /* 위로 번지는 두 겹 그림자. 가장자리 접촉 그림자와 음수 퍼짐의 넓은 확산 그림자. */
     --_shadow:
-      0 -1px calc(2px * var(--rbui-sys-scale-shadow))
-        color-mix(in oklch, var(--rbui-sys-color-shadow) 60%, transparent),
-      0 calc(-10px * var(--rbui-sys-scale-shadow)) calc(32px * var(--rbui-sys-scale-shadow))
-        calc(-6px * var(--rbui-sys-scale-shadow)) var(--rbui-sys-color-shadow);
+      0 -1px calc(2px * var(--hkui-sys-scale-shadow))
+        color-mix(in oklch, var(--hkui-sys-color-shadow) 60%, transparent),
+      0 calc(-10px * var(--hkui-sys-scale-shadow)) calc(32px * var(--hkui-sys-scale-shadow))
+        calc(-6px * var(--hkui-sys-scale-shadow)) var(--hkui-sys-color-shadow);
     --_from: 100%;
 
     position: fixed;
@@ -58,155 +58,155 @@
     display: none;
     flex-direction: column;
     box-sizing: border-box;
-    width: min(100%, calc(40rem * var(--rbui-sys-scale)));
+    width: min(100%, calc(40rem * var(--hkui-sys-scale)));
     max-width: none;
     /* 내용 높이만큼 올라오고, 상한을 넘으면 본문만 안에서 스크롤된다. */
     height: auto;
     max-height: min(85dvh, calc(100dvh - 3rem));
     margin: 0 auto;
     padding: 0;
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style) var(--_border);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) var(--_border);
     border-bottom: 0;
-    border-radius: var(--rbui-sys-radius-box) var(--rbui-sys-radius-box) 0 0;
-    corner-shape: var(--rbui-sys-corner-box);
+    border-radius: var(--hkui-sys-radius-box) var(--hkui-sys-radius-box) 0 0;
+    corner-shape: var(--hkui-sys-corner-box);
     background-color: var(--_bg);
-    color: var(--rbui-sys-color-text-normal);
+    color: var(--hkui-sys-color-text-normal);
     overflow: hidden;
     touch-action: none;
     box-shadow: var(--_shadow);
 
     translate: 0 var(--_from);
     transition:
-      translate var(--rbui-sys-transition-slow) var(--rbui-sys-transition-easing),
-      overlay var(--rbui-sys-transition-slow) allow-discrete,
-      display var(--rbui-sys-transition-slow) allow-discrete;
+      translate var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing),
+      overlay var(--hkui-sys-transition-slow) allow-discrete,
+      display var(--hkui-sys-transition-slow) allow-discrete;
   }
 
-  .rbui-bottom-sheet[open] {
+  .hkui-bottom-sheet[open] {
     display: flex;
     translate: 0 0;
   }
 
   @starting-style {
-    .rbui-bottom-sheet[open] {
+    .hkui-bottom-sheet[open] {
       translate: 0 var(--_from);
     }
   }
 
   /* 맨 위의 손잡이 막대. 끌어서 닫을 수 있음을 눈으로 알린다. */
-  .rbui-bottom-sheet::before {
+  .hkui-bottom-sheet::before {
     content: "";
     flex: none;
     align-self: center;
-    width: calc(2.25rem * var(--rbui-sys-scale));
-    height: calc(0.25rem * var(--rbui-sys-scale));
-    margin: var(--rbui-sys-space-s) 0;
-    border-radius: var(--rbui-sys-radius-pill);
-    background: var(--rbui-sys-color-surface-border);
+    width: calc(2.25rem * var(--hkui-sys-scale));
+    height: calc(0.25rem * var(--hkui-sys-scale));
+    margin: var(--hkui-sys-space-s) 0;
+    border-radius: var(--hkui-sys-radius-pill);
+    background: var(--hkui-sys-color-surface-border);
   }
 
   /* 내용 영역. 손잡이 막대 아래에서만 스크롤된다. */
-  .rbui-bottom-sheet-body {
+  .hkui-bottom-sheet-body {
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
-    gap: var(--rbui-sys-space-s);
+    gap: var(--hkui-sys-space-s);
     min-height: 0;
-    padding: 0 var(--rbui-sys-space-m)
-      calc(var(--rbui-sys-space-l) + env(safe-area-inset-bottom, 0px));
+    padding: 0 var(--hkui-sys-space-m)
+      calc(var(--hkui-sys-space-l) + env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
     overscroll-behavior: contain;
     touch-action: pan-y;
   }
 
   /* 내용을 감싸지 않고 dialog에 바로 둔 마크업도 같은 모양으로 받는다. */
-  .rbui-bottom-sheet:not(:has(> .rbui-bottom-sheet-body)) {
-    gap: var(--rbui-sys-space-s);
-    padding: 0 var(--rbui-sys-space-m)
-      calc(var(--rbui-sys-space-l) + env(safe-area-inset-bottom, 0px));
+  .hkui-bottom-sheet:not(:has(> .hkui-bottom-sheet-body)) {
+    gap: var(--hkui-sys-space-s);
+    padding: 0 var(--hkui-sys-space-m)
+      calc(var(--hkui-sys-space-l) + env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
     overscroll-behavior: contain;
     touch-action: pan-y;
   }
 
   /* 바로 아래의 첫 제목은 시트 제목으로, footer는 오른쪽 끝에 모인 동작 줄로 그린다. */
-  :is(.rbui-bottom-sheet-body, .rbui-bottom-sheet) > :is(h1, h2, h3):first-of-type {
+  :is(.hkui-bottom-sheet-body, .hkui-bottom-sheet) > :is(h1, h2, h3):first-of-type {
     margin: 0;
-    font-size: var(--rbui-sys-font-size-l);
+    font-size: var(--hkui-sys-font-size-l);
     line-height: 1.35;
   }
 
-  :is(.rbui-bottom-sheet-body, .rbui-bottom-sheet) > p {
+  :is(.hkui-bottom-sheet-body, .hkui-bottom-sheet) > p {
     margin: 0;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
-  :is(.rbui-bottom-sheet-body, .rbui-bottom-sheet) > footer {
+  :is(.hkui-bottom-sheet-body, .hkui-bottom-sheet) > footer {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: var(--rbui-sys-space-xs);
+    gap: var(--hkui-sys-space-xs);
     margin-top: auto;
-    padding-top: var(--rbui-sys-space-xs);
+    padding-top: var(--hkui-sys-space-xs);
   }
 
-  @container style(--rbui-sys-depth: flat) {
-    .rbui-bottom-sheet {
+  @container style(--hkui-sys-depth: flat) {
+    .hkui-bottom-sheet {
       --_shadow: 0 0 0 0 transparent;
     }
   }
 
-  .rbui-bottom-sheet::backdrop {
-    background: var(--rbui-sys-color-overlay-modal);
+  .hkui-bottom-sheet::backdrop {
+    background: var(--hkui-sys-color-overlay-modal);
     opacity: 0;
     transition:
-      opacity var(--rbui-sys-transition-slow) var(--rbui-sys-transition-easing),
-      overlay var(--rbui-sys-transition-slow) allow-discrete,
-      display var(--rbui-sys-transition-slow) allow-discrete;
+      opacity var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing),
+      overlay var(--hkui-sys-transition-slow) allow-discrete,
+      display var(--hkui-sys-transition-slow) allow-discrete;
   }
 
-  .rbui-bottom-sheet[open]::backdrop {
+  .hkui-bottom-sheet[open]::backdrop {
     opacity: 1;
   }
 
   /* 막은 그대로 두고 어둡게만 하지 않는다. 뒤 화면의 누르기는 막이 받아 시트를 닫는다. */
-  .rbui-bottom-sheet[data-backdrop="transparent"]::backdrop {
+  .hkui-bottom-sheet[data-backdrop="transparent"]::backdrop {
     background: transparent;
   }
 
   @starting-style {
-    .rbui-bottom-sheet[open]::backdrop {
+    .hkui-bottom-sheet[open]::backdrop {
       opacity: 0;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .rbui-bottom-sheet,
-    .rbui-bottom-sheet[open] {
+    .hkui-bottom-sheet,
+    .hkui-bottom-sheet[open] {
       translate: 0 0;
       transition:
-        opacity var(--rbui-sys-transition-slow) var(--rbui-sys-transition-easing),
-        overlay var(--rbui-sys-transition-slow) allow-discrete,
-        display var(--rbui-sys-transition-slow) allow-discrete;
+        opacity var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing),
+        overlay var(--hkui-sys-transition-slow) allow-discrete,
+        display var(--hkui-sys-transition-slow) allow-discrete;
     }
 
-    .rbui-bottom-sheet {
+    .hkui-bottom-sheet {
       opacity: 0;
     }
 
-    .rbui-bottom-sheet[open] {
+    .hkui-bottom-sheet[open] {
       opacity: 1;
     }
 
     @starting-style {
-      .rbui-bottom-sheet[open] {
+      .hkui-bottom-sheet[open] {
         opacity: 0;
       }
     }
   }
 
   @media (forced-colors: active) {
-    .rbui-bottom-sheet {
+    .hkui-bottom-sheet {
       border-color: CanvasText;
     }
   }

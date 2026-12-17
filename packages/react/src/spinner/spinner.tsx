@@ -1,4 +1,4 @@
-import type { Contract } from "@rebap-ui/styles/contract";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import type { HTMLAttributes } from "react";
 
 type SpinnerContract = Contract["spinner"];
@@ -17,12 +17,12 @@ export interface SpinnerProps extends Omit<HTMLAttributes<HTMLSpanElement>, "chi
   label?: string;
 }
 
-/** 스피너. 웹 컴포넌트와 같이 role="status"와 이름을 붙인 `<span class="rbui-spinner">`를 그린다. */
+/** 스피너. 웹 컴포넌트와 같이 role="status"와 이름을 붙인 `<span class="hkui-spinner">`를 그린다. */
 export function Spinner({ size, label = "불러오는 중", className, ...rest }: SpinnerProps) {
   return (
     <span
       {...rest}
-      className={className ? `rbui-spinner ${className}` : "rbui-spinner"}
+      className={className ? `hkui-spinner ${className}` : "hkui-spinner"}
       role="status"
       data-size={size}
       aria-label={label}

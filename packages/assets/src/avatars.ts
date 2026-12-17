@@ -5,7 +5,7 @@
  *
  * @example
  * ```ts
- * import { avatarPresetDataUri, pickAvatar } from "@rebap-ui/assets/avatars";
+ * import { avatarPresetDataUri, pickAvatar } from "@haekii-studio/ui-assets/avatars";
  *
  * // 같은 시드(사용자 id·이메일 등)는 늘 같은 그림이 된다.
  * const src = avatarPresetDataUri({ style: "pastel", seed: user.id });
@@ -372,7 +372,7 @@ const RECIPES: Record<AvatarPresetStyle, readonly { id: string; name: string }[]
   tile: TILE_PRESETS,
 };
 
-const DEFAULT_SEED = "rebapui";
+const DEFAULT_SEED = "haekii-ui";
 
 /** 음수나 개수를 넘는 순서도 목록 안으로 돌려 넣는다. */
 const wrap = (index: number, length: number) => ((Math.trunc(index) % length) + length) % length;

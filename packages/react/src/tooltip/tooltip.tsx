@@ -1,4 +1,4 @@
-import { connect, machine, TOOLTIP_DEFAULTS } from "@rebap-ui/core/tooltip";
+import { connect, machine, TOOLTIP_DEFAULTS } from "@haekii-studio/ui-core/tooltip";
 import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId, type ReactElement } from "react";
 import { createPortal } from "react-dom";
@@ -17,19 +17,19 @@ export interface TooltipProps {
 
 /**
  * 툴팁. 감싼 요소에 마우스를 올리거나 키보드 초점이 가면 그 위에 짧은 설명을 띄운다.
- * 열고 닫기·지연·위치 계산과 tooltip 역할·aria-describedby 연결은 `@rebap-ui/core`의 Zag.js 툴팁 기계가 맡고,
- * 생김새는 디자인 시스템 CSS(.rbui-tooltip)가 맡는다. 감싼 요소에는 여는 데 필요한 속성과 ref를 합쳐 넘긴다.
+ * 열고 닫기·지연·위치 계산과 tooltip 역할·aria-describedby 연결은 `@haekii-studio/ui-core`의 Zag.js 툴팁 기계가 맡고,
+ * 생김새는 디자인 시스템 CSS(.hkui-tooltip)가 맡는다. 감싼 요소에는 여는 데 필요한 속성과 ref를 합쳐 넘긴다.
  */
 export function Tooltip({ content, children, defaultOpen = false }: TooltipProps) {
   const id = useId();
   const service = useMachine(machine, { ...TOOLTIP_DEFAULTS, id, defaultOpen });
   const api = connect(service, normalizeProps);
-  // 부분 영역 테마([data-rbui-theme]) 안에 있으면 면을 그 영역 안에 그려 테마의 둥글기와 색을 물려받게 한다.
+  // 부분 영역 테마([data-hkui-theme]) 안에 있으면 면을 그 영역 안에 그려 테마의 둥글기와 색을 물려받게 한다.
   const { ref: anchorRef, mounted, container } = useThemePortal();
 
   const tip = (
-    <div {...api.getPositionerProps()} className="rbui-tooltip-positioner">
-      <div {...api.getContentProps()} className="rbui-tooltip">
+    <div {...api.getPositionerProps()} className="hkui-tooltip-positioner">
+      <div {...api.getContentProps()} className="hkui-tooltip">
         {content}
       </div>
     </div>

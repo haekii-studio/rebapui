@@ -34,8 +34,8 @@ const SETTINGS = SETTING_NAMES.filter(isShape);
     <ul class="radius-grid specimen">
       {RADII.map((token) => (
         <li>
-          <span class="radius-box" style={`border-radius: var(--rbui-sys-${token.name})`} />
-          <code class="token-name">--rbui-sys-{token.name}</code>
+          <span class="radius-box" style={`border-radius: var(--hkui-sys-${token.name})`} />
+          <code class="token-name">--hkui-sys-{token.name}</code>
           <span class="token-refs">{refsIn(token.value).join(" · ")}</span>
         </li>
       ))}
@@ -43,7 +43,7 @@ const SETTINGS = SETTING_NAMES.filter(isShape);
     <ul class="token-list">
       {OTHERS.map((token) => (
         <li>
-          <code class="token-name">--rbui-sys-{token.name}</code>
+          <code class="token-name">--hkui-sys-{token.name}</code>
           <span class="token-refs">{refsIn(token.value).join(" · ")}</span>
         </li>
       ))}
@@ -76,7 +76,7 @@ const SETTINGS = SETTING_NAMES.filter(isShape);
     margin: 0;
     font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   h1 {
@@ -89,7 +89,7 @@ const SETTINGS = SETTING_NAMES.filter(isShape);
   .lead,
   .section-lead {
     margin: 0;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   .lead {
@@ -111,10 +111,10 @@ const SETTINGS = SETTING_NAMES.filter(isShape);
 
   .specimen {
     padding: 1.5rem;
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
-    border-radius: var(--rbui-sys-radius-l);
-    corner-shape: var(--rbui-sys-corner-box);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-l);
+    corner-shape: var(--hkui-sys-corner-box);
   }
 
   .token-name {
@@ -123,7 +123,7 @@ const SETTINGS = SETTING_NAMES.filter(isShape);
 
   .token-refs {
     font-size: 0.75rem;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   .radius-grid {
@@ -143,9 +143,9 @@ const SETTINGS = SETTING_NAMES.filter(isShape);
   .radius-box {
     width: 4.5rem;
     height: 4.5rem;
-    border: 2px solid var(--rbui-sys-color-text-quiet);
-    corner-shape: var(--rbui-sys-corner-box);
-    background: var(--rbui-sys-color-neutral-fill-quiet);
+    border: 2px solid var(--hkui-sys-color-text-quiet);
+    corner-shape: var(--hkui-sys-corner-box);
+    background: var(--hkui-sys-color-neutral-fill-quiet);
   }
 
   .token-list {

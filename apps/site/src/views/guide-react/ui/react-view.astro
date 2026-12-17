@@ -1,5 +1,5 @@
 ---
-import reactPackage from "@rebap-ui/react/package.json";
+import reactPackage from "@haekii-studio/ui-react/package.json";
 import { CodeBlock, DocArticle } from "@/shared/ui";
 
 // 패키지 이름과 지원하는 리액트 버전 범위는 패키지 설정에서 읽는다.
@@ -13,7 +13,7 @@ const MARKUP = `// 이렇게 쓰면
 <Button variant="outlined" size="s">취소</Button>
 
 // 이 마크업이 그려집니다(웹 컴포넌트·앵귤러와 같은 마크업)
-<button type="button" class="rbui-button" data-variant="outlined" data-size="s">취소</button>`;
+<button type="button" class="hkui-button" data-variant="outlined" data-size="s">취소</button>`;
 const BASIC = `import { Button, Field, TextField } from "${REACT}";
 
 export function ProjectForm() {
@@ -205,7 +205,7 @@ const PASS_THROUGH = `const input = useRef<HTMLInputElement>(null);
 </DocArticle>
 
 <style>
-  .rbui-callout p {
+  .hkui-callout p {
     margin: 0;
   }
 </style>

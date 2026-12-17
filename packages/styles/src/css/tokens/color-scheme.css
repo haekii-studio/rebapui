@@ -4,8 +4,8 @@
  * 시스템 토큰이 `light-dark(라이트, 다크)`로 두 값을 함께 들고 있고, 여기서 정한 `color-scheme`이 그중 하나를 고른다.
  *
  *   (속성 없음)              운영체제 설정을 따름
- *   data-rbui-color-scheme="light"   라이트로 고정
- *   data-rbui-color-scheme="dark"    다크로 고정
+ *   data-hkui-color-scheme="light"   라이트로 고정
+ *   data-hkui-color-scheme="dark"    다크로 고정
  *
  * 변수는 쓰는 자리에서 값이 풀리므로, 영역에 속성을 두면 그 안쪽만 바뀐다.
  */
@@ -14,11 +14,11 @@
     color-scheme: light dark;
   }
 
-  [data-rbui-color-scheme="light"] {
+  [data-hkui-color-scheme="light"] {
     color-scheme: light;
   }
 
-  [data-rbui-color-scheme="dark"] {
+  [data-hkui-color-scheme="dark"] {
     color-scheme: dark;
   }
 }

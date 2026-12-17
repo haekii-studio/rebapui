@@ -1,4 +1,4 @@
-import type { Contract } from "@rebap-ui/styles/contract";
+import type { Contract } from "@haekii-studio/ui-styles/contract";
 import type { DialogHTMLAttributes, ReactNode, Ref } from "react";
 
 /** 얼럿 다이얼로그 속성. 이 인터페이스에 직접 적은 속성이 문서 속성 표가 된다. */
@@ -16,7 +16,7 @@ export interface AlertDialogProps extends DialogHTMLAttributes<HTMLDialogElement
 }
 
 /**
- * 얼럿 다이얼로그. 웹 컴포넌트와 같이 진짜 모달 `<dialog class="rbui-alert-dialog" role="alertdialog">`를 그린다.
+ * 얼럿 다이얼로그. 웹 컴포넌트와 같이 진짜 모달 `<dialog class="hkui-alert-dialog" role="alertdialog">`를 그린다.
  * Esc로만 닫히고 백드롭을 눌러서는 닫히지 않는다. 취소 버튼을 앞에 두면 열 때 처음 초점이 그리로 간다.
  */
 export function AlertDialog({
@@ -32,7 +32,7 @@ export function AlertDialog({
     <dialog
       {...rest}
       id={id}
-      className={className ? `rbui-alert-dialog ${className}` : "rbui-alert-dialog"}
+      className={className ? `hkui-alert-dialog ${className}` : "hkui-alert-dialog"}
       role="alertdialog"
       data-material={material}
       // React가 아직 모르는 속성이라 소문자 그대로 넘긴다. 잘못 눌러 답 없이 닫히지 않게 한다.

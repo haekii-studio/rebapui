@@ -1,4 +1,4 @@
-import "@rebap-ui/styles/css";
+import "@haekii-studio/ui-styles/css";
 import axe from "axe-core";
 import { describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
@@ -11,7 +11,7 @@ describe("TextField", () => {
       <TextField size="s" variant="filled" invalid aria-label="제목" defaultValue="주간 회의" />,
     );
     const input = container.querySelector("input")!;
-    expect(input.className).toBe("rbui-text-field");
+    expect(input.className).toBe("hkui-text-field");
     expect(input.dataset.size).toBe("s");
     expect(input.dataset.variant).toBe("filled");
     expect(input.getAttribute("aria-invalid")).toBe("true");
@@ -44,14 +44,14 @@ describe("TextField", () => {
         }
       />,
     );
-    const control = container.querySelector<HTMLElement>(".rbui-text-field-control")!;
-    expect(control.className).toBe("rbui-text-field-control search");
+    const control = container.querySelector<HTMLElement>(".hkui-text-field-control")!;
+    expect(control.className).toBe("hkui-text-field-control search");
     expect(control.dataset.size).toBe("l");
     expect(control.dataset.variant).toBe("filled");
     expect(getComputedStyle(control).display).toBe("flex");
     const [start, input, end] = [...control.children] as HTMLElement[];
     expect(start.getAttribute("slot")).toBe("start");
-    expect(input.className).toBe("rbui-text-field");
+    expect(input.className).toBe("hkui-text-field");
     expect(input.hasAttribute("data-size")).toBe(false);
     expect((input as HTMLInputElement).value).toBe("회의록");
     expect(getComputedStyle(input).borderStyle).toBe("none");
@@ -64,7 +64,7 @@ describe("TextField", () => {
 
   it("앞뒤 요소가 없으면 감싼 칸 없이 input 하나만 그린다", async () => {
     const { container } = await render(<TextField aria-label="제목" />);
-    expect(container.querySelector(".rbui-text-field-control")).toBeNull();
+    expect(container.querySelector(".hkui-text-field-control")).toBeNull();
     expect(container.firstElementChild!.localName).toBe("input");
   });
 });

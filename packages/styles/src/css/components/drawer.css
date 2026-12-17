@@ -5,7 +5,7 @@
  * 들어가는 레이어: components
  *
  *   <button type="button" command="show-modal" commandfor="filters">필터</button>
- *   <dialog id="filters" class="rbui-drawer" closedby="any" aria-labelledby="filters-title">
+ *   <dialog id="filters" class="hkui-drawer" closedby="any" aria-labelledby="filters-title">
  *     <h2 id="filters-title">필터</h2>
  *     …
  *     <button type="button" command="close" commandfor="filters">닫기</button>
@@ -20,127 +20,127 @@
  *   - Esc로 닫히고, closedby="any"면 뒤 백드롭을 눌러도 닫힌다. 닫기 버튼도 함께 둔다.
  *   - 패널 제목을 aria-labelledby로 연결한다.
  *
- * 면은 테마의 입체감(--rbui-sys-depth)을 따른다. raised면 안쪽 가장자리에 그림자를 드리우고,
+ * 면은 테마의 입체감(--hkui-sys-depth)을 따른다. raised면 안쪽 가장자리에 그림자를 드리우고,
  * flat이면 경계선만 둔다. 이 컴포넌트의 위계는 쓰는 쪽이 고르지 않는다.
  *
  * 열고 닫을 때 가장자리에서 밀려 나온다. 움직임 줄이기 설정에서는 투명도만 바꾼다.
  */
 @layer components {
-  .rbui-drawer {
+  .hkui-drawer {
     --_from: 100%;
-    --_bg: var(--rbui-sys-color-surface-raised);
-    --_border: var(--rbui-sys-color-surface-border);
+    --_bg: var(--hkui-sys-color-surface-raised);
+    --_border: var(--hkui-sys-color-surface-border);
     /* 가장자리 접촉 그림자와 음수 퍼짐의 넓은 확산 그림자 두 겹. 열리는 방향과 상관없이 둘레로 고르게 번진다. */
     --_shadow:
-      0 0 calc(2px * var(--rbui-sys-scale-shadow))
-        color-mix(in oklch, var(--rbui-sys-color-shadow) 60%, transparent),
-      0 0 calc(40px * var(--rbui-sys-scale-shadow)) calc(-4px * var(--rbui-sys-scale-shadow))
-        var(--rbui-sys-color-shadow);
+      0 0 calc(2px * var(--hkui-sys-scale-shadow))
+        color-mix(in oklch, var(--hkui-sys-color-shadow) 60%, transparent),
+      0 0 calc(40px * var(--hkui-sys-scale-shadow)) calc(-4px * var(--hkui-sys-scale-shadow))
+        var(--hkui-sys-color-shadow);
 
     position: fixed;
     inset-block: 0;
     inset-inline: auto 0;
     box-sizing: border-box;
-    width: min(calc(20rem * var(--rbui-sys-scale)), 85vw);
+    width: min(calc(20rem * var(--hkui-sys-scale)), 85vw);
     max-width: none;
     height: 100dvh;
     max-height: none;
     margin: 0;
-    padding: calc(1.25rem * var(--rbui-sys-scale-space)) var(--rbui-sys-space-m);
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style) var(--_border);
+    padding: calc(1.25rem * var(--hkui-sys-scale-space)) var(--hkui-sys-space-m);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) var(--_border);
     border-inline-end: 0;
-    border-start-start-radius: var(--rbui-sys-radius-box);
-    border-end-start-radius: var(--rbui-sys-radius-box);
-    corner-shape: var(--rbui-sys-corner-box);
+    border-start-start-radius: var(--hkui-sys-radius-box);
+    border-end-start-radius: var(--hkui-sys-radius-box);
+    corner-shape: var(--hkui-sys-corner-box);
     background-color: var(--_bg);
-    color: var(--rbui-sys-color-text-normal);
+    color: var(--hkui-sys-color-text-normal);
     overflow-y: auto;
     overscroll-behavior: contain;
     box-shadow: var(--_shadow);
 
     translate: var(--_from) 0;
     transition:
-      translate var(--rbui-sys-transition-slow) var(--rbui-sys-transition-easing),
-      overlay var(--rbui-sys-transition-slow) allow-discrete,
-      display var(--rbui-sys-transition-slow) allow-discrete;
+      translate var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing),
+      overlay var(--hkui-sys-transition-slow) allow-discrete,
+      display var(--hkui-sys-transition-slow) allow-discrete;
   }
 
-  .rbui-drawer[data-placement="start"] {
+  .hkui-drawer[data-placement="start"] {
     --_from: -100%;
 
     inset-inline: 0 auto;
     border-inline-start: 0;
-    border-inline-end: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style) var(--_border);
+    border-inline-end: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) var(--_border);
     border-start-start-radius: 0;
     border-end-start-radius: 0;
-    border-start-end-radius: var(--rbui-sys-radius-box);
-    border-end-end-radius: var(--rbui-sys-radius-box);
+    border-start-end-radius: var(--hkui-sys-radius-box);
+    border-end-end-radius: var(--hkui-sys-radius-box);
   }
 
   /* 글 방향이 오른쪽에서 왼쪽이면 끝 가장자리가 왼쪽이므로 미는 방향도 뒤집는다. */
-  .rbui-drawer:dir(rtl) {
+  .hkui-drawer:dir(rtl) {
     --_from: -100%;
   }
 
-  .rbui-drawer[data-placement="start"]:dir(rtl) {
+  .hkui-drawer[data-placement="start"]:dir(rtl) {
     --_from: 100%;
   }
 
-  .rbui-drawer[open] {
+  .hkui-drawer[open] {
     translate: 0 0;
   }
 
   @starting-style {
-    .rbui-drawer[open] {
+    .hkui-drawer[open] {
       translate: var(--_from) 0;
     }
   }
 
-  @container style(--rbui-sys-depth: flat) {
-    .rbui-drawer {
+  @container style(--hkui-sys-depth: flat) {
+    .hkui-drawer {
       --_shadow: 0 0 0 0 transparent;
     }
   }
 
-  .rbui-drawer::backdrop {
-    background: var(--rbui-sys-color-overlay-modal);
+  .hkui-drawer::backdrop {
+    background: var(--hkui-sys-color-overlay-modal);
     opacity: 0;
     transition:
-      opacity var(--rbui-sys-transition-slow) var(--rbui-sys-transition-easing),
-      overlay var(--rbui-sys-transition-slow) allow-discrete,
-      display var(--rbui-sys-transition-slow) allow-discrete;
+      opacity var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing),
+      overlay var(--hkui-sys-transition-slow) allow-discrete,
+      display var(--hkui-sys-transition-slow) allow-discrete;
   }
 
-  .rbui-drawer[open]::backdrop {
+  .hkui-drawer[open]::backdrop {
     opacity: 1;
   }
 
   @starting-style {
-    .rbui-drawer[open]::backdrop {
+    .hkui-drawer[open]::backdrop {
       opacity: 0;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .rbui-drawer,
-    .rbui-drawer[open] {
+    .hkui-drawer,
+    .hkui-drawer[open] {
       translate: 0 0;
       transition:
-        opacity var(--rbui-sys-transition-slow) var(--rbui-sys-transition-easing),
-        overlay var(--rbui-sys-transition-slow) allow-discrete,
-        display var(--rbui-sys-transition-slow) allow-discrete;
+        opacity var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing),
+        overlay var(--hkui-sys-transition-slow) allow-discrete,
+        display var(--hkui-sys-transition-slow) allow-discrete;
     }
 
-    .rbui-drawer {
+    .hkui-drawer {
       opacity: 0;
     }
 
-    .rbui-drawer[open] {
+    .hkui-drawer[open] {
       opacity: 1;
     }
 
     @starting-style {
-      .rbui-drawer[open] {
+      .hkui-drawer[open] {
         opacity: 0;
       }
     }

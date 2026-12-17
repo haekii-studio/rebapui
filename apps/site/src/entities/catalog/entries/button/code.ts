@@ -1,5 +1,5 @@
 // 미리보기에 놓인 버튼 예시를 구현마다 쓰는 쪽이 그대로 옮겨 쓸 코드로 바꾼다. 미리보기와 같은 값에서 만든다.
-import contract from "@rebap-ui/styles/contract";
+import contract from "@haekii-studio/ui-styles/contract";
 import type { Values } from "../../model/sandbox";
 import type { Impl } from "../../model/types";
 import { BUTTON_LINK, type ButtonValues } from "./sandbox";
@@ -40,10 +40,10 @@ function content(item: ButtonValues, impl: Impl) {
 function line(item: ButtonValues, impl: Impl, spread: string | null) {
   const attrs = attributes(item, impl, spread);
   const start = impl === "react" && item.icon && !item.iconOnly ? ` start={${ICON}}` : "";
-  if (impl === "wc") return `<rbui-button${attrs}>${content(item, impl)}</rbui-button>`;
+  if (impl === "wc") return `<hkui-button${attrs}>${content(item, impl)}</hkui-button>`;
   if (impl === "react") return `<Button${attrs}${start}>${content(item, impl)}</Button>`;
   const element = item.link ? "a" : "button";
-  return `<${element} rbuiButton${attrs}>${content(item, impl)}</${element}>`;
+  return `<${element} hkuiButton${attrs}>${content(item, impl)}</${element}>`;
 }
 
 export const buttonCode = (items: Values[], impl: Impl, spread: string | null) =>

@@ -6,69 +6,69 @@ const LAYERS = [
   {
     step: "1",
     title: "테마 설정값 (Theme)",
-    prefix: "--rbui-thm-*",
+    prefix: "--hkui-thm-*",
     ref: "테마 파일이 적음 (themes/*.css)",
     role: "테마를 만드는 사람이 직접 적는 설정값 묶음입니다. 색상 각도·진하기, 묶음별 둥글기·곡선·크기 배율, 여백 배율, 테두리 두께·진하기, 그림자 진하기, 입체감·노이즈·재질, 글꼴. 모든 테마가 같은 항목을 빠짐없이 적습니다.",
-    example: `--rbui-thm-brand-hue: 260;
---rbui-thm-brand-chroma: 0.012;
---rbui-thm-radius-field: 0.5rem;
---rbui-thm-scale-space: 1;`,
+    example: `--hkui-thm-brand-hue: 260;
+--hkui-thm-brand-chroma: 0.012;
+--hkui-thm-radius-field: 0.5rem;
+--hkui-thm-scale-space: 1;`,
   },
   {
     step: "2",
     title: "팔레트 (Palette)",
-    prefix: "--rbui-pal-*",
+    prefix: "--hkui-pal-*",
     ref: "공통 계산 (tokens/palette.css)",
     role: "색 설정값으로 명도별 색 계단을 계산합니다. 숫자가 실제 명도(oklch L × 100)와 같아 시스템이 숫자 차이만으로 대비를 지킵니다. 특정 칸만 손질하고 싶으면 테마 파일에 그 칸을 직접 적습니다.",
-    example: `--rbui-pal-brand-40: oklch(
+    example: `--hkui-pal-brand-40: oklch(
   0.4
-  calc(var(--rbui-thm-brand-chroma) * 0.96)
-  var(--rbui-thm-brand-hue)
+  calc(var(--hkui-thm-brand-chroma) * 0.96)
+  var(--hkui-thm-brand-hue)
 );`,
   },
   {
     step: "3",
     title: "시스템 (System)",
-    prefix: "--rbui-sys-*",
+    prefix: "--hkui-sys-*",
     ref: "공통 규칙 (tokens/system.css)",
     role: "계단 중 몇 번을 어디에 쓸지 정하는 규칙 한 벌입니다. 라이트·다크를 한 줄에 묶습니다. 모양·글꼴은 팔레트를 거치지 않고 설정값을 바로 읽습니다.",
-    example: `--rbui-sys-color-brand-fill-loud: light-dark(
-  var(--rbui-pal-brand-40),
-  var(--rbui-pal-brand-80)
+    example: `--hkui-sys-color-brand-fill-loud: light-dark(
+  var(--hkui-pal-brand-40),
+  var(--hkui-pal-brand-80)
 );
---rbui-sys-radius-field: var(--rbui-thm-radius-field);`,
+--hkui-sys-radius-field: var(--hkui-thm-radius-field);`,
   },
   {
     step: "4",
     title: "컴포넌트 (Component)",
-    prefix: ".rbui-*",
+    prefix: ".hkui-*",
     ref: "시스템만 참조",
     role: "컴포넌트 CSS는 시스템 이름만 읽습니다. 그래서 테마가 바뀌어도 컴포넌트 파일은 고치지 않습니다.",
-    example: `.rbui-button { background: var(--rbui-sys-color-fill-loud); }`,
+    example: `.hkui-button { background: var(--hkui-sys-color-fill-loud); }`,
   },
 ];
 
 const AXES = [
   {
     name: "테마",
-    attr: 'data-rbui-theme="<이름>"',
+    attr: 'data-hkui-theme="<이름>"',
     detail:
       "만드는 쪽이 색과 모양의 성격을 설정값 한 묶음으로 정합니다. 기본 테마는 처음부터 걸려 있고, 다른 테마도 같은 속성으로 페이지나 영역에 겁니다.",
   },
   {
     name: "컬러 스킴",
-    attr: 'data-rbui-color-scheme="light" | "dark"',
+    attr: 'data-hkui-color-scheme="light" | "dark"',
     detail: "라이트·다크 중 어느 쪽을 쓸지만 고릅니다. 속성을 생략하면 운영체제 설정을 따릅니다.",
   },
   {
     name: "배율",
-    attr: 'data-rbui-scale="<값>"',
+    attr: 'data-hkui-scale="<값>"',
     detail:
       "컴포넌트 크기를 비율 그대로 키우거나 줄입니다. 값 목록과 곱해 쓰는 법은 배율 토큰 페이지에 있습니다.",
   },
   {
     name: "입력 방식",
-    attr: 'data-rbui-pointer="fine" | "coarse"',
+    attr: 'data-hkui-pointer="fine" | "coarse"',
     detail:
       "마우스와 터치 중 어느 쪽에 맞출지 고릅니다. 생략하면 기기의 입력 방식을 따르고, 터치에서는 조작 요소가 조금 커집니다.",
   },
@@ -76,30 +76,30 @@ const AXES = [
 
 const NAMING_RULES = [
   {
-    pattern: "--rbui-thm-<이름>",
-    example: "--rbui-thm-brand-hue, --rbui-thm-radius-box, --rbui-thm-scale-field",
+    pattern: "--hkui-thm-<이름>",
+    example: "--hkui-thm-brand-hue, --hkui-thm-radius-box, --hkui-thm-scale-field",
     meaning: "테마 파일이 적는 설정값입니다.",
   },
   {
-    pattern: "--rbui-pal-<색>-<밝기>",
-    example: "--rbui-pal-neutral-15, --rbui-pal-brand-40",
+    pattern: "--hkui-pal-<색>-<밝기>",
+    example: "--hkui-pal-neutral-15, --hkui-pal-brand-40",
     meaning:
       "설정값으로 계산되는 색 칸(neutral·brand·success·warning·danger·focus). 숫자는 oklch 명도(L)×100입니다.",
   },
   {
-    pattern: "--rbui-sys-<종류>-<역할>",
-    example: "--rbui-sys-color-surface-default, --rbui-sys-radius-m, --rbui-sys-space-m",
+    pattern: "--hkui-sys-<종류>-<역할>",
+    example: "--hkui-sys-color-surface-default, --hkui-sys-radius-m, --hkui-sys-space-m",
     meaning: "화면과 컴포넌트에서 바로 쓰는 시스템 토큰입니다.",
   },
   {
-    pattern: "--rbui-sys-color-<색>-<역할>-<세기>",
-    example: "--rbui-sys-color-danger-fill-loud, --rbui-sys-color-brand-on-quiet",
+    pattern: "--hkui-sys-color-<색>-<역할>-<세기>",
+    example: "--hkui-sys-color-danger-fill-loud, --hkui-sys-color-brand-on-quiet",
     meaning:
       "의미 색(brand·neutral·success·warning·danger)마다 면(fill)·선(border)·그 위 글자(on)를 조용(quiet)·보통(normal)·강함(loud) 세 세기로 둡니다.",
   },
   {
-    pattern: "--rbui-sys-color-<역할>-<세기>",
-    example: "--rbui-sys-color-fill-loud, --rbui-sys-color-on-loud",
+    pattern: "--hkui-sys-color-<역할>-<세기>",
+    example: "--hkui-sys-color-fill-loud, --hkui-sys-color-on-loud",
     meaning:
       "색 이름이 없는 9칸입니다. 컴포넌트는 이것만 쓰고, data-color 값이 이 칸을 해당 색으로 바꿔 끼웁니다.",
   },
@@ -107,31 +107,31 @@ const NAMING_RULES = [
 
 const LIGHT_DARK_SNIPPET = `/* tokens/color-scheme.css: 컬러 스킴만 정한다 */
 :root { color-scheme: light dark; }
-[data-rbui-color-scheme="light"] { color-scheme: light; }
-[data-rbui-color-scheme="dark"]  { color-scheme: dark; }
+[data-hkui-color-scheme="light"] { color-scheme: light; }
+[data-hkui-color-scheme="dark"]  { color-scheme: dark; }
 
 /* tokens/system.css: 영역에 다른 테마를 걸어도 그 요소에서 다시 푼다 */
-:where(:root, [data-rbui-theme]) {
-  --rbui-sys-color-surface-default: light-dark(
-    var(--rbui-pal-neutral-99),
-    var(--rbui-pal-neutral-15)
+:where(:root, [data-hkui-theme]) {
+  --hkui-sys-color-surface-default: light-dark(
+    var(--hkui-pal-neutral-99),
+    var(--hkui-pal-neutral-15)
   );
-  --rbui-sys-corner-box: var(--rbui-thm-corner-box);
+  --hkui-sys-corner-box: var(--hkui-thm-corner-box);
 }`;
 
 const THEME_SNIPPET = `/* 새 테마: 기본 테마와 같은 설정값 항목을 적는다(아래는 일부) */
-[data-rbui-theme="ocean"] {
-  --rbui-thm-brand-hue: 230;
-  --rbui-thm-brand-chroma: 0.14;
-  --rbui-thm-radius-box: 1rem;
-  --rbui-thm-scale-space: 1.1;
+[data-hkui-theme="ocean"] {
+  --hkui-thm-brand-hue: 230;
+  --hkui-thm-brand-chroma: 0.14;
+  --hkui-thm-radius-box: 1rem;
+  --hkui-thm-scale-space: 1.1;
   /* 계산된 칸 하나만 손으로 다듬기 */
-  --rbui-pal-brand-40: oklch(0.4 0.15 240);
+  --hkui-pal-brand-40: oklch(0.4 0.15 240);
 }`;
 
 const SYSTEM_OVERRIDE_SNIPPET = `/* 특정 역할 매핑만 예외로 덮어쓰기 */
 :root {
-  --rbui-sys-color-brand-fill-loud: light-dark(
+  --hkui-sys-color-brand-fill-loud: light-dark(
     oklch(0.45 0.15 250),
     oklch(0.76 0.12 250)
   );
@@ -213,8 +213,8 @@ const SYSTEM_OVERRIDE_SNIPPET = `/* 특정 역할 매핑만 예외로 덮어쓰�
     </p>
 
     <div class="naming-table">
-      <div class="rbui-table-scroll" role="region" tabindex="0" aria-labelledby="naming">
-        <table class="rbui-table" data-size="s">
+      <div class="hkui-table-scroll" role="region" tabindex="0" aria-labelledby="naming">
+        <table class="hkui-table" data-size="s">
           <thead>
             <tr>
               <th scope="col">패턴</th>
@@ -302,7 +302,7 @@ const SYSTEM_OVERRIDE_SNIPPET = `/* 특정 역할 매핑만 예외로 덮어쓰�
     margin: 0;
     font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   h1 {
@@ -317,7 +317,7 @@ const SYSTEM_OVERRIDE_SNIPPET = `/* 특정 역할 매핑만 예외로 덮어쓰�
     margin: 0.25rem 0 0;
     font-size: 1.0625rem;
     line-height: 1.65;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   section {
@@ -325,8 +325,8 @@ const SYSTEM_OVERRIDE_SNIPPET = `/* 특정 역할 매핑만 예외로 덮어쓰�
     grid-template-columns: minmax(0, 1fr);
     gap: 0.875rem;
     padding-top: 2rem;
-    border-top: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
+    border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
   }
 
   .section-index {
@@ -335,7 +335,7 @@ const SYSTEM_OVERRIDE_SNIPPET = `/* 특정 역할 매핑만 예외로 덮어쓰�
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.04em;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   h2 {
@@ -350,17 +350,17 @@ const SYSTEM_OVERRIDE_SNIPPET = `/* 특정 역할 매핑만 예외로 덮어쓰�
     margin: 0;
     font-size: 0.9375rem;
     font-weight: 600;
-    color: var(--rbui-sys-color-text-normal);
+    color: var(--hkui-sys-color-text-normal);
   }
 
   section p {
     margin: 0;
     line-height: 1.75;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   code {
-    font-family: var(--rbui-sys-font-family-code);
+    font-family: var(--hkui-sys-font-family-code);
     font-size: 0.875em;
   }
 
@@ -369,8 +369,8 @@ const SYSTEM_OVERRIDE_SNIPPET = `/* 특정 역할 매핑만 예외로 덮어쓰�
   .axis-attr code {
     padding: 0.125rem 0.375rem;
     border-radius: 0.25rem;
-    background: color-mix(in oklch, var(--rbui-sys-color-text-normal) 6%, transparent);
-    color: var(--rbui-sys-color-text-normal);
+    background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 6%, transparent);
+    color: var(--hkui-sys-color-text-normal);
   }
 
   .layer-stack {
@@ -387,8 +387,8 @@ const SYSTEM_OVERRIDE_SNIPPET = `/* 특정 역할 매핑만 예외로 덮어쓰�
     gap: 0.5rem;
     min-width: 0;
     padding: 1.125rem 1.25rem;
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
     border-radius: 0.75rem;
   }
 
@@ -402,13 +402,13 @@ const SYSTEM_OVERRIDE_SNIPPET = `/* 특정 역할 매핑만 예외로 덮어쓰�
   .layer-step {
     font-size: 0.75rem;
     font-weight: 600;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   .layer-ref {
     margin-inline-start: auto;
     font-size: 0.75rem;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   .layer-role {
@@ -428,15 +428,15 @@ const SYSTEM_OVERRIDE_SNIPPET = `/* 특정 역할 매핑만 예외로 덮어쓰�
     gap: 0.375rem;
     align-content: start;
     padding: 1rem 1.125rem;
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
     border-radius: 0.75rem;
   }
 
   .axis-card dt {
     font-size: 0.9375rem;
     font-weight: 600;
-    color: var(--rbui-sys-color-text-normal);
+    color: var(--hkui-sys-color-text-normal);
   }
 
   .axis-card dd {
@@ -451,7 +451,7 @@ const SYSTEM_OVERRIDE_SNIPPET = `/* 특정 역할 매핑만 예외로 덮어쓰�
     margin-top: 0.25rem;
     font-size: 0.875rem;
     line-height: 1.65;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   /* 표는 디자인 시스템 table을 쓰고, 바깥 카드 테두리만 다른 문서의 표와 맞춘다. */
@@ -459,14 +459,14 @@ const SYSTEM_OVERRIDE_SNIPPET = `/* 특정 역할 매핑만 예외로 덮어쓰�
     min-width: 0;
     margin-top: 0.5rem;
     overflow: hidden;
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
-    border-radius: var(--rbui-sys-radius-l);
-    corner-shape: var(--rbui-sys-corner-box);
-    background: var(--rbui-sys-color-surface-raised);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-l);
+    corner-shape: var(--hkui-sys-corner-box);
+    background: var(--hkui-sys-color-surface-raised);
   }
 
-  .naming-table .rbui-table-scroll {
+  .naming-table .hkui-table-scroll {
     border-radius: 0;
   }
 
@@ -475,7 +475,7 @@ const SYSTEM_OVERRIDE_SNIPPET = `/* 특정 역할 매핑만 예외로 덮어쓰�
   }
 
   .naming-table thead th {
-    background: var(--rbui-sys-color-neutral-fill-quiet);
+    background: var(--hkui-sys-color-neutral-fill-quiet);
   }
 
   .naming-table tbody tr:last-child > * {
@@ -500,8 +500,8 @@ const SYSTEM_OVERRIDE_SNIPPET = `/* 특정 역할 매핑만 예외로 덮어쓰�
     align-content: start;
     min-width: 0;
     padding: 1.125rem 1.25rem;
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
     border-radius: 0.75rem;
   }
 

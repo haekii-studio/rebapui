@@ -2,10 +2,10 @@ import type { StageDivided, StageItem, StageMessage } from "../model/sandbox";
 
 /**
  * 무대 iframe 쪽 연결. 세 구현의 견본 문서가 같은 함수를 써서 같은 방식으로 부모와 이야기한다.
- *   - 부모가 보낸 견본 목록(rbui:stage)과 견본 사이 구분선(divided)을 render로 넘긴다. render는 다 그린 뒤 rendered()를 불러
- *     부모에 rbui:rendered(받은 장면 id)를 알린다. 부모는 그 신호를 받고 나서 이 무대를 보인다.
- *   - 견본 높이가 바뀌면 부모에 알린다(rbui:height). 부모는 그만큼 무대를 늘린다.
- *   - 준비되면 rbui:ready를 보내 지금 상태를 받는다.
+ *   - 부모가 보낸 견본 목록(hkui:stage)과 견본 사이 구분선(divided)을 render로 넘긴다. render는 다 그린 뒤 rendered()를 불러
+ *     부모에 hkui:rendered(받은 장면 id)를 알린다. 부모는 그 신호를 받고 나서 이 무대를 보인다.
+ *   - 견본 높이가 바뀌면 부모에 알린다(hkui:height). 부모는 그만큼 무대를 늘린다.
+ *   - 준비되면 hkui:ready를 보내 지금 상태를 받는다.
  * 무대 안의 링크는 이동하지 않는다.
  */
 export function connectStage(
@@ -22,7 +22,7 @@ export function connectStage(
     // offsetHeight는 정수로 반올림되어 바깥 무대와 소수점 아래만큼 어긋나므로 실제 높이를 그대로 보낸다.
     // iframe 문서는 넘침을 숨기므로(stage.css) 올림하지 않아도 스크롤바가 생기지 않는다.
     post({
-      type: "rbui:height",
+      type: "hkui:height",
       height:
         items.getBoundingClientRect().height + parseFloat(paddingTop) + parseFloat(paddingBottom),
     });
@@ -30,14 +30,14 @@ export function connectStage(
 
   addEventListener("message", (event: MessageEvent<StageMessage>) => {
     if (event.origin !== location.origin || event.source !== parent) return;
-    if (event.data?.type === "rbui:stage" && event.data.component === component) {
+    if (event.data?.type === "hkui:stage" && event.data.component === component) {
       const { scene } = event.data;
       // 다 그렸다는 신호 앞에 지금 높이를 먼저 보내, 부모가 무대를 바꾸는 순간 iframe 높이가 맞게 한다.
       render(
         event.data.items,
         () => {
           postHeight();
-          post({ type: "rbui:rendered", scene });
+          post({ type: "hkui:rendered", scene });
         },
         event.data.divided,
       );
@@ -69,5 +69,5 @@ export function connectStage(
     if (stage) stage.dataset.embedded = "";
   }
   if (items) new ResizeObserver(postHeight).observe(items);
-  post({ type: "rbui:ready" });
+  post({ type: "hkui:ready" });
 }

@@ -13,7 +13,7 @@ const SAMPLE = "디자인 시스템 Design System 0123";
     <p class="eyebrow">디자인 토큰</p>
     <h1>글꼴</h1>
     <p class="lead">
-      레바푸이 CSS는 글꼴 이름 목록만 토큰으로 두고, 실제 글꼴 파일 로딩은 쓰는 쪽 프로젝트에
+      Haekii UI CSS는 글꼴 이름 목록만 토큰으로 두고, 실제 글꼴 파일 로딩은 쓰는 쪽 프로젝트에
       맡깁니다. 보기 설정에서 글꼴을 바꿔 아래 견본 문장이 어떻게 달라지는지 바로 확인할 수
       있습니다.
     </p>
@@ -29,10 +29,10 @@ const SAMPLE = "디자인 시스템 Design System 0123";
     <ul class="font-list specimen">
       {FONTS.map((token) => (
         <li>
-          <p class="font-sample" style={`font-family: var(--rbui-sys-${token.name})`}>
+          <p class="font-sample" style={`font-family: var(--hkui-sys-${token.name})`}>
             {SAMPLE}
           </p>
-          <code class="token-name">--rbui-sys-{token.name}</code>
+          <code class="token-name">--hkui-sys-{token.name}</code>
           <span class="token-refs">{[...new Set(refsIn(token.value))].join(" · ")}</span>
         </li>
       ))}
@@ -66,7 +66,7 @@ const SAMPLE = "디자인 시스템 Design System 0123";
     margin: 0;
     font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   h1 {
@@ -79,7 +79,7 @@ const SAMPLE = "디자인 시스템 Design System 0123";
   .lead,
   .section-lead {
     margin: 0;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   .lead {
@@ -101,10 +101,10 @@ const SAMPLE = "디자인 시스템 Design System 0123";
 
   .specimen {
     padding: 1.5rem;
-    border: var(--rbui-sys-border-width-s) var(--rbui-sys-border-style)
-      var(--rbui-sys-color-surface-border);
-    border-radius: var(--rbui-sys-radius-l);
-    corner-shape: var(--rbui-sys-corner-box);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-l);
+    corner-shape: var(--hkui-sys-corner-box);
   }
 
   .token-name {
@@ -113,7 +113,7 @@ const SAMPLE = "디자인 시스템 Design System 0123";
 
   .token-refs {
     font-size: 0.75rem;
-    color: var(--rbui-sys-color-text-quiet);
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   .font-list {
