@@ -1,4 +1,5 @@
 ---
+import { BrandFox } from "@/shared/ui";
 import AdaptersPlate from "./layers-illustration-adapters.svg";
 import BasePlate from "./layers-illustration-base.svg";
 import ResultPlate from "./layers-illustration.svg";
@@ -10,8 +11,8 @@ const PLATES = [BasePlate, AdaptersPlate, ResultPlate];
 <section class="home">
   <div class="intro">
     <h1>
-      <span class="wordmark">
-        <img src="/brand/haekii-ui-symbol.svg" alt="" aria-hidden="true" width="64" height="46" />
+      <span class="wordmark" data-fox-trigger>
+        <BrandFox size="hero" idPrefix="hero-fox" interactive />
         <span>Haekii UI</span>
       </span>
       <span class="title">하나의 CSS, 어느 환경이나 같은 디자인</span>
@@ -60,22 +61,18 @@ const PLATES = [BasePlate, AdaptersPlate, ResultPlate];
     margin: 0;
   }
 
-  /* 여우 컬러 심볼과 타이포 조합. 글자는 테마 색을 따르고 심볼은 고유 색상을 유지한다. */
+  /* 여우 컬러 심볼과 라운드 전용 워드마크 조합. 마우스를 올리거나 누르면 여우가 푸딩처럼 출렁인다. */
   .wordmark {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-    font-size: clamp(2.25rem, 1.75rem + 1.8vw, 3.25rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    gap: 0.8rem;
+    font-family: var(--site-font-brand);
+    font-size: clamp(2.35rem, 1.85rem + 1.8vw, 3.35rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
     line-height: 1.05;
-  }
-
-  .wordmark img {
-    display: block;
-    width: auto;
-    height: 0.92em;
-    flex: none;
+    cursor: pointer;
+    user-select: none;
   }
 
   .title {

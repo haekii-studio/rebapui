@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/base-layout.astro";
-import { Icon } from "@/shared/ui";
+import { BrandFox, Icon } from "@/shared/ui";
 import { SITE_SECTIONS, sectionOf } from "@/shared/config/site-nav";
 import SiteNavList from "./site-nav-list.astro";
 import ViewSettings from "./view-settings.astro";
@@ -44,15 +44,8 @@ const sectionNav = section?.nav ?? [];
         >
           <Icon name="menu" />
         </button>
-        <a class="brand" href="/" aria-label="Haekii UI 첫 화면">
-          <img
-            class="brand-mark"
-            src="/brand/haekii-ui-symbol.svg"
-            alt=""
-            aria-hidden="true"
-            width="32"
-            height="23"
-          />
+        <a class="brand" href="/" aria-label="Haekii UI 첫 화면" data-fox-trigger>
+          <BrandFox size="header" idPrefix="header-fox" />
           <span class="brand-name">Haekii UI</span>
         </a>
       </div>
@@ -490,20 +483,18 @@ const sectionNav = section?.nav ?? [];
   .brand {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    gap: 0.45rem;
     white-space: nowrap;
     color: inherit;
     text-decoration: none;
   }
 
-  /* 해키 여우 컬러 심볼. 라이트·다크 배경 모두에서 브랜드 고유 색상을 유지한다. */
-  .brand-mark {
-    display: block;
-    width: auto;
-    height: 1.5rem;
-    flex: none;
+  .brand-name {
+    font-family: var(--site-font-brand);
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1;
   }
 
   main {

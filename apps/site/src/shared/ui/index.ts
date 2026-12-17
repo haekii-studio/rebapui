@@ -1,3 +1,4 @@
+export { default as BrandFox } from "./brand-fox.astro";
 export { default as CodeBlock } from "./code-block.astro";
 export { default as DocArticle } from "./doc-article.astro";
 export { default as DocDiagram } from "./doc-diagram.astro";

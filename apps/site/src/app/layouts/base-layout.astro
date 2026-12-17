@@ -40,6 +40,11 @@ const { title = "Haekii UI" } = Astro.props;
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Haekii UI 워드마크 전용 라운드 글꼴. 실제 쓰는 8글자만 서브셋으로 받아 부담을 최소화한다. -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&text=Haekii+UI&display=swap"
+    />
     <style is:inline data-site-fonts set:html={FONT_CSS} />
     <script is:inline define:vars={{ PREFERENCES }}>
       // 첫 그림 전에 고른 컬러 스킴·테마·배율·글꼴을 루트에 적용해 깜빡임을 막는다. 값이 없으면 기본값을 따른다.

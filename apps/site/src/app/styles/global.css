@@ -14,6 +14,7 @@
    * 바탕은 html에도 칠해, 문서가 짧거나 전환 중에도 테마 바탕색이 화면 전체에 보이게 한다.
    */
   html {
+    --site-font-brand: "Fredoka", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
     scrollbar-gutter: stable;
     background: var(--hkui-sys-color-surface-default);
   }
