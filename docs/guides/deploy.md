@@ -1,6 +1,6 @@
 # 배포
 
-확인 사이트(`apps/site`)는 GitHub Pages(`https://ui.haekii.org`)로, 공개 패키지(`@haekii-studio/ui-*`)는 npm으로 배포합니다. 패키지 이름·스코프·메타데이터 기준은 ADR 0022 · 0052 · 0053을 봅니다.
+확인 사이트(`apps/site`)는 GitHub Pages(`https://ui.haekii.org`)로, 공개 패키지 3종(`@haekii-studio/ui`, `@haekii-studio/ui-react`, `@haekii-studio/ui-angular`)은 npm으로 배포합니다. 패키지 이름·스코프·통합 기준은 ADR 0022 · 0052 · 0053 · 0054를 봅니다.
 
 ## 사이트 배포 방식 (GitHub Pages)
 
@@ -26,7 +26,7 @@
 
 문제가 생기면 문제 커밋을 `git revert`해 `main`에 푸시하거나, GitHub Actions의 이전 성공 `Deploy Pages` 실행을 다시 배포합니다.
 
-## npm 패키지 배포 (`@haekii-studio/ui-*`)
+## npm 패키지 배포 (`@haekii-studio/ui`, `ui-react`, `ui-angular`)
 
 공개 대상 패키지(`packages/*`)는 `.github/workflows/publish.yml`이 **npm Trusted Publishing(GitHub Actions OIDC)**과 Provenance를 사용해 장기 토큰 없이 배포합니다.
 

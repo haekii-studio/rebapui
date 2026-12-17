@@ -1,6 +1,6 @@
 # 토큰 · 테마 · 재질 레퍼런스
 
-`@haekii-studio/ui-styles`는 3계층 토큰 파이프라인으로 동작합니다.
+`@haekii-studio/ui`는 3계층 토큰 파이프라인으로 동작합니다.
 
 ```text
 테마 설정값 (--hkui-thm-*) → OKLCH 팔레트 (--hkui-pal-*) → 시스템 토큰 (--hkui-sys-*) → 컴포넌트 (.hkui-*)
@@ -21,22 +21,22 @@
 
 ## 2. 내장 테마 비교 (`default` vs `slate`)
 
-| 설정 변수 (`--hkui-thm-*`)                                | `default`                         | `slate` (`@haekii-studio/ui-styles/themes/slate.css`) | 역할                                                 |
-| --------------------------------------------------------- | --------------------------------- | ----------------------------------------------------- | ---------------------------------------------------- |
-| `brand-hue` / `brand-chroma`                              | `255` / `0.015`                   | `255` / `0.015`                                       | 브랜드 색상 각도·채도                                |
-| `neutral-hue` / `neutral-chroma`                          | `265` / `0.003`                   | `265` / `0.003`                                       | 중립 회색 톤·채도                                    |
-| `success-hue` / `warning-hue` / `danger-hue`              | `152` / `72` / `25`               | `152` / `72` / `25`                                   | 상태 색 각도 (`status-chroma: 0.14`)                 |
-| `focus-hue`                                               | `264`                             | `264`                                                 | 키보드 포커스 링 색상 각도                           |
-| `radius-box` / `field` / `selector`                       | `0.875rem` / `0.5rem` / `0.25rem` | `0.875rem` / `0.5rem` / `0.25rem`                     | 박스·입력·선택자 둥글기                              |
-| `corner-box` / `field` / `selector`                       | `squircle` / `round` / `round`    | `squircle` / `round` / `round`                        | 모서리 곡률(`squircle` 미지원 브라우저 자동 폴백)    |
-| `scale-field` / `selector` / `space`                      | `1` / `1` / `1`                   | `0.82` / `0.88` / `0.85`                              | 밀도 배수(글자 크기 유지)                            |
-| `border-width` / `border-strength`                        | `1px` / `16%`                     | `1px` / `16%`                                         | 테두리 두께·진하기(60%+ 시 3:1 이상)                 |
-| `shadow-strength`                                         | `24%`                             | `24%`                                                 | 떠 있는 면 그림자 강도                               |
-| `depth`                                                   | `raised`                          | `raised`                                              | `raised`(그림자) \| `flat`(선 구분)                  |
-| `material`                                                | `frost`                           | `frost`                                               | 떠 있는 면 기본 재질(`solid` \| `frost` \| `glass`)  |
-| `glass-opacity`                                           | `84%`                             | `84%`                                                 | `frost` 오버레이 불투명도(다크는 자동 `-4%` 보정)    |
-| `noise`                                                   | `off`                             | `off`                                                 | `on` 설정 시 채움 요소에 `soft-light` 미세 입자 질감 |
-| `font-sans` / `font-mono` / `font-heading` / `font-latin` | Pretendard Variable + system-ui   | 동일                                                  | 글꼴 스택 (`latin` 지정 시 영문·숫자 우선 적용)      |
+| 설정 변수 (`--hkui-thm-*`)                                | `default`                         | `slate` (`@haekii-studio/ui/themes/slate.css`) | 역할                                                 |
+| --------------------------------------------------------- | --------------------------------- | ---------------------------------------------- | ---------------------------------------------------- |
+| `brand-hue` / `brand-chroma`                              | `255` / `0.015`                   | `255` / `0.015`                                | 브랜드 색상 각도·채도                                |
+| `neutral-hue` / `neutral-chroma`                          | `265` / `0.003`                   | `265` / `0.003`                                | 중립 회색 톤·채도                                    |
+| `success-hue` / `warning-hue` / `danger-hue`              | `152` / `72` / `25`               | `152` / `72` / `25`                            | 상태 색 각도 (`status-chroma: 0.14`)                 |
+| `focus-hue`                                               | `264`                             | `264`                                          | 키보드 포커스 링 색상 각도                           |
+| `radius-box` / `field` / `selector`                       | `0.875rem` / `0.5rem` / `0.25rem` | `0.875rem` / `0.5rem` / `0.25rem`              | 박스·입력·선택자 둥글기                              |
+| `corner-box` / `field` / `selector`                       | `squircle` / `round` / `round`    | `squircle` / `round` / `round`                 | 모서리 곡률(`squircle` 미지원 브라우저 자동 폴백)    |
+| `scale-field` / `selector` / `space`                      | `1` / `1` / `1`                   | `0.82` / `0.88` / `0.85`                       | 밀도 배수(글자 크기 유지)                            |
+| `border-width` / `border-strength`                        | `1px` / `16%`                     | `1px` / `16%`                                  | 테두리 두께·진하기(60%+ 시 3:1 이상)                 |
+| `shadow-strength`                                         | `24%`                             | `24%`                                          | 떠 있는 면 그림자 강도                               |
+| `depth`                                                   | `raised`                          | `raised`                                       | `raised`(그림자) \| `flat`(선 구분)                  |
+| `material`                                                | `frost`                           | `frost`                                        | 떠 있는 면 기본 재질(`solid` \| `frost` \| `glass`)  |
+| `glass-opacity`                                           | `84%`                             | `84%`                                          | `frost` 오버레이 불투명도(다크는 자동 `-4%` 보정)    |
+| `noise`                                                   | `off`                             | `off`                                          | `on` 설정 시 채움 요소에 `soft-light` 미세 입자 질감 |
+| `font-sans` / `font-mono` / `font-heading` / `font-latin` | Pretendard Variable + system-ui   | 동일                                           | 글꼴 스택 (`latin` 지정 시 영문·숫자 우선 적용)      |
 
 > **커스텀 테마 작성 규칙**: 새 `[data-hkui-theme="<name>"]`을 정의할 때는 위 `--hkui-thm-*` 변수 **전체**를 빠짐없이 선언해야 중첩 영역에서 바깥 테마 값이 새지 않습니다.
 

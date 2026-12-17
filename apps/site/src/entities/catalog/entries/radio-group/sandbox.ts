@@ -1,6 +1,6 @@
 // 라디오 그룹 샌드박스. 크기·방향은 디자인 시스템 계약(CSS 머리말)에서 조작을 만들고,
 // 여기서는 이름표, 비활성, 견본 선택지, 쓰임 장면만 적는다.
-import contract, { type Contract } from "@haekii-studio/ui-styles/contract";
+import contract, { type Contract } from "@haekii-studio/ui/contract";
 import { SIZE_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 

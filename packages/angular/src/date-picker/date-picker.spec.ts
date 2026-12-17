@@ -3,8 +3,8 @@ import { TestBed } from "@angular/core/testing";
 import { By } from "@angular/platform-browser";
 import axe from "axe-core";
 import { userEvent } from "vitest/browser";
-import { formatter, parseIso, toIso, today } from "@haekii-studio/ui-core/date";
-import { configureIcons, resetIcons } from "@haekii-studio/ui-core/icons";
+import { formatter, parseIso, toIso, today } from "@haekii-studio/ui/core/date";
+import { configureIcons, resetIcons } from "@haekii-studio/ui/core/icons";
 import { HkuiDatePicker } from "./date-picker";
 
 // 팝업은 화면에 고정해 띄우므로(strategy: fixed) 스크롤로 끌어올 수 없다. 실제 크기로 그려 화면 안에 놓이게 디자인 시스템 CSS를 불러온다.

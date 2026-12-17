@@ -5,13 +5,13 @@ import {
   EMPTY_STATE_KINDS,
   EMPTY_STATE_STYLE_META,
   EMPTY_STATE_STYLES,
-} from "@haekii-studio/ui-assets/empty-state";
+} from "@haekii-studio/ui/assets/empty-state";
 import { EMPTY_STATE_GUIDE } from "@/entities/catalog";
 import { emptyStateAssetUrl } from "@/shared/lib/empty-state-art";
 import { CodeBlock } from "@/shared/ui";
 import { ComponentDoc } from "@/widgets/component-doc";
 
-// 빈 상태 문서. 틀과 예시는 공통 위젯이 그리고, 그 아래에 @haekii-studio/ui-assets의 일러스트 45장을 스타일별로 늘어놓는다.
+// 빈 상태 문서. 틀과 예시는 공통 위젯이 그리고, 그 아래에 @haekii-studio/ui의 일러스트 45장을 스타일별로 늘어놓는다.
 const IMPLS = {
   wc: { name: "hkui-empty-state" },
   react: { name: "EmptyState" },
@@ -32,20 +32,20 @@ const PANELS = EMPTY_STATE_STYLES.map((style) => ({
 }));
 
 const USAGE = `// 그림은 파일 단위로 가져온다. 쓰는 그림만 번들에 실린다.
-import searchArt from "@haekii-studio/ui-assets/empty-state/drawing/search-01.webp";
+import searchArt from "@haekii-studio/ui/assets/empty-state/drawing/search-01.webp";
 
 // 목록·경로·시드 고르기는 그림 없이 글자만 싣는다.
 import {
   EMPTY_STATE_ASSETS,
   emptyStateAssetSpecifier,
   pickEmptyStateVariant,
-} from "@haekii-studio/ui-assets/empty-state";
+} from "@haekii-studio/ui/assets/empty-state";
 
 const variant = pickEmptyStateVariant("projects"); // 1 | 2 | 3, 같은 시드는 늘 같다
 emptyStateAssetSpecifier("modern-3d", "not-found", variant);
-// → "@haekii-studio/ui-assets/empty-state/modern-3d/not-found-0N.webp"`;
+// → "@haekii-studio/ui/assets/empty-state/modern-3d/not-found-0N.webp"`;
 
-const RECOLOR = `import { renderDrawingRecolorFilterSvg } from "@haekii-studio/ui-assets/empty-state";
+const RECOLOR = `import { renderDrawingRecolorFilterSvg } from "@haekii-studio/ui/assets/empty-state";
 
 // 드로잉 그림의 선과 포인트 색을 따로 바꾼다. 필터 SVG를 문서에 한 번 넣고 그림에 건다.
 document.body.insertAdjacentHTML(
@@ -61,9 +61,9 @@ document.body.insertAdjacentHTML(
 <section class="asset-gallery" aria-labelledby="empty-state-assets">
   <h2 id="empty-state-assets">일러스트 자산</h2>
   <p class="lead">
-    선택 패키지 <code>@haekii-studio/ui-assets</code>가 세 아트 스타일 × 다섯 상태 × 세 종류, 모두
-    45장의 투명 바탕 WebP(640×427)를 냅니다. 핵심 패키지에는 그림이 들어 있지 않고, 쓰는 화면에
-    필요한 그림만 파일 단위로 가져옵니다.
+    선택 패키지 <code>@haekii-studio/ui</code>가 세 아트 스타일 × 다섯 상태 × 세 종류, 모두 45장의
+    투명 바탕 WebP(640×427)를 냅니다. 핵심 패키지에는 그림이 들어 있지 않고, 쓰는 화면에 필요한
+    그림만 파일 단위로 가져옵니다.
   </p>
   <CodeBlock code={USAGE} lang="ts" />
 

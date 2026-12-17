@@ -1,5 +1,5 @@
 import { DestroyRef, Directive, effect, ElementRef, inject, input } from "@angular/core";
-import { connect, machine, TOOLTIP_DEFAULTS } from "@haekii-studio/ui-core/tooltip";
+import { connect, machine, TOOLTIP_DEFAULTS } from "@haekii-studio/ui/core/tooltip";
 import { createZagMachine, spreadAttrs } from "../shared/zag";
 
 let nextId = 0;
@@ -7,7 +7,7 @@ let nextId = 0;
 /**
  * 툴팁. 버튼·링크처럼 초점을 받는 원래 요소에 붙여, 마우스를 올리거나 키보드 초점이 가면 그 위에 짧은 설명을 띄운다.
  * 설명 면(.hkui-tooltip)과 위치 잡는 틀(.hkui-tooltip-positioner)을 요소 바로 뒤에 만들어 두고,
- * 열고 닫기·지연·위치 계산(Floating UI)·aria-describedby 연결은 `@haekii-studio/ui-core`의 Zag.js 툴팁 기계가 맡는다.
+ * 열고 닫기·지연·위치 계산(Floating UI)·aria-describedby 연결은 `@haekii-studio/ui`의 Zag.js 툴팁 기계가 맡는다.
  * 웹 컴포넌트·React와 같은 기계와 같은 마크업이다.
  *
  * @example

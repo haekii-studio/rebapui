@@ -1,6 +1,6 @@
-import type { Contract } from "@haekii-studio/ui-styles/contract";
+import type { Contract } from "@haekii-studio/ui/contract";
 import { useCallback, type DialogHTMLAttributes, type ReactNode, type Ref } from "react";
-import { attachSheetGestures } from "@haekii-studio/ui-core/sheet-gestures";
+import { attachSheetGestures } from "@haekii-studio/ui/core/sheet-gestures";
 
 type BottomSheetContract = Contract["bottomSheet"];
 

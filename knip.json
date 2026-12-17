@@ -8,17 +8,8 @@
       "entry": ["src/pages/**/*.astro"],
       "ignoreDependencies": ["@haekii/app-preview-angular"]
     },
-    "packages/styles": {
-      "entry": ["scripts/*.mjs"]
-    },
-    "packages/assets": {
-      "entry": ["src/**/*.test.ts"]
-    },
-    "packages/core": {
-      "entry": ["src/**/*.test.ts"]
-    },
-    "packages/web-components": {
-      "entry": ["src/**/*.test.ts"]
+    "packages/ui": {
+      "entry": ["scripts/*.mjs", "src/**/*.test.ts"]
     },
     "packages/react": {
       "entry": ["scripts/*.mjs", "src/**/*.test.tsx"]

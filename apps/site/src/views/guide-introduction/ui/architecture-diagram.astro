@@ -1,9 +1,10 @@
 ---
-// 쓰는 사람이 고르는 패키지와 함께 들어오는 공통 기반. 위는 환경마다 하나를 고르는 구현, 아래는 어느 구현이든 같이 쓰는 기반이다.
+// 쓰는 사람이 고르는 패키지 3종과 공통 기반. 웹 컴포넌트·CDN은 @haekii-studio/ui 하나로 끝내고,
+// 리액트·앵귤러 패키지는 @haekii-studio/ui를 공통 기반으로 함께 쓴다.
 import { DocDiagram } from "@/shared/ui";
 
 const PICKS = [
-  { title: "웹 컴포넌트", code: "@haekii-studio/ui-web-components", sub: "HTML에서 바로" },
+  { title: "웹 컴포넌트 · CDN", code: "@haekii-studio/ui", sub: "HTML에서 바로" },
   { title: "리액트", code: "@haekii-studio/ui-react", sub: "React 컴포넌트" },
   { title: "앵귤러", code: "@haekii-studio/ui-angular", sub: "Angular 디렉티브" },
 ];
@@ -15,9 +16,9 @@ const WIDTH = PICKS.length * PICK_W + (PICKS.length - 1) * PICK_GAP;
 
 <DocDiagram>
   <svg
-    viewBox={`0 0 ${WIDTH} 284`}
+    viewBox={`0 0 ${WIDTH} 214`}
     role="img"
-    aria-label="패키지 구성도. 쓰는 환경에 맞춰 웹 컴포넌트, 리액트, 앵귤러 패키지 가운데 하나를 고릅니다. 어느 것을 골라도 공통 스타일과 토큰 패키지가 함께 들어와 같은 디자인과 테마, 접근성을 냅니다. 일러스트와 아바타 패키지는 필요할 때만 더합니다."
+    aria-label="패키지 구성도. 쓰는 환경에 맞춰 웹 컴포넌트·CDN(@haekii-studio/ui), 리액트(@haekii-studio/ui-react), 앵귤러(@haekii-studio/ui-angular) 가운데 하나를 고릅니다. 어느 것을 골라도 @haekii-studio/ui의 공통 스타일, 토큰, 코어, 에셋이 함께 들어와 같은 디자인과 테마, 접근성을 냅니다."
   >
     <defs>
       <marker
@@ -59,18 +60,10 @@ const WIDTH = PICKS.length * PICK_W + (PICKS.length - 1) * PICK_GAP;
 
     <rect class="dg-brand" x="0" y="140" width={WIDTH} height="64" rx="10"></rect>
     <text class="dg-title dg-on-brand" x={WIDTH / 2} y="167" text-anchor="middle">
-      공통 스타일과 토큰
+      공통 스타일 · 코어 · 에셋
     </text>
     <text class="dg-quiet dg-on-brand" x={WIDTH / 2} y="188" text-anchor="middle">
-      @haekii-studio/ui-styles · 같은 디자인 · 테마 · 접근성
-    </text>
-
-    <rect class="dg-lowered dg-dash" x="0" y="220" width={WIDTH} height="64" rx="10"></rect>
-    <text class="dg-title" x={WIDTH / 2} y="247" text-anchor="middle">
-      선택 일러스트 · 아바타
-    </text>
-    <text class="dg-quiet" x={WIDTH / 2} y="268" text-anchor="middle">
-      @haekii-studio/ui-assets · 필요할 때 추가
+      @haekii-studio/ui · CSS · 테마 · Zag 코어 · 아이콘 · 일러스트 · 아바타
     </text>
   </svg>
 </DocDiagram>

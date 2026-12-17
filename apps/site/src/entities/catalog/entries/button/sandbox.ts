@@ -1,12 +1,12 @@
 // 버튼 작업대. 색·스타일·크기·켜고 끄는 속성은 디자인 시스템 계약(CSS 머리말)에서 조작을 만들고,
 // 여기서는 화면에 붙일 이름표, 계약 밖의 조작(비활성·링크·아이콘·전체 너비·텍스트), 프리셋만 적는다.
-import type { IconName } from "@haekii-studio/ui-assets/icons";
-import contract, { type Contract } from "@haekii-studio/ui-styles/contract";
+import type { IconName } from "@haekii-studio/ui/assets/icons";
+import contract, { type Contract } from "@haekii-studio/ui/contract";
 import { COLOR_LABEL, MATERIAL_LABEL, SIZE_LABEL, VARIANT_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
 /**
- * 미리보기에 쓰는 자체 아이콘(@haekii-studio/ui-assets/icons) 이름. 버튼의 앞 장식(leading)·아이콘 전용(only)과 콜아웃 앞 아이콘(note)이다.
+ * 미리보기에 쓰는 자체 아이콘(@haekii-studio/ui/assets/icons) 이름. 버튼의 앞 장식(leading)·아이콘 전용(only)과 콜아웃 앞 아이콘(note)이다.
  * 세 미리보기가 이 목록을 받아 그리므로, 아이콘이 더 필요하면 여기에 더한다.
  */
 export const BUTTON_ICONS = {

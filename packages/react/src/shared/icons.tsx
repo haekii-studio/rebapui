@@ -1,5 +1,5 @@
-// 컴포넌트가 그리는 기본 아이콘(`@haekii-studio/ui-core/icons`)을 React에서 쓰는 내부 도우미. 공개 내보내기(index.ts)에 넣지 않는다.
-import { getIconSvg, subscribeIcons, type IconSlot } from "@haekii-studio/ui-core/icons";
+// 컴포넌트가 그리는 기본 아이콘(`@haekii-studio/ui/core/icons`)을 React에서 쓰는 내부 도우미. 공개 내보내기(index.ts)에 넣지 않는다.
+import { getIconSvg, subscribeIcons, type IconSlot } from "@haekii-studio/ui/core/icons";
 import { useSyncExternalStore } from "react";
 
 /**

@@ -1,4 +1,4 @@
-import { getStatusIconSlot } from "@haekii-studio/ui-core/icons";
+import { getStatusIconSlot } from "@haekii-studio/ui/core/icons";
 import {
   connect,
   createHkuiToastStore,
@@ -9,8 +9,8 @@ import {
   type Options,
   type HkuiToastMeta,
   type Store,
-} from "@haekii-studio/ui-core/toast";
-import type { Contract } from "@haekii-studio/ui-styles/contract";
+} from "@haekii-studio/ui/core/toast";
+import type { Contract } from "@haekii-studio/ui/contract";
 import { normalizeProps, useMachine } from "@zag-js/react";
 import {
   createContext,
@@ -77,7 +77,7 @@ type ToastData = Options<string> & { id: string };
  * 토스트 알림판. 앱을 한 번 감싸 두면 안쪽 어디서든 useToast()로 결과 알림을 띄운다.
  * 웹 컴포넌트(`<hkui-toaster>`)와 같이 알림판(.hkui-toaster)을 처음부터 popover로 띄워 두고 aria-live="polite"로 읽힌다.
  * 새 토스트는 아래에 쌓이고, 알림판에 마우스를 올리거나 초점이 들어가 있는 동안에는 모든 토스트가 기다린다.
- * 대기열·쌓기·멈추기·닫기는 `@haekii-studio/ui-core`의 Zag.js 토스트 기계가, 생김새는 디자인 시스템 CSS가 맡는다.
+ * 대기열·쌓기·멈추기·닫기는 `@haekii-studio/ui`의 Zag.js 토스트 기계가, 생김새는 디자인 시스템 CSS가 맡는다.
  */
 export function ToastProvider({ label = "알림", children }: ToastProviderProps) {
   const [value] = useState<ToastContextValue>(() => ({

@@ -61,4 +61,4 @@
 | `divider`            | `<hkui-divider>`                       | `Divider`                                  | `HkuiDivider`                                              | `orientation="horizontal\|vertical"`, `variant="solid\|dashed\|dotted\|wavy"`, `decorative`                      |
 | `avatar`             | `<hkui-avatar>`, `<hkui-avatar-group>` | `Avatar`, `AvatarGroup`                    | `HkuiAvatar`, `HkuiAvatarGroup`                            | `src`, `name`, `initials`, `color`, `size="xs\|s\|m\|l\|xl"`, `shape="circle\|rounded"`                          |
 
-> React/Web Components 전체 타입·속성 기계 판독 파일: `@haekii-studio/ui-web-components/llms.txt`, `@haekii-studio/ui-react/api.json`.
+> React/Web Components 전체 타입·속성 기계 판독 파일: `@haekii-studio/ui/llms.txt`, `@haekii-studio/ui-react/api.json`.

@@ -7,7 +7,7 @@ import {
   TABS_ICONS,
   type TabsIcon,
 } from "@/entities/catalog";
-import type { IconName } from "@haekii-studio/ui-assets/icons";
+import type { IconName } from "@haekii-studio/ui/assets/icons";
 import { iconSvg } from "@/shared/lib/icon-svg";
 
 type IconData = ReturnType<typeof iconSvg>;

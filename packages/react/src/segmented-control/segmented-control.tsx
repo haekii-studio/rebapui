@@ -1,4 +1,4 @@
-import type { Contract } from "@haekii-studio/ui-styles/contract";
+import type { Contract } from "@haekii-studio/ui/contract";
 import { useId, useState, type CSSProperties } from "react";
 
 type SegmentedControlContract = Contract["segmentedControl"];

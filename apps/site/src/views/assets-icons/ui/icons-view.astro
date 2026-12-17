@@ -1,15 +1,15 @@
 ---
-import { EMPTY_STATE_ASSETS } from "@haekii-studio/ui-assets/empty-state";
+import { EMPTY_STATE_ASSETS } from "@haekii-studio/ui/assets/empty-state";
 import {
   ICON_CATEGORIES,
   ICON_CATEGORY_LABELS,
   ICONS,
   renderIconSvg,
-} from "@haekii-studio/ui-assets/icons";
+} from "@haekii-studio/ui/assets/icons";
 import { emptyStateAssetUrl } from "@/shared/lib/empty-state-art";
 import { CodeBlock, DocArticle, Icon } from "@/shared/ui";
 
-// 아이콘 목록·분류·검색어는 모두 @haekii-studio/ui-assets/icons에서 읽는다. 여기에 옮겨 적지 않는다.
+// 아이콘 목록·분류·검색어는 모두 @haekii-studio/ui/assets/icons에서 읽는다. 여기에 옮겨 적지 않는다.
 // 빌드 때 기본 표현(선)으로 80종을 모두 그려 두고, 표현·굵기·크기는 아래 스크립트가 같은 패키지로 다시 그린다.
 const GROUPS = ICON_CATEGORIES.map((category) => ({
   category,
@@ -34,7 +34,7 @@ const SEARCH_ART = EMPTY_STATE_ASSETS.find(
   (asset) => asset.style === "drawing" && asset.kind === "search" && asset.variant === 1,
 )!;
 
-const USAGE = `import { renderIconSvg } from "@haekii-studio/ui-assets/icons";
+const USAGE = `import { renderIconSvg } from "@haekii-studio/ui/assets/icons";
 
 // 크기를 주지 않으면 바깥 CSS 크기를 따르고, 색은 글자색(currentColor)을 따릅니다.
 button.innerHTML = renderIconSvg("search", { variant: "duotone", size: 20 });
@@ -322,9 +322,9 @@ const alert = renderIconSvg("alert-circle", { label: "오류" });`;
     renderIconSvg,
     type IconName,
     type IconVariant,
-  } from "@haekii-studio/ui-assets/icons";
+  } from "@haekii-studio/ui/assets/icons";
 
-  // 컴포넌트 기본 아이콘(@haekii-studio/ui-core/icons)의 자리 중 이 아이콘이 맡는 자리.
+  // 컴포넌트 기본 아이콘(@haekii-studio/ui/core/icons)의 자리 중 이 아이콘이 맡는 자리.
   const CORE_SLOT: Partial<Record<IconName, string>> = {
     calendar: "calendar",
     close: "close",
@@ -385,8 +385,8 @@ const alert = renderIconSvg("alert-circle", { label: "오류" });`;
     const codeFor = (kind: CopyKind, name: IconName) => {
       if (kind === "svg") return renderIconSvg(name, options());
       if (kind === "ts")
-        return `import { renderIconSvg } from "@haekii-studio/ui-assets/icons";\n\nconst svg = renderIconSvg("${name}", ${optionsCode()});`;
-      return `import { renderIconSvg } from "@haekii-studio/ui-assets/icons";\nimport { configureIcons } from "@haekii-studio/ui-core/icons";\n\nconfigureIcons({ "${CORE_SLOT[name]}": renderIconSvg("${name}", ${optionsCode()}) });`;
+        return `import { renderIconSvg } from "@haekii-studio/ui/assets/icons";\n\nconst svg = renderIconSvg("${name}", ${optionsCode()});`;
+      return `import { renderIconSvg } from "@haekii-studio/ui/assets/icons";\nimport { configureIcons } from "@haekii-studio/ui/core/icons";\n\nconfigureIcons({ "${CORE_SLOT[name]}": renderIconSvg("${name}", ${optionsCode()}) });`;
     };
 
     const filter = () => {

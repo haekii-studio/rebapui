@@ -1,5 +1,5 @@
 // 미리보기에 놓인 아바타 예시를 구현마다 옮겨 쓸 코드로 바꾼다. 사진 주소는 짧은 예시 주소로 적는다.
-import contract from "@haekii-studio/ui-styles/contract";
+import contract from "@haekii-studio/ui/contract";
 import type { Values } from "../../model/sandbox";
 import type { Impl } from "../../model/types";
 import {

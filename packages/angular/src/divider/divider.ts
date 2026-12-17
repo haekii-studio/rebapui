@@ -1,5 +1,5 @@
 import { booleanAttribute, computed, Directive, ElementRef, inject, input } from "@angular/core";
-import type { Contract } from "@haekii-studio/ui-styles/contract";
+import type { Contract } from "@haekii-studio/ui/contract";
 
 type DividerContract = Contract["divider"];
 

@@ -1,4 +1,4 @@
-import type { Contract } from "@haekii-studio/ui-styles/contract";
+import type { Contract } from "@haekii-studio/ui/contract";
 import { useId, useState } from "react";
 
 type RadioGroupContract = Contract["radioGroup"];

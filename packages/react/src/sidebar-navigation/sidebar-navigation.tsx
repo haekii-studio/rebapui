@@ -1,4 +1,4 @@
-import type { Contract } from "@haekii-studio/ui-styles/contract";
+import type { Contract } from "@haekii-studio/ui/contract";
 import { useId, type HTMLAttributes, type ReactElement, type ReactNode } from "react";
 import { mergeProps, renderWithElement } from "../shared/merge-props.js";
 

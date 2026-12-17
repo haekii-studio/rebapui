@@ -2,7 +2,7 @@ import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import axe from "axe-core";
 import { userEvent } from "vitest/browser";
-import { configureIcons, resetIcons } from "@haekii-studio/ui-core/icons";
+import { configureIcons, resetIcons } from "@haekii-studio/ui/core/icons";
 import { HkuiToaster, HkuiToastService } from "./toast";
 
 @Component({

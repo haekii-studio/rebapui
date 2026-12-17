@@ -1,4 +1,4 @@
-import type { Contract } from "@haekii-studio/ui-styles/contract";
+import type { Contract } from "@haekii-studio/ui/contract";
 import { useEffect, useRef, type InputHTMLAttributes } from "react";
 
 type CheckboxContract = Contract["checkbox"];

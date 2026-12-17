@@ -1,11 +1,11 @@
 // 사이드바 작업대. 크기·접힌 레일은 디자인 시스템 계약(CSS 머리말)에서 조작을 만들고,
 // 여기서는 이름표, 접는 묶음·배지·하위 메뉴·비활성 항목·머리말과 푸터 켜기, 예시 메뉴, 프리셋만 적는다.
-import type { IconName } from "@haekii-studio/ui-assets/icons";
-import contract, { type Contract } from "@haekii-studio/ui-styles/contract";
+import type { IconName } from "@haekii-studio/ui/assets/icons";
+import contract, { type Contract } from "@haekii-studio/ui/contract";
 import { SIZE_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
-/** 항목 아이콘. 역할: 자체 아이콘(@haekii-studio/ui-assets/icons) 이름. Angular 견본 앱의 아이콘 묶음도 여기서 읽는다. */
+/** 항목 아이콘. 역할: 자체 아이콘(@haekii-studio/ui/assets/icons) 이름. Angular 견본 앱의 아이콘 묶음도 여기서 읽는다. */
 export const SIDEBAR_NAVIGATION_ICONS = {
   overview: "grid",
   schedule: "calendar",

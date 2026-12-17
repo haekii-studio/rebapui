@@ -1,4 +1,4 @@
-import type { IconName } from "@haekii-studio/ui-assets/icons";
+import type { IconName } from "@haekii-studio/ui/assets/icons";
 import { CATEGORIES } from "./categories";
 import { COMPONENTS } from "./components";
 
@@ -94,7 +94,7 @@ export const SITE_SECTIONS: readonly SiteSection[] = [
     href: "/assets/overview/",
     icon: "shapes",
     match: ["/assets/"],
-    // 선택 패키지 @haekii-studio/ui-assets의 묶음. 묶음이 늘면 같은 규칙으로 항목을 더한다(ADR 0050).
+    // 선택 패키지 @haekii-studio/ui의 묶음. 묶음이 늘면 같은 규칙으로 항목을 더한다(ADR 0050).
     nav: [
       { group: "시작하기", items: [{ href: "/assets/overview/", label: "개요", icon: "book" }] },
       {

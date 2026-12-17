@@ -25,19 +25,13 @@ export default defineConfig({
     // 세 구현 패키지의 api.json(속성 표 데이터)과 소스를 개발 서버에서도 묶어 읽는다.
     // 묶지 않으면 Node가 JSON·TS를 일반 모듈로 불러오려다 실패한다.
     ssr: {
-      noExternal: [
-        "@haekii-studio/ui-web-components",
-        "@haekii-studio/ui-react",
-        "@haekii-studio/ui-angular",
-        "@haekii-studio/ui-styles",
-        "@haekii-studio/ui-core",
-      ],
+      noExternal: ["@haekii-studio/ui", "@haekii-studio/ui-react", "@haekii-studio/ui-angular"],
     },
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "src"),
         // 토큰 문서가 테마·sys 원본 CSS를 글로 옮겨 적지 않고 빌드 때 읽어 그리도록 원본 폴더를 연다.
-        "@hkui-styles-src": path.resolve(__dirname, "../../packages/styles/src/css"),
+        "@hkui-styles-src": path.resolve(__dirname, "../../packages/ui/src/styles"),
       },
     },
   },

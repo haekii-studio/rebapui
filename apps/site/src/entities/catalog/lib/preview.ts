@@ -1,6 +1,6 @@
 // 카드에 놓을 컴포넌트 기본 모습. 작업대 첫 프리셋의 웹 컴포넌트 코드를 그대로 HTML로 쓴다(카드는 iframe 없이 문서에 바로 그린다).
 // 코드가 스크립트로 띄우는 컴포넌트(토스트)처럼 마크업만으로 모습이 안 나오는 것은 여기서 따로 적는다.
-import type { IconName } from "@haekii-studio/ui-assets/icons";
+import type { IconName } from "@haekii-studio/ui/assets/icons";
 import { emptyStateArtUrl } from "@/shared/lib/empty-state-art";
 import { iconSvg } from "@/shared/lib/icon-svg";
 import { SANDBOXES } from "../client";

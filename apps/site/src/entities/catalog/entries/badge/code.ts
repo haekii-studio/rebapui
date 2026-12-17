@@ -1,5 +1,5 @@
 // 미리보기에 놓인 배지 예시를 구현마다 옮겨 쓸 코드로 바꾼다.
-import contract from "@haekii-studio/ui-styles/contract";
+import contract from "@haekii-studio/ui/contract";
 import type { Values } from "../../model/sandbox";
 import type { Impl } from "../../model/types";
 import { badgeText, type BadgeValues } from "./sandbox";

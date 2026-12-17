@@ -1,4 +1,4 @@
-import "@haekii-studio/ui-styles/css";
+import "@haekii-studio/ui/styles.css";
 import { describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";

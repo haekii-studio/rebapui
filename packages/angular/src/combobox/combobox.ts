@@ -6,8 +6,8 @@ import {
   filterComboboxItems,
   machine,
   type Props,
-} from "@haekii-studio/ui-core/combobox";
-import type { Contract } from "@haekii-studio/ui-styles/contract";
+} from "@haekii-studio/ui/core/combobox";
+import type { Contract } from "@haekii-studio/ui/contract";
 import { createZagMachine, omitAttrs, HkuiSpread } from "../shared/zag";
 
 type ComboboxContract = Contract["combobox"];
@@ -23,7 +23,7 @@ let nextId = 0;
 
 /**
  * 콤보박스. 입력하며 목록을 좁혀 고르는 자동완성이다. 생김새는 디자인 시스템 CSS(.hkui-combobox)가,
- * 키보드 이동·강조·열고 닫기·위치 계산·ARIA 연결은 `@haekii-studio/ui-core`의 Zag.js 콤보박스 기계가 맡는다.
+ * 키보드 이동·강조·열고 닫기·위치 계산·ARIA 연결은 `@haekii-studio/ui`의 Zag.js 콤보박스 기계가 맡는다.
  * 웹 컴포넌트·React와 같은 기계와 같은 마크업이다.
  *
  * @example

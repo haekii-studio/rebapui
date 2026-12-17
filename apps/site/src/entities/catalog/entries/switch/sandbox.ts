@@ -1,6 +1,6 @@
 // 스위치 작업대. 크기는 디자인 시스템 계약(CSS 머리말)에서 조작을 만들고,
 // 여기서는 이름표, 상태(켜짐·비활성), 라벨, 프리셋만 적는다.
-import contract, { type Contract } from "@haekii-studio/ui-styles/contract";
+import contract, { type Contract } from "@haekii-studio/ui/contract";
 import { SIZE_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 

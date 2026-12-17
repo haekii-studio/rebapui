@@ -1,5 +1,5 @@
-import { getStatusIconSlot } from "@haekii-studio/ui-core/icons";
-import type { Contract } from "@haekii-studio/ui-styles/contract";
+import { getStatusIconSlot } from "@haekii-studio/ui/core/icons";
+import type { Contract } from "@haekii-studio/ui/contract";
 import { Children, isValidElement, type HTMLAttributes, type ReactNode } from "react";
 import { useIconSvg } from "../shared/icons.js";
 

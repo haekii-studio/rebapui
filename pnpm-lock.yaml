@@ -80,12 +80,12 @@ importers:
       '@angular/platform-browser':
         specifier: 22.3.2
         version: 22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
+      '@haekii-studio/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@haekii-studio/ui-angular':
         specifier: workspace:*
         version: link:../../packages/angular/dist/package
-      '@haekii-studio/ui-assets':
-        specifier: workspace:*
-        version: link:../../packages/assets
       rxjs:
         specifier: 7.8.2
         version: 7.8.2
@@ -111,21 +111,15 @@ importers:
       '@astrojs/react':
         specifier: 7.1.9
         version: 7.1.9(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
+      '@haekii-studio/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@haekii-studio/ui-angular':
         specifier: workspace:*
         version: link:../../packages/angular/dist/package
-      '@haekii-studio/ui-assets':
-        specifier: workspace:*
-        version: link:../../packages/assets
       '@haekii-studio/ui-react':
         specifier: workspace:*
         version: link:../../packages/react
-      '@haekii-studio/ui-styles':
-        specifier: workspace:*
-        version: link:../../packages/styles
-      '@haekii-studio/ui-web-components':
-        specifier: workspace:*
-        version: link:../../packages/web-components
       '@iconify-json/simple-icons':
         specifier: 1.2.106
         version: 1.2.106
@@ -163,12 +157,9 @@ importers:
 
   packages/angular:
     dependencies:
-      '@haekii-studio/ui-core':
+      '@haekii-studio/ui':
         specifier: workspace:*
-        version: link:../core
-      '@haekii-studio/ui-styles':
-        specifier: workspace:*
-        version: link:../styles
+        version: link:../ui
       '@zag-js/vanilla':
         specifier: 1.49.0
         version: 1.49.0
@@ -220,57 +211,11 @@ importers:
         version: 5.1.1(@types/node@22.20.7)(@vitest/browser-playwright@5.1.1)(@vitest/ui@5.1.1)(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
     publishDirectory: dist/package
 
-  packages/assets:
-    devDependencies:
-      '@types/node':
-        specifier: 22.20.7
-        version: 22.20.7
-      typescript:
-        specifier: 'catalog:'
-        version: 6.0.3
-      vitest:
-        specifier: 5.1.1
-        version: 5.1.1(@types/node@22.20.7)(@vitest/browser-playwright@5.1.1)(@vitest/ui@5.1.1)(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
-
-  packages/core:
-    dependencies:
-      '@zag-js/combobox':
-        specifier: 1.49.0
-        version: 1.49.0
-      '@zag-js/menu':
-        specifier: 1.49.0
-        version: 1.49.0
-      '@zag-js/popover':
-        specifier: 1.49.0
-        version: 1.49.0
-      '@zag-js/tabs':
-        specifier: 1.49.0
-        version: 1.49.0
-      '@zag-js/toast':
-        specifier: 1.49.0
-        version: 1.49.0
-      '@zag-js/tooltip':
-        specifier: 1.49.0
-        version: 1.49.0
-    devDependencies:
-      '@types/node':
-        specifier: 22.20.7
-        version: 22.20.7
-      typescript:
-        specifier: 'catalog:'
-        version: 6.0.3
-      vitest:
-        specifier: 5.1.1
-        version: 5.1.1(@types/node@22.20.7)(@vitest/browser-playwright@5.1.1)(@vitest/ui@5.1.1)(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
-
   packages/react:
     dependencies:
-      '@haekii-studio/ui-core':
+      '@haekii-studio/ui':
         specifier: workspace:*
-        version: link:../core
-      '@haekii-studio/ui-styles':
-        specifier: workspace:*
-        version: link:../styles
+        version: link:../ui
       '@zag-js/react':
         specifier: 1.49.0
         version: 1.49.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -306,24 +251,33 @@ importers:
         specifier: 2.3.0
         version: 2.3.0(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.1)
 
-  packages/styles:
-    devDependencies:
-      lightningcss:
-        specifier: 1.33.0
-        version: 1.33.0
-
-  packages/web-components:
+  packages/ui:
     dependencies:
-      '@haekii-studio/ui-styles':
-        specifier: workspace:*
-        version: link:../styles
+      '@zag-js/combobox':
+        specifier: 1.49.0
+        version: 1.49.0
+      '@zag-js/menu':
+        specifier: 1.49.0
+        version: 1.49.0
+      '@zag-js/popover':
+        specifier: 1.49.0
+        version: 1.49.0
+      '@zag-js/tabs':
+        specifier: 1.49.0
+        version: 1.49.0
+      '@zag-js/toast':
+        specifier: 1.49.0
+        version: 1.49.0
+      '@zag-js/tooltip':
+        specifier: 1.49.0
+        version: 1.49.0
     devDependencies:
       '@custom-elements-manifest/analyzer':
         specifier: 0.11.0
         version: 0.11.0
-      '@haekii-studio/ui-core':
-        specifier: workspace:*
-        version: link:../core
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
       '@vitest/browser-playwright':
         specifier: 5.1.1
         version: 5.1.1(playwright@1.65.1)(vite@8.3.8(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))(vitest@5.1.1)
@@ -333,6 +287,9 @@ importers:
       axe-core:
         specifier: 4.14.1
         version: 4.14.1
+      lightningcss:
+        specifier: 1.33.0
+        version: 1.33.0
       lit:
         specifier: 3.3.3
         version: 3.3.3

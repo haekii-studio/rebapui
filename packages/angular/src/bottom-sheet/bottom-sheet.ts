@@ -1,6 +1,6 @@
 import { booleanAttribute, Component, DestroyRef, ElementRef, inject, input } from "@angular/core";
-import { attachSheetGestures } from "@haekii-studio/ui-core/sheet-gestures";
-import type { Contract } from "@haekii-studio/ui-styles/contract";
+import { attachSheetGestures } from "@haekii-studio/ui/core/sheet-gestures";
+import type { Contract } from "@haekii-studio/ui/contract";
 
 type BottomSheetContract = Contract["bottomSheet"];
 

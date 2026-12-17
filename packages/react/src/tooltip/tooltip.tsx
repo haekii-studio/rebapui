@@ -1,4 +1,4 @@
-import { connect, machine, TOOLTIP_DEFAULTS } from "@haekii-studio/ui-core/tooltip";
+import { connect, machine, TOOLTIP_DEFAULTS } from "@haekii-studio/ui/core/tooltip";
 import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId, type ReactElement } from "react";
 import { createPortal } from "react-dom";
@@ -17,7 +17,7 @@ export interface TooltipProps {
 
 /**
  * 툴팁. 감싼 요소에 마우스를 올리거나 키보드 초점이 가면 그 위에 짧은 설명을 띄운다.
- * 열고 닫기·지연·위치 계산과 tooltip 역할·aria-describedby 연결은 `@haekii-studio/ui-core`의 Zag.js 툴팁 기계가 맡고,
+ * 열고 닫기·지연·위치 계산과 tooltip 역할·aria-describedby 연결은 `@haekii-studio/ui`의 Zag.js 툴팁 기계가 맡고,
  * 생김새는 디자인 시스템 CSS(.hkui-tooltip)가 맡는다. 감싼 요소에는 여는 데 필요한 속성과 ref를 합쳐 넘긴다.
  */
 export function Tooltip({ content, children, defaultOpen = false }: TooltipProps) {

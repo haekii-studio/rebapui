@@ -1,11 +1,10 @@
 ---
-import stylesPackage from "@haekii-studio/ui-styles/package.json";
-import webComponentsPackage from "@haekii-studio/ui-web-components/package.json";
+import uiPackage from "@haekii-studio/ui/package.json";
 import { CodeBlock, DocPager } from "@/shared/ui";
 
 // 주소의 버전은 패키지 설정에서 읽는다. 배포할 때마다 문서를 고치지 않게 하려는 것이다.
-const SCRIPT_URL = `https://cdn.jsdelivr.net/npm/${webComponentsPackage.name}@${webComponentsPackage.version}/dist/hkui.js`;
-const STYLES_URL = `https://cdn.jsdelivr.net/npm/${stylesPackage.name}@${stylesPackage.version}/dist/hkui.css`;
+const SCRIPT_URL = `https://cdn.jsdelivr.net/npm/${uiPackage.name}@${uiPackage.version}/dist/hkui.js`;
+const STYLES_URL = `https://cdn.jsdelivr.net/npm/${uiPackage.name}@${uiPackage.version}/dist/hkui.css`;
 
 const SCRIPT_SNIPPET = `<!doctype html>
 <html lang="ko">
@@ -39,18 +38,18 @@ const COMPOSITION_SNIPPET = `<form>
   <p>표시 옵션을 고릅니다.</p>
 </hkui-popover>`;
 
-const NPM_SCRIPT_SNIPPET = `pnpm add ${webComponentsPackage.name}
+const NPM_SCRIPT_SNIPPET = `pnpm add ${uiPackage.name}
 
 // 컴포넌트 등록 + 기본 스타일 자동 적용
-import "${webComponentsPackage.name}/hkui.js";
+import "${uiPackage.name}/hkui.js";
 
 // 스타일시트나 추가 테마를 CSS에서 먼저 불러오고 싶을 때
-// @import "${webComponentsPackage.name}/styles.css";`;
+// @import "${uiPackage.name}/styles.css";`;
 
 const STYLES_LINK_SNIPPET = `<link rel="stylesheet" href="${STYLES_URL}" />`;
-const STYLES_NPM_SNIPPET = `npm install ${stylesPackage.name}
+const STYLES_NPM_SNIPPET = `pnpm add ${uiPackage.name}
 
-@import "${stylesPackage.name}/css";`;
+@import "${uiPackage.name}/styles.css";`;
 ---
 
 <article class="wc-doc">

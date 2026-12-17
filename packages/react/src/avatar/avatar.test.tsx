@@ -1,9 +1,9 @@
-import "@haekii-studio/ui-styles/css";
+import "@haekii-studio/ui/styles.css";
 import axe from "axe-core";
 import { describe, expect, it, vi } from "vitest";
 import { render } from "vitest-browser-react";
 import { Avatar, AvatarGroup } from "./avatar";
-import { avatarInitials } from "@haekii-studio/ui-core/initials";
+import { avatarInitials } from "@haekii-studio/ui/core/initials";
 
 // 네트워크 없이 늘 불러와지는 사진과 늘 실패하는 사진.
 const PHOTO =

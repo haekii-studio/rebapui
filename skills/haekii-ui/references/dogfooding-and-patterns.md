@@ -2,11 +2,11 @@
 
 ## 1. 앱 전용 커스텀 테마 만들기
 
-제품마다 고유한 분위기를 주되 대비·접근성·다크 모드는 `@haekii-studio/ui-styles`에 맡깁니다.
+제품마다 고유한 분위기를 주되 대비·접근성·다크 모드는 `@haekii-studio/ui`에 맡깁니다.
 아래처럼 `--hkui-thm-*` 전체를 선언한 테마 파일을 앱에 두고 `data-hkui-theme="<app-theme>"`를 적용합니다.
 
 ```css
-@import "@haekii-studio/ui-styles/css";
+@import "@haekii-studio/ui/styles.css";
 
 @layer theme {
   :root[data-hkui-theme="workspace"],
@@ -65,9 +65,9 @@
 
 실제 앱을 만들면서 `Haekii UI`의 시각 완성도와 컴포넌트 결함을 가장 빠르게 고치는 흐름입니다.
 
-1. **로컬 링크 연동**: 앱의 `package.json`에서 임시로 `link:../Haekii UI/packages/styles`(및 사용 중인 어댑터/에셋)를 연결하거나 `pnpm.overrides`로 로컬 `Haekii UI` 빌드를 바라보게 합니다.
+1. **로컬 링크 연동**: 앱의 `package.json`에서 임시로 `link:../Haekii UI/packages/ui`(및 사용 중인 어댑터/에셋)를 연결하거나 `pnpm.overrides`로 로컬 `Haekii UI` 빌드를 바라보게 합니다.
 2. **원인 위치 판별**:
-   - 여백·테두리 명도·호버 피드백·다크 모드 대비 등 **모양 결함** → `Haekii UI/packages/styles/src/css/`에서 직접 개선 (임시 `!important` 패치 금지).
-   - 키보드 탐색·포커스·ARIA 등 **동작 결함** → `Haekii UI/packages/core` 또는 해당 어댑터에서 수정.
+   - 여백·테두리 명도·호버 피드백·다크 모드 대비 등 **모양 결함** → `Haekii UI/packages/ui/src/styles/`에서 직접 개선 (임시 `!important` 패치 금지).
+   - 키보드 탐색·포커스·ARIA 등 **동작 결함** → `Haekii UI/packages/ui` 또는 해당 어댑터에서 수정.
    - **도메인 특화 UI**(결재선 카드, 조직 전환기 등) → `Haekii UI`에 넣지 않고 앱 로컬 컴포넌트에 유지하되 색상·간격은 `--hkui-sys-*` 토큰만 사용.
 3. **검증 및 환류**: `Haekii UI` 수정 후 `pnpm check`를 통과시키고, 확인 사이트(`apps/site`, `pnpm dev`)에서 라이트·다크·`slate`·`frost` 조합을 육안 확인합니다. 즉시 수정이 어려운 요구는 `haekii-studio/ui` 이슈로 등록해 추적합니다.

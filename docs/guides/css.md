@@ -1,6 +1,6 @@
 # CSS 작성 기준
 
-`packages/styles/src/css/`의 토큰·테마·컴포넌트 CSS를 만들거나 고칠 때 따릅니다. 설계 배경은 `docs/adr/0033-theme-settings-palette-system.md`(층 구조), `docs/adr/0035-unified-token-and-component-vocabulary.md`(용어·축 통일), `docs/adr/0037-theme-material-and-component-override.md`(재질), `docs/adr/0038-pointer-scale-and-bottom-sheet.md`(입력 방식 배수), `docs/adr/0046-bottom-sheet-auto-height.md`(바텀 시트 높이), `docs/adr/0047-shadow-strength-setting.md`(그림자 진하기), `docs/adr/0048-noise-filled-surfaces-and-soft-light-grain.md`(노이즈 적용 범위와 입자), `docs/adr/0050-soft-squircle-icons-and-assets-section.md`(자체 아이콘과 RTL 뒤집기)에 있습니다.
+`packages/ui/src/styles/`의 토큰·테마·컴포넌트 CSS를 만들거나 고칠 때 따릅니다. 설계 배경은 `docs/adr/0033-theme-settings-palette-system.md`(층 구조), `docs/adr/0035-unified-token-and-component-vocabulary.md`(용어·축 통일), `docs/adr/0037-theme-material-and-component-override.md`(재질), `docs/adr/0038-pointer-scale-and-bottom-sheet.md`(입력 방식 배수), `docs/adr/0046-bottom-sheet-auto-height.md`(바텀 시트 높이), `docs/adr/0047-shadow-strength-setting.md`(그림자 진하기), `docs/adr/0048-noise-filled-surfaces-and-soft-light-grain.md`(노이즈 적용 범위와 입자), `docs/adr/0050-soft-squircle-icons-and-assets-section.md`(자체 아이콘과 RTL 뒤집기)에 있습니다.
 
 ## 1. 파일 구조와 레이어
 
@@ -94,8 +94,8 @@
 4. `index.css`에는 추가하지 않습니다. 기본 번들(`dist/hkui.css`)은 기본 테마 하나만 담고, 다른 테마는 빌드가 `dist/themes/<테마명>.css`로 따로 내는 옵트인 파일입니다. 쓰는 쪽은 기본 번들 뒤에 필요한 테마만 불러와 `data-hkui-theme`으로 겁니다.
 
    ```css
-   @import "@haekii-studio/ui-styles/css";
-   @import "@haekii-studio/ui-styles/themes/<테마명>.css";
+   @import "@haekii-studio/ui/styles.css";
+   @import "@haekii-studio/ui/themes/<테마명>.css";
    ```
 
 5. 사이트 커스터마이징 화면의 "기본 제공" 목록은 `themes/*.css`에서 읽어 그리므로, 파일을 추가하면 목록에 저절로 나타납니다.
@@ -149,7 +149,7 @@
 
 ### 금지 사항
 
-- **Tailwind 전용 문법 금지**: `packages/styles/src/css/`에는 `@apply`, `@theme`, `@utility`, `@custom-variant`를 쓰지 않습니다. 표준 CSS만 씁니다.
+- **Tailwind 전용 문법 금지**: `packages/ui/src/styles/`에는 `@apply`, `@theme`, `@utility`, `@custom-variant`를 쓰지 않습니다. 표준 CSS만 씁니다.
 - **컴포넌트 공개 CSS 변수 금지**: 컴포넌트 CSS는 `--hkui-<slug>-*` 같은 공개 변수를 선언하거나 읽지 않고 `--hkui-sys-*`와 내부 `--_*`만 씁니다.
 - **컴포넌트의 팔레트·설정값 직접 참조 금지**: 컴포넌트 CSS는 `--hkui-pal-*`·`--hkui-thm-*`를 직접 쓰지 않습니다.
 - **컴포넌트 색 리터럴 금지**: 컴포넌트 CSS에 `oklch(...)`·hex·rgb 값을 직접 적지 않고 `sys` 토큰과 `color-mix()` 조합만 씁니다.

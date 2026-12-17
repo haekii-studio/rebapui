@@ -1,4 +1,4 @@
-import "@haekii-studio/ui-styles/css";
+import "@haekii-studio/ui/styles.css";
 import axe from "axe-core";
 import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";

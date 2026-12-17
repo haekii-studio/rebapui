@@ -1,15 +1,15 @@
-# 그림 자산 (`@haekii-studio/ui-assets`) 레퍼런스
+# 그림 자산 (`@haekii-studio/ui`) 레퍼런스
 
-`@haekii-studio/ui-assets`는 번들 크기를 지키기 위해 서브패스 단위로만 가져옵니다.
+`@haekii-studio/ui`는 번들 크기를 지키기 위해 서브패스 단위로만 가져옵니다.
 
-## 1. Soft Squircle 아이콘 80종 (`@haekii-studio/ui-assets/icons`)
+## 1. Soft Squircle 아이콘 80종 (`@haekii-studio/ui/assets/icons`)
 
 규격: `viewBox="0 0 24 24"`, `stroke-width="1.5"`, `currentColor` 추종, 내부 `id` 없음.
 표현 3종: `linear`(기본) · `duotone`(보조 면 16%) · `solid`(채움 + evenodd 음각).
 
 ```ts
-import { iconsForCore, renderIconSvg } from "@haekii-studio/ui-assets/icons";
-import { configureIcons } from "@haekii-studio/ui-core/icons";
+import { iconsForCore, renderIconSvg } from "@haekii-studio/ui/assets/icons";
+import { configureIcons } from "@haekii-studio/ui/core/icons";
 
 // 1) 컴포넌트 내장 아이콘 전체를 duotone으로 일괄 전환
 configureIcons(iconsForCore("duotone"));
@@ -30,7 +30,7 @@ const svg = renderIconSvg("calendar", { variant: "duotone", size: 20 });
 - **design (10)**: `sun`, `moon`, `monitor`, `palette`, `wand`, `ruler`, `scale`, `shapes`, `atom`, `shield`
 - **system (8)**: `settings`, `user`, `users`, `lock`, `eye`, `eye-off`, `keyboard`, `accessibility`
 
-## 2. 빈 상태 일러스트 45장 (`@haekii-studio/ui-assets/empty-state`)
+## 2. 빈 상태 일러스트 45장 (`@haekii-studio/ui/assets/empty-state`)
 
 투명 배경 WebP(640×427, 3:2) — **3개 스타일 × 5개 상태 × 3종 = 45장**. 번들러가 필요한 파일만 개별 임포트합니다.
 
@@ -46,7 +46,7 @@ const svg = renderIconSvg("calendar", { variant: "duotone", size: 20 });
   - `unselected`: 분할 보기 미선택 (`알림함·편지`, `회의록·마이크`, `공지사항·확성기`)
 
 ```tsx
-import art from "@haekii-studio/ui-assets/empty-state/drawing/unselected-01.webp";
+import art from "@haekii-studio/ui/assets/empty-state/drawing/unselected-01.webp";
 import { EmptyState } from "@haekii-studio/ui-react";
 
 <EmptyState
@@ -62,7 +62,7 @@ import { EmptyState } from "@haekii-studio/ui-react";
 
 주요 내보내기: `EMPTY_STATE_STYLES`, `EMPTY_STATE_KINDS`, `EMPTY_STATE_VARIANTS`, `EMPTY_STATE_ASSETS`, `emptyStateAssetRelativePath`, `emptyStateAssetSpecifier`, `pickEmptyStateVariant`, `drawingRecolorMatrix`, `renderDrawingRecolorFilterSvg`.
 
-## 3. 기본 아바타 프리셋 36종 (`@haekii-studio/ui-assets/avatars`)
+## 3. 기본 아바타 프리셋 36종 (`@haekii-studio/ui/assets/avatars`)
 
 외부 이미지 요청 없이 결정적(시드 기반 FNV-1a) SVG(`viewBox="0 0 128 128"`)를 생성합니다.
 
@@ -72,7 +72,7 @@ import { EmptyState } from "@haekii-studio/ui-react";
   - `tile` (`tile-01` ~ `tile-12`): 단색 컬러 표정 타일
 
 ```ts
-import { avatarPresetDataUri, pickAvatar } from "@haekii-studio/ui-assets/avatars";
+import { avatarPresetDataUri, pickAvatar } from "@haekii-studio/ui/assets/avatars";
 
 const src = avatarPresetDataUri({ style: "aura", seed: user.email });
 const { id, name, svg, dataUri } = pickAvatar(user.id, "pastel");

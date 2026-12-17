@@ -1,5 +1,5 @@
 // 미리보기에 놓인 버튼 예시를 구현마다 쓰는 쪽이 그대로 옮겨 쓸 코드로 바꾼다. 미리보기와 같은 값에서 만든다.
-import contract from "@haekii-studio/ui-styles/contract";
+import contract from "@haekii-studio/ui/contract";
 import type { Values } from "../../model/sandbox";
 import type { Impl } from "../../model/types";
 import { BUTTON_LINK, type ButtonValues } from "./sandbox";

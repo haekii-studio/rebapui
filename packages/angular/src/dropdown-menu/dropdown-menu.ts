@@ -1,7 +1,7 @@
 import { Component, computed, inject, input, output } from "@angular/core";
 import { DomSanitizer, type SafeHtml } from "@angular/platform-browser";
-import { connect, DROPDOWN_MENU_DEFAULTS, machine } from "@haekii-studio/ui-core/dropdown-menu";
-import type { Contract } from "@haekii-studio/ui-styles/contract";
+import { connect, DROPDOWN_MENU_DEFAULTS, machine } from "@haekii-studio/ui/core/dropdown-menu";
+import type { Contract } from "@haekii-studio/ui/contract";
 import { createZagMachine, HkuiSpread } from "../shared/zag";
 
 type ButtonContract = Contract["button"];
@@ -23,7 +23,7 @@ let nextId = 0;
 
 /**
  * 드롭다운 메뉴. 버튼을 누르면 펼쳐지는 동작 목록이다. 생김새는 디자인 시스템 CSS(.hkui-dropdown-menu)가,
- * 열고 닫기·위치 계산·방향키 이동·글자로 찾기·ARIA 연결은 `@haekii-studio/ui-core`의 Zag.js 메뉴 기계가 맡는다.
+ * 열고 닫기·위치 계산·방향키 이동·글자로 찾기·ARIA 연결은 `@haekii-studio/ui`의 Zag.js 메뉴 기계가 맡는다.
  * 웹 컴포넌트·React와 같은 기계와 같은 마크업이다.
  *
  * @example

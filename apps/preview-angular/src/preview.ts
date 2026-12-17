@@ -49,7 +49,7 @@ import {
   HkuiToastService,
   HkuiTooltip,
 } from "@haekii-studio/ui-angular";
-import { iconBody, type IconName } from "@haekii-studio/ui-assets/icons";
+import { iconBody, type IconName } from "@haekii-studio/ui/assets/icons";
 import {
   AVATAR_BROKEN,
   AVATAR_GROUP_LABEL,
@@ -199,7 +199,7 @@ export class Preview {
   protected readonly tableData = tableData;
   protected readonly tabsData = tabsData;
   protected readonly emptyStateText = emptyStateText;
-  // 빈 상태 일러스트는 angular.json이 @haekii-studio/ui-assets의 그림 폴더를 assets/empty-state로 옮겨 둔 것을 쓴다.
+  // 빈 상태 일러스트는 angular.json이 @haekii-studio/ui의 그림 폴더를 assets/empty-state로 옮겨 둔 것을 쓴다.
   protected readonly emptyStateArt = (values: Parameters<typeof emptyStateArtPath>[0]) => {
     const path = emptyStateArtPath(values);
     return path ? `assets/empty-state/${path}` : null;
@@ -290,7 +290,7 @@ export class Preview {
   }
 
   /**
-   * 사이트와 같은 자체 아이콘(@haekii-studio/ui-assets/icons). 패키지에 든 고정 데이터라 그대로 믿고 넣는다.
+   * 사이트와 같은 자체 아이콘(@haekii-studio/ui/assets/icons). 패키지에 든 고정 데이터라 그대로 믿고 넣는다.
    * 템플릿이 <svg viewBox>만 그리므로 선 속성은 사이트의 iconSvg와 같이 안쪽 <g>에 싣는다.
    */
   private icon(name: IconName) {

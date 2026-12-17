@@ -1,7 +1,7 @@
-// 컴포넌트가 그리는 기본 아이콘(`@haekii-studio/ui-core/icons`)을 Angular에서 쓰는 내부 도우미. 공개 내보내기(index.ts)에 넣지 않는다.
+// 컴포넌트가 그리는 기본 아이콘(`@haekii-studio/ui/core/icons`)을 Angular에서 쓰는 내부 도우미. 공개 내보내기(index.ts)에 넣지 않는다.
 import { DestroyRef, inject, signal } from "@angular/core";
 import { DomSanitizer, type SafeHtml } from "@angular/platform-browser";
-import { getIconSvg, subscribeIcons, type IconSlot } from "@haekii-studio/ui-core/icons";
+import { getIconSvg, subscribeIcons, type IconSlot } from "@haekii-studio/ui/core/icons";
 
 /** 아이콘 SVG를 [innerHTML]에 넣는 도구. 주입 문맥(생성자·필드 초기화)에서 만든다. */
 export interface HkuiIcons {

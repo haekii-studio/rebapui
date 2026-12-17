@@ -1,6 +1,6 @@
 import { computed, Component, Directive, input, linkedSignal } from "@angular/core";
-import { avatarInitials } from "@haekii-studio/ui-core/initials";
-import type { Contract } from "@haekii-studio/ui-styles/contract";
+import { avatarInitials } from "@haekii-studio/ui/core/initials";
+import type { Contract } from "@haekii-studio/ui/contract";
 
 type AvatarContract = Contract["avatar"];
 

@@ -1,5 +1,5 @@
-import "@haekii-studio/ui-styles/css";
-import { configureIcons, resetIcons } from "@haekii-studio/ui-core/icons";
+import "@haekii-studio/ui/styles.css";
+import { configureIcons, resetIcons } from "@haekii-studio/ui/core/icons";
 import axe from "axe-core";
 import { describe, expect, it, vi } from "vitest";
 import { render } from "vitest-browser-react";

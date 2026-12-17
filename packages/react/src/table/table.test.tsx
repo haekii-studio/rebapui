@@ -1,4 +1,4 @@
-import "@haekii-studio/ui-styles/css";
+import "@haekii-studio/ui/styles.css";
 import axe from "axe-core";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";

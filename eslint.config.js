@@ -44,15 +44,15 @@ export default tseslint.config(
   },
   {
     // 웹 컴포넌트: Lit 템플릿 실수(중복 속성, 잘못된 바인딩 등)와 커스텀 엘리먼트 관례를 검사한다.
-    files: ["packages/web-components/src/**/*.ts"],
+    files: ["packages/ui/src/wc/**/*.ts"],
     ...lit.configs["flat/recommended"],
   },
   {
-    files: ["packages/web-components/src/**/*.ts"],
+    files: ["packages/ui/src/wc/**/*.ts"],
     ...wc.configs["flat/best-practice"],
   },
   {
-    files: ["packages/web-components/src/**/*.ts"],
+    files: ["packages/ui/src/wc/**/*.ts"],
     rules: {
       // 바탕 클래스가 LitElement라 생명주기 콜백이 늘 있다. HTMLElement를 바로 상속할 때만 필요한 규칙이다.
       "wc/guard-super-call": "off",

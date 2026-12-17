@@ -1,4 +1,4 @@
-import type { Contract } from "@haekii-studio/ui-styles/contract";
+import type { Contract } from "@haekii-studio/ui/contract";
 import type { Ref, TextareaHTMLAttributes } from "react";
 import { useFieldControl } from "../field/field.js";
 

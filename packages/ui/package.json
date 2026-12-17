@@ -1,0 +1,161 @@
+{
+  "name": "@haekii-studio/ui",
+  "version": "0.1.0",
+  "description": "Haekii UI 디자인 시스템의 공통 기반과 웹 컴포넌트. 일반 CSS·테마·Zag.js 코어·아이콘·일러스트·아바타 자산과 CDN 단일 번들(hkui.js·hkui.css)을 함께 제공한다.",
+  "license": "MIT",
+  "author": "Haekii Studio",
+  "homepage": "https://ui.haekii.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/haekii-studio/ui.git",
+    "directory": "packages/ui"
+  },
+  "bugs": {
+    "url": "https://github.com/haekii-studio/ui/issues"
+  },
+  "type": "module",
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "exports": {
+    ".": "./src/wc/index.ts",
+    "./hkui.js": "./dist/hkui.js",
+    "./api.json": "./dist/api.json",
+    "./llms.txt": "./dist/llms.txt",
+    "./custom-elements.json": "./dist/custom-elements.json",
+    "./styles.css": "./src/styles/index.css",
+    "./themes/*.css": "./src/styles/themes/*.css",
+    "./contract": {
+      "types": "./dist/contract.d.ts",
+      "default": "./dist/contract.js"
+    },
+    "./core/combobox": "./src/core/machines/combobox.ts",
+    "./core/dropdown-menu": "./src/core/machines/dropdown-menu.ts",
+    "./core/tooltip": "./src/core/machines/tooltip.ts",
+    "./core/tabs": "./src/core/machines/tabs.ts",
+    "./core/toast": "./src/core/machines/toast.ts",
+    "./core/popover": "./src/core/machines/popover.ts",
+    "./core/date": "./src/core/utils/date.ts",
+    "./core/initials": "./src/core/utils/initials.ts",
+    "./core/sheet-gestures": "./src/core/utils/sheet-gestures.ts",
+    "./core/icon-only": "./src/core/utils/icon-only.ts",
+    "./core/icons": "./src/core/utils/icons.ts",
+    "./assets/avatars": "./src/assets/avatars.ts",
+    "./assets/empty-state": "./src/assets/empty-state.ts",
+    "./assets/empty-state/*": "./assets/empty-state/*",
+    "./assets/icons": "./src/assets/icons.ts",
+    "./package.json": "./package.json"
+  },
+  "style": "dist/hkui.css",
+  "jsdelivr": "dist/hkui.js",
+  "unpkg": "dist/hkui.js",
+  "customElements": "dist/custom-elements.json",
+  "sideEffects": [
+    "./src/wc/**/*.ts",
+    "./dist/hkui.js",
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": "./dist/hkui.js",
+      "./hkui.js": "./dist/hkui.js",
+      "./api.json": "./dist/api.json",
+      "./llms.txt": "./dist/llms.txt",
+      "./custom-elements.json": "./dist/custom-elements.json",
+      "./styles.css": "./dist/hkui.css",
+      "./themes/*.css": "./dist/themes/*.css",
+      "./contract": {
+        "types": "./dist/contract.d.ts",
+        "default": "./dist/contract.js"
+      },
+      "./core/combobox": {
+        "types": "./dist/core/machines/combobox.d.ts",
+        "default": "./dist/core/machines/combobox.js"
+      },
+      "./core/dropdown-menu": {
+        "types": "./dist/core/machines/dropdown-menu.d.ts",
+        "default": "./dist/core/machines/dropdown-menu.js"
+      },
+      "./core/tooltip": {
+        "types": "./dist/core/machines/tooltip.d.ts",
+        "default": "./dist/core/machines/tooltip.js"
+      },
+      "./core/tabs": {
+        "types": "./dist/core/machines/tabs.d.ts",
+        "default": "./dist/core/machines/tabs.js"
+      },
+      "./core/toast": {
+        "types": "./dist/core/machines/toast.d.ts",
+        "default": "./dist/core/machines/toast.js"
+      },
+      "./core/popover": {
+        "types": "./dist/core/machines/popover.d.ts",
+        "default": "./dist/core/machines/popover.js"
+      },
+      "./core/date": {
+        "types": "./dist/core/utils/date.d.ts",
+        "default": "./dist/core/utils/date.js"
+      },
+      "./core/initials": {
+        "types": "./dist/core/utils/initials.d.ts",
+        "default": "./dist/core/utils/initials.js"
+      },
+      "./core/sheet-gestures": {
+        "types": "./dist/core/utils/sheet-gestures.d.ts",
+        "default": "./dist/core/utils/sheet-gestures.js"
+      },
+      "./core/icon-only": {
+        "types": "./dist/core/utils/icon-only.d.ts",
+        "default": "./dist/core/utils/icon-only.js"
+      },
+      "./core/icons": {
+        "types": "./dist/core/utils/icons.d.ts",
+        "default": "./dist/core/utils/icons.js"
+      },
+      "./assets/avatars": {
+        "types": "./dist/assets/avatars.d.ts",
+        "default": "./dist/assets/avatars.js"
+      },
+      "./assets/empty-state": {
+        "types": "./dist/assets/empty-state.d.ts",
+        "default": "./dist/assets/empty-state.js"
+      },
+      "./assets/empty-state/*": "./assets/empty-state/*",
+      "./assets/icons": {
+        "types": "./dist/assets/icons.d.ts",
+        "default": "./dist/assets/icons.js"
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build-styles.mjs && node scripts/contract.mjs && tsc -p tsconfig.build.json && vite build && pnpm manifest && node scripts/llms.mjs",
+    "manifest": "custom-elements-manifest analyze --litelement --globs \"src/wc/**/hkui-*.ts\" --exclude \"src/wc/**/*.test.ts\" --outdir dist",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "@zag-js/combobox": "1.49.0",
+    "@zag-js/menu": "1.49.0",
+    "@zag-js/popover": "1.49.0",
+    "@zag-js/tabs": "1.49.0",
+    "@zag-js/toast": "1.49.0",
+    "@zag-js/tooltip": "1.49.0"
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "0.11.0",
+    "@types/node": "22.20.7",
+    "@vitest/browser-playwright": "5.1.1",
+    "@zag-js/vanilla": "1.49.0",
+    "axe-core": "4.14.1",
+    "lightningcss": "1.33.0",
+    "lit": "3.3.3",
+    "playwright": "1.65.1",
+    "typescript": "catalog:",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  }
+}

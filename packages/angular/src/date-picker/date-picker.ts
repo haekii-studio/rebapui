@@ -28,9 +28,9 @@ import {
   sameMonth,
   toIso,
   today,
-} from "@haekii-studio/ui-core/date";
-import { connect, DATE_PICKER_POPOVER_DEFAULTS, machine } from "@haekii-studio/ui-core/popover";
-import type { Contract } from "@haekii-studio/ui-styles/contract";
+} from "@haekii-studio/ui/core/date";
+import { connect, DATE_PICKER_POPOVER_DEFAULTS, machine } from "@haekii-studio/ui/core/popover";
+import type { Contract } from "@haekii-studio/ui/contract";
 import { injectIcons } from "../shared/icons";
 import { createZagMachine, omitAttrs, HkuiSpread } from "../shared/zag";
 
@@ -112,8 +112,8 @@ const CALENDAR = `
  * 날짜 선택기. 원래 div 요소에 붙여 디자인 시스템 CSS(.hkui-date-picker)의 여는 칸과 달력 팝업을 그린다.
  * 누르거나 ↓를 누르면 달력이 열리고, 방향키·Home·End·PageUp·PageDown으로 날짜를 옮겨 Enter·Space로 고른다.
  * Esc와 바깥 누르기로 닫는다. inline을 주면 여는 칸 없이 달력을 바로 그린다.
- * 팝업의 열고 닫기·위치 계산(Floating UI)·바깥 누르기와 Esc로 닫기·초점 되돌리기는 `@haekii-studio/ui-core`의 Zag.js 팝오버 기계가,
- * 날짜 계산과 표시는 `@haekii-studio/ui-core/date`(표준 Date와 Intl)가 맡는다. 값은 "YYYY-MM-DD" 문자열로 주고받는다.
+ * 팝업의 열고 닫기·위치 계산(Floating UI)·바깥 누르기와 Esc로 닫기·초점 되돌리기는 `@haekii-studio/ui`의 Zag.js 팝오버 기계가,
+ * 날짜 계산과 표시는 `@haekii-studio/ui/core/date`(표준 Date와 Intl)가 맡는다. 값은 "YYYY-MM-DD" 문자열로 주고받는다.
  *
  * @example
  * ```html

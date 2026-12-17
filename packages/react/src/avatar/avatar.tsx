@@ -1,5 +1,5 @@
-import { avatarInitials } from "@haekii-studio/ui-core/initials";
-import type { Contract } from "@haekii-studio/ui-styles/contract";
+import { avatarInitials } from "@haekii-studio/ui/core/initials";
+import type { Contract } from "@haekii-studio/ui/contract";
 import { useEffect, useState, type HTMLAttributes, type ReactNode } from "react";
 
 type AvatarContract = Contract["avatar"];

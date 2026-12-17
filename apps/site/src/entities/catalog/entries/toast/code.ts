@@ -19,7 +19,7 @@ function block(item: ToastValues, impl: Impl, spread: string | null) {
       `<hkui-toaster></hkui-toaster>`,
       ``,
       `<script type="module">`,
-      `  import { toast } from "@haekii-studio/ui-web-components";`,
+      `  import { toast } from "@haekii-studio/ui";`,
       `  toast({`,
       options(item, "    ", spread),
       `  });`,

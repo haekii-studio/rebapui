@@ -8,7 +8,7 @@ import {
   inject,
   input,
 } from "@angular/core";
-import type { Contract } from "@haekii-studio/ui-styles/contract";
+import type { Contract } from "@haekii-studio/ui/contract";
 
 type FieldContract = Contract["field"];
 type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLButtonElement;

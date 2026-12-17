@@ -1,5 +1,5 @@
 import { Directive, input } from "@angular/core";
-import type { Contract } from "@haekii-studio/ui-styles/contract";
+import type { Contract } from "@haekii-studio/ui/contract";
 
 /**
  * 얼럿 다이얼로그. 원래 dialog 요소에 붙여 디자인 시스템 CSS(.hkui-alert-dialog)의 확인 창으로 만든다.

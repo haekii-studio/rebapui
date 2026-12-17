@@ -1,5 +1,5 @@
 import { Directive, input } from "@angular/core";
-import type { Contract } from "@haekii-studio/ui-styles/contract";
+import type { Contract } from "@haekii-studio/ui/contract";
 
 /**
  * 팝오버. 요소에 붙여 브라우저 popover 면(.hkui-popover)으로 만든다. 여는 버튼에 popovertarget="id"를 주면

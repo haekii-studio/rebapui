@@ -1,14 +1,14 @@
 // 빈 상태 작업대. 크기는 디자인 시스템 계약(CSS 머리말)에서 조작을 만들고,
 // 여기서는 일러스트 스타일·상태·종류, 아이콘·동작 켜기, 예시 문구만 적는다.
-// 일러스트 파일은 @haekii-studio/ui-assets의 빈 상태 그림을 쓰고, 주소는 무대마다 따로 푼다(사이트는 번들러, Angular 견본 앱은 정적 경로).
+// 일러스트 파일은 @haekii-studio/ui의 빈 상태 그림을 쓰고, 주소는 무대마다 따로 푼다(사이트는 번들러, Angular 견본 앱은 정적 경로).
 import {
   emptyStateAssetRelativePath,
   type EmptyStateArtStyle,
   type EmptyStateKind,
   type EmptyStateVariant,
-} from "@haekii-studio/ui-assets/empty-state";
-import type { IconName } from "@haekii-studio/ui-assets/icons";
-import contract, { type Contract } from "@haekii-studio/ui-styles/contract";
+} from "@haekii-studio/ui/assets/empty-state";
+import type { IconName } from "@haekii-studio/ui/assets/icons";
+import contract, { type Contract } from "@haekii-studio/ui/contract";
 import { SIZE_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 

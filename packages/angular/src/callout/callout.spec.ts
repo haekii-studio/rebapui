@@ -1,7 +1,7 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { configureIcons, resetIcons } from "@haekii-studio/ui-core/icons";
-import type { Contract } from "@haekii-studio/ui-styles/contract";
+import { configureIcons, resetIcons } from "@haekii-studio/ui/core/icons";
+import type { Contract } from "@haekii-studio/ui/contract";
 import { HkuiCallout } from "./callout";
 
 @Component({

@@ -8,8 +8,8 @@ import {
   inject,
   input,
 } from "@angular/core";
-import { isIconOnly } from "@haekii-studio/ui-core/icon-only";
-import type { Contract } from "@haekii-studio/ui-styles/contract";
+import { isIconOnly } from "@haekii-studio/ui/core/icon-only";
+import type { Contract } from "@haekii-studio/ui/contract";
 
 type ButtonContract = Contract["button"];
 

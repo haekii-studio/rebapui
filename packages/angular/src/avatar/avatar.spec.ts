@@ -1,6 +1,6 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { avatarInitials } from "@haekii-studio/ui-core/initials";
+import { avatarInitials } from "@haekii-studio/ui/core/initials";
 import axe from "axe-core";
 import { HkuiAvatar, HkuiAvatarGroup } from "./avatar";
 

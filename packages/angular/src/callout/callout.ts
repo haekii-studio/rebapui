@@ -9,8 +9,8 @@ import {
   signal,
   untracked,
 } from "@angular/core";
-import { getStatusIconSlot } from "@haekii-studio/ui-core/icons";
-import type { Contract } from "@haekii-studio/ui-styles/contract";
+import { getStatusIconSlot } from "@haekii-studio/ui/core/icons";
+import type { Contract } from "@haekii-studio/ui/contract";
 import { injectIcons } from "../shared/icons";
 
 type CalloutContract = Contract["callout"];

@@ -1,12 +1,12 @@
-import "@haekii-studio/ui-styles/css";
+import "@haekii-studio/ui/styles.css";
 import axe from "axe-core";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { Field } from "../field/field";
-import { formatter, parseIso, toIso, today } from "@haekii-studio/ui-core/date";
-import { configureIcons, resetIcons } from "@haekii-studio/ui-core/icons";
+import { formatter, parseIso, toIso, today } from "@haekii-studio/ui/core/date";
+import { configureIcons, resetIcons } from "@haekii-studio/ui/core/icons";
 import { DatePicker } from "./date-picker";
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 50));
