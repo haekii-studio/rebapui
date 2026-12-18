@@ -102,6 +102,12 @@ importers:
       '@angular/compiler-cli':
         specifier: 22.3.2
         version: 22.3.2(@angular/compiler@22.3.2)(typescript@6.0.3)
+      '@iconify-json/solar':
+        specifier: 1.2.18
+        version: 1.2.18
+      '@iconify/utils':
+        specifier: 3.1.7
+        version: 3.1.7
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
@@ -123,6 +129,9 @@ importers:
       '@iconify-json/simple-icons':
         specifier: 1.2.106
         version: 1.2.106
+      '@iconify-json/solar':
+        specifier: 1.2.18
+        version: 1.2.18
       '@iconify/utils':
         specifier: 3.1.7
         version: 3.1.7
@@ -1084,6 +1093,9 @@ packages:
 
   '@iconify-json/simple-icons@1.2.106':
     resolution: {integrity: sha512-vN9TaRtJC/tF+reZQplrgRjHn3M88End8R0+vX6Oe+eY9j+MkM+PZoLKOe/F3azT3F4mMeYZUCcMzIC66uSrSA==}
+
+  '@iconify-json/solar@1.2.18':
+    resolution: {integrity: sha512-eF1s/laFsO8l/5a//vrfaCUfiDsuKPpZ1/rWhO0th2EOu9UvxOlRyMw4Ivik6EJgguz6+/NJuepSbPVOm666rg==}
 
   '@iconify/types@2.0.0':
     resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==}
@@ -6083,6 +6095,10 @@ snapshots:
   '@humanwhocodes/retry@0.4.3': {}
 
   '@iconify-json/simple-icons@1.2.106':
+    dependencies:
+      '@iconify/types': 2.0.0
+
+  '@iconify-json/solar@1.2.18':
     dependencies:
       '@iconify/types': 2.0.0
 

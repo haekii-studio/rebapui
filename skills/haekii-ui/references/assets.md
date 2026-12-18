@@ -1,57 +1,64 @@
-# 그림 자산 (`@haekii-studio/ui`) 레퍼런스
+# 아이콘 권장 가이드 및 내장 컴포넌트 자산 (`@haekii-studio/ui`)
 
-`@haekii-studio/ui`는 번들 크기를 지키기 위해 서브패스 단위로만 가져옵니다.
+Haekii UI는 범용 UI 아이콘 팩을 패키지에 묶어 두지 않습니다(ADR 0057). 앱의 성격에 맞는 검증된 외부 아이콘 라이브러리를 골라 쓰고, 컴포넌트 전용 그림 자산(빈 상태 일러스트·아바타 프리셋)만 필요한 서브패스로 불러옵니다.
 
-## 1. Soft Squircle 아이콘 80종 (`@haekii-studio/ui/assets/icons`)
+## 1. 아이콘 라이브러리 추천과 연동
 
-외부 아이콘 라이브러리(`lucide-react`·`heroicons` 등)를 별도 설치하지 않고 아래 내장 80종과 경량 서브패스를 우선 사용합니다.
+### 인기 아이콘 라이브러리 추천
 
-규격: `viewBox="0 0 24 24"`, `stroke-width="1.5"`, `currentColor` 추종, 내부 `id` 없음, 방향성 아이콘 `data-flip-rtl` 자동 부여.
-표현 3종: `linear`(기본) · `duotone`(보조 면 16%) · `solid`(채움 + evenodd 음각).
+프로젝트에 이미 표준 아이콘 라이브러리가 없다면 아래 네 가지 중 하나를 골라 앱 전체에 일관되게 사용합니다.
+
+| 라이브러리             | 설치 예시                                                      | 특징 · 추천 상황                                                                                    | 라이선스              |
+| ---------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------- |
+| **Lucide** (기본 권장) | `lucide-react` / `lucide-angular` / `lucide`                   | 깔끔한 균일 선(1.5~2px), 트리셰이킹과 프레임워크 생태계 지원이 가장 넓음. 업무용 웹 앱 기본값       | ISC                   |
+| **Solar (Iconify)**    | `@iconify-json/solar` + `@iconify/react` 또는 `@iconify/utils` | 부드러운 라운드·스쿼클 감성(`-linear`, `-bold-duotone`, `-bold`). Haekii UI 확인 사이트 공식 아이콘 | CC BY 4.0 (출처 표기) |
+| **Phosphor**           | `@phosphor-icons/react` / `@iconify-json/ph`                   | 6가지 웨이트(`thin`~`duotone`) 일관 전환이 필요한 제품, 디자인 밀도가 높은 인터페이스               | MIT                   |
+| **Tabler**             | `@tabler/icons-react` / `@iconify-json/tabler`                 | 5,000+ 아이콘으로 대시보드·어드민·데이터 도구의 특수 도메인 아이콘까지 한 세트로 해결               | MIT                   |
+
+### 컴포넌트 슬롯에 아이콘 넣기
+
+Haekii UI의 버튼·배지·탭·사이드바·입력 칸 슬롯은 어떤 SVG 아이콘이든 `currentColor`와 크기 규칙(`1em` 또는 컴포넌트 토큰)에 맞춰 정렬합니다.
 
 ```tsx
-// React — 경량 <Icon> 서브패스 (번들 분리)
-import { Icon } from "@haekii-studio/ui-react/icons";
+// React + Lucide 예시
+import { Plus, Search } from "lucide-react";
+import { Button } from "@haekii-studio/ui-react";
 
-<Button start={<Icon name="plus" />}>새 문서</Button>;
-<Icon name="search" variant="duotone" size={20} strokeWidth={1.75} />;
-<Icon name="alert-circle" label="오류" />;
+<Button color="brand" start={<Plus size={16} aria-hidden="true" />}>
+  새 문서
+</Button>;
+<Button variant="outlined" iconOnly aria-label="검색">
+  <Search size={16} aria-hidden="true" />
+</Button>;
 ```
 
-```html
-<!-- Angular — @haekii-studio/ui-angular/icons 의 HkuiIcon 디렉티브 -->
-<button hkuiButton><svg hkuiIcon="plus"></svg> 새 문서</button>
-<svg hkuiIcon="search" variant="duotone" [size]="20"></svg>
-<svg hkuiIcon="alert-circle" label="오류"></svg>
-```
+- 글자 옆 장식 아이콘에는 `aria-hidden="true"`를 붙입니다.
+- 아이콘 전용 버튼에는 반드시 버튼에 `aria-label`(웹 컴포넌트는 `label`)을 부여합니다.
+
+### 컴포넌트 자체 기본 아이콘 10종 전역 교체 (`@haekii-studio/ui/core/icons`)
+
+날짜 선택기·콜아웃·토스트·셀렉트·콤보박스가 자체적으로 그리는 최소 기본 아이콘 10종(`calendar`, `close`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `info`, `success`, `warning`, `danger`)은 별도 설치 없이 기본 내장되어 있습니다. 앱에서 쓰는 외부 아이콘 라이브러리 스타일과 통일하려면 앱 진입점에서 `configureIcons()`를 1회 호출합니다.
 
 ```ts
-// 바닐라 · 웹 컴포넌트 · 전역 기본 아이콘 교체
-import { iconsForCore, renderIconSvg } from "@haekii-studio/ui/assets/icons";
-import { configureIcons } from "@haekii-studio/ui/core/icons";
+import { configureIcons, resetIcons } from "@haekii-studio/ui/core/icons";
 
-// 1) 컴포넌트 내장 아이콘 전체를 duotone으로 일괄 전환
-configureIcons(iconsForCore("duotone"));
+// 1) 내장 10종의 표현만 변경 ("linear" | "duotone" | "solid")
+configureIcons({}, { variant: "duotone" });
 
-// 2) 개별 아이콘 SVG 문자열 렌더링
-const svg = renderIconSvg("calendar", { variant: "duotone", size: 20 });
+// 2) 특정 자리(또는 10종 전체)를 프로젝트 아이콘 SVG로 교체
+configureIcons({
+  calendar:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">...</svg>',
+  close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">...</svg>',
+});
+
+// 필요 시 기본값 복원
+resetIcons();
 ```
 
-주요 내보내기: `ICONS`, `ICON_NAMES`, `ICON_MAP`, `ICON_CATEGORIES`, `ICON_VARIANTS`, `getIcon`, `listIcons`, `iconBody`, `renderIconSvg`, `iconDataUri`, `iconsForCore`.
+## 2. 빈 상태(`EmptyState`) 일러스트 (`@haekii-studio/ui/assets/empty-state`)
 
-### 전체 80종 이름표
-
-- **arrows (13)**: `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`, `arrow-up`, `arrow-down`, `arrow-left`, `arrow-right`, `arrows-horizontal`, `external-link`, `refresh`, `maximize`, `minimize`
-- **actions (17)**: `plus`, `plus-circle`, `minus`, `close`, `check`, `search`, `edit`, `trash`, `copy`, `download`, `upload`, `share`, `filter`, `sliders`, `shuffle`, `more-horizontal`, `more-vertical`
-- **status (10)**: `info`, `check-circle`, `warning`, `alert-circle`, `help-circle`, `bell`, `clock`, `history`, `star`, `sparkles`
-- **navigation (12)**: `home`, `menu`, `grid`, `list`, `layers`, `sidebar`, `inbox`, `bookmark`, `rocket`, `compass`, `link`, `tag`
-- **content (10)**: `calendar`, `document`, `folder`, `book`, `image`, `mail`, `message`, `paperclip`, `code`, `text`
-- **design (10)**: `sun`, `moon`, `monitor`, `palette`, `wand`, `ruler`, `scale`, `shapes`, `atom`, `shield`
-- **system (8)**: `settings`, `user`, `users`, `lock`, `eye`, `eye-off`, `keyboard`, `accessibility`
-
-## 2. 빈 상태 일러스트 45장 (`@haekii-studio/ui/assets/empty-state`)
-
-투명 배경 WebP(640×427, 3:2) — **3개 스타일 × 5개 상태 × 3종 = 45장**. 번들러가 필요한 파일만 개별 임포트합니다.
+`EmptyState` 컴포넌트 전용 투명 배경 WebP(640×427, 3:2) — **3개 스타일 × 5개 상태 × 3종 = 45장**. 번들러가 필요한 파일만 개별 임포트하며, 확인 사이트 `/components/empty-state/#empty-state-assets`에서 필터·재착색·복사할 수 있습니다.
 
 - **스타일 (`EMPTY_STATE_STYLES`) 및 테마 권장 매칭**:
   - `drawing` (**`modern` 테마 권장**): 검은 펜 선 + 코발트 포인트 1곳. 다크 모드에서 CSS 자동 반전되며 `drawingRecolorMatrix(inkHex, accentHex)` / `renderDrawingRecolorFilterSvg(id, inkHex, accentHex)`로 브랜드 색 재착색 가능.
@@ -81,9 +88,9 @@ import { EmptyState } from "@haekii-studio/ui-react";
 
 주요 내보내기: `EMPTY_STATE_STYLES`, `EMPTY_STATE_KINDS`, `EMPTY_STATE_VARIANTS`, `EMPTY_STATE_ASSETS`, `emptyStateAssetRelativePath`, `emptyStateAssetSpecifier`, `pickEmptyStateVariant`, `drawingRecolorMatrix`, `renderDrawingRecolorFilterSvg`.
 
-## 3. 기본 아바타 프리셋 36종 (`@haekii-studio/ui/assets/avatars`)
+## 3. 아바타(`Avatar`) 기본 프리셋 (`@haekii-studio/ui/assets/avatars`)
 
-외부 이미지 요청 없이 결정적(시드 기반 FNV-1a) SVG(`viewBox="0 0 128 128"`)를 생성합니다.
+`Avatar` 컴포넌트에서 프로필 사진이 없는 사용자·팀을 표현하는 시드 기반 결정적 SVG(`viewBox="0 0 128 128"`) 36종입니다. 확인 사이트 `/components/avatar/#avatar-presets`에서 시드 미리보기와 코드 복사를 할 수 있습니다.
 
 - **스타일 3종 × 각 12종**:
   - `aura` (`aura-01` ~ `aura-12`): 오로라 그라데이션 + 표정

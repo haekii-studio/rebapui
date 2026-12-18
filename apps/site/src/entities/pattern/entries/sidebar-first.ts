@@ -1,4 +1,4 @@
-import type { IconName } from "@haekii-studio/ui/assets/icons";
+import type { IconName } from "@/shared/config/site-icons";
 import { iconSvg } from "@/shared/lib/icon-svg";
 import type { PatternEntry } from "../model/types";
 
@@ -377,7 +377,7 @@ export const SIDEBAR_FIRST_PATTERN: PatternEntry = {
 </style>`,
     react: `import { useRef } from "react";
 import { Button, Drawer, SidebarNavigation } from "@haekii-studio/ui-react";
-import { Icon } from "@haekii-studio/ui-react/icons";
+import { Menu } from "lucide-react";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const drawerRef = useRef<HTMLDialogElement>(null);
@@ -392,7 +392,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           aria-label="메뉴 열기"
           onClick={() => drawerRef.current?.showModal()}
         >
-          <Icon name="menu" />
+          <Menu size={16} aria-hidden="true" />
         </Button>
         <strong>워크스페이스</strong>
       </header>
@@ -412,7 +412,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     angular: `<div class="app-shell">
   <header class="app-mobile-bar">
     <button hkuiButton variant="plain" size="s" iconOnly aria-label="메뉴 열기" (click)="drawer.showModal()">
-      <hkui-icon name="menu" />
+      <svg aria-hidden="true">…</svg>
     </button>
     <strong>워크스페이스</strong>
   </header>

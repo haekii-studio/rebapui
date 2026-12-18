@@ -7,12 +7,12 @@ import {
   type EmptyStateKind,
   type EmptyStateVariant,
 } from "@haekii-studio/ui/assets/empty-state";
-import type { IconName } from "@haekii-studio/ui/assets/icons";
+import type { IconName } from "../../../../shared/config/site-icons";
 import contract, { type Contract } from "@haekii-studio/ui/contract";
 import { SIZE_LABEL } from "../../model/labels";
 import { contractControls, type SandboxSpec } from "../../model/sandbox";
 
-/** 예시가 쓰는 아이콘(자체 아이콘 이름). Angular 견본 앱도 이 묶음에서 아이콘을 골라 싣는다. */
+/** 예시가 쓰는 아이콘(사이트 아이콘 이름). Angular 견본 앱도 이 묶음에서 아이콘을 골라 싣는다. */
 export const EMPTY_STATE_ICONS = { inbox: "inbox" } as const satisfies Record<string, IconName>;
 export type EmptyStateIcon = keyof typeof EMPTY_STATE_ICONS;
 

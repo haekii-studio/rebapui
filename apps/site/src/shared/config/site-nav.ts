@@ -1,4 +1,4 @@
-import type { IconName } from "@haekii-studio/ui/assets/icons";
+import type { IconName } from "./site-icons";
 import { CATEGORIES } from "./categories";
 import { COMPONENTS } from "./components";
 import { PATTERN_GROUPS, PATTERNS } from "./patterns";
@@ -24,7 +24,7 @@ interface SiteSection {
 }
 
 // 사이트의 큰 갈래와 갈래마다의 사이드바 목록. 만든 페이지만 넣는다.
-// 문서는 사용법과 원리를, 컴포넌트는 개요와 컴포넌트 목록을, 에셋은 @haekii-studio/ui의 그림 자산을 다룬다.
+// 문서는 사용법과 원리를, 컴포넌트는 개요와 컴포넌트 목록을, 패턴은 화면 구조와 조합 기준을 다룬다.
 // 아이콘은 메뉴 항목에 둔다. 컴포넌트 항목은 이름에 맞는 아이콘이 없는 경우가 많아 글자만 둔다.
 export const SITE_SECTIONS: readonly SiteSection[] = [
   {
@@ -105,24 +105,6 @@ export const SITE_SECTIONS: readonly SiteSection[] = [
           label,
         })),
       })).filter((group) => group.items.length > 0),
-    ],
-  },
-  {
-    label: "Assets",
-    href: "/assets/overview/",
-    icon: "shapes",
-    match: ["/assets/"],
-    // @haekii-studio/ui의 에셋 묶음. 묶음이 늘면 같은 규칙으로 항목을 더한다(ADR 0050 · 0054).
-    nav: [
-      { group: "시작하기", items: [{ href: "/assets/overview/", label: "개요", icon: "book" }] },
-      {
-        group: "묶음",
-        items: [
-          { href: "/assets/icons/", label: "아이콘", icon: "sparkles" },
-          { href: "/assets/avatars/", label: "아바타", icon: "user" },
-          { href: "/assets/empty-state/", label: "빈 상태 일러스트", icon: "image" },
-        ],
-      },
     ],
   },
   {

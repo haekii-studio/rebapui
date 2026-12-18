@@ -1,4 +1,4 @@
-import type { IconName } from "@haekii-studio/ui/assets/icons";
+import type { IconName } from "@/shared/config/site-icons";
 import { iconSvg } from "@/shared/lib/icon-svg";
 import type { PatternEntry } from "../model/types";
 
@@ -528,7 +528,7 @@ export const PAGE_HEADER_TOOLBAR_PATTERN: PatternEntry = {
   </div>
 </div>`,
     react: `import { Breadcrumb, Button, SegmentedControl, Select, TextField } from "@haekii-studio/ui-react";
-import { Icon } from "@haekii-studio/ui-react/icons";
+import { Plus } from "lucide-react";
 
 export function ProjectsHeaderToolbar({ view, onViewChange }: Props) {
   return (
@@ -541,7 +541,7 @@ export function ProjectsHeaderToolbar({ view, onViewChange }: Props) {
         </div>
         <div className="page-header-actions">
           <Button variant="outlined" size="s">내보내기</Button>
-          <Button color="brand" variant="accent" size="s" start={<Icon name="plus" />}>
+          <Button color="brand" variant="accent" size="s" start={<Plus size={16} aria-hidden="true" />}>
             새 프로젝트
           </Button>
         </div>

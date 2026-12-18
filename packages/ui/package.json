@@ -1,7 +1,7 @@
 {
   "name": "@haekii-studio/ui",
   "version": "0.4.0",
-  "description": "Haekii UI 디자인 시스템의 공통 기반과 웹 컴포넌트. 일반 CSS·테마·Zag.js 코어·아이콘·일러스트·아바타 자산과 CDN 단일 번들(hkui.js·hkui.css)을 함께 제공한다.",
+  "description": "Haekii UI 디자인 시스템의 공통 기반과 웹 컴포넌트. 일반 CSS·테마·Zag.js 코어·일러스트·아바타 자산과 CDN 단일 번들(hkui.js·hkui.css)을 함께 제공한다.",
   "license": "MIT",
   "author": "Haekii Studio",
   "homepage": "https://ui.haekii.org",
@@ -44,7 +44,6 @@
     "./assets/avatars": "./src/assets/avatars.ts",
     "./assets/empty-state": "./src/assets/empty-state.ts",
     "./assets/empty-state/*": "./assets/empty-state/*",
-    "./assets/icons": "./src/assets/icons.ts",
     "./package.json": "./package.json"
   },
   "style": "dist/hkui.css",
@@ -123,10 +122,6 @@
         "default": "./dist/assets/empty-state.js"
       },
       "./assets/empty-state/*": "./assets/empty-state/*",
-      "./assets/icons": {
-        "types": "./dist/assets/icons.d.ts",
-        "default": "./dist/assets/icons.js"
-      },
       "./package.json": "./package.json"
     }
   },

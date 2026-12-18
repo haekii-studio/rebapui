@@ -1,19 +1,21 @@
 import brands from "@iconify-json/simple-icons/icons.json";
+import solar from "@iconify-json/solar/icons.json";
 import { getIconData, iconToSVG } from "@iconify/utils";
-import { iconBody, type IconName, type IconVariant } from "@haekii-studio/ui/assets/icons";
+import { SITE_ICONS, type IconName } from "../config/site-icons";
 
 /**
- * 자체 아이콘(@haekii-studio/ui/assets/icons)의 viewBox와 안쪽 SVG. 빌드 때 펼쳐 견본 문서에 넘긴다.
- * 받는 쪽이 <svg viewBox>만 그리므로 선 속성은 안쪽 <g>에 함께 싣는다.
+ * Solar 선 스타일 아이콘(@iconify-json/solar, CC BY 4.0)의 viewBox와 안쪽 SVG(ADR 0029 · 0057).
+ * 빌드 때 펼쳐 사이트 UI와 견본 문서에 넘긴다.
  */
-export function iconSvg(name: IconName, variant?: IconVariant) {
-  return {
-    viewBox: "0 0 24 24",
-    body: `<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${iconBody(name, variant)}</g>`,
-  };
+export function iconSvg(name: IconName) {
+  const solarName = `${SITE_ICONS[name]}-linear`;
+  const data = getIconData(solar, solarName);
+  if (!data) throw new Error(`Solar 아이콘에 없는 이름입니다: ${solarName}`);
+  const { attributes, body } = iconToSVG(data);
+  return { viewBox: attributes.viewBox, body };
 }
 
-/** 브랜드 로고(Simple Icons, CC0). 자체 아이콘에는 브랜드 로고가 없어 구현 로고에만 쓴다. */
+/** 브랜드 로고(Simple Icons, CC0). Solar에는 브랜드 로고가 없어 구현 로고에만 쓴다. */
 export function brandSvg(name: string) {
   const data = getIconData(brands, name);
   if (!data) throw new Error(`Simple Icons에 없는 로고입니다: ${name}`);

@@ -1,4 +1,4 @@
-import type { IconName } from "@haekii-studio/ui/assets/icons";
+import type { IconName } from "@/shared/config/site-icons";
 import { iconSvg } from "@/shared/lib/icon-svg";
 import type { PatternEntry } from "../model/types";
 

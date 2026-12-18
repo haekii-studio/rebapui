@@ -1,16 +1,25 @@
 ---
-import { renderIconSvg, type IconName, type IconVariant } from "@haekii-studio/ui/assets/icons";
+import type { IconName } from "@/shared/config/site-icons";
+import { iconSvg } from "@/shared/lib/icon-svg";
 
-// 사이트 아이콘은 Haekii UI 자체 Soft Squircle 아이콘(@haekii-studio/ui/assets/icons)을 쓴다(ADR 0050).
+// 사이트 아이콘은 Solar 선 스타일(@iconify-json/solar, CC BY 4.0)을 쓴다(ADR 0029 · 0057).
 // 빌드 때 SVG로 펼치므로 브라우저는 아이콘 파일을 따로 받지 않는다.
 // 크기는 감싸는 쪽(예: .hkui-button svg)이나 size로 정하고, 색은 currentColor로 글자색을 따른다.
 interface Props {
   name: IconName;
   size?: number | string;
-  variant?: IconVariant;
 }
 
-const { name, size, variant } = Astro.props;
+const { name, size } = Astro.props;
+const { viewBox, body } = iconSvg(name);
 ---
 
-<Fragment set:html={renderIconSvg(name, { size, variant })} />
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={viewBox}
+  width={size}
+  height={size}
+  aria-hidden="true"
+  focusable="false"
+  set:html={body}
+/>

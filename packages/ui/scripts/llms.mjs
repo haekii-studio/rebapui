@@ -12,8 +12,7 @@ const { name, version } = JSON.parse(readFileSync(join(root, "package.json"), "u
 const manifest = JSON.parse(readFileSync(join(root, "dist/custom-elements.json"), "utf8"));
 
 // 내장 자산 요약도 손으로 적지 않고 직전에 빌드한 dist/assets·dist/core 모듈에서 직접 읽는다.
-const [iconsAsset, emptyStateAsset, avatarsAsset, coreIcons] = await Promise.all([
-  import(pathToFileURL(join(root, "dist/assets/icons.js")).href),
+const [emptyStateAsset, avatarsAsset, coreIcons] = await Promise.all([
   import(pathToFileURL(join(root, "dist/assets/empty-state.js")).href),
   import(pathToFileURL(join(root, "dist/assets/avatars.js")).href),
   import(pathToFileURL(join(root, "dist/core/utils/icons.js")).href),
@@ -123,32 +122,20 @@ for (const tag of tags) {
   }
 }
 
-const iconGroups = iconsAsset.ICON_CATEGORIES.map((category) => {
-  const names = iconsAsset.listIcons(category).map((item) => item.name);
-  return `- ${category} (${names.length}): ${names.join(", ")}`;
-});
 const avatarPresets = avatarsAsset.AVATAR_PRESET_STYLES.flatMap((style) =>
   avatarsAsset.listAvatarPresets(style),
 );
 
 lines.push(
-  "## 내장 그림 자산",
+  "## 내장 자산과 컴포넌트 기본 아이콘",
   "",
-  "외부 아이콘 라이브러리(lucide-react·heroicons 등)를 별도 설치하기 전에 @haekii-studio/ui 내장 자산을 먼저 사용한다.",
-  "번들 경량화를 위해 배럴 임포트 없이 필요한 서브패스만 불러온다.",
-  "",
-  `### 아이콘 ${iconsAsset.ICONS.length}종 (${name}/assets/icons)`,
-  "",
-  `규격: Soft Squircle SVG (viewBox="0 0 24 24", stroke-width="1.5", currentColor, RTL 자동 반전). 표현: ${iconsAsset.ICON_VARIANTS.join(" · ")}.`,
-  "- 바닐라/웹 컴포넌트: renderIconSvg(name, { variant, size, strokeWidth, label }), iconBody(name, variant), iconDataUri(name, options), iconsForCore(variant)",
-  '- React 경량 컴포넌트: import { Icon } from "@haekii-studio/ui-react/icons" (<Icon name="search" variant="duotone" size={20} />)',
-  '- Angular 경량 디렉티브: import { HkuiIcon } from "@haekii-studio/ui-angular/icons" (<svg hkuiIcon="search" variant="duotone" [size]="20"></svg>)',
-  ...iconGroups,
+  "범용 UI 아이콘 묶음은 패키지에 싣지 않으므로 Lucide·Solar(Iconify)·Phosphor·Tabler 등 프로젝트에 맞는 아이콘 라이브러리를 사용한다.",
+  "빈 상태 일러스트와 아바타 프리셋은 번들 경량화를 위해 필요한 서브패스만 불러온다.",
   "",
   `### 컴포넌트 기본 아이콘 전역 교체 (${name}/core/icons)`,
   "",
-  `기본 내장 자리 ${coreIcons.ICON_SLOTS.length}종(${coreIcons.ICON_SLOTS.join(", ")})을 앱 진입점에서 configureIcons(overrides, { variant })로 일괄 교체하고 resetIcons()로 복원한다.`,
-  `- 예: configureIcons(iconsForCore("duotone"))`,
+  `날짜 선택기·콜아웃·토스트·셀렉트·콤보박스가 기본으로 쓰는 자리 ${coreIcons.ICON_SLOTS.length}종(${coreIcons.ICON_SLOTS.join(", ")})을 앱 진입점에서 configureIcons(overrides, { variant })로 일괄 교체하고 resetIcons()로 복원한다.`,
+  '- 예: configureIcons({}, { variant: "duotone" }) 또는 configureIcons({ calendar: "<svg ...>...</svg>" })',
   "",
   `### 빈 상태 일러스트 ${emptyStateAsset.EMPTY_STATE_ASSETS.length}장 (${name}/assets/empty-state)`,
   "",
@@ -165,4 +152,4 @@ lines.push(
 );
 
 writeFileSync(join(root, "dist/llms.txt"), `${lines.join("\n").trimEnd()}\n`);
-console.log(`dist/llms.txt: 태그 ${tags.length}개 · 아이콘 ${iconsAsset.ICONS.length}종`);
+console.log(`dist/llms.txt: 태그 ${tags.length}개`);

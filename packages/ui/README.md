@@ -1,6 +1,6 @@
 # `@haekii-studio/ui`
 
-Haekii UI 디자인 시스템의 공통 기반(CSS·토큰·테마·Zag.js 코어·아이콘·일러스트·아바타 자산)과 웹 컴포넌트(`<hkui-*>`, Shadow DOM 없음) 패키지입니다.
+Haekii UI 디자인 시스템의 공통 기반(CSS·토큰·테마·Zag.js 코어·일러스트·아바타 자산)과 웹 컴포넌트(`<hkui-*>`, Shadow DOM 없음) 패키지입니다.
 
 ## CDN으로 바로 쓰기
 
@@ -26,8 +26,7 @@ import "@haekii-studio/ui/hkui.js";
 // @import "@haekii-studio/ui/styles.css";
 // @import "@haekii-studio/ui/themes/retro.css";
 
-// 아이콘·아바타·빈 상태 일러스트 자산 (쓰는 것만 트리셰이킹)
-import { renderIconSvg } from "@haekii-studio/ui/assets/icons";
+// 아바타·빈 상태 일러스트 자산 (쓰는 것만 트리셰이킹)
 import { avatarPresetDataUri } from "@haekii-studio/ui/assets/avatars";
 import art from "@haekii-studio/ui/assets/empty-state/drawing/search-01.webp";
 ```

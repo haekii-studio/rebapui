@@ -53,7 +53,8 @@ import {
   HkuiTooltip,
   HkuiWorkLog,
 } from "@haekii-studio/ui-angular";
-import { iconBody, type IconName } from "@haekii-studio/ui/assets/icons";
+import { SOLAR_ICONS } from "../dist/solar-icons";
+import type { IconName } from "../../site/src/shared/config/site-icons";
 import {
   AVATAR_BROKEN,
   AVATAR_GROUP_LABEL,
@@ -310,11 +311,11 @@ export class Preview {
   }
 
   /**
-   * 사이트와 같은 자체 아이콘(@haekii-studio/ui/assets/icons). 패키지에 든 고정 데이터라 그대로 믿고 넣는다.
-   * 템플릿이 <svg viewBox>만 그리므로 선 속성은 사이트의 iconSvg와 같이 안쪽 <g>에 싣는다.
+   * 사이트와 같은 Solar 선 스타일 아이콘(@iconify-json/solar, CC BY 4.0).
+   * 빌드 때 필요한 아이콘만 뽑아 둔 고정 데이터라 그대로 믿고 넣는다(ADR 0029 · 0057).
    */
   private icon(name: IconName) {
-    const body = `<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${iconBody(name)}</g>`;
-    return { viewBox: "0 0 24 24", body: this.sanitizer.bypassSecurityTrustHtml(body) };
+    const { viewBox, body } = SOLAR_ICONS[name];
+    return { viewBox, body: this.sanitizer.bypassSecurityTrustHtml(body) };
   }
 }

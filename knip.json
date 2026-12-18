@@ -8,6 +8,9 @@
       "entry": ["src/pages/**/*.astro"],
       "ignoreDependencies": ["@haekii/app-preview-angular"]
     },
+    "apps/preview-angular": {
+      "entry": ["scripts/*.mjs"]
+    },
     "packages/ui": {
       "entry": ["scripts/*.mjs", "src/**/*.test.ts"]
     },
