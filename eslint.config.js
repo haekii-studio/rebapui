@@ -18,6 +18,7 @@ export default tseslint.config(
       "**/.angular/**",
       "apps/site/public/preview/**",
       ".agents/**",
+      ".claude/skills/**",
     ],
   },
   js.configs.recommended,
