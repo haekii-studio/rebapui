@@ -1,0 +1,794 @@
+---
+import { avatarPresetDataUri } from "@haekii-studio/ui/assets/avatars";
+import type { IconName } from "@/shared/config/site-icons";
+import { Icon } from "@/shared/ui";
+
+const USER_AVATAR = avatarPresetDataUri({ style: "pastel", seed: "minsu-kim" });
+
+const NAV_GROUPS: readonly {
+  id: string;
+  heading: string;
+  items: readonly { id: string; label: string; icon: IconName; badge?: string; desc: string }[];
+}[] = [
+  {
+    id: "work",
+    heading: "업무",
+    items: [
+      {
+        id: "overview",
+        label: "홈",
+        icon: "home",
+        desc: "오늘 처리할 일과 최근 팀 활동을 한눈에 확인합니다.",
+      },
+      {
+        id: "projects",
+        label: "프로젝트",
+        icon: "folder",
+        badge: "6",
+        desc: "진행 중인 분기 프로젝트와 마일스톤 현황입니다.",
+      },
+      {
+        id: "schedule",
+        label: "일정",
+        icon: "calendar",
+        badge: "3",
+        desc: "이번 주 검토 회의와 배포 일정을 관리합니다.",
+      },
+      {
+        id: "docs",
+        label: "문서",
+        icon: "document",
+        desc: "팀 결정기록과 제품 기획 문서를 정리합니다.",
+      },
+    ],
+  },
+  {
+    id: "admin",
+    heading: "관리",
+    items: [
+      {
+        id: "members",
+        label: "팀원",
+        icon: "users",
+        desc: "워크스페이스 멤버 권한과 역할을 관리합니다.",
+      },
+      {
+        id: "settings",
+        label: "설정",
+        icon: "settings",
+        desc: "알림, 연동, 보안 정책을 구성합니다.",
+      },
+    ],
+  },
+];
+
+const KPIS = [
+  { label: "진행 중 프로젝트", value: "6", delta: "이번 주 +1", tone: "brand" as const },
+  { label: "완료된 마일스톤", value: "18", delta: "달성률 82%", tone: "success" as const },
+  { label: "검토 대기 문서", value: "4", delta: "마감 임박 2건", tone: "warning" as const },
+];
+
+const ACTIVITIES = [
+  {
+    title: "분기 로드맵 초안 검토 요청",
+    owner: "이서연",
+    avatar: avatarPresetDataUri({ style: "aura", seed: "seoyeon-lee" }),
+    status: "검토 중",
+    tone: "warning" as const,
+    time: "18분 전",
+  },
+  {
+    title: "모바일 드로어 전환 사양 확정",
+    owner: "박도윤",
+    avatar: avatarPresetDataUri({ style: "tile", seed: "doyun-park" }),
+    status: "완료",
+    tone: "success" as const,
+    time: "1시간 전",
+  },
+  {
+    title: "신규 워크스페이스 온보딩 점검",
+    owner: "최지우",
+    avatar: avatarPresetDataUri({ style: "pastel", seed: "jiwoo-choi" }),
+    status: "진행 중",
+    tone: "brand" as const,
+    time: "오늘 오전",
+  },
+];
+---
+
+<div class="shell" data-shell-preview data-scene="flush">
+  <header class="mobile-bar">
+    <div class="mobile-start">
+      <button
+        type="button"
+        class="hkui-button"
+        data-variant="plain"
+        data-size="s"
+        data-icon-only
+        command="show-modal"
+        commandfor="preview-shell-drawer"
+        aria-label="메뉴 열기"
+      >
+        <Icon name="menu" />
+      </button>
+      <strong class="mobile-title" data-current-title>
+        홈
+      </strong>
+    </div>
+    <div class="mobile-end">
+      <button
+        type="button"
+        class="hkui-button"
+        data-variant="plain"
+        data-size="s"
+        data-icon-only
+        aria-label="알림"
+      >
+        <Icon name="bell" />
+      </button>
+      <span class="hkui-avatar" data-size="s">
+        <img src={USER_AVATAR} alt="김민수" />
+      </span>
+    </div>
+  </header>
+
+  <aside class="sidebar" aria-label="주 탐색">
+    <nav class="hkui-sidebar-navigation sidebar-nav" data-sidebar-nav aria-label="주요 메뉴">
+      <div class="sidebar-head">
+        <div class="ws-mark">
+          <span class="ws-badge" aria-hidden="true">
+            W
+          </span>
+          <div class="ws-text">
+            <strong>워크스페이스</strong>
+            <span>Product Team</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="hkui-button collapse-btn"
+          data-variant="plain"
+          data-size="s"
+          data-icon-only
+          data-collapse-toggle
+          aria-label="사이드바 접기"
+          aria-pressed="false"
+        >
+          <Icon name="panel-left" />
+        </button>
+      </div>
+
+      <div class="hkui-sidebar-navigation-body">
+        {NAV_GROUPS.map((group) => (
+          <section class="hkui-sidebar-navigation-group" aria-labelledby={`sf-${group.id}`}>
+            <h2 id={`sf-${group.id}`} class="hkui-sidebar-navigation-heading">
+              {group.heading}
+            </h2>
+            <ul class="hkui-sidebar-navigation-list">
+              {group.items.map((item, idx) => (
+                <li>
+                  <button
+                    type="button"
+                    class="hkui-sidebar-navigation-item nav-btn"
+                    data-nav-item={item.id}
+                    data-nav-label={item.label}
+                    data-nav-desc={item.desc}
+                    title={item.label}
+                    aria-current={group.id === "work" && idx === 0 ? "page" : undefined}
+                  >
+                    <span class="hkui-sidebar-navigation-icon" aria-hidden="true">
+                      <Icon name={item.icon} />
+                    </span>
+                    <span class="hkui-sidebar-navigation-label">{item.label}</span>
+                    {item.badge && (
+                      <span class="hkui-sidebar-navigation-badge hkui-badge" data-size="xs">
+                        {item.badge}
+                      </span>
+                    )}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+
+      <div class="sidebar-foot">
+        <span class="hkui-avatar" data-size="s">
+          <img src={USER_AVATAR} alt="" />
+        </span>
+        <div class="user-text">
+          <strong>김민수</strong>
+          <span>minsu@workspace.dev</span>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <dialog
+    id="preview-shell-drawer"
+    class="hkui-drawer mobile-drawer"
+    data-placement="start"
+    closedby="any"
+    aria-labelledby="preview-drawer-title"
+  >
+    <div class="drawer-head">
+      <div class="ws-mark">
+        <span class="ws-badge" aria-hidden="true">
+          W
+        </span>
+        <strong id="preview-drawer-title">워크스페이스</strong>
+      </div>
+      <button
+        type="button"
+        class="hkui-button"
+        data-variant="plain"
+        data-size="s"
+        data-icon-only
+        command="close"
+        commandfor="preview-shell-drawer"
+        aria-label="메뉴 닫기"
+      >
+        <Icon name="close" />
+      </button>
+    </div>
+    <nav class="hkui-sidebar-navigation" aria-label="모바일 주요 메뉴">
+      <div class="hkui-sidebar-navigation-body">
+        {NAV_GROUPS.map((group) => (
+          <section class="hkui-sidebar-navigation-group" aria-labelledby={`sfm-${group.id}`}>
+            <h2 id={`sfm-${group.id}`} class="hkui-sidebar-navigation-heading">
+              {group.heading}
+            </h2>
+            <ul class="hkui-sidebar-navigation-list">
+              {group.items.map((item, idx) => (
+                <li>
+                  <button
+                    type="button"
+                    class="hkui-sidebar-navigation-item nav-btn"
+                    data-nav-item={item.id}
+                    data-nav-label={item.label}
+                    data-nav-desc={item.desc}
+                    aria-current={group.id === "work" && idx === 0 ? "page" : undefined}
+                  >
+                    <span class="hkui-sidebar-navigation-icon" aria-hidden="true">
+                      <Icon name={item.icon} />
+                    </span>
+                    <span class="hkui-sidebar-navigation-label">{item.label}</span>
+                    {item.badge && (
+                      <span class="hkui-sidebar-navigation-badge hkui-badge" data-size="xs">
+                        {item.badge}
+                      </span>
+                    )}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </nav>
+  </dialog>
+
+  <main class="main-wrap">
+    <div class="main-canvas">
+      <header class="page-head">
+        <div class="page-head-text">
+          <nav class="hkui-breadcrumb" data-size="s" aria-label="현재 위치">
+            <ol>
+              <li>
+                <a href="#workspace" data-noop>
+                  워크스페이스
+                </a>
+              </li>
+              <li>
+                <span aria-current="page" data-current-crumb>
+                  홈
+                </span>
+              </li>
+            </ol>
+          </nav>
+          <h1 data-current-heading>홈</h1>
+          <p data-current-desc>오늘 처리할 일과 최근 팀 활동을 한눈에 확인합니다.</p>
+        </div>
+        <div class="page-head-actions">
+          <button type="button" class="hkui-button" data-variant="outlined" data-size="s">
+            공유
+          </button>
+          <button
+            type="button"
+            class="hkui-button"
+            data-color="brand"
+            data-variant="accent"
+            data-size="s"
+          >
+            <Icon name="plus" />새 항목
+          </button>
+        </div>
+      </header>
+
+      <section class="kpi-grid" aria-label="요약 지표">
+        {KPIS.map((kpi) => (
+          <article class="hkui-card kpi-card" data-size="s">
+            <div class="kpi-top">
+              <span class="kpi-label">{kpi.label}</span>
+              <span class="hkui-badge" data-color={kpi.tone} data-size="xs">
+                {kpi.delta}
+              </span>
+            </div>
+            <strong class="kpi-value">{kpi.value}</strong>
+          </article>
+        ))}
+      </section>
+
+      <section class="panel-section" aria-labelledby="recent-activity-title">
+        <div class="section-head">
+          <h2 id="recent-activity-title">최근 활동</h2>
+          <span class="section-meta">업데이트 실시간 반영</span>
+        </div>
+        <div class="activity-list">
+          {ACTIVITIES.map((act) => (
+            <article class="hkui-card activity-row" data-size="s">
+              <div class="activity-main">
+                <span class="hkui-avatar" data-size="s">
+                  <img src={act.avatar} alt="" />
+                </span>
+                <div class="activity-text">
+                  <strong>{act.title}</strong>
+                  <span>
+                    {act.owner} · {act.time}
+                  </span>
+                </div>
+              </div>
+              <span class="hkui-badge" data-color={act.tone} data-size="s">
+                {act.status}
+              </span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="panel-section" aria-labelledby="sprint-progress-title">
+        <div class="section-head">
+          <h2 id="sprint-progress-title">이번 분기 진행률</h2>
+          <span class="section-meta">74% 완료</span>
+        </div>
+        <article class="hkui-card progress-card" data-size="m">
+          <div class="progress-row">
+            <span>디자인 시스템 정비</span>
+            <span>86%</span>
+          </div>
+          <progress class="hkui-progress-bar" value="86" max="100"></progress>
+          <div class="progress-row">
+            <span>모바일 반응형 점검</span>
+            <span>64%</span>
+          </div>
+          <progress class="hkui-progress-bar" value="64" max="100"></progress>
+        </article>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-shell-preview]");
+  if (root) {
+    const sidebarNav = root.querySelector<HTMLElement>("[data-sidebar-nav]");
+    const collapseBtn = root.querySelector<HTMLButtonElement>("[data-collapse-toggle]");
+    const drawer = document.getElementById("preview-shell-drawer") as HTMLDialogElement | null;
+    const heading = root.querySelector<HTMLElement>("[data-current-heading]");
+    const crumb = root.querySelector<HTMLElement>("[data-current-crumb]");
+    const mobileTitle = root.querySelector<HTMLElement>("[data-current-title]");
+    const desc = root.querySelector<HTMLElement>("[data-current-desc]");
+
+    const setCollapsed = (collapsed: boolean) => {
+      root.dataset.collapsed = collapsed ? "true" : "false";
+      if (sidebarNav) {
+        if (collapsed) sidebarNav.setAttribute("data-collapsed", "");
+        else sidebarNav.removeAttribute("data-collapsed");
+      }
+      if (collapseBtn) {
+        collapseBtn.setAttribute("aria-pressed", String(collapsed));
+        collapseBtn.setAttribute("aria-label", collapsed ? "사이드바 펼치기" : "사이드바 접기");
+      }
+    };
+
+    const applyScene = (scene: string) => {
+      const normalized = scene === "inset" || scene === "rail" ? scene : "flush";
+      root.dataset.scene = normalized;
+      setCollapsed(normalized === "rail");
+    };
+
+    collapseBtn?.addEventListener("click", () => {
+      setCollapsed(root.dataset.collapsed !== "true");
+    });
+
+    root.addEventListener("click", (event) => {
+      const target = event.target as Element | null;
+      if (target?.closest("[data-noop]")) {
+        event.preventDefault();
+        return;
+      }
+      const btn = target?.closest<HTMLButtonElement>("[data-nav-item]");
+      if (!btn) return;
+      const id = btn.dataset.navItem ?? "overview";
+      const label = btn.dataset.navLabel ?? "홈";
+      const text = btn.dataset.navDesc ?? "";
+
+      for (const item of root.querySelectorAll<HTMLButtonElement>("[data-nav-item]")) {
+        if (item.dataset.navItem === id) item.setAttribute("aria-current", "page");
+        else item.removeAttribute("aria-current");
+      }
+      if (heading) heading.textContent = label;
+      if (crumb) crumb.textContent = label;
+      if (mobileTitle) mobileTitle.textContent = label;
+      if (desc) desc.textContent = text;
+      if (drawer?.open) drawer.close();
+    });
+
+    window.addEventListener("hkui:pattern-scene", (event) => {
+      const scene = (event as CustomEvent<{ scene?: string }>).detail?.scene ?? "flush";
+      applyScene(scene);
+    });
+
+    const initialScene = new URLSearchParams(location.search).get("scene") ?? "flush";
+    applyScene(initialScene);
+  }
+</script>
+
+<style>
+  .shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 100dvh;
+    background: var(--hkui-sys-color-surface-default);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .mobile-bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    height: 3.25rem;
+    padding: 0 0.75rem;
+    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    background: var(--hkui-sys-color-surface-default);
+  }
+
+  .mobile-start,
+  .mobile-end {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .mobile-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .sidebar-nav {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.875rem 0.75rem 0.625rem;
+  }
+
+  .ws-mark {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+  }
+
+  .ws-badge {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.875rem;
+    height: 1.875rem;
+    border-radius: var(--hkui-sys-radius-m);
+    background: var(--hkui-sys-color-brand-fill-loud);
+    color: var(--hkui-sys-color-brand-on-loud);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .ws-text,
+  .user-text {
+    display: grid;
+    min-width: 0;
+    line-height: 1.25;
+  }
+
+  .ws-text strong,
+  .user-text strong {
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ws-text span,
+  .user-text span {
+    font-size: 0.75rem;
+    color: var(--hkui-sys-color-text-quiet);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-btn {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .sidebar-foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.75rem;
+    border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+  }
+
+  .mobile-drawer {
+    padding: 0;
+  }
+
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.875rem 0.875rem 0.625rem;
+    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+  }
+
+  .main-wrap {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .main-canvas {
+    flex: 1 1 auto;
+    display: grid;
+    align-content: start;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 68rem;
+    margin-inline: auto;
+    padding: clamp(1rem, 2.5vw, 2rem);
+    min-width: 0;
+  }
+
+  .page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.875rem 1rem;
+  }
+
+  .page-head-text {
+    display: grid;
+    gap: 0.375rem;
+    min-width: 0;
+  }
+
+  .page-head-text h1 {
+    margin: 0;
+    font-size: clamp(1.375rem, 1.15rem + 0.6vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .page-head-text p {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .page-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+    gap: 0.875rem;
+  }
+
+  .kpi-card {
+    display: grid;
+    gap: 0.625rem;
+  }
+
+  .kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .kpi-label {
+    font-size: 0.8125rem;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .kpi-value {
+    font-size: 1.625rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+
+  .panel-section {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .section-head h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .section-meta {
+    font-size: 0.8125rem;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .activity-list {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .activity-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .activity-main {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .activity-text {
+    display: grid;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .activity-text strong {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .activity-text span {
+    font-size: 0.75rem;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .progress-card {
+    display: grid;
+    gap: 0.625rem;
+  }
+
+  .progress-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  /* 데스크톱 전환(>= 52rem): 사이드바 고정 트랙 노출, 모바일 상단 바 숨김 */
+  @media (min-width: 52rem) {
+    .shell {
+      grid-template-columns: 15.5rem minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      transition: grid-template-columns 180ms ease;
+    }
+
+    .shell[data-collapsed="true"] {
+      grid-template-columns: 4.25rem minmax(0, 1fr);
+    }
+
+    .mobile-bar {
+      display: none;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      border-inline-end: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+        var(--hkui-sys-color-surface-border);
+      background: var(--hkui-sys-color-surface-lowered);
+      overflow-y: auto;
+    }
+
+    .shell[data-collapsed="true"] .ws-text,
+    .shell[data-collapsed="true"] .user-text {
+      display: none;
+    }
+
+    .shell[data-collapsed="true"] .sidebar-head {
+      flex-direction: column;
+      justify-content: center;
+      padding-inline: 0.5rem;
+    }
+
+    .shell[data-collapsed="true"] .sidebar-foot {
+      justify-content: center;
+      padding-inline: 0.5rem;
+    }
+
+    /* 인셋 캔버스 변형: 낮은 바탕 위에 둥근 작업 시트를 띄운다 */
+    .shell[data-scene="inset"] {
+      background: var(--hkui-sys-color-surface-lowered);
+    }
+
+    .shell[data-scene="inset"] .sidebar {
+      border-inline-end: 0;
+      background: transparent;
+    }
+
+    .shell[data-scene="inset"] .main-wrap {
+      padding: 0.75rem 0.75rem 0.75rem 0;
+    }
+
+    .shell[data-scene="inset"] .main-canvas {
+      max-width: none;
+      border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+        var(--hkui-sys-color-surface-border);
+      border-radius: var(--hkui-sys-radius-l);
+      corner-shape: var(--hkui-sys-corner-box);
+      background: var(--hkui-sys-color-surface-default);
+      box-shadow: var(--hkui-sys-shadow-s);
+    }
+  }
+</style>

@@ -1,5 +1,5 @@
 ---
-import SiteShell from "@/app/shell/site-shell.astro";
+import BaseLayout from "@/app/layouts/base-layout.astro";
 import { PATTERN_ENTRIES } from "@/entities/pattern";
 import { PATTERNS, type PatternSlug } from "@/shared/config/patterns";
 import { PatternDetailView } from "@/views/patterns-detail";
@@ -19,6 +19,6 @@ const { slug } = Astro.props;
 const entry = PATTERN_ENTRIES[slug];
 ---
 
-<SiteShell title={entry.name}>
+<BaseLayout title={`${entry.name} · Haekii UI`}>
   <PatternDetailView entry={entry} />
-</SiteShell>
+</BaseLayout>

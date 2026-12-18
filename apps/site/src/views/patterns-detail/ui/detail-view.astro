@@ -1,6 +1,6 @@
 ---
 import type { PatternEntry } from "@/entities/pattern";
-import { PatternDoc } from "@/widgets/pattern-doc";
+import { PatternPlayground } from "@/widgets/pattern-playground";
 
 interface Props {
   entry: PatternEntry;
@@ -9,4 +9,4 @@ interface Props {
 const { entry } = Astro.props;
 ---
 
-<PatternDoc entry={entry} />
+<PatternPlayground entry={entry} />

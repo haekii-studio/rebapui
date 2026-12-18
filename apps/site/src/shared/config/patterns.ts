@@ -1,5 +1,5 @@
 // 사이트가 보여 주는 패턴 묶음과 목록. 사이드바, 개요 페이지, 정적 라우트가 이 원천을 함께 읽는다.
-// 만든 패턴만 넣는다(ADR 0056).
+// 만든 패턴만 넣는다(ADR 0056 · 0058).
 
 export const PATTERN_GROUPS = [
   {
@@ -32,6 +32,7 @@ export type PatternSlug =
 export interface PatternMeta {
   readonly slug: PatternSlug;
   readonly href: string;
+  readonly previewHref: string;
   readonly group: PatternGroupId;
   readonly label: string;
   readonly name: string;
@@ -42,6 +43,7 @@ export const PATTERNS = [
   {
     slug: "shells/sidebar-first",
     href: "/patterns/shells/sidebar-first/",
+    previewHref: "/patterns/preview/shells/sidebar-first/",
     group: "shells",
     label: "업무용 앱 셸",
     name: "업무용 앱 셸(Sidebar-First Shell)",
@@ -51,15 +53,17 @@ export const PATTERNS = [
   {
     slug: "regions/page-header-toolbar",
     href: "/patterns/regions/page-header-toolbar/",
+    previewHref: "/patterns/preview/regions/page-header-toolbar/",
     group: "regions",
     label: "페이지 헤더 · 툴바",
     name: "페이지 헤더 · 툴바(Page Header & Toolbar)",
     description:
-      "본문 상단 제목과 대표 동작, 바로 아래 검색·필터·보기 전환을 시선 위계에 맞춰 정리하는 구획 레시피입니다.",
+      "본문 상단 제목과 대표 동작, 바로 아래 검색·필터·보기 전환·일괄 선택을 시선 위계에 맞춰 정리하는 구획 레시피입니다.",
   },
   {
     slug: "pages/index-list",
     href: "/patterns/pages/index-list/",
+    previewHref: "/patterns/preview/pages/index-list/",
     group: "pages",
     label: "리소스 목록 페이지",
     name: "리소스 목록 페이지(Resource Index Page)",

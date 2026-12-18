@@ -4,7 +4,7 @@
 
 ## 1. 레이어 구성과 의존 방향
 
-FSD v2.1을 따르며 Astro 라우터(`src/pages/`)와 화면 슬라이스(`src/views/`)를 분리합니다. `widgets`·`features`·`entities`는 여러 화면에서 재사용되는 코드가 생길 때만 만듭니다(Pages-First). 컴포넌트 문서를 위해 `entities/catalog`(컴포넌트별 쓰임·예시 정의, 미리보기 생성, 구현별 API 표)와 `widgets/component-doc`(문서 공통 틀과 단일 샌드박스)을 두고(ADR 0024 · 0045), 패턴 문서를 위해 `entities/pattern`(앱 셸·구획·페이지 정의)과 `widgets/pattern-doc`(구조·실제 화면 전환 및 데스크톱·모바일 비교 뷰어)을 둡니다(ADR 0056). 브라우저 스크립트는 `.astro`를 싣지 않는 `entities/catalog/client.ts`로 가져옵니다.
+FSD v2.1을 따르며 Astro 라우터(`src/pages/`)와 화면 슬라이스(`src/views/`)를 분리합니다. `widgets`·`features`·`entities`는 여러 화면에서 재사용되는 코드가 생길 때만 만듭니다(Pages-First). 컴포넌트 문서를 위해 `entities/catalog`(컴포넌트별 쓰임·예시 정의, 미리보기 생성, 구현별 API 표)와 `widgets/component-doc`(문서 공통 틀과 단일 샌드박스)을 두고(ADR 0024 · 0045), 패턴 문서를 위해 `entities/pattern`(앱 셸·구획·페이지 정의), `widgets/pattern-preview`(독립 iframe 실시간 미리보기), `widgets/pattern-playground`(전체 화면 플레이그라운드)를 둡니다(ADR 0056 · 0058). 브라우저 스크립트는 `.astro`를 싣지 않는 `entities/catalog/client.ts`로 가져옵니다.
 
 | 경로                            | 역할                                                                             |
 | ------------------------------- | -------------------------------------------------------------------------------- |

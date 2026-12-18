@@ -1,38 +1,34 @@
 ---
-import { PATTERN_ENTRIES } from "@/entities/pattern";
 import { PATTERN_GROUPS, PATTERNS } from "@/shared/config/patterns";
 import { DocArticle } from "@/shared/ui";
 import BoundaryDiagram from "./boundary-diagram.astro";
 
 const GROUPS = PATTERN_GROUPS.map((group) => ({
   group,
-  items: PATTERNS.filter((item) => item.group === group.id).map((item) => ({
-    ...item,
-    cardWireframe: PATTERN_ENTRIES[item.slug].cardWireframe,
-  })),
+  items: PATTERNS.filter((item) => item.group === group.id),
 })).filter((entry) => entry.items.length > 0);
 
 const DECISIONS = [
   {
     task: "메뉴를 오가며 여러 리소스를 관리하는 업무 플랫폼의 기본 틀",
     shell: "업무용 앱 셸",
-    region: "사이드바 + 본문 1차 분할",
+    region: "기본 · 인셋 캔버스 · 접힌 레일",
     href: "/patterns/shells/sidebar-first/",
-    cta: "업무용 앱 셸 보기",
+    cta: "전체 화면 보기",
   },
   {
     task: "목록·상세·설정 화면의 상단 제목·대표 동작·검색·필터·일괄 선택 배치",
     shell: "본문 상단 구획",
-    region: "표준 · 고밀도 · 탭 통합 · 선택 전환",
+    region: "표준 · 고밀도 · 탭 통합 · 일괄 선택",
     href: "/patterns/regions/page-header-toolbar/",
-    cta: "페이지 헤더 · 툴바 보기",
+    cta: "전체 화면 보기",
   },
   {
     task: "항목을 검색·필터·비교하고 새 항목을 추가하거나 빈 상태를 안내하는 전체 화면",
     shell: "업무용 앱 셸",
-    region: "헤더 · 툴바 · 표/카드 · 빈 상태",
+    region: "표 보기 · 카드 격자 · 초기 빈 상태",
     href: "/patterns/pages/index-list/",
-    cta: "리소스 목록 페이지 보기",
+    cta: "전체 화면 보기",
   },
 ] as const;
 ---
@@ -40,12 +36,92 @@ const DECISIONS = [
 <DocArticle eyebrow="패턴" title="패턴 개요">
   <Fragment slot="lead">
     컴포넌트를 조합해 화면의 큰 뼈대, 영역 내부 구획, 완성 페이지를 구성하는 표준 배치와 시각
-    규율입니다. 모든 패턴은 구조 보기와 실제 화면 보기를 데스크톱·모바일 나란히 확인할 수 있습니다.
+    규율입니다. 카드를 누르면 전체 화면 플레이그라운드에서 데스크톱과 모바일을 실제 비율로 바로
+    체험할 수 있습니다.
   </Fragment>
+
+  <section aria-labelledby="catalog">
+    <p class="section-index" aria-hidden="true">
+      01
+    </p>
+    <h2 id="catalog">패턴 카탈로그</h2>
+    <p>카드를 선택하면 전체 화면 실시간 미리보기와 조합 코드·시각 규율 패널이 함께 열립니다.</p>
+    <div class="group-stack">
+      {GROUPS.map(({ group, items }) => (
+        <div class="pattern-group">
+          <div class="group-head">
+            <h3>{group.labelKo}</h3>
+            <p>{group.description}</p>
+          </div>
+          <ul class="pattern-grid">
+            {items.map((item) => (
+              <li>
+                <article class="hkui-card pattern-card">
+                  <div slot="media" class="pattern-media" aria-hidden="true">
+                    <iframe
+                      class="thumb-iframe"
+                      src={item.previewHref}
+                      title={`${item.label} 미리보기`}
+                      tabindex="-1"
+                      loading="lazy"
+                    ></iframe>
+                  </div>
+                  <h4 slot="header">
+                    <a class="hkui-card-link" href={item.href}>
+                      {item.name}
+                    </a>
+                  </h4>
+                  <p>{item.description}</p>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="decision">
+    <p class="section-index" aria-hidden="true">
+      02
+    </p>
+    <h2 id="decision">요구사항으로 패턴 고르기</h2>
+    <p>
+      화면 배치는 감각이 아니라 사용자의 과업과 데이터 성격에서 결정됩니다. 먼저 풀어야 할 과업에
+      가장 가까운 패턴을 고른 뒤 세부 변형을 선택합니다.
+    </p>
+    <div class="hkui-table-scroll">
+      <table class="hkui-table decision-table" data-size="s">
+        <caption class="visually-hidden">요구사항별 권장 패턴 표</caption>
+        <thead>
+          <tr>
+            <th scope="col">사용자 과업</th>
+            <th scope="col">기준 골격</th>
+            <th scope="col">제공 변형</th>
+            <th scope="col">바로 가기</th>
+          </tr>
+        </thead>
+        <tbody>
+          {DECISIONS.map((row) => (
+            <tr>
+              <td>{row.task}</td>
+              <td>{row.shell}</td>
+              <td>{row.region}</td>
+              <td>
+                <a class="decision-link" href={row.href}>
+                  {row.cta}
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
 
   <section aria-labelledby="boundary">
     <p class="section-index" aria-hidden="true">
-      01
+      03
     </p>
     <h2 id="boundary">경계와 승격 기준</h2>
     <p>
@@ -76,90 +152,68 @@ const DECISIONS = [
         </p>
       </li>
       <li class="doc-card">
-        <h3>구조와 실제 화면 함께 확인</h3>
+        <h3>전체 화면 실시간 검증</h3>
         <p>
-          각 패턴 문서는 비핵심 영역을 빗금으로 비운 구조 보기와 실제 컴포넌트 조립 보기를 한
-          뷰어에서 전환합니다. 상단 보기 설정에서 테마와 컬러 스킴을 바꾸면 바로 반영됩니다.
+          각 패턴은 독립 미리보기 화면으로 데스크톱과 모바일 분기를 실제 미디어 쿼리 그대로
+          검증합니다. 플레이그라운드 상단에서 테마와 컬러 스킴도 즉시 바꿔 볼 수 있습니다.
         </p>
       </li>
     </ul>
   </section>
-
-  <section aria-labelledby="decision">
-    <p class="section-index" aria-hidden="true">
-      02
-    </p>
-    <h2 id="decision">요구사항으로 패턴 고르기</h2>
-    <p>
-      화면 배치는 감각이 아니라 사용자의 과업과 데이터 성격에서 결정됩니다. 먼저 풀어야 할 과업에
-      가장 가까운 패턴을 고른 뒤 세부 변형을 선택합니다.
-    </p>
-    <div class="hkui-table-scroll">
-      <table class="hkui-table decision-table" data-size="s">
-        <caption class="visually-hidden">요구사항별 권장 패턴 표</caption>
-        <thead>
-          <tr>
-            <th scope="col">사용자 과업</th>
-            <th scope="col">기준 골격</th>
-            <th scope="col">핵심 구성</th>
-            <th scope="col">바로 가기</th>
-          </tr>
-        </thead>
-        <tbody>
-          {DECISIONS.map((row) => (
-            <tr>
-              <td>{row.task}</td>
-              <td>{row.shell}</td>
-              <td>{row.region}</td>
-              <td>
-                <a class="decision-link" href={row.href}>
-                  {row.cta}
-                </a>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section aria-labelledby="catalog">
-    <p class="section-index" aria-hidden="true">
-      03
-    </p>
-    <h2 id="catalog">패턴 목록</h2>
-    <div class="group-stack">
-      {GROUPS.map(({ group, items }) => (
-        <div class="pattern-group">
-          <div class="group-head">
-            <h3>{group.labelKo}</h3>
-            <p>{group.description}</p>
-          </div>
-          <ul class="pattern-grid">
-            {items.map((item) => (
-              <li>
-                <article class="hkui-card pattern-card">
-                  <div
-                    slot="media"
-                    class="pattern-media"
-                    aria-hidden="true"
-                    set:html={item.cardWireframe}
-                  />
-                  <h4 slot="header">
-                    <a class="hkui-card-link" href={item.href}>
-                      {item.name}
-                    </a>
-                  </h4>
-                  <p>{item.description}</p>
-                </article>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  </section>
 </DocArticle>
+
+<script>
+  // 사이트 보기 설정(테마·컬러 스킴)과 카드 폭에 맞춰 개요 카드의 실시간 썸네일 iframe을 동기화한다.
+  let observer: MutationObserver | null = null;
+  let resizeObserver: ResizeObserver | null = null;
+
+  const syncThumbs = () => {
+    const theme = document.documentElement.dataset.hkuiTheme ?? "modern";
+    const scheme = document.documentElement.dataset.hkuiColorScheme ?? "system";
+    for (const frame of document.querySelectorAll<HTMLIFrameElement>(".thumb-iframe")) {
+      frame.contentWindow?.postMessage(
+        { type: "hkui-pattern-preview", theme, scheme },
+        location.origin,
+      );
+    }
+  };
+
+  const init = () => {
+    const boxes = [...document.querySelectorAll<HTMLElement>(".pattern-media")];
+    if (boxes.length === 0) return;
+    observer?.disconnect();
+    observer = new MutationObserver(syncThumbs);
+    observer.observe(document.documentElement, {
+      attributeFilter: ["data-hkui-theme", "data-hkui-color-scheme"],
+    });
+    resizeObserver?.disconnect();
+    resizeObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const box = entry.target as HTMLElement;
+        box.style.setProperty("--thumb-scale", String(entry.contentRect.width / 1120));
+      }
+    });
+    for (const box of boxes) {
+      box.style.setProperty("--thumb-scale", String(box.clientWidth / 1120));
+      resizeObserver.observe(box);
+      const frame = box.querySelector<HTMLIFrameElement>(".thumb-iframe");
+      if (frame && !frame.dataset.bound) {
+        frame.dataset.bound = "";
+        frame.addEventListener("load", syncThumbs);
+      }
+    }
+    syncThumbs();
+  };
+
+  init();
+  document.addEventListener("astro:page-load", init);
+  document.addEventListener("astro:before-swap", () => {
+    observer?.disconnect();
+    observer = null;
+    resizeObserver?.disconnect();
+    resizeObserver = null;
+  });
+</script>
 
 <style>
   .decision-table {
@@ -208,7 +262,7 @@ const DECISIONS = [
     list-style: none;
   }
 
-  @media (min-width: 40rem) {
+  @media (min-width: 44rem) {
     .pattern-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -219,102 +273,26 @@ const DECISIONS = [
     min-width: 0;
   }
 
+  /* 1120×700 데스크톱 화면을 카드 미디어 폭에 맞춰 축소해 실시간 썸네일로 보여 준다 */
   .pattern-media {
-    height: 8.5rem;
-    padding: 0.75rem;
-    background: var(--hkui-sys-color-surface-lowered);
-    display: flex;
-  }
-
-  .pattern-media :global(.pw-thumb) {
-    width: 100%;
-    height: 100%;
-    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-    border-radius: var(--hkui-sys-radius-s);
-    background: var(--hkui-sys-color-surface-default);
+    position: relative;
+    aspect-ratio: 16 / 10;
     overflow: hidden;
+    background: var(--hkui-sys-color-surface-lowered);
+    --thumb-scale: 0.32;
   }
 
-  .pattern-media :global(.pw-flush) {
-    display: grid;
-  }
-
-  .pattern-media :global(.pw-region) {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-  }
-
-  .pattern-media :global(.pw-box) {
-    border: 1px solid var(--hkui-sys-color-surface-border);
-    border-radius: 3px;
-    min-width: 0;
-    min-height: 0;
-  }
-
-  .pattern-media :global(.pw-br) {
-    border-inline-end: 1px solid var(--hkui-sys-color-surface-border);
-  }
-
-  .pattern-media :global(.pw-hatch) {
-    background-image: repeating-linear-gradient(
-      -45deg,
-      color-mix(in oklch, var(--hkui-sys-color-text-normal) 11%, transparent) 0,
-      color-mix(in oklch, var(--hkui-sys-color-text-normal) 11%, transparent) 1px,
-      transparent 1px,
-      transparent 6px
-    );
-  }
-
-  .pattern-media :global(.pw-hatch-soft) {
-    background-image: repeating-linear-gradient(
-      -45deg,
-      color-mix(in oklch, var(--hkui-sys-color-text-normal) 7%, transparent) 0,
-      color-mix(in oklch, var(--hkui-sys-color-text-normal) 7%, transparent) 1px,
-      transparent 1px,
-      transparent 7px
-    );
-  }
-
-  .pattern-media :global(.pw-focus) {
-    background: var(--hkui-sys-color-brand-fill-quiet);
-    border-color: var(--hkui-sys-color-brand-border-normal);
-  }
-
-  .pattern-media :global(.pw-focus-hatch) {
-    background-color: color-mix(in oklch, var(--hkui-sys-color-brand-fill-quiet) 60%, transparent);
-    border-color: var(--hkui-sys-color-brand-border-normal);
-    background-image: repeating-linear-gradient(
-      -45deg,
-      color-mix(in oklch, var(--hkui-sys-color-brand-fill-loud) 14%, transparent) 0,
-      color-mix(in oklch, var(--hkui-sys-color-brand-fill-loud) 14%, transparent) 1px,
-      transparent 1px,
-      transparent 6px
-    );
-  }
-
-  .pattern-media :global(.pw-row-between) {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px;
-  }
-
-  .pattern-media :global(.pw-mini-bar) {
-    display: block;
-    height: 6px;
-    border-radius: 3px;
-    background: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 26%, transparent);
-  }
-
-  .pattern-media :global(.pw-mini-cta) {
-    display: block;
-    width: 24px;
-    height: 8px;
-    border-radius: 3px;
-    background: var(--hkui-sys-color-brand-fill-loud);
+  .thumb-iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1120px;
+    height: 700px;
+    border: 0;
+    pointer-events: none;
+    transform-origin: top left;
+    transform: scale(var(--thumb-scale));
+    background: var(--hkui-sys-color-surface-default);
   }
 
   .pattern-card h4 {
