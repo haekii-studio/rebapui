@@ -1,0 +1,12 @@
+---
+import type { PatternEntry } from "@/entities/pattern";
+import { PatternDoc } from "@/widgets/pattern-doc";
+
+interface Props {
+  entry: PatternEntry;
+}
+
+const { entry } = Astro.props;
+---
+
+<PatternDoc entry={entry} />

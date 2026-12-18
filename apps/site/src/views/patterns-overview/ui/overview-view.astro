@@ -1,0 +1,341 @@
+---
+import { PATTERN_ENTRIES } from "@/entities/pattern";
+import { PATTERN_GROUPS, PATTERNS } from "@/shared/config/patterns";
+import { DocArticle } from "@/shared/ui";
+import BoundaryDiagram from "./boundary-diagram.astro";
+
+const GROUPS = PATTERN_GROUPS.map((group) => ({
+  group,
+  items: PATTERNS.filter((item) => item.group === group.id).map((item) => ({
+    ...item,
+    cardWireframe: PATTERN_ENTRIES[item.slug].cardWireframe,
+  })),
+})).filter((entry) => entry.items.length > 0);
+
+const DECISIONS = [
+  {
+    task: "메뉴를 오가며 여러 리소스를 관리하는 업무 플랫폼의 기본 틀",
+    shell: "업무용 앱 셸",
+    region: "사이드바 + 본문 1차 분할",
+    href: "/patterns/shells/sidebar-first/",
+    cta: "업무용 앱 셸 보기",
+  },
+  {
+    task: "목록·상세·설정 화면의 상단 제목·대표 동작·검색·필터·일괄 선택 배치",
+    shell: "본문 상단 구획",
+    region: "표준 · 고밀도 · 탭 통합 · 선택 전환",
+    href: "/patterns/regions/page-header-toolbar/",
+    cta: "페이지 헤더 · 툴바 보기",
+  },
+  {
+    task: "항목을 검색·필터·비교하고 새 항목을 추가하거나 빈 상태를 안내하는 전체 화면",
+    shell: "업무용 앱 셸",
+    region: "헤더 · 툴바 · 표/카드 · 빈 상태",
+    href: "/patterns/pages/index-list/",
+    cta: "리소스 목록 페이지 보기",
+  },
+] as const;
+---
+
+<DocArticle eyebrow="패턴" title="패턴 개요">
+  <Fragment slot="lead">
+    컴포넌트를 조합해 화면의 큰 뼈대, 영역 내부 구획, 완성 페이지를 구성하는 표준 배치와 시각
+    규율입니다. 모든 패턴은 구조 보기와 실제 화면 보기를 데스크톱·모바일 나란히 확인할 수 있습니다.
+  </Fragment>
+
+  <section aria-labelledby="boundary">
+    <p class="section-index" aria-hidden="true">
+      01
+    </p>
+    <h2 id="boundary">경계와 승격 기준</h2>
+    <p>
+      디자인 시스템은 모든 화면 코드를 한곳에 모으지 않습니다. 공통 부품과 표준 조합, 한 화면 전용
+      특수 UI의 경계를 분명히 나누어야 시스템이 가볍고 일관되게 자랍니다.
+    </p>
+    <BoundaryDiagram />
+    <ul class="doc-cards">
+      <li class="doc-card">
+        <h3>컴포넌트 (Components)</h3>
+        <p>
+          도메인 맥락이 없는 기본 부품입니다. 쓰임 기준으로 분류해 어느 제품에서나 같은 접근성과
+          테마로 재사용합니다.
+        </p>
+      </li>
+      <li class="doc-card">
+        <h3>패턴 · 레시피 (Patterns)</h3>
+        <p>
+          컴포넌트를 조합해 반복해서 쓰는 앱 셸, 헤더·툴바 구획, 페이지 평면도와 배치 규율입니다.
+          사람과 에이전트가 같은 기준으로 화면을 조립하는 기준점입니다.
+        </p>
+      </li>
+      <li class="doc-card">
+        <h3>스노우플레이크 (Snowflakes)</h3>
+        <p>
+          특정 제품 한 화면에서만 쓰는 일회성 특수 UI입니다. 카탈로그에 억지로 넣지 않고 해당 앱
+          안에 두되, 여러 화면에서 반복되면 패턴이나 컴포넌트로 승격합니다.
+        </p>
+      </li>
+      <li class="doc-card">
+        <h3>구조와 실제 화면 함께 확인</h3>
+        <p>
+          각 패턴 문서는 비핵심 영역을 빗금으로 비운 구조 보기와 실제 컴포넌트 조립 보기를 한
+          뷰어에서 전환합니다. 상단 보기 설정에서 테마와 컬러 스킴을 바꾸면 바로 반영됩니다.
+        </p>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="decision">
+    <p class="section-index" aria-hidden="true">
+      02
+    </p>
+    <h2 id="decision">요구사항으로 패턴 고르기</h2>
+    <p>
+      화면 배치는 감각이 아니라 사용자의 과업과 데이터 성격에서 결정됩니다. 먼저 풀어야 할 과업에
+      가장 가까운 패턴을 고른 뒤 세부 변형을 선택합니다.
+    </p>
+    <div class="hkui-table-scroll">
+      <table class="hkui-table decision-table" data-size="s">
+        <caption class="visually-hidden">요구사항별 권장 패턴 표</caption>
+        <thead>
+          <tr>
+            <th scope="col">사용자 과업</th>
+            <th scope="col">기준 골격</th>
+            <th scope="col">핵심 구성</th>
+            <th scope="col">바로 가기</th>
+          </tr>
+        </thead>
+        <tbody>
+          {DECISIONS.map((row) => (
+            <tr>
+              <td>{row.task}</td>
+              <td>{row.shell}</td>
+              <td>{row.region}</td>
+              <td>
+                <a class="decision-link" href={row.href}>
+                  {row.cta}
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="catalog">
+    <p class="section-index" aria-hidden="true">
+      03
+    </p>
+    <h2 id="catalog">패턴 목록</h2>
+    <div class="group-stack">
+      {GROUPS.map(({ group, items }) => (
+        <div class="pattern-group">
+          <div class="group-head">
+            <h3>{group.labelKo}</h3>
+            <p>{group.description}</p>
+          </div>
+          <ul class="pattern-grid">
+            {items.map((item) => (
+              <li>
+                <article class="hkui-card pattern-card">
+                  <div
+                    slot="media"
+                    class="pattern-media"
+                    aria-hidden="true"
+                    set:html={item.cardWireframe}
+                  />
+                  <h4 slot="header">
+                    <a class="hkui-card-link" href={item.href}>
+                      {item.name}
+                    </a>
+                  </h4>
+                  <p>{item.description}</p>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</DocArticle>
+
+<style>
+  .decision-table {
+    width: 100%;
+  }
+
+  .decision-link {
+    font-weight: 600;
+    color: var(--hkui-sys-color-text-link);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .decision-link:hover {
+    text-decoration: underline;
+  }
+
+  .group-stack {
+    display: grid;
+    gap: 2rem;
+    margin-top: 0.25rem;
+  }
+
+  .pattern-group {
+    display: grid;
+    gap: 0.875rem;
+  }
+
+  .group-head {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .group-head p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .pattern-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 40rem) {
+    .pattern-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .pattern-grid > li {
+    display: grid;
+    min-width: 0;
+  }
+
+  .pattern-media {
+    height: 8.5rem;
+    padding: 0.75rem;
+    background: var(--hkui-sys-color-surface-lowered);
+    display: flex;
+  }
+
+  .pattern-media :global(.pw-thumb) {
+    width: 100%;
+    height: 100%;
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-s);
+    background: var(--hkui-sys-color-surface-default);
+    overflow: hidden;
+  }
+
+  .pattern-media :global(.pw-flush) {
+    display: grid;
+  }
+
+  .pattern-media :global(.pw-region) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .pattern-media :global(.pw-box) {
+    border: 1px solid var(--hkui-sys-color-surface-border);
+    border-radius: 3px;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .pattern-media :global(.pw-br) {
+    border-inline-end: 1px solid var(--hkui-sys-color-surface-border);
+  }
+
+  .pattern-media :global(.pw-hatch) {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      color-mix(in oklch, var(--hkui-sys-color-text-normal) 11%, transparent) 0,
+      color-mix(in oklch, var(--hkui-sys-color-text-normal) 11%, transparent) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+  }
+
+  .pattern-media :global(.pw-hatch-soft) {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      color-mix(in oklch, var(--hkui-sys-color-text-normal) 7%, transparent) 0,
+      color-mix(in oklch, var(--hkui-sys-color-text-normal) 7%, transparent) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+  }
+
+  .pattern-media :global(.pw-focus) {
+    background: var(--hkui-sys-color-brand-fill-quiet);
+    border-color: var(--hkui-sys-color-brand-border-normal);
+  }
+
+  .pattern-media :global(.pw-focus-hatch) {
+    background-color: color-mix(in oklch, var(--hkui-sys-color-brand-fill-quiet) 60%, transparent);
+    border-color: var(--hkui-sys-color-brand-border-normal);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      color-mix(in oklch, var(--hkui-sys-color-brand-fill-loud) 14%, transparent) 0,
+      color-mix(in oklch, var(--hkui-sys-color-brand-fill-loud) 14%, transparent) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+  }
+
+  .pattern-media :global(.pw-row-between) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .pattern-media :global(.pw-mini-bar) {
+    display: block;
+    height: 6px;
+    border-radius: 3px;
+    background: color-mix(in oklch, var(--hkui-sys-color-text-quiet) 26%, transparent);
+  }
+
+  .pattern-media :global(.pw-mini-cta) {
+    display: block;
+    width: 24px;
+    height: 8px;
+    border-radius: 3px;
+    background: var(--hkui-sys-color-brand-fill-loud);
+  }
+
+  .pattern-card h4 {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .pattern-card p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

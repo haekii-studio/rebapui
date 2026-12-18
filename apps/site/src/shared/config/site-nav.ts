@@ -1,6 +1,7 @@
 import type { IconName } from "@haekii-studio/ui/assets/icons";
 import { CATEGORIES } from "./categories";
 import { COMPONENTS } from "./components";
+import { PATTERN_GROUPS, PATTERNS } from "./patterns";
 
 interface NavItem {
   href: string;
@@ -86,6 +87,23 @@ export const SITE_SECTIONS: readonly SiteSection[] = [
         items: COMPONENTS.filter((component) => component.category === category.id).map(
           ({ href, label }) => ({ href, label }),
         ),
+      })).filter((group) => group.items.length > 0),
+    ],
+  },
+  {
+    label: "Patterns",
+    href: "/patterns/overview/",
+    icon: "layers",
+    match: ["/patterns/"],
+    // 개요 다음에 앱 셸 · 구획 · 페이지 묶음을 둔다. 만든 패턴이 없는 묶음은 보이지 않는다(ADR 0056).
+    nav: [
+      { group: "시작하기", items: [{ href: "/patterns/overview/", label: "개요", icon: "book" }] },
+      ...PATTERN_GROUPS.map((group) => ({
+        group: group.labelKo,
+        items: PATTERNS.filter((pattern) => pattern.group === group.id).map(({ href, label }) => ({
+          href,
+          label,
+        })),
       })).filter((group) => group.items.length > 0),
     ],
   },
