@@ -1,25 +1,25 @@
 import type { PatternEntry } from "../model/types";
 
 export const SIDEBAR_FIRST_PATTERN: PatternEntry = {
-  slug: "shells/sidebar-first",
-  previewHref: "/patterns/preview/shells/sidebar-first/",
-  group: "shells",
-  label: "업무용 앱 셸",
-  name: "업무용 앱 셸(Sidebar-First Shell)",
+  slug: "layouts/sidebar-first",
+  previewHref: "/patterns/preview/layouts/sidebar-first/",
+  group: "layouts",
+  label: "사이드바 우선",
+  name: "사이드바 우선 레이아웃(Sidebar-First)",
   summary:
-    "왼쪽 사이드바와 오른쪽 본문으로 화면을 나누고, 좁은 화면에서는 사이드바를 오버레이 드로어로 접는 업무 플랫폼 기본 뼈대입니다.",
+    "왼쪽 사이드바와 오른쪽 본문 영역으로 화면을 나누고, 좁은 화면에서는 사이드바를 오버레이 드로어로 접는 업무용 앱 기본 골격입니다.",
   scenes: [
     {
       id: "flush",
       label: "기본 (Flush)",
       summary:
-        "사이드바와 본문이 경계선 하나로 맞닿는 표준 2단 셸입니다. 데스크톱에서는 좌측에 고정되고 모바일에서는 드로어로 열립니다.",
+        "사이드바와 본문 영역이 경계선 하나로 맞닿는 표준 2단 골격입니다. 데스크톱에서는 좌측에 고정되고 모바일에서는 드로어로 열립니다.",
     },
     {
       id: "inset",
       label: "인셋 캔버스",
       summary:
-        "낮은 바탕 위에 둥근 작업 시트를 띄워 탐색 프레임과 작업 면의 층위를 부드럽게 나눕니다.",
+        "낮은 바탕 위에 둥근 본문 시트를 띄워 탐색 프레임과 작업 면의 층위를 부드럽게 나눕니다.",
     },
     {
       id: "rail",
@@ -35,16 +35,16 @@ export const SIDEBAR_FIRST_PATTERN: PatternEntry = {
   ],
   whenNotToUse: [
     "로그인·초대 수락·결제 완료처럼 전역 탐색이 오히려 방해가 되는 단일 완료 흐름",
-    "계층 문서와 페이지 목차를 함께 읽는 문서 포털(상단 전역 헤더 중심 셸이 더 적합)",
+    "계층 문서와 페이지 목차를 함께 읽는 문서 포털(상단 헤더 우선 레이아웃이 더 적합)",
   ],
   alternatives: [
     {
-      name: "중앙 단일 · 좌우 분할 셸",
-      reason: "로그인·가입처럼 메뉴 없이 입력 컨테이너 하나에 시선을 모아야 할 때 씁니다.",
+      name: "상단 헤더 우선 레이아웃",
+      reason: "메뉴 수가 적거나 상단 전역 탐색과 넓은 본문이 중심일 때 씁니다.",
     },
     {
-      name: "문서 · 포털 셸",
-      reason: "상단 전역 탐색과 오른쪽 빠른 목차가 함께 필요한 읽기 중심 사이트에 씁니다.",
+      name: "중앙 집중 · 좌우 분할 레이아웃",
+      reason: "로그인·가입처럼 메뉴 없이 입력 컨테이너 하나에 시선을 모아야 할 때 씁니다.",
     },
   ],
   responsiveRules: [
@@ -60,7 +60,7 @@ export const SIDEBAR_FIRST_PATTERN: PatternEntry = {
     },
     {
       area: "인셋 여백",
-      desktop: "바탕 면 위에 둥근 작업 카드로 본문을 띄워 경계 구분",
+      desktop: "바탕 면 위에 둥근 작업 시트로 본문을 띄워 경계 구분",
       mobile: "불필요한 바깥 여백과 둥글기를 걷어 내고 화면 폭 전체를 본문에 사용",
     },
   ],
@@ -79,9 +79,9 @@ export const SIDEBAR_FIRST_PATTERN: PatternEntry = {
     },
     {
       kind: "do",
-      title: "접힌 레일 아이콘에는 툴팁을 붙입니다",
+      title: "접힌 레일 아이콘에는 이름 안내를 붙입니다",
       detail:
-        "글자를 숨긴 아이콘 레일 상태에서는 초점이나 호버 시 항목 이름을 툴팁으로 바로 알립니다.",
+        "글자를 숨긴 아이콘 레일 상태에서는 초점이나 호버 시 항목 이름을 툴팁이나 title로 바로 알립니다.",
     },
     {
       kind: "avoid",
@@ -90,7 +90,7 @@ export const SIDEBAR_FIRST_PATTERN: PatternEntry = {
         "전체 스크롤과 독립 스크롤 중 한 방식을 정하고, 독립 스크롤 영역에는 스크롤 경계를 명확히 둡니다.",
     },
   ],
-  components: ["sidebar-navigation", "drawer", "button", "avatar", "badge", "tooltip"],
+  components: ["sidebar-navigation", "drawer", "button", "avatar", "badge"],
   code: {
     wc: `<!-- 바깥 틀: CSS Grid로 sidebar · main을 나누고 좁은 화면은 드로어로 전환 -->
 <div class="app-shell">
@@ -129,7 +129,7 @@ export const SIDEBAR_FIRST_PATTERN: PatternEntry = {
   </dialog>
 
   <main class="app-main">
-    <!-- 페이지 콘텐츠 -->
+    <!-- 본문 블록 배치 -->
   </main>
 </div>
 
@@ -169,7 +169,7 @@ export const SIDEBAR_FIRST_PATTERN: PatternEntry = {
 import { Button, Drawer, SidebarNavigation } from "@haekii-studio/ui-react";
 import { Menu } from "lucide-react";
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function SidebarFirstLayout({ children }: { children: React.ReactNode }) {
   const drawerRef = useRef<HTMLDialogElement>(null);
 
   return (
