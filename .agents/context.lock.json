@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "project": "haekii-ui",
+  "items": {
+    "guide.git-and-release": {
+      "delivery": "guide",
+      "targetPath": "docs/guides/git-and-release.md",
+      "version": "0.2.1",
+      "baseHash": "sha256:8995bd81672698517c1bc68ae03ac6a0e238577decc38fe3cf160c1744e9f7d9",
+      "mode": "tracked",
+      "syncedAt": "2026-12-18T03:34:41.341Z"
+    },
+    "skill.vibe": {
+      "delivery": "skill",
+      "targetPath": ".agents/skills/vibe",
+      "version": "0.2.1",
+      "baseHash": "sha256:2929796f79cf339bcb7b202f1ec11fc1dc7487b58f574e2c7641b2995349a926",
+      "mode": "tracked",
+      "syncedAt": "2026-12-18T03:34:41.341Z"
+    },
+    "skill.frontend-engineering": {
+      "delivery": "skill",
+      "targetPath": ".agents/skills/frontend-engineering",
+      "version": "0.2.1",
+      "baseHash": "sha256:acf8f0b3f897efae2188813add823667a18fdd3400600307bcf48b6d3696216f",
+      "mode": "tracked",
+      "syncedAt": "2026-12-18T03:34:41.341Z"
+    },
+    "skill.agent-context": {
+      "delivery": "skill",
+      "targetPath": ".agents/skills/agent-context",
+      "version": "0.2.1",
+      "baseHash": "sha256:fffa355b3d0a082725d0293cbd007b1cb2ae5d7207e4abd70549ad5ee6b4a149",
+      "mode": "tracked",
+      "syncedAt": "2026-12-18T03:34:41.341Z"
+    },
+    "skill.lean-sdlc": {
+      "delivery": "skill",
+      "targetPath": ".agents/skills/lean-sdlc",
+      "version": "0.2.1",
+      "baseHash": "sha256:ac3f466bc77e540635faa4ee49f96aa4a4d155ce39dcc2f62b1f020c137337e4",
+      "mode": "tracked",
+      "syncedAt": "2026-12-18T03:34:41.341Z"
+    },
+    "skill.issue-management": {
+      "delivery": "skill",
+      "targetPath": ".agents/skills/issue-management",
+      "version": "0.2.1",
+      "baseHash": "sha256:ab172534f6f6dbdbfd06452fce1b0bcbb8e04af6474fd9b41958a3ea2b613a71",
+      "mode": "tracked",
+      "syncedAt": "2026-12-18T03:34:41.341Z"
+    }
+  }
+}

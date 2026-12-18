@@ -21,3 +21,10 @@ apps/site/public/preview/
 /CLAUDE.local.md
 .claude/settings.local.json
 **/.impeccable/
+.mcp.json
+.den-project.json
+
+# 도구별 스킬 심링크·사본 (.agents/skills/만 Git 추적)
+.claude/skills/
+.cursor/skills/
+.codex/skills/

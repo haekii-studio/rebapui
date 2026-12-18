@@ -5,4 +5,7 @@ pnpm-lock.yaml
 **/routeTree.gen.ts
 **/.impeccable/
 .claude/settings.local.json
+.mcp.json
+.agents/
+docs/guides/git-and-release.md
 tmp/
