@@ -1,7 +1,8 @@
 ---
 // 전체 화면(100dvh) 패턴 플레이그라운드(ADR 0058).
-// 상단 바에서 패턴·장면·테마·라이트/다크·데스크톱/모바일 뷰포트를 전환하고,
-// 오른쪽 캔버스에서 독립 iframe 미리보기를 1:1 실제 화면으로 크게 확인한다.
+// 상단 바에서 패턴·테마·라이트/다크·데스크톱/모바일 뷰포트를 전환하고,
+// 다축 레시피 패턴은 바로 아래 레시피 바에서 구조 × 경계 연출 옵션을 실시간 조합한다.
+// 오른쪽 캔버스에서 독립 iframe 미리보기를 1:1 실제 화면으로 크게 확인하고,
 // 왼쪽 접이식 레일에서 조합 코드와 패턴 가이드를 필요할 때만 펼쳐 본다.
 import type { PatternEntry } from "@/entities/pattern";
 import { COMPONENTS } from "@/shared/config/components";
@@ -15,6 +16,16 @@ interface Props {
 
 const { entry } = Astro.props;
 const firstScene = entry.scenes[0];
+const recipeControls = entry.recipeControls ?? [];
+const initialRecipe = Object.fromEntries(recipeControls.map((c) => [c.id, c.default]));
+
+const initialParams = new URLSearchParams();
+if (recipeControls.length > 0) {
+  for (const c of recipeControls) initialParams.set(c.id, c.default);
+} else {
+  initialParams.set("scene", firstScene.id);
+}
+const initialIframeSrc = `${entry.previewHref}?${initialParams.toString()}`;
 
 const PATTERN_OPTIONS = PATTERN_GROUPS.map((group) => ({
   group,
@@ -43,6 +54,7 @@ const usedComponents = entry.components.flatMap((slug) => {
   data-panel="closed"
   data-preview-base={entry.previewHref}
   data-initial-scene={firstScene.id}
+  data-initial-recipe={JSON.stringify(initialRecipe)}
 >
   <header class="pg-bar">
     <div class="pg-bar-start">
@@ -136,7 +148,7 @@ const usedComponents = entry.components.flatMap((slug) => {
         data-variant="plain"
         data-size="s"
         data-icon-only
-        href={`${entry.previewHref}?scene=${firstScene.id}`}
+        href={initialIframeSrc}
         target="_blank"
         rel="noopener"
         data-pg-standalone
@@ -147,21 +159,51 @@ const usedComponents = entry.components.flatMap((slug) => {
       </a>
     </div>
 
-    <div class="pg-bar-end" role="tablist" aria-label="패턴 장면">
-      {entry.scenes.map((scene, index) => (
-        <button
-          type="button"
-          role="tab"
-          class="scene-pill"
-          data-pg-scene={scene.id}
-          data-scene-summary={scene.summary}
-          aria-selected={index === 0 ? "true" : "false"}
+    {recipeControls.length === 0 && (
+      <div class="pg-bar-end" role="tablist" aria-label="패턴 장면">
+        {entry.scenes.map((scene, index) => (
+          <button
+            type="button"
+            role="tab"
+            class="scene-pill"
+            data-pg-scene={scene.id}
+            data-scene-summary={scene.summary}
+            aria-selected={index === 0 ? "true" : "false"}
+          >
+            {scene.label}
+          </button>
+        ))}
+      </div>
+    )}
+  </header>
+
+  {recipeControls.length > 0 && (
+    <div class="pg-recipe-bar" role="region" aria-label="레시피 조합 옵션">
+      {recipeControls.map((control) => (
+        <div
+          class="recipe-group"
+          data-recipe-group={control.id}
+          data-when-control={control.when?.control}
+          data-when-values={control.when?.values.join(",")}
         >
-          {scene.label}
-        </button>
+          <span class="recipe-label">{control.label}</span>
+          <div class="recipe-pills" role="group" aria-label={control.label}>
+            {control.options.map((opt) => (
+              <button
+                type="button"
+                class="recipe-pill"
+                data-pg-recipe-control={control.id}
+                data-pg-recipe-value={opt.value}
+                aria-pressed={opt.value === control.default ? "true" : "false"}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
       ))}
     </div>
-  </header>
+  )}
 
   <div class="pg-workspace">
     <!-- 아스트릭스형 왼쪽 세로 아이콘 레일: 필요할 때만 코드/가이드 패널을 열고 닫는다 -->
@@ -338,7 +380,7 @@ const usedComponents = entry.components.flatMap((slug) => {
       <div class="pg-frame-shell">
         <iframe
           class="pg-iframe"
-          src={`${entry.previewHref}?scene=${firstScene.id}`}
+          src={initialIframeSrc}
           title={`${entry.name} 실시간 미리보기`}
           data-pg-iframe
         ></iframe>
@@ -391,6 +433,8 @@ const usedComponents = entry.components.flatMap((slug) => {
     const reloadBtn = root.querySelector<HTMLButtonElement>("[data-pg-reload]")!;
     const standaloneLink = root.querySelector<HTMLAnchorElement>("[data-pg-standalone]")!;
     const sceneButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-pg-scene]")];
+    const recipeGroups = [...root.querySelectorAll<HTMLElement>("[data-recipe-group]")];
+    const recipeButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-pg-recipe-control]")];
     const vpButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-pg-vp]")];
     const railButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-pg-panel-btn]")];
     const drawerTabs = [...root.querySelectorAll<HTMLButtonElement>("[data-pg-panel-tab]")];
@@ -400,18 +444,35 @@ const usedComponents = entry.components.flatMap((slug) => {
     const implTabs = root.querySelector<TabsEl>("[data-pg-impl-tabs]");
     const codeSlots = [...root.querySelectorAll<HTMLElement>("[data-pg-code]")];
 
+    const initialRecipe = JSON.parse(root.dataset.initialRecipe ?? "{}") as Record<string, string>;
+    const hasRecipe = Object.keys(initialRecipe).length > 0;
+
     const state = {
       scene: root.dataset.initialScene ?? "",
+      recipe: { ...initialRecipe },
       theme: document.documentElement.dataset.hkuiTheme ?? "modern",
       scheme: isDarkNow() ? "dark" : "light",
     };
 
     const previewUrl = () => {
       const params = new URLSearchParams();
-      if (state.scene) params.set("scene", state.scene);
+      if (hasRecipe) {
+        for (const [k, v] of Object.entries(state.recipe)) params.set(k, v);
+      } else if (state.scene) {
+        params.set("scene", state.scene);
+      }
       if (state.theme && state.theme !== "modern") params.set("theme", state.theme);
       params.set("scheme", state.scheme);
       return `${previewBase}?${params.toString()}`;
+    };
+
+    const syncRecipeConditions = () => {
+      for (const group of recipeGroups) {
+        const dep = group.dataset.whenControl;
+        if (!dep) continue;
+        const allowed = (group.dataset.whenValues ?? "").split(",").filter(Boolean);
+        group.hidden = !allowed.includes(state.recipe[dep] ?? "");
+      }
     };
 
     const syncStandaloneHref = () => {
@@ -425,7 +486,7 @@ const usedComponents = entry.components.flatMap((slug) => {
           type: "hkui-pattern-preview",
           theme: state.theme,
           scheme: state.scheme,
-          scene: state.scene,
+          ...(hasRecipe ? { recipe: state.recipe } : { scene: state.scene }),
         },
         location.origin,
       );
@@ -463,6 +524,7 @@ const usedComponents = entry.components.flatMap((slug) => {
     themeSelect.value = state.theme;
     syncSchemeUi();
     syncImpl(currentImpl());
+    syncRecipeConditions();
     syncStandaloneHref();
     iframe.addEventListener("load", postToPreview, { signal });
 
@@ -525,7 +587,7 @@ const usedComponents = entry.components.flatMap((slug) => {
       );
     }
 
-    // 장면(변형) 전환
+    // 단순 장면(변형) 전환
     for (const btn of sceneButtons) {
       btn.addEventListener(
         "click",
@@ -538,6 +600,27 @@ const usedComponents = entry.components.flatMap((slug) => {
           if (sceneNote && btn.dataset.sceneSummary) {
             sceneNote.textContent = btn.dataset.sceneSummary;
           }
+          postToPreview();
+        },
+        { signal },
+      );
+    }
+
+    // 다축 레시피 옵션 전환
+    for (const btn of recipeButtons) {
+      btn.addEventListener(
+        "click",
+        () => {
+          const id = btn.dataset.pgRecipeControl ?? "";
+          const value = btn.dataset.pgRecipeValue ?? "";
+          if (!id) return;
+          state.recipe[id] = value;
+          for (const other of recipeButtons) {
+            if (other.dataset.pgRecipeControl === id) {
+              other.setAttribute("aria-pressed", String(other.dataset.pgRecipeValue === value));
+            }
+          }
+          syncRecipeConditions();
           postToPreview();
         },
         { signal },
@@ -595,7 +678,6 @@ const usedComponents = entry.components.flatMap((slug) => {
       { signal },
     );
 
-    // 초기 로드 시 이미 iframe이 준비된 경우 바로 동기화
     postToPreview();
   };
 
@@ -609,8 +691,8 @@ const usedComponents = entry.components.flatMap((slug) => {
 
 <style>
   .playground {
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
     height: 100dvh;
     width: 100%;
     overflow: hidden;
@@ -620,12 +702,13 @@ const usedComponents = entry.components.flatMap((slug) => {
 
   /* ---------- 상단 플레이그라운드 툴바 ---------- */
   .pg-bar {
+    flex: none;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem 0.75rem;
-    min-height: 3.25rem;
+    min-height: 3.125rem;
     padding: 0.375rem 0.75rem;
     border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
       var(--hkui-sys-color-surface-border);
@@ -755,8 +838,90 @@ const usedComponents = entry.components.flatMap((slug) => {
     font-weight: 600;
   }
 
+  /* ---------- 다축 레시피 조합 바 ---------- */
+  .pg-recipe-bar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem 1.125rem;
+    padding: 0.4375rem 0.875rem;
+    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    background: var(--hkui-sys-color-surface-raised);
+    overflow-x: auto;
+    scrollbar-width: none;
+    z-index: 19;
+  }
+
+  .pg-recipe-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .recipe-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    flex: none;
+  }
+
+  .recipe-group[hidden] {
+    display: none;
+  }
+
+  .recipe-group + .recipe-group:not([hidden]) {
+    padding-inline-start: 1rem;
+    border-inline-start: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+  }
+
+  .recipe-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--hkui-sys-color-text-quiet);
+    white-space: nowrap;
+  }
+
+  .recipe-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border-radius: var(--hkui-sys-radius-field);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    background: var(--hkui-sys-color-surface-lowered);
+  }
+
+  .recipe-pill {
+    appearance: none;
+    border: 0;
+    border-radius: calc(var(--hkui-sys-radius-field) - 2px);
+    background: transparent;
+    color: var(--hkui-sys-color-text-quiet);
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.1875rem 0.5625rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .recipe-pill:hover {
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .recipe-pill[aria-pressed="true"] {
+    background: var(--hkui-sys-color-brand-fill-quiet);
+    color: var(--hkui-sys-color-brand-on-quiet);
+    font-weight: 600;
+  }
+
   /* ---------- 작업 공간: 왼쪽 레일 + 접이식 패널 + 오른쪽 전체 프리뷰 ---------- */
   .pg-workspace {
+    flex: 1 1 auto;
     display: flex;
     min-height: 0;
     min-width: 0;
@@ -1061,7 +1226,6 @@ const usedComponents = entry.components.flatMap((slug) => {
     background: var(--hkui-sys-color-surface-default);
   }
 
-  /* 좁은 화면에서는 코드/가이드 패널을 오버레이로 띄워 미리보기가 눌리지 않게 한다 */
   @media (max-width: 60rem) {
     .pg-drawer {
       position: absolute;
@@ -1081,6 +1245,7 @@ const usedComponents = entry.components.flatMap((slug) => {
     .pg-frame-shell,
     .vp-btn,
     .scene-pill,
+    .recipe-pill,
     .rail-btn {
       transition: none;
     }

@@ -7,7 +7,7 @@ export const PATTERN_GROUPS = [
     label: "Layouts",
     labelKo: "레이아웃",
     description:
-      "화면 전체를 큰 영역으로 나누고 스크롤과 모바일 전환을 정하는 바깥 1차 골격입니다.",
+      "화면 전체를 큰 영역으로 나누고 스크롤과 경계 연출, 모바일 전환을 정하는 바깥 1차 골격입니다.",
   },
   {
     id: "blocks",
@@ -26,7 +26,7 @@ export const PATTERN_GROUPS = [
 
 export type PatternGroupId = (typeof PATTERN_GROUPS)[number]["id"];
 
-export type PatternSlug = "layouts/sidebar-first";
+export type PatternSlug = "layouts/header-first" | "layouts/sidebar-first";
 
 export interface PatternMeta {
   readonly slug: PatternSlug;
@@ -39,6 +39,16 @@ export interface PatternMeta {
 }
 
 export const PATTERNS = [
+  {
+    slug: "layouts/header-first",
+    href: "/patterns/layouts/header-first/",
+    previewHref: "/patterns/preview/layouts/header-first/",
+    group: "layouts",
+    label: "헤더 우선",
+    name: "헤더 우선 레이아웃(Header-First)",
+    description:
+      "상단 헤더를 기준으로 단일·좌측·우측·3단 열 구조와 우측 패널 폭, 실선·소프트 페이드·톤 분리·인셋·리퀴드 글래스 경계 연출을 조합하는 앱 셸 레시피입니다.",
+  },
   {
     slug: "layouts/sidebar-first",
     href: "/patterns/layouts/sidebar-first/",

@@ -2,7 +2,7 @@
 import "@/app/styles/global.css";
 import { PATTERN_ENTRIES } from "@/entities/pattern";
 import { PATTERNS, type PatternSlug } from "@/shared/config/patterns";
-import { SidebarFirstPreview } from "@/widgets/pattern-preview";
+import { HeaderFirstPreview, SidebarFirstPreview } from "@/widgets/pattern-preview";
 
 export function getStaticPaths() {
   return PATTERNS.map((item) => ({
@@ -57,6 +57,7 @@ const entry = PATTERN_ENTRIES[slug];
     </script>
   </head>
   <body>
+    {slug === "layouts/header-first" && <HeaderFirstPreview />}
     {slug === "layouts/sidebar-first" && <SidebarFirstPreview />}
 
     <script>
@@ -68,17 +69,29 @@ const entry = PATTERN_ENTRIES[slug];
         else root.dataset[attr] = value;
       };
 
-      // 부모 플레이그라운드가 테마·컬러 스킴·장면을 바꾸면 iframe을 다시 불러오지 않고 즉시 반영한다.
+      // 부모 플레이그라운드가 테마·컬러 스킴·장면·레시피 조합을 바꾸면 iframe을 다시 불러오지 않고 즉시 반영한다.
       window.addEventListener("message", (event) => {
         if (event.origin !== location.origin) return;
         const data = event.data as
-          { type?: string; theme?: string; scheme?: string; scene?: string } | undefined;
+          | {
+              type?: string;
+              theme?: string;
+              scheme?: string;
+              scene?: string;
+              recipe?: Record<string, string>;
+            }
+          | undefined;
         if (!data || data.type !== "hkui-pattern-preview") return;
         if (data.theme !== undefined) apply("hkuiTheme", data.theme, "modern");
         if (data.scheme !== undefined) apply("hkuiColorScheme", data.scheme, "system");
         if (data.scene !== undefined) {
           window.dispatchEvent(
             new CustomEvent("hkui:pattern-scene", { detail: { scene: data.scene } }),
+          );
+        }
+        if (data.recipe !== undefined) {
+          window.dispatchEvent(
+            new CustomEvent("hkui:pattern-recipe", { detail: { recipe: data.recipe } }),
           );
         }
       });

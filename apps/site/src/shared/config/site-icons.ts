@@ -40,6 +40,7 @@ export const SITE_ICONS = {
   "more-horizontal": "menu-dots",
   palette: "palette",
   "panel-left": "panel-left",
+  "panel-right": "panel-right",
   plus: "add",
   "plus-circle": "add-circle",
   refresh: "restart",
