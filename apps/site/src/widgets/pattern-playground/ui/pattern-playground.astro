@@ -1466,8 +1466,7 @@ const usedComponents = entry.components.flatMap((slug) => {
     overflow: hidden;
     border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
       var(--hkui-sys-color-surface-border);
-    border-radius: var(--hkui-sys-radius-l);
-    corner-shape: var(--hkui-sys-corner-box);
+    border-radius: 0;
     background: var(--hkui-sys-color-surface-default);
     box-shadow: var(--hkui-sys-shadow-m);
     transition:
@@ -1481,6 +1480,7 @@ const usedComponents = entry.components.flatMap((slug) => {
     width: min(390px, 100%);
     height: min(820px, 100%);
     border-radius: 1.5rem;
+    corner-shape: var(--hkui-sys-corner-box);
     box-shadow: var(--hkui-sys-shadow-l);
   }
 
