@@ -60,7 +60,7 @@
 - **영역 테마 재계산**: 팔레트와 시스템의 선택자는 `:where(:root, [data-hkui-theme])`를 씁니다. CSS 변수 안의 `var()`는 선언된 요소에서 값이 풀리므로, 페이지 안쪽 요소에 다른 테마를 걸었을 때 그 요소에서 다시 계산해야 안쪽이 새 설정값을 씁니다.
 - **색 9칸**: 다섯 색(`brand` · `neutral` · `success` · `warning` · `danger`)마다 면(`fill`) · 선(`border`) · 위 글자(`on`) × 조용(`quiet`) · 보통(`normal`) · 강함(`loud`) 9칸을 둡니다(`--hkui-sys-color-brand-fill-loud`). 컴포넌트는 색 이름이 없는 칸(`--hkui-sys-color-fill-loud`)만 쓰고, `data-color` 값이 그 칸을 해당 색 묶음으로 바꿔 끼웁니다.
 - **`on` 규칙**: `on-<세기>`는 같은 세기의 `fill` 위에 올라가는 글자·아이콘 색입니다.
-- **강한 선**: `border-loud`는 진한 선 색(라이트 30·다크 80)을 테마의 테두리 진하기(`--hkui-thm-border-strength`)만큼 같은 색의 연한 선(`border-quiet`)에 섞습니다.
+- **강한 선**: `border-loud`는 진한 선 색(라이트 30·다크 80)을 테마의 테두리 진하기(`--hkui-thm-border-strength`)만큼 섞습니다. 중립(`neutral`)은 연한 선(`border-quiet` = `surface-border`)을 바닥으로 두어 기본 제공 세 테마(`0%`)에서 모든 박스·폼·테두리 버튼 선이 같은 연한 색으로 통일되고, 의미 색(`brand`·`success`·`warning`·`danger`)은 보통 선(`border-normal`)을 바닥으로 두어 오류·상태 테두리가 `0%`에서도 또렷이 유지됩니다.
 - **묶음별 둥글기·곡선·배수**: 컴포넌트를 박스(`box`: 카드·모달·드로어·바텀 시트·팝오버·메뉴·목록·토스트·콜아웃), 필드(`field`: 버튼·텍스트 필드·텍스트 영역·셀렉트·콤보박스·세그먼트 컨트롤), 선택 요소(`selector`: 체크박스·스위치·라디오) 세 묶음으로 나눕니다. 컴포넌트는 자기 묶음의 `--hkui-sys-radius-<묶음>`과 `--hkui-sys-corner-<묶음>`을 함께 쓰고, 크기는 `--hkui-sys-scale-field`·`--hkui-sys-scale-selector`를 곱합니다. 묶음이 없는 안쪽 요소(메뉴 항목·목록 칸)는 `radius-s/m/l`(박스 둥글기를 3등분)을 씁니다.
 - **그림자**: `color-shadow`는 그림자 색(라이트 neutral-15 · 다크 neutral-05)을 테마의 그림자 진하기(`--hkui-thm-shadow-strength`)에 비례한 양(라이트 × 0.16 · 다크 × 0.55)만큼 투명에 섞습니다. `scale.css`의 `shadow-m`·`shadow-l`은 얇은 접촉 그림자와 음수 퍼짐(spread)의 확산 그림자 두 겹입니다.
 - **테두리 두께**: `border-width-s/m/l`은 테마의 테두리 두께(`--hkui-thm-border-width`)에 1·2·3을 곱합니다.
@@ -88,7 +88,7 @@
    - 색: `brand-hue` · `brand-chroma`, `neutral-hue` · `neutral-chroma`, `success-hue` · `warning-hue` · `danger-hue` · `status-chroma`, `focus-hue`
    - 둥글기·곡선: `radius-box` · `radius-field` · `radius-selector`, `corner-box` · `corner-field` · `corner-selector`(`round` 또는 `squircle`)
    - 크기·여백 배수: `scale-field` · `scale-selector` · `scale-space` (`1`이 보통인 배수)
-   - 테두리: `border-width`(얇은 선 기준 두께), `border-strength`(`0%`~`100%`, `60%` 이상이어야 바탕과 3:1을 넘김)
+   - 테두리: `border-width`(얇은 선 기준 두께), `border-strength`(`0%`~`100%`, 기본 제공 세 테마는 `0%`로 박스 경계선과 통일)
    - 효과: `depth`(`raised` 또는 `flat`), `shadow-strength`(`0%`~`100%`, 떠 있는 면 그림자의 진하기. `depth`가 `flat`이면 쓰이지 않음), `noise`(`on` 또는 `off`), `material`(`solid` · `frost` · `glass`)
    - 글꼴: `font-sans`, `font-mono`, `font-heading`(`initial` 가능), `font-latin`(`initial` 가능)
 3. 필요하면 계산된 팔레트 칸 몇 개를 직접 적어 다듬습니다(2절 "손질").

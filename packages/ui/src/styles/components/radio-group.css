@@ -19,7 +19,7 @@
  * 접근성
  *   - 진짜 라디오 묶음이라 방향키 이동·선택을 브라우저가 맡는다. 같은 name으로 묶는다.
  *   - 묶음 이름은 fieldset·legend나 role="radiogroup"과 aria-label로 준다.
- *   - 단추 테두리는 바탕과 3:1 이상 대비가 나도록 폼 컨트롤 선 색(텍스트 필드와 같음)으로 그린다.
+ *   - 단추 테두리는 폼 컨트롤 공통 선 색(--hkui-sys-color-neutral-border-loud)으로 그린다.
  */
 @layer components {
   .hkui-radio-group {

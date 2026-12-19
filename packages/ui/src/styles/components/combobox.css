@@ -52,7 +52,18 @@
   /* ---------- 스타일 ---------- */
   .hkui-combobox[data-variant="filled"] {
     --_bg: var(--hkui-sys-color-neutral-fill-quiet);
-    --_border: var(--hkui-sys-color-surface-border);
+    --_border: transparent;
+  }
+
+  .hkui-combobox[data-variant="filled"] .hkui-combobox-control:hover:not([data-disabled]) {
+    background-color: var(--hkui-sys-color-neutral-fill-normal);
+    border-color: transparent;
+  }
+
+  @container style(--hkui-sys-depth: flat) {
+    .hkui-combobox[data-variant="filled"] {
+      --_border: var(--hkui-sys-color-surface-border);
+    }
   }
 
   /* ---------- 크기 ---------- */
@@ -155,25 +166,28 @@
     background: transparent;
     color: var(--hkui-sys-color-text-quiet);
     cursor: pointer;
+    transition: color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
   }
 
-  /* 글자색으로 그린 꺾쇠. 열리면 뒤집는다. */
+  .hkui-combobox-control:hover:not([data-disabled]) .hkui-combobox-trigger {
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  /* 셀렉트와 같은 둥근 끝 선형 꺾쇠 마스크. 열리면 180도 돌린다. */
   .hkui-combobox-trigger::before {
     content: "";
-    width: calc(0.4rem * var(--hkui-sys-scale-field));
-    height: calc(0.4rem * var(--hkui-sys-scale-field));
-    border-right: max(1px, calc(var(--hkui-sys-border-width-s) * 1.5)) var(--hkui-sys-border-style)
-      currentColor;
-    border-bottom: max(1px, calc(var(--hkui-sys-border-width-s) * 1.5)) var(--hkui-sys-border-style)
-      currentColor;
-    translate: 0 -25%;
-    rotate: 45deg;
+    width: 1.125em;
+    height: 1.125em;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
     transition: rotate var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
   }
 
   .hkui-combobox-trigger[data-state="open"]::before {
-    translate: 0 25%;
-    rotate: 225deg;
+    rotate: 180deg;
   }
 
   /* 목록 면. 위치는 동작을 붙이는 쪽이 positioner에 계산해 넣는다. */
@@ -279,6 +293,11 @@
       border-color: ButtonText;
     }
 
+    .hkui-combobox-trigger::before {
+      background-color: ButtonText;
+      forced-color-adjust: none;
+    }
+
     .hkui-combobox-item[data-highlighted] {
       outline: 2px solid Highlight;
       outline-offset: -2px;
@@ -287,6 +306,10 @@
     .hkui-combobox-control[data-disabled] {
       border-color: GrayText;
       color: GrayText;
+    }
+
+    .hkui-combobox-control[data-disabled] .hkui-combobox-trigger::before {
+      background-color: GrayText;
     }
   }
 }

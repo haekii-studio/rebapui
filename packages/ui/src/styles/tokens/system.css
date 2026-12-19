@@ -34,7 +34,7 @@
  *   fill-loud          진한 면. 진한 채움 버튼·선택된 체크박스와 라디오
  *   border-quiet       연한 선. 콜아웃 테두리
  *   border-normal      보통 선. 연한 채움과 테두리 버튼 선
- *   border-loud        강한 선(진하기는 테마가 정함). 테두리 버튼·폼 칸·체크박스 테두리
+ *   border-loud        조작 요소 선(진하기는 테마가 정함). 테두리 버튼·폼 칸·체크박스 테두리(0%면 박스 경계선과 같음)
  *   on-quiet           면이 없거나 연한 면 위 글자. 테두리·플레인 버튼, 콜아웃 글자
  *   on-normal          보통 면 위 글자. 연한 채움 버튼 글자
  *   on-loud            진한 면 위 글자. 진한 채움 버튼 글자
@@ -126,9 +126,10 @@
      * 라이트: 면 95·90·40(중립은 20), 선 90·80·(30을 섞음), 글자 40·30·95.
      * 다크:   면 20·30·80(중립은 90), 선 30·40·(80을 섞음), 글자 80·90·20(중립은 10).
      * 같은 세기의 면과 글자는 밝기가 50 이상 떨어져 본문 글자 대비를 지킨다.
-     * 강한 선(loud)은 진한 선 색(라이트 30·다크 80)을 테마의 테두리 진하기만큼 같은 색의 연한 선(border-quiet)에 섞은 값이다.
-     * 바탕(surface-default) 대신 연한 선을 바닥으로 두어, 순흑 다크 바탕이나 낮은 진하기에서도 구분선보다 흐려지지 않는다.
-     * 입력 칸·체크박스처럼 선으로 알아보는 조작 요소에 쓴다. 진하기가 60% 이상이면 바탕과 3:1을 넘긴다.
+     * 강한 선(loud)은 진한 선 색(라이트 30·다크 80)을 테마의 테두리 진하기만큼 섞은 값이다.
+     * 중립(neutral)은 연한 선(border-quiet = surface-border)을 바닥으로 두어 기본(0%)에서 박스·카드 경계선과
+     * 같은 색으로 통일된다. 의미 색(brand·success·warning·danger)은 보통 선(border-normal)을 바닥으로 두어
+     * 오류·상태 테두리가 0%에서도 또렷이 읽히고 quiet ≤ normal ≤ loud 단계가 뒤집히지 않게 한다.
      */
     --hkui-sys-color-brand-fill-quiet: light-dark(
       var(--hkui-pal-brand-95),
@@ -153,7 +154,7 @@
     --hkui-sys-color-brand-border-loud: color-mix(
       in oklab,
       light-dark(var(--hkui-pal-brand-30), var(--hkui-pal-brand-80)) var(--hkui-thm-border-strength),
-      var(--hkui-sys-color-brand-border-quiet)
+      var(--hkui-sys-color-brand-border-normal)
     );
     --hkui-sys-color-brand-on-quiet: light-dark(var(--hkui-pal-brand-40), var(--hkui-pal-brand-80));
     --hkui-sys-color-brand-on-normal: light-dark(
@@ -225,7 +226,7 @@
       in oklab,
       light-dark(var(--hkui-pal-success-30), var(--hkui-pal-success-80))
         var(--hkui-thm-border-strength),
-      var(--hkui-sys-color-success-border-quiet)
+      var(--hkui-sys-color-success-border-normal)
     );
     --hkui-sys-color-success-on-quiet: light-dark(
       var(--hkui-pal-success-40),
@@ -264,7 +265,7 @@
       in oklab,
       light-dark(var(--hkui-pal-warning-30), var(--hkui-pal-warning-80))
         var(--hkui-thm-border-strength),
-      var(--hkui-sys-color-warning-border-quiet)
+      var(--hkui-sys-color-warning-border-normal)
     );
     --hkui-sys-color-warning-on-quiet: light-dark(
       var(--hkui-pal-warning-40),
@@ -303,7 +304,7 @@
       in oklab,
       light-dark(var(--hkui-pal-danger-30), var(--hkui-pal-danger-80))
         var(--hkui-thm-border-strength),
-      var(--hkui-sys-color-danger-border-quiet)
+      var(--hkui-sys-color-danger-border-normal)
     );
     --hkui-sys-color-danger-on-quiet: light-dark(
       var(--hkui-pal-danger-40),

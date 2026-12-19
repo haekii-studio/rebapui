@@ -38,7 +38,7 @@ const PLAIN_SETTINGS = {
   depth: { setting: "depth", query: "d", default: "raised", toggle: { on: "raised", off: "flat" } },
   noise: { setting: "noise", query: "nz", default: "off", toggle: { on: "on", off: "off" } },
   material: { setting: "material", query: "mt", default: "frost" },
-  lineStrength: { setting: "border-strength", query: "ls", default: "16", unit: "%" },
+  lineStrength: { setting: "border-strength", query: "ls", default: "0", unit: "%" },
   shadowStrength: { setting: "shadow-strength", query: "sh", default: "24", unit: "%" },
   sizeField: { setting: "scale-field", query: "sf", default: "0.82" },
   sizeSelector: { setting: "scale-selector", query: "ss", default: "0.88" },
@@ -272,7 +272,7 @@ export function shuffle(state: BuilderState, radii: readonly string[]): BuilderS
       cornerField: corner,
       cornerSelector: corner,
       depth: pick(["raised", "flat"] as const),
-      lineStrength: pick(["35", "60", "100"] as const),
+      lineStrength: pick(["0", "25", "60"] as const),
     },
   };
 }

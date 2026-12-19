@@ -1,6 +1,6 @@
 /*
  * 소프트 테마. 크고 말랑한 스쿼클 모서리, 여유 있는 크기·여백 배수, 부드러운 라벤더 브랜드 색,
- * 옅은 테두리(12%), 깊은 그림자(45%)와 맑은 유리(glass) 재질로 친근하고 포근한 인상을 낸다.
+ * 박스 경계와 맞춘 테두리(0%), 깊은 그림자(45%)와 맑은 유리(glass) 재질로 친근하고 포근한 인상을 낸다.
  * 기본 번들에는 들어 있지 않다. 쓰는 쪽이 이 파일을 따로 불러오고 data-hkui-theme="soft"로 건다.
  *
  *   @import "@haekii-studio/ui/styles.css";
@@ -36,8 +36,8 @@
     --hkui-thm-scale-selector: 1;
     --hkui-thm-scale-space: 1.05;
     --hkui-thm-border-width: 1px;
-    /* 테두리를 최소화하고 부드러운 면과 그림자로 위계를 드러낸다. */
-    --hkui-thm-border-strength: 12%;
+    /* 조작 요소 테두리도 박스 경계(surface-border)와 같은 연한 색으로 맞춘다. */
+    --hkui-thm-border-strength: 0%;
     --hkui-thm-shadow-strength: 45%;
 
     /* 효과. 맑은 유리(glass) 재질과 깊은 그림자를 켜고 노이즈는 끈다. */

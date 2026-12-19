@@ -30,7 +30,7 @@
 | `radius-box` / `field` / `selector`                       | `0.875rem` / `0.5rem` / `0.25rem` | `0px` / `0px` / `0px`        | `1.25rem` / `0.75rem` / `0.375rem`   | 박스·입력·선택자 둥글기                              |
 | `corner-box` / `field` / `selector`                       | `squircle` / `round` / `round`    | `round` / `round` / `round`  | `squircle` / `squircle` / `squircle` | 모서리 곡률(`squircle` 미지원 브라우저 자동 폴백)    |
 | `scale-field` / `selector` / `space`                      | `0.82` / `0.88` / `0.85`          | `0.92` / `0.94` / `0.95`     | `1` / `1` / `1.05`                   | 밀도 배수(글자 크기 유지)                            |
-| `border-width` / `border-strength`                        | `1px` / `16%`                     | `1px` / `80%`                | `1px` / `12%`                        | 테두리 두께·진하기(60%+ 시 3:1 이상)                 |
+| `border-width` / `border-strength`                        | `1px` / `0%`                      | `1px` / `0%`                 | `1px` / `0%`                         | 테두리 두께·진하기(`0%`로 박스 경계 통일)            |
 | `shadow-strength`                                         | `24%`                             | `0%`                         | `45%`                                | 떠 있는 면 그림자 강도                               |
 | `depth`                                                   | `raised`                          | `flat`                       | `raised`                             | `raised`(그림자) \| `flat`(선 구분)                  |
 | `material`                                                | `frost`                           | `solid`                      | `glass`                              | 떠 있는 면 기본 재질(`solid` \| `frost` \| `glass`)  |

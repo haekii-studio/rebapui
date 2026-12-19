@@ -1,6 +1,6 @@
 /*
  * 레트로 테마. 모서리를 완전히 각지게(0px) 두고, 따뜻한 종이 톤 중립 색과 클래식 코발트 브랜드 색,
- * 또렷한 테두리(80%), 평면(flat)·불투명(solid) 면, 채움 요소 노이즈 질감으로 레트로한 결을 낸다.
+ * 박스 경계와 맞춘 테두리(0%), 평면(flat)·불투명(solid) 면, 채움 요소 노이즈 질감으로 레트로한 결을 낸다.
  * 기본 번들에는 들어 있지 않다. 쓰는 쪽이 이 파일을 따로 불러오고 data-hkui-theme="retro"로 건다.
  *
  *   @import "@haekii-studio/ui/styles.css";
@@ -31,12 +31,12 @@
     --hkui-thm-corner-field: round;
     --hkui-thm-corner-selector: round;
 
-    /* 크기·여백 배수. 모던보다 여유 있는 클래식 비율과 바탕과 3:1 이상 구분되는 또렷한 테두리를 쓴다. */
+    /* 크기·여백 배수. 모던보다 여유 있는 클래식 비율을 쓰고, 조작 요소 테두리 색은 박스 경계(surface-border)와 통일한다. */
     --hkui-thm-scale-field: 0.92;
     --hkui-thm-scale-selector: 0.94;
     --hkui-thm-scale-space: 0.95;
     --hkui-thm-border-width: 1px;
-    --hkui-thm-border-strength: 80%;
+    --hkui-thm-border-strength: 0%;
     --hkui-thm-shadow-strength: 0%;
 
     /* 효과. 그림자와 반투명 흐림을 끄고, 불투명한 평면과 채움 면 노이즈 질감을 켠다. */

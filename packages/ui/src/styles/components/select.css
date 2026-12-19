@@ -31,6 +31,7 @@
     /* 스타일이 채우는 자리. outlined가 기본이다. */
     --_bg: var(--hkui-sys-color-surface-default);
     --_border: var(--hkui-sys-color-neutral-border-loud);
+    --_icon: var(--hkui-sys-color-text-quiet);
 
     /* 크기. m을 기본으로 두고 data-size가 바꾼다. */
     --_height: 2.5rem;
@@ -55,24 +56,39 @@
       background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
       border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
 
-    /* 브라우저 기본 화살표를 지우고, 글자색으로 그린 꺾쇠를 오른쪽에 둔다(그림 파일 없이 색이 테마를 따른다). */
+    /* 브라우저 기본 화살표를 지우고, 얇은 선형 꺾쇠를 오른쪽에 둔다(색 리터럴 없이 토큰 색을 따른다). */
     appearance: none;
     background-image:
-      linear-gradient(45deg, transparent 50%, currentColor 50%),
-      linear-gradient(135deg, currentColor 50%, transparent 50%), var(--hkui-sys-noise-image, none);
+      linear-gradient(
+        45deg,
+        transparent calc(50% - 0.85px),
+        var(--_icon) calc(50% - 0.6px),
+        var(--_icon) calc(50% + 0.6px),
+        transparent calc(50% + 0.85px)
+      ),
+      linear-gradient(
+        135deg,
+        transparent calc(50% - 0.85px),
+        var(--_icon) calc(50% - 0.6px),
+        var(--_icon) calc(50% + 0.6px),
+        transparent calc(50% + 0.85px)
+      ),
+      var(--hkui-sys-noise-image, none);
     background-blend-mode: normal, normal, soft-light;
     background-position:
-      calc(100% - 1.125rem * var(--hkui-sys-scale-field)) 50%,
-      calc(100% - 0.8125rem * var(--hkui-sys-scale-field)) 50%,
+      calc(100% - var(--_padding-x) - 0.35em) 50%,
+      calc(100% - var(--_padding-x)) 50%,
       0 0;
     background-size:
-      calc(0.3125rem * var(--hkui-sys-scale-field)) calc(0.3125rem * var(--hkui-sys-scale-field)),
-      calc(0.3125rem * var(--hkui-sys-scale-field)) calc(0.3125rem * var(--hkui-sys-scale-field)),
+      0.35em 0.35em,
+      0.35em 0.35em,
       auto;
     background-repeat: no-repeat, no-repeat, repeat;
   }
 
   .hkui-select:hover:not(:disabled) {
+    --_icon: var(--hkui-sys-color-text-normal);
+
     border-color: color-mix(
       in oklab,
       var(--_border),
@@ -123,6 +139,7 @@
   .hkui-select:disabled {
     --_bg: var(--hkui-sys-color-disabled-fill);
     --_border: var(--hkui-sys-color-disabled-border);
+    --_icon: var(--hkui-sys-color-disabled-text);
     color: var(--hkui-sys-color-disabled-text);
     cursor: not-allowed;
   }
@@ -171,13 +188,22 @@
       background-blend-mode: soft-light;
     }
 
+    /* 브라우저 기본 채움 삼각형(▼) 대신 둥근 끝 선형 꺾쇠 마스크를 쓰고, 색은 --_icon 토큰으로 채운다. */
     .hkui-select::picker-icon {
-      color: var(--hkui-sys-color-text-quiet);
-      transition: rotate var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
-    }
-
-    .hkui-select:disabled::picker-icon {
-      color: var(--hkui-sys-color-disabled-text);
+      content: "";
+      display: inline-block;
+      flex: none;
+      margin-inline-start: auto;
+      width: 1.125em;
+      height: 1.125em;
+      background-color: var(--_icon);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+      transition:
+        rotate var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
+        background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
     }
 
     .hkui-select:open::picker-icon {
@@ -271,6 +297,7 @@
 
   @media (forced-colors: active) {
     .hkui-select {
+      --_icon: ButtonText;
       border-color: ButtonText;
     }
 
@@ -279,8 +306,13 @@
     }
 
     .hkui-select:disabled {
+      --_icon: GrayText;
       border-color: GrayText;
       color: GrayText;
+    }
+
+    .hkui-select::picker-icon {
+      forced-color-adjust: none;
     }
 
     .hkui-select option:hover:not(:disabled),
