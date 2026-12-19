@@ -61,6 +61,19 @@
     outline-offset: var(--hkui-sys-focus-ring-offset);
   }
 
+  ::selection {
+    background: var(--hkui-sys-color-brand-fill-quiet);
+    color: var(--hkui-sys-color-brand-on-quiet);
+  }
+
+  :where(input, textarea, [contenteditable]) {
+    caret-color: var(--hkui-sys-color-brand-border-loud);
+  }
+
+  a {
+    text-underline-offset: 0.18em;
+  }
+
   /*
    * 얇은 스크롤바. 손잡이만 옅게 칠하고 길은 비운다.
    * ::-webkit-scrollbar를 지원하는 브라우저는 그것으로 폭과 모양을 정하고, 지원하지 않으면 표준 속성
@@ -117,15 +130,18 @@
   animation: none;
 }
 
-/* 남아 있는 헤더와 진행 막대는 앞뒤 그림을 겹치지 않고 새 그림만 그대로 보인다. */
+/* 남아 있는 헤더·컴포넌트 목록·진행 막대는 앞뒤 그림을 겹치지 않고 새 그림만 그대로 보인다. */
 ::view-transition-group(site-header),
 ::view-transition-new(site-header),
+::view-transition-group(cp-menu),
+::view-transition-new(cp-menu),
 ::view-transition-group(route-pending-bar),
 ::view-transition-new(route-pending-bar) {
   animation: none;
 }
 
 ::view-transition-old(site-header),
+::view-transition-old(cp-menu),
 ::view-transition-old(route-pending-bar) {
   display: none;
 }

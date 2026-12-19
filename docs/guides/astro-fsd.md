@@ -46,11 +46,9 @@ FSD v2.1을 따르며 Astro 라우터(`src/pages/`)와 화면 슬라이스(`src/
 
 ## 5. 컴포넌트 문서와 예시
 
-- 개요는 `entities/catalog/ui/preview-card.astro`(디자인 시스템 카드)로 그립니다. 그림 자리 예시는 `entities/catalog/lib/preview.ts`가 첫 프리셋의 웹 컴포넌트 코드로 만들고, 마크업만으로 모습이 안 나오는 컴포넌트는 거기에 따로 적습니다.
-- 컴포넌트 문서(`pages/components/<slug>.astro`)의 예시는 `widgets/component-doc/ui/sandbox-viewer.astro`(단일 샌드박스)가 `entities/catalog/model/examples.ts`의 `buildExamples`로 만든 `기본 → 변형 → 상태 → 활용` 장면을 카드 하나에서 장면 탭으로 골라 보이고, 카드 아래 `<details>`에 장면 × 구현마다 빌드 시점 Shiki 코드를 접어 둡니다(ADR 0040 · 0045). 컴포넌트가 정한 무대 폭·자리·최소 높이(`stageWidth`·`stageAlign`·`stageMinHeight`)는 무대의 `data-align`·`--stage-min`과 Angular iframe 주소로 세 구현에 똑같이 적용합니다. 예전 `/components/<slug>/sandbox/` 주소는 문서로 이동시키는 최소 리다이렉트 페이지가 받습니다.
+- 개요(`/components/overview/`)는 `ComponentMenu`(1단 컴포넌트 목록 사이드바)와 `entities/catalog/ui/preview-card.astro`(디자인 시스템 카드 벤토 격자)로 그립니다. 그림 자리 예시는 `entities/catalog/lib/preview.ts`가 첫 프리셋의 웹 컴포넌트 코드로 만들고, 마크업만으로 모습이 안 나오는 컴포넌트는 거기에 따로 적습니다.
+- 컴포넌트 페이지(`/components/<slug>/`)는 `SiteShell`의 `nav={false} flush` 위에 `widgets/component-doc/ui/component-doc.astro`가 1단 컴포넌트 목록(`ComponentMenu`, 검색·스크롤 `transition:persist`) + 2단 보조 패널(`가이드 · 옵션 · 코드 · API`) + 우측 실시간 플레이그라운드 무대를 구성합니다. 우측 무대는 `buildExamples` 장면 비교와 `옵션` 실시간 속성 조작을 웹 컴포넌트·React(`ReactSandbox`)·Angular(`&embedded=1` `iframe`) 세 구현에 동시 반영하며, 데스크톱·모바일 폭 전환, 예시 반전, 전체화면을 지원합니다. `ApiTable`은 좁은 보조 패널 폭에서는 가로 스크롤 없는 스택 카드로 접히고, 패널을 넓히면 4열 표로 펼쳐집니다. 예전 `/components/<slug>/sandbox/` 주소는 컴포넌트 페이지로 이동시키는 최소 리다이렉트 페이지가 받습니다.
 - 커스터마이징(`/customize/`)은 ADR 0039의 바텀 시트 규칙을 유지합니다. 좁은 화면에서는 미리보기를 먼저 보이고, 테마 목록(모달)과 편집기(비모달)를 하단 고정 도크 버튼으로 여는 바텀 시트에 담습니다.
-- 구현 고르기는 `widgets/component-doc/ui/impl-choice.astro`(`<hkui-tabs>` 탭 목록)가 맡고, 예시 무대·코드·API 표가 이를 따릅니다. 고르기는 문서 머리(`impl-bar`) 한 곳에 두고, 단일 샌드박스는 머리가 가려지는 전체화면일 때만 샌드박스 맨 위(`.sandbox-fs-bar`)에 같은 고르기를 보입니다. 한 페이지의 고르기는 모두 같은 값을 보입니다.
-- 단일 샌드박스(`widgets/component-doc/ui/sandbox-viewer.astro`)의 툴바는 한 줄(`.sandbox-bar`)로, 왼쪽은 장면 고르기, 오른쪽은 도구(반전·전체화면)입니다. 무대는 구현별 무대 판을 한 칸에 겹쳐 두고, 고른 구현이 다 그려졌다는 신호(React `hkui:react-ready`, Angular iframe `hkui:rendered`)를 받은 뒤 `data-stage-impl`을 바꿔 겹쳐 전환합니다. 그동안 앞 구현을 그대로 보이고, 오래 걸릴 때만 로딩 표시를 띄웁니다. Angular iframe은 `embedded=1`로 바탕을 비워 무대 바탕을 바깥 무대 하나가 그리고, 무대 사각형 전체(여백 포함)를 덮되 안쪽 무대가 같은 여백을 두어 견본이 세 구현에서 같은 좌표에 놓입니다. 배치·방향 비교 장면은 `ExampleSection.divided`로 견본 사이에 `.hkui-divider`를 세 구현에 똑같이 긋습니다.
 
 ## 6. 문서 다이어그램 (한손 스케치 통일)
 

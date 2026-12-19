@@ -1,14 +1,22 @@
 ---
-import { ApiTable, SANDBOXES, type ComponentGuide, type Impl } from "@/entities/catalog";
-import { brandSvg, iconSvg } from "@/shared/lib/icon-svg";
-import { Icon } from "@/shared/ui";
-import ImplChoice from "./impl-choice.astro";
-import SandboxViewer from "./sandbox-viewer.astro";
-
-// 컴포넌트 문서 한 장의 공통 틀. 머리 → 미리보기(단일 샌드박스) → 쓰임 → 접근성 → API 순서로 그린다.
-// 구현(웹 컴포넌트·리액트·앵귤러)은 머리에서 고르고, 고른 구현의 무대·코드와 API만 보인다.
-// 샌드박스는 장면(기본·변형·상태·활용)을 카드 하나에서 탭으로 고르고, 예시 반전·전체화면 도구를 자기 툴바에 둔다.
-// 전체화면일 때는 머리가 가려지므로 샌드박스 맨 위에 같은 구현 고르기를 하나 더 보인다(ADR 0045).
+// 컴포넌트 2단 사이드바 + 우측 플레이그라운드 워크벤치.
+// 1단: 컴포넌트 목록(검색·분류·스크롤 유지), 2단: 가이드·실시간 옵션·코드·API 보조 패널,
+// 우측: 구현 전환·뷰포트 전환·장면 비교·실시간 미리보기 무대(웹 컴포넌트·React·Angular).
+import {
+  ApiTable,
+  buildExamples,
+  BUTTON_LINK,
+  defaultValues,
+  SANDBOXES,
+  type ComponentGuide,
+  type Control,
+  type Impl,
+} from "@/entities/catalog";
+import { CodeBlock, Icon } from "@/shared/ui";
+import { EXAMPLE_ICONS } from "../lib/example-icons";
+import { IMPL_LABELS } from "../lib/impl-labels";
+import ComponentMenu from "./component-menu.astro";
+import { ReactSandbox } from "./react-sandbox";
 
 interface ImplInfo {
   /** 웹 컴포넌트는 태그, React는 컴포넌트, Angular는 디렉티브 클래스 이름. api.json에서 찾는 열쇠다. */
@@ -18,367 +26,3241 @@ interface ImplInfo {
 interface Props {
   guide: ComponentGuide & { slug: keyof typeof SANDBOXES };
   impls: Record<Impl, ImplInfo>;
+  /** 아바타 프리셋·빈 상태 일러스트처럼 우측 캔버스에 추가 갤러리 탭을 둘 때 표시 이름. */
+  extraLabel?: string;
 }
 
+const { guide, impls, extraLabel } = Astro.props;
+const slug = guide.slug;
+const { spec, code } = SANDBOXES[slug];
+const sections = buildExamples(spec);
+const [first] = sections;
+const hasExtra = Boolean(extraLabel) && Astro.slots.has("extra");
+
+const shortName = guide.name.replace(/\([^)]*\)$/, "").trim();
+const englishName = guide.name.match(/\(([^)]+)\)$/)?.[1] ?? "";
+
 const IMPLS = [
-  // 웹 컴포넌트는 표준 HTML이라 로고 대신 HTML 기호(</>)를 둔다.
-  { value: "wc", logo: iconSvg("code") },
-  { value: "react", logo: brandSvg("react") },
-  { value: "angular", logo: brandSvg("angular") },
+  { value: "wc", label: IMPL_LABELS.wc, short: "WC", lang: "html" as const },
+  { value: "react", label: IMPL_LABELS.react, short: "React", lang: "tsx" as const },
+  { value: "angular", label: IMPL_LABELS.angular, short: "Angular", lang: "html" as const },
 ] as const;
 
-const { guide, impls } = Astro.props;
-const shortName = guide.name.replace(/\(.*\)$/, "");
+// 오버레이 컴포넌트의 구 iframe 전용 open(group: "보기") 플래그는 실제 렌더러가 무시하므로 옵션 패널에서 제외한다.
+const liveControls = spec.controls.filter(
+  (control) => !(control.kind === "flag" && control.name === "open" && control.group === "보기"),
+);
+const enumControls = liveControls.filter(
+  (control): control is Extract<Control, { kind: "enum" }> => control.kind === "enum",
+);
+const textControls = liveControls.filter(
+  (control): control is Extract<Control, { kind: "text" }> => control.kind === "text",
+);
+const flagGroups: { group: string; controls: Extract<Control, { kind: "flag" }>[] }[] = [];
+for (const control of liveControls) {
+  if (control.kind !== "flag") continue;
+  let bucket = flagGroups.find((entry) => entry.group === control.group);
+  if (!bucket) {
+    bucket = { group: control.group, controls: [] };
+    flagGroups.push(bucket);
+  }
+  bucket.controls.push(control);
+}
+
+const initialValues = defaultValues(spec);
+if ("open" in initialValues) initialValues.open = false;
+
+const scenes = sections.map((section) => ({
+  id: section.id,
+  title: section.title,
+  items: section.items,
+  fill: section.fill,
+  divided: section.divided,
+  description: section.description,
+  materialBackdrop: section.materialBackdrop,
+}));
+
+const codes = sections.map((section) => ({
+  id: section.id,
+  impls: IMPLS.map(({ value, lang }) => ({
+    impl: value,
+    lang,
+    source: code(
+      section.items.map((item) => item.values),
+      value,
+      section.spread,
+    ),
+  })),
+}));
+
+const angularSrc = `/preview/angular/index.html?component=${slug}${first.align ? `&align=${first.align}` : ""}${first.fill ? "&width=fill" : ""}${first.minHeight ? `&min=${encodeURIComponent(first.minHeight)}` : ""}&embedded=1`;
 ---
 
-<article class="component-doc">
-  <header class="doc-header">
-    <p class="eyebrow">컴포넌트</p>
-    <h1>{guide.name}</h1>
-    <p class="lead">{guide.summary}</p>
-    {/* 구현 고르기. 샌드박스 무대와 코드, API 표가 모두 고른 구현을 따르고, 오른쪽에 고른 구현의 로고를 둔다.
-        예시 반전 버튼은 전체화면에서도 누를 수 있게 샌드박스 툴바에 있다. */}
-    <div class="impl-bar">
-      <ImplChoice />
-      <div class="impl-bar-end">
-        {IMPLS.map((impl) => (
-          <svg
-            class="impl-logo"
-            data-impl-panel={impl.value}
-            viewBox={impl.logo.viewBox}
-            aria-hidden="true"
-            set:html={impl.logo.body}
-          />
-        ))}
-      </div>
-    </div>
-  </header>
+<div
+  class="cp-playground"
+  data-component-shell
+  data-cp-playground
+  data-sandbox={slug}
+  data-scene={first.id}
+  data-mode="scene"
+  data-viewport="desktop"
+  data-menu="closed"
+  data-inspector="open"
+  data-canvas-view="stage"
+  data-scenes={JSON.stringify(scenes)}
+  data-initial-values={JSON.stringify(initialValues)}
+  data-stage-fill={first.fill ? "true" : "false"}
+  data-icons={JSON.stringify(EXAMPLE_ICONS)}
+  data-link={BUTTON_LINK}
+>
+  <div class="cp-workspace">
+    <!-- 1단: 컴포넌트 목록 사이드바 (transition:persist 공유) -->
+    <ComponentMenu currentSlug={slug} />
 
-  <SandboxViewer slug={guide.slug} name={shortName} />
-
-  <section aria-labelledby="usage">
-    <h2 id="usage">쓰임</h2>
-    {/* 쓰임은 디자인 시스템 콜아웃으로 담는다. 쓸 때·쓰지 않을 때는 나란히, 대신 쓸 것은 한 줄 전체다. */}
-    <div class="pair">
-      <div class="hkui-callout usage" data-color="success">
-        <span class="usage-icon" slot="icon" aria-hidden="true">
-          <Icon name="check" />
-        </span>
-        <h3>쓸 때</h3>
-        <ul>
-          {guide.whenToUse.map((text) => (
-            <li>{text}</li>
-          ))}
-        </ul>
-      </div>
-      <div class="hkui-callout usage" data-color="danger">
-        <span class="usage-icon" slot="icon" aria-hidden="true">
-          <Icon name="close" />
-        </span>
-        <h3>쓰지 않을 때</h3>
-        <ul>
-          {guide.whenNotToUse.map((text) => (
-            <li>{text}</li>
-          ))}
-        </ul>
-      </div>
-    </div>
-    <div class="hkui-callout usage" data-color="neutral">
-      <span class="usage-icon" slot="icon" aria-hidden="true">
-        <Icon name="arrows-horizontal" />
-      </span>
-      <h3>대신 쓸 것</h3>
-      <dl class="alternatives">
-        {guide.alternatives.map((alternative) => (
-          <div>
-            <dt>{alternative.name}</dt>
-            <dd>{alternative.reason}</dd>
+    <!-- 2단: 보조 사이드바 (가이드 / 옵션 / 코드 / API) -->
+    <aside class="cp-inspector" data-cp-inspector aria-label={`${shortName} 가이드 및 옵션`}>
+      <div class="cp-inspector-head">
+        <div class="cp-inspector-title-row">
+          <div class="cp-inspector-heading">
+            <span class="cp-inspector-name">{shortName}</span>
+            {englishName && <span class="cp-inspector-en">{englishName}</span>}
           </div>
-        ))}
-      </dl>
-    </div>
-  </section>
+          <button
+            type="button"
+            class="hkui-button cp-inspector-close"
+            data-variant="plain"
+            data-size="s"
+            data-icon-only
+            data-cp-inspector-close
+            aria-label="보조 패널 닫기"
+          >
+            <Icon name="close" />
+          </button>
+        </div>
 
-  <section aria-labelledby="accessibility">
-    <h2 id="accessibility">접근성</h2>
-    <div class="pair">
-      <div class="hkui-card a11y-card">
-        <h3 slot="header" class="card-title">
-          <span class="hkui-badge card-mark" aria-hidden="true">
-            <Icon name="accessibility" />
-          </span>
-          알아 둘 것
-        </h3>
-        <ul class="rows">
-          {guide.accessibility.map((text) => (
-            <li>{text}</li>
-          ))}
-        </ul>
+        <div class="cp-inspector-tabs" role="tablist" aria-label="컴포넌트 정보 탭">
+          <button
+            type="button"
+            role="tab"
+            id="cp-tab-guide"
+            aria-controls="cp-pane-guide"
+            class="cp-tab"
+            data-cp-tab="guide"
+            aria-selected="true"
+          >
+            <Icon name="book" size={14} />
+            <span>가이드</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="cp-tab-options"
+            aria-controls="cp-pane-options"
+            class="cp-tab"
+            data-cp-tab="options"
+            aria-selected="false"
+          >
+            <Icon name="sliders" size={14} />
+            <span>옵션</span>
+            <span class="cp-tab-dot" data-cp-custom-dot aria-hidden="true"></span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="cp-tab-code"
+            aria-controls="cp-pane-code"
+            class="cp-tab"
+            data-cp-tab="code"
+            aria-selected="false"
+          >
+            <Icon name="code" size={14} />
+            <span>코드</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="cp-tab-api"
+            aria-controls="cp-pane-api"
+            class="cp-tab"
+            data-cp-tab="api"
+            aria-selected="false"
+          >
+            <Icon name="list" size={14} />
+            <span>API</span>
+          </button>
+        </div>
       </div>
-      {/* 스피너처럼 조작할 것이 없는 컴포넌트는 키보드 칸을 두지 않는다. */}
-      {guide.keyboard.length > 0 && (
-        <div class="hkui-card a11y-card">
-          <h3 slot="header" class="card-title">
-            <span class="hkui-badge card-mark" aria-hidden="true">
-              <Icon name="keyboard" />
-            </span>
-            키보드
-          </h3>
-          <dl class="rows keys">
-            {guide.keyboard.map((row) => (
-              <div>
-                <dt>
-                  {row.keys.split(" · ").map((key) => (
-                    <kbd>{key}</kbd>
+
+      <div class="cp-inspector-body" data-cp-inspector-body>
+        <!-- 가이드 탭 -->
+        <div
+          id="cp-pane-guide"
+          role="tabpanel"
+          aria-labelledby="cp-tab-guide"
+          class="pane-guide"
+          data-cp-pane="guide"
+        >
+          <section class="guide-intro">
+            <h1>{guide.name}</h1>
+            <p class="guide-lead">{guide.summary}</p>
+          </section>
+
+          <section class="guide-section" aria-labelledby="usage">
+            <h2 id="usage">쓰임</h2>
+            <div class="usage-card" data-tone="success">
+              <div class="usage-head">
+                <span class="usage-mark" aria-hidden="true">
+                  <Icon name="check" size={12} />
+                </span>
+                <h3>쓸 때</h3>
+              </div>
+              <ul class="usage-list">
+                {guide.whenToUse.map((text) => (
+                  <li>{text}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="usage-card" data-tone="danger">
+              <div class="usage-head">
+                <span class="usage-mark" aria-hidden="true">
+                  <Icon name="close" size={12} />
+                </span>
+                <h3>쓰지 않을 때</h3>
+              </div>
+              <ul class="usage-list">
+                {guide.whenNotToUse.map((text) => (
+                  <li>{text}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="guide-surface">
+              <div class="usage-head">
+                <span class="usage-mark" data-neutral aria-hidden="true">
+                  <Icon name="arrows-horizontal" size={12} />
+                </span>
+                <h3>대신 쓸 것</h3>
+              </div>
+              <dl class="alt-list">
+                {guide.alternatives.map((alternative) => (
+                  <div class="alt-row">
+                    <dt>{alternative.name}</dt>
+                    <dd>{alternative.reason}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+
+          <section class="guide-section" aria-labelledby="accessibility">
+            <h2 id="accessibility">접근성</h2>
+            <div class="guide-surface">
+              <div class="usage-head">
+                <span class="usage-mark" data-neutral aria-hidden="true">
+                  <Icon name="accessibility" size={12} />
+                </span>
+                <h3>알아 둘 것</h3>
+              </div>
+              <ul class="spec-rows">
+                {guide.accessibility.map((text) => (
+                  <li>{text}</li>
+                ))}
+              </ul>
+            </div>
+
+            {guide.keyboard.length > 0 && (
+              <div class="guide-surface">
+                <div class="usage-head">
+                  <span class="usage-mark" data-neutral aria-hidden="true">
+                    <Icon name="keyboard" size={12} />
+                  </span>
+                  <h3>키보드</h3>
+                </div>
+                <dl class="key-rows">
+                  {guide.keyboard.map((row) => (
+                    <div class="key-row">
+                      <dt>
+                        {row.keys.split(" · ").map((key) => (
+                          <kbd>{key}</kbd>
+                        ))}
+                      </dt>
+                      <dd>{row.action}</dd>
+                    </div>
                   ))}
-                </dt>
-                <dd>{row.action}</dd>
+                </dl>
+              </div>
+            )}
+          </section>
+        </div>
+
+        <!-- 옵션 탭 (실시간 속성 조작) -->
+        <div
+          id="cp-pane-options"
+          role="tabpanel"
+          aria-labelledby="cp-tab-options"
+          class="pane-options"
+          data-cp-pane="options"
+          hidden
+        >
+          <div class="opt-status">
+            <span class="opt-status-text" data-cp-opt-status>
+              장면 비교 · {first.title}
+            </span>
+            <button
+              type="button"
+              class="hkui-button"
+              data-variant="outlined"
+              data-size="xs"
+              data-cp-options-reset-inline
+              hidden
+            >
+              초기화
+            </button>
+          </div>
+
+          {liveControls.length > 0 ? (
+            <div class="opt-groups">
+              {enumControls.map((control) => {
+                const isCompact =
+                  control.options.length >= 3 &&
+                  control.options.every((opt) => opt.label.length <= 4);
+                return (
+                  <section class="opt-group">
+                    <div class="opt-group-head">
+                      <h3 class="opt-group-title">{control.label}</h3>
+                      {control.prop && <code class="opt-prop">{control.prop}</code>}
+                    </div>
+                    <div
+                      class="opt-choices"
+                      data-compact={isCompact ? "" : undefined}
+                      role="group"
+                      aria-label={control.label}
+                    >
+                      {control.options.map((opt) => (
+                        <button
+                          type="button"
+                          class="opt-choice"
+                          data-cp-enum={control.name}
+                          data-cp-value={opt.value}
+                          aria-pressed={opt.value === control.default ? "true" : "false"}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </section>
+                );
+              })}
+
+              {flagGroups.map(({ group, controls }) => (
+                <section class="opt-group">
+                  <div class="opt-group-head">
+                    <h3 class="opt-group-title">{group}</h3>
+                  </div>
+                  <div class="opt-switches">
+                    {controls.map((control) => {
+                      const checked = Boolean(initialValues[control.name]);
+                      return (
+                        <label class="opt-switch-row">
+                          <span class="opt-switch-label">
+                            <span>{control.label}</span>
+                            {control.prop && <code class="opt-prop">{control.prop}</code>}
+                          </span>
+                          <input
+                            type="checkbox"
+                            role="switch"
+                            class="hkui-switch"
+                            data-size="s"
+                            data-cp-flag={control.name}
+                            checked={checked}
+                          />
+                        </label>
+                      );
+                    })}
+                  </div>
+                </section>
+              ))}
+
+              {textControls.map((control) => (
+                <section class="opt-group">
+                  <div class="opt-group-head">
+                    <label class="opt-group-title" for={`cp-text-${control.name}`}>
+                      {control.label}
+                    </label>
+                    {control.prop && <code class="opt-prop">{control.prop}</code>}
+                  </div>
+                  <input
+                    id={`cp-text-${control.name}`}
+                    type="text"
+                    class="hkui-text-field"
+                    data-size="s"
+                    data-cp-text={control.name}
+                    value={String(initialValues[control.name] ?? "")}
+                    autocomplete="off"
+                  />
+                </section>
+              ))}
+            </div>
+          ) : (
+            <p class="opt-empty">이 컴포넌트는 별도 조합 옵션 없이 장면 탭에서 바로 확인합니다.</p>
+          )}
+        </div>
+
+        <!-- 코드 탭 -->
+        <div
+          id="cp-pane-code"
+          role="tabpanel"
+          aria-labelledby="cp-tab-code"
+          class="pane-code"
+          data-cp-pane="code"
+          hidden
+        >
+          <div class="pane-meta-bar">
+            <span class="pane-impl-badge" data-cp-impl-label>
+              {IMPL_LABELS.wc}
+            </span>
+            <span class="pane-context" data-cp-code-context>
+              {first.title}
+            </span>
+          </div>
+
+          <div class="code-presets" data-cp-code-presets>
+            {codes.map((scene) => (
+              <div data-scene-code={scene.id} hidden={scene.id !== first.id}>
+                {scene.impls.map(({ impl, lang, source }) => (
+                  <div data-impl-panel={impl}>
+                    <CodeBlock code={source} lang={lang} />
+                  </div>
+                ))}
               </div>
             ))}
-          </dl>
+          </div>
+
+          <div class="code-custom" data-cp-custom-code hidden>
+            <div class="live-code-block">
+              <div class="live-code-head">
+                <span class="live-code-lang" data-cp-custom-lang>
+                  HTML
+                </span>
+                <button
+                  type="button"
+                  class="hkui-button"
+                  data-variant="outlined"
+                  data-size="xs"
+                  data-code-copy=""
+                  data-cp-custom-copy
+                  aria-label="코드 복사"
+                >
+                  복사
+                </button>
+              </div>
+              <pre><code data-cp-custom-code-text></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- API 탭 -->
+        <div
+          id="cp-pane-api"
+          role="tabpanel"
+          aria-labelledby="cp-tab-api"
+          class="pane-api"
+          data-cp-pane="api"
+          hidden
+        >
+          <div class="pane-meta-bar">
+            <span class="pane-impl-badge" data-cp-impl-label>
+              {IMPL_LABELS.wc}
+            </span>
+            <span class="pane-context">속성 · 이벤트</span>
+          </div>
+
+          {IMPLS.map((impl) => (
+            <div class="api-panel" data-impl-panel={impl.value}>
+              <ApiTable impl={impl.value} name={impls[impl.value].name} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div
+        class="cp-resizer"
+        data-cp-resizer="inspector"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="보조 패널 너비 조절"
+        aria-valuemin="300"
+        aria-valuemax="600"
+        aria-valuenow="400"
+        tabindex="0"
+        title="드래그해 너비 조절 (더블클릭 시 기본값)"
+      ></div>
+    </aside>
+
+    <!-- 중간·좁은 화면 오버레이 바깥 클릭 영역 -->
+    <div class="cp-backdrop" data-cp-backdrop aria-hidden="true"></div>
+
+    <!-- 우측 플레이그라운드 캔버스 열 -->
+    <section class="cp-canvas" data-cp-canvas aria-label={`${shortName} 플레이그라운드`}>
+      <!-- 1줄: 메인 도구 바 (1단·2단 머리 높이와 일치) -->
+      <div class="cp-stage-bar" role="toolbar" aria-label="미리보기 도구">
+        <div class="cp-bar-start">
+          <button
+            type="button"
+            class="hkui-button cp-icon-btn cp-menu-toggle"
+            data-variant="plain"
+            data-size="s"
+            data-icon-only
+            data-cp-menu-toggle
+            aria-expanded="false"
+            aria-label="컴포넌트 목록 열기"
+            title="컴포넌트 목록"
+          >
+            <Icon name="menu" />
+          </button>
+
+          <button
+            type="button"
+            class="hkui-button cp-inspector-btn"
+            data-variant="plain"
+            data-size="s"
+            data-cp-inspector-toggle
+            aria-pressed="true"
+            aria-label="보조 패널 닫기"
+            title="가이드 · 옵션 · 코드 · API 패널 열기 · 닫기"
+          >
+            <Icon name="panel-left" />
+            <span class="cp-btn-label">패널</span>
+          </button>
+
+          <span class="cp-mobile-title">{shortName}</span>
+
+          <span class="cp-bar-sep cp-stage-only" aria-hidden="true"></span>
+
+          <div
+            class="seg-switch impl-stage-switch cp-stage-only"
+            role="group"
+            aria-label="구현 선택"
+          >
+            {IMPLS.map((impl) => (
+              <button
+                type="button"
+                class="seg-btn"
+                data-cp-impl-btn={impl.value}
+                aria-label={impl.label}
+                aria-pressed={impl.value === "wc" ? "true" : "false"}
+              >
+                <span class="impl-full" aria-hidden="true">
+                  {impl.label}
+                </span>
+                <span class="impl-short" aria-hidden="true">
+                  {impl.short}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="cp-bar-center cp-stage-only">
+          <div class="seg-switch vp-switch" role="group" aria-label="화면 크기">
+            <button
+              type="button"
+              class="seg-btn"
+              data-cp-vp="desktop"
+              aria-label="데스크톱 전체 폭"
+              aria-pressed="true"
+              title="데스크톱 전체 폭"
+            >
+              <Icon name="monitor" size={15} />
+              <span class="vp-label" aria-hidden="true">
+                데스크톱
+              </span>
+            </button>
+            <button
+              type="button"
+              class="seg-btn"
+              data-cp-vp="mobile"
+              aria-label="모바일 (390px)"
+              aria-pressed="false"
+              title="모바일 (390px)"
+            >
+              <Icon name="smartphone" size={15} />
+              <span class="vp-label" aria-hidden="true">
+                모바일
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cp-bar-end cp-stage-only">
+          <hkui-tooltip content="예시만 반대 컬러 스킴으로 보기">
+            <button
+              type="button"
+              class="hkui-button cp-icon-btn"
+              data-variant="plain"
+              data-size="s"
+              data-icon-only
+              aria-label="예시만 반대 컬러 스킴으로 보기"
+              aria-pressed="false"
+              data-sandbox-invert
+            >
+              <svg
+                aria-hidden="true"
+                width="1em"
+                height="1em"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path>
+              </svg>
+            </button>
+          </hkui-tooltip>
+
+          <hkui-tooltip content="기본 상태로 초기화">
+            <button
+              type="button"
+              class="hkui-button cp-icon-btn"
+              data-variant="plain"
+              data-size="s"
+              data-icon-only
+              aria-label="기본 상태로 초기화"
+              data-cp-reset
+            >
+              <Icon name="refresh" />
+            </button>
+          </hkui-tooltip>
+
+          <hkui-tooltip content="전체화면으로 확대" data-sandbox-fullscreen-tip>
+            <button
+              type="button"
+              class="hkui-button cp-icon-btn cp-fs-btn"
+              data-variant="plain"
+              data-size="s"
+              data-icon-only
+              aria-label="전체화면으로 확대"
+              aria-pressed="false"
+              data-sandbox-fullscreen
+            >
+              <span class="fs-icon" data-when="closed">
+                <Icon name="maximize" />
+              </span>
+              <span class="fs-icon" data-when="open">
+                <Icon name="minimize" />
+              </span>
+            </button>
+          </hkui-tooltip>
+        </div>
+      </div>
+
+      <!-- 2줄: 보기(프리셋/일러스트 보유 시) + 장면 선택 바 -->
+      <div class="cp-scene-bar" data-cp-scene-bar>
+        {hasExtra && (
+          <>
+            <div class="seg-switch extra-switch" role="group" aria-label="보기 전환">
+              <button
+                type="button"
+                class="seg-btn"
+                data-cp-canvas-switch="stage"
+                aria-pressed="true"
+              >
+                미리보기
+              </button>
+              <button
+                type="button"
+                class="seg-btn"
+                data-cp-canvas-switch="extra"
+                aria-pressed="false"
+              >
+                {extraLabel}
+              </button>
+            </div>
+            <span class="cp-bar-sep cp-stage-only" aria-hidden="true"></span>
+          </>
+        )}
+
+        <div class="cp-scene-scroll cp-stage-only" role="group" aria-label="장면 선택">
+          {sections.map((section, index) => (
+            <button
+              type="button"
+              class="scene-pill"
+              data-cp-scene-btn={section.id}
+              aria-pressed={index === 0 ? "true" : "false"}
+            >
+              {section.title}
+            </button>
+          ))}
+          <button
+            type="button"
+            class="scene-pill scene-pill-custom"
+            data-cp-custom-chip
+            aria-pressed="false"
+            hidden
+          >
+            <span class="custom-chip-dot" aria-hidden="true"></span>
+            직접 조작
+          </button>
+        </div>
+      </div>
+
+      <!-- 실시간 프리뷰 무대 -->
+      <div class="cp-stage" data-cp-stage>
+        <div class="cp-frame-shell">
+          <p class="cp-scene-note" data-sandbox-note hidden={!first.description}>
+            {first.description}
+          </p>
+
+          <div
+            class="sandbox-stage"
+            data-example-stage
+            data-stage-impl="wc"
+            data-hkui-theme=""
+            data-material-stage={first.materialBackdrop ? "" : undefined}
+            data-align={first.align}
+            style={first.minHeight ? `--stage-min: ${first.minHeight}` : undefined}
+          >
+            <div class="stage-panel" data-stage-panel="wc">
+              <div
+                class="example-items"
+                data-sandbox-wc
+                data-fill={first.fill ? "" : undefined}
+                data-single={first.items.length === 1 ? "" : undefined}
+                data-divided={first.divided}
+              />
+            </div>
+            <div class="stage-panel example-react" data-stage-panel="react" inert>
+              <ReactSandbox
+                client:only="react"
+                slug={slug}
+                scenes={scenes}
+                icons={EXAMPLE_ICONS}
+                link={BUTTON_LINK}
+              />
+            </div>
+            <div class="stage-panel example-angular" data-stage-panel="angular" inert>
+              <iframe
+                data-sandbox-frame
+                data-src={angularSrc}
+                title={`${shortName} 미리보기 · ${IMPL_LABELS.angular}`}
+              />
+            </div>
+            <div class="stage-loading" data-stage-loading hidden>
+              <hkui-spinner size="s" label="미리보기 불러오는 중"></hkui-spinner>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 추가 갤러리 뷰 (아바타 프리셋 · 빈 상태 일러스트) -->
+      {hasExtra && (
+        <div class="cp-extra-canvas" data-cp-extra-canvas hidden>
+          <div class="cp-extra-inner">
+            <slot name="extra" />
+          </div>
         </div>
       )}
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section aria-labelledby="api">
-    <h2 id="api">API</h2>
-    {IMPLS.map((impl) => (
-      <div class="api-panel" data-impl-panel={impl.value}>
-        <ApiTable impl={impl.value} name={impls[impl.value].name} />
-      </div>
-    ))}
-  </section>
-</article>
+  <script is:inline>
+    // 첫 그림 전에 저장된 구현 값을 루트와 버튼에 반영해 깜빡임을 막는다.
+    {
+      const root = document.documentElement;
+      if (!root.dataset.siteImpl) {
+        try {
+          const saved = localStorage.getItem("hkui-site-impl");
+          if (saved === "react" || saved === "angular") root.dataset.siteImpl = saved;
+        } catch {
+          // ignore
+        }
+      }
+      const impl = root.dataset.siteImpl ?? "wc";
+      const pg = document.currentScript?.closest("[data-cp-playground]");
+      if (pg) {
+        for (const btn of pg.querySelectorAll("[data-cp-impl-btn]")) {
+          btn.setAttribute("aria-pressed", String(btn.getAttribute("data-cp-impl-btn") === impl));
+        }
+      }
+    }
+  </script>
+</div>
+
+<script>
+  import {
+    SANDBOXES,
+    type Impl,
+    type StageDivided,
+    type StageItem,
+    type StageMessage,
+    type Values,
+  } from "@/entities/catalog/client";
+  import { IMPL_LABELS } from "../lib/impl-labels";
+  import { RENDERERS } from "../lib/wc-renderers";
+
+  interface Scene {
+    id: string;
+    title: string;
+    items: StageItem[];
+    fill?: boolean;
+    divided?: StageDivided;
+    description?: string;
+    materialBackdrop?: boolean;
+  }
+
+  type InspectorTab = "guide" | "options" | "code" | "api";
+  type ToasterElement = HTMLElement & { show(options: unknown): string };
+
+  const IMPL_KEY = "hkui-site-impl";
+  const INSPECTOR_W_KEY = "hkui-cp-inspector-w";
+  const INSPECTOR_OPEN_KEY = "hkui-cp-inspector-open";
+  const TAB_KEY = "hkui-cp-tab";
+  const INSPECTOR_LIMITS = { defaultPx: 400, min: 300, max: 600 } as const;
+  const LANG_LABELS: Record<Impl, string> = { wc: "HTML", react: "TSX", angular: "Angular" };
+
+  const docRoot = document.documentElement;
+  const currentImpl = () => (docRoot.dataset.siteImpl ?? "wc") as Impl;
+  const isRootDark = () =>
+    docRoot.dataset.hkuiColorScheme === "dark" ||
+    (!docRoot.dataset.hkuiColorScheme && matchMedia("(prefers-color-scheme: dark)").matches);
+
+  let controller: AbortController | null = null;
+
+  const setup = (pg: HTMLElement, signal: AbortSignal) => {
+    const slug = pg.dataset.sandbox ?? "";
+    const scenes = JSON.parse(pg.dataset.scenes ?? "[]") as Scene[];
+    const initialValues = JSON.parse(pg.dataset.initialValues ?? "{}") as Values;
+    const stageFill = pg.dataset.stageFill === "true";
+    const icons = JSON.parse(pg.dataset.icons ?? "{}") as Record<
+      string,
+      { viewBox: string; body: string }
+    >;
+    const link = pg.dataset.link ?? "#";
+    const sandboxEntry = SANDBOXES[slug as keyof typeof SANDBOXES];
+
+    const overlayMq = matchMedia("(max-width: 63.99rem)");
+    const mobileMq = matchMedia("(max-width: 47.99rem)");
+
+    const inspectorEl = pg.querySelector<HTMLElement>("[data-cp-inspector]");
+    const inspectorBody = pg.querySelector<HTMLElement>("[data-cp-inspector-body]");
+    const inspectorResizer = pg.querySelector<HTMLElement>('[data-cp-resizer="inspector"]');
+    const menuToggle = pg.querySelector<HTMLButtonElement>("[data-cp-menu-toggle]");
+    const inspectorToggle = pg.querySelector<HTMLButtonElement>("[data-cp-inspector-toggle]");
+    const inspectorClose = pg.querySelector<HTMLButtonElement>("[data-cp-inspector-close]");
+    const backdrop = pg.querySelector<HTMLElement>("[data-cp-backdrop]");
+    const tabButtons = [...pg.querySelectorAll<HTMLButtonElement>("[data-cp-tab]")];
+    const panes = [...pg.querySelectorAll<HTMLElement>("[data-cp-pane]")];
+    const implButtons = [...pg.querySelectorAll<HTMLButtonElement>("[data-cp-impl-btn]")];
+    const implLabels = [...pg.querySelectorAll<HTMLElement>("[data-cp-impl-label]")];
+    const vpButtons = [...pg.querySelectorAll<HTMLButtonElement>("[data-cp-vp]")];
+    const sceneButtons = [...pg.querySelectorAll<HTMLButtonElement>("[data-cp-scene-btn]")];
+    const customChip = pg.querySelector<HTMLButtonElement>("[data-cp-custom-chip]");
+    const canvasSwitches = [...pg.querySelectorAll<HTMLButtonElement>("[data-cp-canvas-switch]")];
+    const extraCanvas = pg.querySelector<HTMLElement>("[data-cp-extra-canvas]");
+    const stageWrap = pg.querySelector<HTMLElement>("[data-cp-stage]");
+    const canvasEl = pg.querySelector<HTMLElement>("[data-cp-canvas]");
+
+    const note = pg.querySelector<HTMLElement>("[data-sandbox-note]");
+    const stage = pg.querySelector<HTMLElement>("[data-example-stage]");
+    const wcHost = pg.querySelector<HTMLElement>("[data-sandbox-wc]");
+    const frame = pg.querySelector<HTMLIFrameElement>("[data-sandbox-frame]");
+    const invertButton = pg.querySelector<HTMLButtonElement>("[data-sandbox-invert]");
+    const resetButton = pg.querySelector<HTMLButtonElement>("[data-cp-reset]");
+    const fullscreenButton = pg.querySelector<HTMLButtonElement>("[data-sandbox-fullscreen]");
+    const fullscreenTip = pg.querySelector<HTMLElement>("[data-sandbox-fullscreen-tip]");
+    const codePresets = pg.querySelector<HTMLElement>("[data-cp-code-presets]");
+    const codePanels = [...pg.querySelectorAll<HTMLElement>("[data-scene-code]")];
+    const customCodeWrap = pg.querySelector<HTMLElement>("[data-cp-custom-code]");
+    const customCodeLang = pg.querySelector<HTMLElement>("[data-cp-custom-lang]");
+    const customCodeText = pg.querySelector<HTMLElement>("[data-cp-custom-code-text]");
+    const customCopyBtn = pg.querySelector<HTMLButtonElement>("[data-cp-custom-copy]");
+    const codeContext = pg.querySelector<HTMLElement>("[data-cp-code-context]");
+    const optStatus = pg.querySelector<HTMLElement>("[data-cp-opt-status]");
+    const optResetInline = pg.querySelector<HTMLButtonElement>("[data-cp-options-reset-inline]");
+
+    const enumButtons = [...pg.querySelectorAll<HTMLButtonElement>("[data-cp-enum]")];
+    const flagInputs = [...pg.querySelectorAll<HTMLInputElement>("[data-cp-flag]")];
+    const textInputs = [...pg.querySelectorAll<HTMLInputElement>("[data-cp-text]")];
+
+    if (!stage || scenes.length === 0) return;
+    const stagePanels = [...stage.querySelectorAll<HTMLElement>("[data-stage-panel]")];
+    const loading = stage.querySelector<HTMLElement>("[data-stage-loading]");
+
+    let mode: "scene" | "custom" = "scene";
+    let scene = scenes[0];
+    let customValues: Values = { ...initialValues };
+    let inverted = false;
+    let frameReady = false;
+    let frameRenderedScene: string | null = null;
+    let stageImpl: Impl = "wc";
+    let pendingImpl: Impl | null = null;
+    let loadingTimer: number | undefined;
+    let fallbackTimer: number | undefined;
+    let sharedToaster: ToasterElement | null = null;
+
+    const activeSceneId = () => (mode === "custom" ? "custom" : scene.id);
+    const activeItems = (): StageItem[] =>
+      mode === "custom" ? [{ values: customValues }] : scene.items;
+    const activeFill = () => (mode === "custom" ? stageFill : Boolean(scene.fill));
+    const activeDivided = () => (mode === "custom" ? undefined : scene.divided);
+    const activeMaterialBackdrop = () =>
+      mode === "custom"
+        ? typeof customValues.material === "string" &&
+          customValues.material !== "" &&
+          customValues.material !== "solid"
+        : Boolean(scene.materialBackdrop);
+
+    const icon = (role: string) => {
+      const data = icons[role];
+      return data
+        ? `<svg aria-hidden="true" width="1em" height="1em" viewBox="${data.viewBox}">${data.body}</svg>`
+        : "";
+    };
+
+    const invertedScheme = () => (inverted ? (isRootDark() ? "light" : "dark") : undefined);
+
+    const setScheme = (element: HTMLElement) => {
+      const scheme = invertedScheme();
+      if (scheme) element.dataset.hkuiColorScheme = scheme;
+      else delete element.dataset.hkuiColorScheme;
+    };
+
+    const syncFrameHeight = () => {
+      const frameStage = frameReady
+        ? frame?.contentDocument?.querySelector<HTMLElement>(".stage")
+        : null;
+      if (!frameStage) return;
+      const fullscreen = pg.hasAttribute("data-fullscreen");
+      frameStage.toggleAttribute("data-fullscreen", fullscreen);
+      if (fullscreen) {
+        frameStage.style.setProperty(
+          "--stage-fullscreen-height",
+          `${stage.getBoundingClientRect().height}px`,
+        );
+      } else {
+        frameStage.style.removeProperty("--stage-fullscreen-height");
+      }
+    };
+
+    const syncFrame = () => {
+      const doc = frame?.contentDocument;
+      if (!frameReady || !doc?.documentElement) return;
+      for (const { name } of [...doc.documentElement.attributes]) {
+        if (name.startsWith("data-") && name !== "data-embedded")
+          doc.documentElement.removeAttribute(name);
+      }
+      for (const { name, value } of [...docRoot.attributes]) {
+        if (
+          name.startsWith("data-") &&
+          name !== "data-site-impl" &&
+          name !== "data-sandbox-fullscreen" &&
+          name !== "data-cp-resizing"
+        ) {
+          doc.documentElement.setAttribute(name, value);
+        }
+      }
+      const scheme = invertedScheme();
+      if (scheme) doc.documentElement.dataset.hkuiColorScheme = scheme;
+      for (const node of document.head.querySelectorAll<HTMLElement>(
+        'link[rel="stylesheet"][href^="https:"], style[data-site-fonts]',
+      )) {
+        const key = node instanceof HTMLLinkElement ? node.href : "site-fonts";
+        if (!doc.head.querySelector(`[data-synced="${key}"]`)) {
+          const copy = node.cloneNode(true) as HTMLElement;
+          copy.dataset.synced = key;
+          doc.head.append(copy);
+        }
+      }
+      const frameStage = doc.querySelector<HTMLElement>(".stage");
+      if (frameStage) {
+        if (activeMaterialBackdrop()) frameStage.dataset.materialStage = "";
+        else delete frameStage.dataset.materialStage;
+        if (activeFill()) frameStage.dataset.width = "fill";
+        else delete frameStage.dataset.width;
+      }
+      syncFrameHeight();
+    };
+
+    const syncScheme = () => {
+      setScheme(stage);
+      if (sharedToaster) setScheme(sharedToaster);
+      syncFrame();
+    };
+
+    const getToaster = () => {
+      if (!sharedToaster) {
+        sharedToaster = document.createElement("hkui-toaster") as ToasterElement;
+        document.body.append(sharedToaster);
+        setScheme(sharedToaster);
+      }
+      return sharedToaster;
+    };
+
+    const divider = (divided: StageDivided) => {
+      if (divided === "horizontal") {
+        const line = document.createElement("hr");
+        line.className = "hkui-divider";
+        return line;
+      }
+      const line = document.createElement("div");
+      line.className = "hkui-divider";
+      line.setAttribute("role", "separator");
+      line.setAttribute("aria-orientation", "vertical");
+      line.dataset.orientation = "vertical";
+      return line;
+    };
+
+    const renderWc = () => {
+      const render = RENDERERS[slug];
+      if (!wcHost || !render) return;
+      const items = activeItems();
+      const divided = activeDivided();
+      const fill = activeFill();
+      const id = activeSceneId();
+      wcHost.toggleAttribute("data-fill", fill);
+      wcHost.toggleAttribute("data-single", items.length === 1);
+      if (divided) wcHost.dataset.divided = divided;
+      else delete wcHost.dataset.divided;
+      wcHost.replaceChildren(
+        ...items.flatMap((item, index) => {
+          const cell = document.createElement("div");
+          cell.className = "example-item";
+          if (item.values.fullWidth) cell.setAttribute("data-full", "");
+          cell.append(
+            render(item.values, {
+              prefix: `wc-${id}-${index}`,
+              icon,
+              link,
+              toaster: slug === "toast" ? getToaster : undefined,
+            }),
+          );
+          if (item.caption) {
+            const caption = document.createElement("small");
+            caption.className = "example-caption";
+            caption.append(item.caption.text);
+            if (item.caption.code) {
+              const codeEl = document.createElement("code");
+              codeEl.textContent = item.caption.code;
+              caption.append("(", codeEl, ")");
+            }
+            cell.append(caption);
+          }
+          return divided && index > 0 ? [divider(divided), cell] : [cell];
+        }),
+      );
+    };
+
+    const postFrameScene = () => {
+      if (!frameReady) return;
+      frame?.contentWindow?.postMessage(
+        {
+          type: "hkui:stage",
+          component: slug,
+          items: activeItems(),
+          scene: activeSceneId(),
+          divided: activeDivided(),
+        } satisfies StageMessage,
+        location.origin,
+      );
+      syncFrame();
+    };
+
+    const syncCustomCode = () => {
+      if (mode !== "custom" || !sandboxEntry) return;
+      const impl = currentImpl();
+      const source = sandboxEntry.code([customValues], impl, null).trim();
+      if (customCodeLang) customCodeLang.textContent = LANG_LABELS[impl];
+      if (customCodeText) customCodeText.textContent = source;
+      if (customCopyBtn) customCopyBtn.dataset.codeCopy = source;
+    };
+
+    const syncCodePanels = () => {
+      const isCustom = mode === "custom";
+      if (codePresets) codePresets.hidden = isCustom;
+      if (customCodeWrap) customCodeWrap.hidden = !isCustom;
+      if (codeContext) codeContext.textContent = isCustom ? "직접 조작" : scene.title;
+      if (optStatus) {
+        optStatus.textContent = isCustom ? "직접 조작 중" : `장면 비교 · ${scene.title}`;
+      }
+      if (optResetInline) optResetInline.hidden = !isCustom;
+      if (isCustom) {
+        syncCustomCode();
+      } else {
+        for (const panel of codePanels) panel.hidden = panel.dataset.sceneCode !== scene.id;
+      }
+    };
+
+    const syncSceneUi = () => {
+      const isCustom = mode === "custom";
+      pg.dataset.mode = mode;
+      pg.dataset.scene = activeSceneId();
+      for (const btn of sceneButtons) {
+        btn.setAttribute("aria-pressed", String(!isCustom && btn.dataset.cpSceneBtn === scene.id));
+      }
+      if (customChip) {
+        customChip.hidden = !isCustom;
+        customChip.setAttribute("aria-pressed", String(isCustom));
+      }
+      if (note) {
+        const desc = isCustom ? "" : (scene.description ?? "");
+        note.textContent = desc;
+        note.hidden = !desc;
+      }
+      stage.toggleAttribute("data-material-stage", activeMaterialBackdrop());
+      syncCodePanels();
+    };
+
+    const syncOptionControls = () => {
+      for (const btn of enumButtons) {
+        const name = btn.dataset.cpEnum ?? "";
+        const val = btn.dataset.cpValue ?? "";
+        btn.setAttribute("aria-pressed", String(String(customValues[name] ?? "") === val));
+      }
+      for (const input of flagInputs) {
+        const name = input.dataset.cpFlag ?? "";
+        input.checked = Boolean(customValues[name]);
+      }
+      for (const input of textInputs) {
+        const name = input.dataset.cpText ?? "";
+        input.value = String(customValues[name] ?? "");
+      }
+    };
+
+    const broadcastStage = () => {
+      syncSceneUi();
+      renderWc();
+      postFrameScene();
+      document.dispatchEvent(
+        new CustomEvent("hkui:sandbox-scene", {
+          detail:
+            mode === "custom"
+              ? {
+                  slug,
+                  scene: "custom",
+                  custom: { items: activeItems(), fill: activeFill() },
+                }
+              : { slug, scene: scene.id },
+        }),
+      );
+    };
+
+    const selectScene = (id: string) => {
+      // 장면 비교로 돌아오면 이전 직접 조작 값을 기본값으로 맞춰 옵션 탭과 무대 상태가 어긋나지 않게 한다.
+      if (mode === "custom") {
+        customValues = { ...initialValues };
+        syncOptionControls();
+      }
+      mode = "scene";
+      scene = scenes.find((item) => item.id === id) ?? scenes[0];
+      broadcastStage();
+    };
+
+    const applyCustomChange = () => {
+      mode = "custom";
+      setCanvasView("stage");
+      broadcastStage();
+    };
+
+    const resetOptions = () => {
+      customValues = { ...initialValues };
+      syncOptionControls();
+      mode = "scene";
+      scene = scenes[0];
+      broadcastStage();
+    };
+
+    // ---------- 구현 전환 (웹 컴포넌트 · React · Angular) ----------
+    const loadFrame = () => {
+      if (frame && !frame.getAttribute("src")) frame.src = frame.dataset.src ?? "";
+    };
+
+    const LOADING_DELAY_MS = 150;
+    const FALLBACK_MS = 6000;
+
+    const clearPending = () => {
+      pendingImpl = null;
+      clearTimeout(loadingTimer);
+      clearTimeout(fallbackTimer);
+      if (loading) loading.hidden = true;
+    };
+
+    const showStage = (impl: Impl) => {
+      clearPending();
+      if (impl === "angular") syncFrame();
+      if (impl === stageImpl) return;
+      stageImpl = impl;
+      stage.dataset.stageImpl = impl;
+      for (const panel of stagePanels) panel.inert = panel.dataset.stagePanel !== impl;
+      document.dispatchEvent(new CustomEvent("hkui:sandbox-stage", { detail: { slug, impl } }));
+    };
+
+    const waitFor = (impl: Impl) => {
+      clearPending();
+      pendingImpl = impl;
+      loadingTimer = window.setTimeout(() => {
+        if (loading) loading.hidden = false;
+      }, LOADING_DELAY_MS);
+      fallbackTimer = window.setTimeout(() => {
+        if (pendingImpl === impl) showStage(impl);
+      }, FALLBACK_MS);
+    };
+
+    const requestImpl = (impl: Impl) => {
+      if (impl === stageImpl) {
+        clearPending();
+        return;
+      }
+      if (impl === "wc") {
+        showStage("wc");
+        return;
+      }
+      const targetScene = activeSceneId();
+      if (impl === "react") {
+        if (pg.dataset.reactScene === targetScene) showStage("react");
+        else waitFor("react");
+        return;
+      }
+      loadFrame();
+      if (frameReady && frameRenderedScene === targetScene) showStage("angular");
+      else waitFor("angular");
+    };
+
+    const syncImplUi = (impl: Impl) => {
+      for (const btn of implButtons) {
+        btn.setAttribute("aria-pressed", String(btn.dataset.cpImplBtn === impl));
+      }
+      for (const label of implLabels) {
+        label.textContent = IMPL_LABELS[impl];
+      }
+    };
+
+    const chooseImpl = (impl: Impl) => {
+      if (impl === "wc") delete docRoot.dataset.siteImpl;
+      else docRoot.dataset.siteImpl = impl;
+      try {
+        if (impl === "wc") localStorage.removeItem(IMPL_KEY);
+        else localStorage.setItem(IMPL_KEY, impl);
+      } catch {
+        // ignore
+      }
+      syncImplUi(impl);
+      syncCustomCode();
+      document.dispatchEvent(new Event("hkui:impl-change"));
+      requestImpl(impl);
+    };
+
+    for (const btn of implButtons) {
+      const impl = btn.dataset.cpImplBtn as Impl | undefined;
+      if (!impl) continue;
+      btn.addEventListener("click", () => chooseImpl(impl), { signal });
+      if (impl === "angular") {
+        btn.addEventListener("pointerenter", loadFrame, { signal });
+        btn.addEventListener("focusin", loadFrame, { signal });
+      }
+    }
+
+    // ---------- 패널 · 탭 · 뷰 전환 ----------
+    const setMenu = (next: "open" | "closed") => {
+      pg.dataset.menu = next;
+      menuToggle?.setAttribute("aria-expanded", String(next === "open"));
+      menuToggle?.setAttribute(
+        "aria-label",
+        next === "open" ? "컴포넌트 목록 닫기" : "컴포넌트 목록 열기",
+      );
+    };
+
+    const setInspector = (next: "open" | "closed", persist = false) => {
+      pg.dataset.inspector = next;
+      inspectorToggle?.setAttribute("aria-pressed", String(next === "open"));
+      inspectorToggle?.setAttribute(
+        "aria-label",
+        next === "open" ? "보조 패널 닫기" : "보조 패널 열기",
+      );
+      if (persist && !overlayMq.matches) {
+        try {
+          sessionStorage.setItem(INSPECTOR_OPEN_KEY, next);
+        } catch {
+          // ignore
+        }
+      }
+    };
+
+    const setTab = (tab: InspectorTab, persist = true) => {
+      for (const btn of tabButtons) {
+        const selected = btn.dataset.cpTab === tab;
+        btn.setAttribute("aria-selected", String(selected));
+        btn.tabIndex = selected ? 0 : -1;
+      }
+      for (const pane of panes) {
+        pane.hidden = pane.dataset.cpPane !== tab;
+      }
+      if (inspectorBody) inspectorBody.scrollTop = 0;
+      if (persist) {
+        try {
+          sessionStorage.setItem(TAB_KEY, tab);
+        } catch {
+          // ignore
+        }
+      }
+    };
+
+    const setCanvasView = (view: "stage" | "extra") => {
+      if (view === "extra" && !extraCanvas) return;
+      pg.dataset.canvasView = view;
+      for (const btn of canvasSwitches) {
+        btn.setAttribute("aria-pressed", String(btn.dataset.cpCanvasSwitch === view));
+      }
+      if (stageWrap) stageWrap.hidden = view === "extra";
+      if (extraCanvas) extraCanvas.hidden = view !== "extra";
+    };
+
+    const applyHashTarget = () => {
+      const hash = location.hash.slice(1);
+      if (!hash) return;
+      if (hash === "api") {
+        setInspector("open");
+        setTab("api", false);
+        return;
+      }
+      if (hash === "usage" || hash === "accessibility") {
+        setInspector("open");
+        setTab("guide", false);
+        document.getElementById(hash)?.scrollIntoView({ block: "start" });
+        return;
+      }
+      const target = document.getElementById(hash);
+      if (target && extraCanvas?.contains(target)) {
+        setCanvasView("extra");
+        requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+      }
+    };
+
+    // 초기 패널·탭 상태 복원
+    let savedTab: InspectorTab = "guide";
+    let savedOpen: "open" | "closed" = "open";
+    try {
+      const rawTab = sessionStorage.getItem(TAB_KEY);
+      if (rawTab === "guide" || rawTab === "options" || rawTab === "code" || rawTab === "api") {
+        savedTab = rawTab;
+      }
+      const rawOpen = sessionStorage.getItem(INSPECTOR_OPEN_KEY);
+      if (rawOpen === "open" || rawOpen === "closed") savedOpen = rawOpen;
+    } catch {
+      // ignore
+    }
+    setMenu("closed");
+    setInspector(overlayMq.matches ? "closed" : savedOpen, false);
+    setTab(savedTab, false);
+    syncImplUi(currentImpl());
+    applyHashTarget();
+
+    addEventListener("hashchange", applyHashTarget, { signal });
+
+    // 탭 클릭 및 WAI-ARIA 방향키 이동
+    for (const btn of tabButtons) {
+      btn.addEventListener(
+        "click",
+        () => {
+          const target = btn.dataset.cpTab as InspectorTab;
+          if (target) setTab(target, true);
+        },
+        { signal },
+      );
+      btn.addEventListener(
+        "keydown",
+        (event) => {
+          const idx = tabButtons.indexOf(btn);
+          let nextIdx = -1;
+          if (event.key === "ArrowRight") nextIdx = (idx + 1) % tabButtons.length;
+          else if (event.key === "ArrowLeft")
+            nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+          else if (event.key === "Home") nextIdx = 0;
+          else if (event.key === "End") nextIdx = tabButtons.length - 1;
+          if (nextIdx < 0) return;
+          event.preventDefault();
+          const nextBtn = tabButtons[nextIdx];
+          const target = nextBtn.dataset.cpTab as InspectorTab;
+          if (target) setTab(target, true);
+          nextBtn.focus();
+        },
+        { signal },
+      );
+    }
+
+    // 메뉴·보조 패널 토글
+    menuToggle?.addEventListener(
+      "click",
+      () => {
+        const next = pg.dataset.menu === "open" ? "closed" : "open";
+        if (next === "open" && mobileMq.matches) setInspector("closed");
+        setMenu(next);
+      },
+      { signal },
+    );
+    document.addEventListener("hkui:cp-menu-close", () => setMenu("closed"), { signal });
+    document.addEventListener(
+      "hkui:cp-current-click",
+      () => {
+        if (mobileMq.matches) {
+          setMenu("closed");
+          setInspector("open");
+          return;
+        }
+        setInspector(pg.dataset.inspector === "open" ? "closed" : "open", true);
+      },
+      { signal },
+    );
+
+    inspectorToggle?.addEventListener(
+      "click",
+      () => {
+        const next = pg.dataset.inspector === "open" ? "closed" : "open";
+        if (next === "open" && mobileMq.matches) setMenu("closed");
+        setInspector(next, true);
+      },
+      { signal },
+    );
+    inspectorClose?.addEventListener("click", () => setInspector("closed", true), { signal });
+
+    backdrop?.addEventListener(
+      "click",
+      () => {
+        if (mobileMq.matches) setMenu("closed");
+        if (overlayMq.matches) setInspector("closed");
+      },
+      { signal },
+    );
+
+    // 뷰포트 전환 (데스크톱 ↔ 모바일)
+    for (const btn of vpButtons) {
+      btn.addEventListener(
+        "click",
+        () => {
+          const vp = btn.dataset.cpVp === "mobile" ? "mobile" : "desktop";
+          pg.dataset.viewport = vp;
+          for (const other of vpButtons) {
+            other.setAttribute("aria-pressed", String(other.dataset.cpVp === vp));
+          }
+          syncFrameHeight();
+        },
+        { signal },
+      );
+    }
+
+    // 추가 갤러리(프리셋·일러스트) 전환
+    for (const btn of canvasSwitches) {
+      btn.addEventListener(
+        "click",
+        () => {
+          const view = btn.dataset.cpCanvasSwitch === "extra" ? "extra" : "stage";
+          setCanvasView(view);
+        },
+        { signal },
+      );
+    }
+
+    // 장면 선택
+    for (const btn of sceneButtons) {
+      btn.addEventListener(
+        "click",
+        () => {
+          const id = btn.dataset.cpSceneBtn;
+          if (id) selectScene(id);
+        },
+        { signal },
+      );
+    }
+
+    customChip?.addEventListener(
+      "click",
+      () => {
+        setInspector("open", true);
+        setTab("options", true);
+      },
+      { signal },
+    );
+
+    // 옵션 조작
+    for (const btn of enumButtons) {
+      btn.addEventListener(
+        "click",
+        () => {
+          const name = btn.dataset.cpEnum ?? "";
+          const value = btn.dataset.cpValue ?? "";
+          if (!name) return;
+          customValues = { ...customValues, [name]: value };
+          for (const other of enumButtons) {
+            if (other.dataset.cpEnum === name) {
+              other.setAttribute("aria-pressed", String(other.dataset.cpValue === value));
+            }
+          }
+          applyCustomChange();
+        },
+        { signal },
+      );
+    }
+
+    for (const input of flagInputs) {
+      input.addEventListener(
+        "change",
+        () => {
+          const name = input.dataset.cpFlag ?? "";
+          if (!name) return;
+          customValues = { ...customValues, [name]: input.checked };
+          applyCustomChange();
+        },
+        { signal },
+      );
+    }
+
+    for (const input of textInputs) {
+      input.addEventListener(
+        "input",
+        () => {
+          const name = input.dataset.cpText ?? "";
+          if (!name) return;
+          customValues = { ...customValues, [name]: input.value };
+          applyCustomChange();
+        },
+        { signal },
+      );
+    }
+
+    optResetInline?.addEventListener("click", resetOptions, { signal });
+
+    // 스테이지 툴바 초기화
+    resetButton?.addEventListener(
+      "click",
+      () => {
+        inverted = false;
+        invertButton?.setAttribute("aria-pressed", "false");
+        syncScheme();
+        resetOptions();
+        if (frame?.getAttribute("src")) {
+          frameReady = false;
+          frameRenderedScene = null;
+          frame.src = frame.dataset.src ?? "";
+        }
+      },
+      { signal },
+    );
+
+    // 예시 안 데모 링크 이동 방지
+    stage.addEventListener(
+      "click",
+      (event) => {
+        if ((event.target as Element | null)?.closest("a")) event.preventDefault();
+      },
+      { capture: true, signal },
+    );
+
+    // 컬러 스킴 반전
+    invertButton?.addEventListener(
+      "click",
+      () => {
+        inverted = !inverted;
+        invertButton.setAttribute("aria-pressed", String(inverted));
+        syncScheme();
+      },
+      { signal },
+    );
+
+    const rootObserver = new MutationObserver(syncScheme);
+    rootObserver.observe(docRoot, { attributes: true });
+    const stageObserver = new ResizeObserver(syncFrameHeight);
+    stageObserver.observe(stage);
+    signal.addEventListener("abort", () => {
+      rootObserver.disconnect();
+      stageObserver.disconnect();
+      clearPending();
+      sharedToaster?.remove();
+      sharedToaster = null;
+    });
+
+    // React · Angular 준비 메시지 수신
+    addEventListener(
+      "message",
+      (event: MessageEvent<StageMessage>) => {
+        if (!frame || event.source !== frame.contentWindow || event.origin !== location.origin)
+          return;
+        const data = event.data;
+        if (data?.type === "hkui:ready") {
+          frameReady = true;
+          postFrameScene();
+        } else if (data?.type === "hkui:rendered") {
+          frameRenderedScene = data.scene ?? null;
+          if (pendingImpl === "angular" && data.scene === activeSceneId()) showStage("angular");
+        } else if (data?.type === "hkui:height") {
+          frame.parentElement?.style.setProperty("--angular-height", `${data.height}px`);
+        }
+      },
+      { signal },
+    );
+
+    document.addEventListener(
+      "hkui:react-ready",
+      (event) => {
+        const detail = (event as CustomEvent<{ slug: string; scene: string }>).detail;
+        if (detail?.slug === slug && pendingImpl === "react" && detail.scene === activeSceneId()) {
+          showStage("react");
+        }
+      },
+      { signal },
+    );
+
+    // ---------- 2단 보조 패널 리사이즈 ----------
+    const setInspectorWidth = (px: number, persist = true) => {
+      const clamped = Math.round(
+        Math.min(INSPECTOR_LIMITS.max, Math.max(INSPECTOR_LIMITS.min, px)),
+      );
+      docRoot.style.setProperty("--cp-inspector-w", `${clamped}px`);
+      inspectorResizer?.setAttribute("aria-valuenow", String(clamped));
+      if (persist) {
+        try {
+          localStorage.setItem(INSPECTOR_W_KEY, String(clamped));
+        } catch {
+          // ignore
+        }
+      }
+      return clamped;
+    };
+
+    try {
+      const savedW = Number(localStorage.getItem(INSPECTOR_W_KEY));
+      if (
+        Number.isFinite(savedW) &&
+        savedW >= INSPECTOR_LIMITS.min &&
+        savedW <= INSPECTOR_LIMITS.max
+      ) {
+        setInspectorWidth(savedW, false);
+      }
+    } catch {
+      // ignore
+    }
+
+    if (inspectorResizer && inspectorEl) {
+      let dragging = false;
+      let startX = 0;
+      let startW: number = INSPECTOR_LIMITS.defaultPx;
+
+      inspectorResizer.addEventListener(
+        "pointerdown",
+        (event) => {
+          if (mobileMq.matches) return;
+          event.preventDefault();
+          dragging = true;
+          startX = event.clientX;
+          startW = inspectorEl.getBoundingClientRect().width;
+          inspectorResizer.setPointerCapture(event.pointerId);
+          inspectorResizer.dataset.active = "true";
+          docRoot.dataset.cpResizing = "true";
+        },
+        { signal },
+      );
+
+      inspectorResizer.addEventListener(
+        "pointermove",
+        (event) => {
+          if (!dragging) return;
+          setInspectorWidth(startW + (event.clientX - startX), false);
+        },
+        { signal },
+      );
+
+      const finish = (event: PointerEvent) => {
+        if (!dragging) return;
+        dragging = false;
+        delete inspectorResizer.dataset.active;
+        delete docRoot.dataset.cpResizing;
+        setInspectorWidth(startW + (event.clientX - startX), true);
+      };
+
+      inspectorResizer.addEventListener("pointerup", finish, { signal });
+      inspectorResizer.addEventListener("pointercancel", finish, { signal });
+      inspectorResizer.addEventListener(
+        "dblclick",
+        () => setInspectorWidth(INSPECTOR_LIMITS.defaultPx, true),
+        { signal },
+      );
+      inspectorResizer.addEventListener(
+        "keydown",
+        (event) => {
+          const currentW = inspectorEl.getBoundingClientRect().width;
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            setInspectorWidth(currentW + 16, true);
+          } else if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            setInspectorWidth(currentW - 16, true);
+          } else if (event.key === "Home") {
+            event.preventDefault();
+            setInspectorWidth(INSPECTOR_LIMITS.defaultPx, true);
+          }
+        },
+        { signal },
+      );
+    }
+
+    // ---------- 전체화면 (?fullscreen=1 방문 기록 연동) ----------
+    const FULLSCREEN_PARAM = "fullscreen";
+    let pushedFullscreen = false;
+    let pendingRestoreFocus = false;
+
+    const isFullscreenInUrl = () => new URL(location.href).searchParams.has(FULLSCREEN_PARAM);
+    const fullscreenUrl = (open: boolean) => {
+      const url = new URL(location.href);
+      if (open) url.searchParams.set(FULLSCREEN_PARAM, "1");
+      else url.searchParams.delete(FULLSCREEN_PARAM);
+      return url.href;
+    };
+
+    const setFullscreen = (open: boolean) => {
+      pg.toggleAttribute("data-fullscreen", open);
+      canvasEl?.toggleAttribute("data-fullscreen", open);
+      docRoot.toggleAttribute("data-sandbox-fullscreen", open);
+      if (fullscreenButton) {
+        const label = open ? "전체화면 닫기" : "전체화면으로 확대";
+        fullscreenButton.setAttribute("aria-pressed", String(open));
+        fullscreenButton.setAttribute("aria-label", label);
+        fullscreenTip?.setAttribute("content", label);
+      }
+      syncFrameHeight();
+    };
+
+    const openFullscreen = () => {
+      if (pg.hasAttribute("data-fullscreen")) return;
+      if (!isFullscreenInUrl()) {
+        history.pushState({ ...history.state, hkuiFullscreen: slug }, "", fullscreenUrl(true));
+        pushedFullscreen = true;
+      }
+      setFullscreen(true);
+    };
+
+    const closeFullscreen = (restoreFocus: boolean) => {
+      if (!pg.hasAttribute("data-fullscreen")) return;
+      if (pushedFullscreen && isFullscreenInUrl()) {
+        pendingRestoreFocus = restoreFocus;
+        history.back();
+        return;
+      }
+      if (isFullscreenInUrl()) history.replaceState(history.state, "", fullscreenUrl(false));
+      pushedFullscreen = false;
+      setFullscreen(false);
+      if (restoreFocus) fullscreenButton?.focus();
+    };
+
+    fullscreenButton?.addEventListener(
+      "click",
+      () => {
+        if (pg.hasAttribute("data-fullscreen")) closeFullscreen(false);
+        else openFullscreen();
+      },
+      { signal },
+    );
+
+    const pagePath = location.pathname;
+    addEventListener(
+      "popstate",
+      (event) => {
+        if (location.pathname !== pagePath) return;
+        const open = isFullscreenInUrl();
+        if (open === pg.hasAttribute("data-fullscreen")) return;
+        event.stopImmediatePropagation();
+        if (open) {
+          pushedFullscreen = true;
+          setFullscreen(true);
+          return;
+        }
+        pushedFullscreen = false;
+        setFullscreen(false);
+        if (pendingRestoreFocus) {
+          pendingRestoreFocus = false;
+          fullscreenButton?.focus();
+        }
+      },
+      { capture: true, signal },
+    );
+
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.key !== "Escape" || event.defaultPrevented) return;
+        if (pg.hasAttribute("data-fullscreen")) {
+          closeFullscreen(true);
+          return;
+        }
+        if (mobileMq.matches && pg.dataset.menu === "open") {
+          setMenu("closed");
+        } else if (overlayMq.matches && pg.dataset.inspector === "open") {
+          setInspector("closed");
+        }
+      },
+      { signal },
+    );
+
+    if (isFullscreenInUrl()) setFullscreen(true);
+
+    renderWc();
+    requestImpl(currentImpl());
+  };
+
+  const init = () => {
+    const pg = document.querySelector<HTMLElement>("[data-cp-playground]:not([data-bound])");
+    if (!pg) return;
+    pg.dataset.bound = "1";
+    controller?.abort();
+    controller = new AbortController();
+    setup(pg, controller.signal);
+  };
+
+  init();
+  document.addEventListener("astro:page-load", init);
+  document.addEventListener("astro:before-swap", (event) => {
+    controller?.abort();
+    controller = null;
+    docRoot.removeAttribute("data-sandbox-fullscreen");
+    delete docRoot.dataset.cpResizing;
+    const impl = currentImpl();
+    for (const btn of event.newDocument.querySelectorAll("[data-cp-impl-btn]")) {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-cp-impl-btn") === impl));
+    }
+  });
+</script>
 
 <style>
-  /* 넓은 자식(코드·표·탭)이 와도 그리드 트랙이 화면 밖으로 늘어나지 않게 트랙을 0까지 줄 수 있게 둔다. */
-  .component-doc {
+  .cp-playground {
+    --cp-bar-h: 2.75rem;
+    --cp-subbar-h: 2.5rem;
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background: var(--hkui-sys-color-surface-lowered);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  :global(html[data-cp-resizing="true"]) .cp-playground .example-angular iframe {
+    pointer-events: none;
+  }
+
+  .cp-workspace {
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  /* ---------- 2단: 보조 사이드바 (가이드 / 옵션 / 코드 / API) ---------- */
+  .cp-inspector {
+    position: relative;
+    flex: 0 0 var(--cp-inspector-w, 25rem);
+    width: var(--cp-inspector-w, 25rem);
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 0;
+    border-inline-end: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    background: var(--hkui-sys-color-surface-default);
+    z-index: 15;
+  }
+
+  .cp-playground[data-inspector="closed"] .cp-inspector {
+    display: none;
+  }
+
+  .cp-inspector-head {
+    display: grid;
+    grid-template-rows: var(--cp-bar-h) var(--cp-subbar-h);
+  }
+
+  .cp-inspector-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0 0.5rem 0 1rem;
+    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
     min-width: 0;
   }
 
-  .doc-header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
+  .cp-inspector-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4375rem;
     min-width: 0;
   }
 
-  .eyebrow {
+  .cp-inspector-name {
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cp-inspector-en {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--hkui-sys-color-text-quiet);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 데스크톱에서는 툴바의 패널 토글이 닫기를 맡고, 오버레이 폭(< 64rem)에서만 닫기 버튼을 보인다. */
+  .cp-inspector-close {
+    display: none;
+    flex: none;
+  }
+
+  .cp-inspector-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-inline: 0.5rem;
+    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+  }
+
+  .cp-tab {
+    position: relative;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3125rem;
+    height: 100%;
+    padding: 0 0.25rem;
+    border: 0;
+    background: transparent;
+    color: var(--hkui-sys-color-text-quiet);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: inset 0 -2px 0 transparent;
+    transition:
+      color 140ms ease,
+      box-shadow 140ms ease;
+  }
+
+  .cp-tab:hover {
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .cp-tab[aria-selected="true"] {
+    color: var(--hkui-sys-color-text-normal);
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 var(--hkui-sys-color-brand-border-loud);
+  }
+
+  .cp-tab:focus-visible,
+  .opt-choice:focus-visible,
+  .seg-btn:focus-visible,
+  .scene-pill:focus-visible {
+    outline: var(--hkui-sys-focus-ring);
+    outline-offset: -2px;
+  }
+
+  .cp-tab-dot {
+    display: none;
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: var(--hkui-sys-radius-pill);
+    background: var(--hkui-sys-color-brand-fill-loud);
+  }
+
+  .cp-playground[data-mode="custom"] .cp-tab-dot {
+    display: inline-block;
+  }
+
+  .cp-inspector-body {
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 1.125rem 1rem 2rem;
+    min-height: 0;
+    min-width: 0;
+    container-type: inline-size;
+    container-name: cp-inspector;
+  }
+
+  .cp-resizer {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: -5px;
+    width: 10px;
+    z-index: 25;
+    cursor: col-resize;
+    touch-action: none;
+    background: transparent;
+  }
+
+  .cp-resizer::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 4px;
+    width: 2px;
+    background: transparent;
+    transition: background-color 140ms ease;
+  }
+
+  .cp-resizer:hover::after,
+  .cp-resizer:focus-visible::after,
+  .cp-resizer[data-active="true"]::after {
+    background: var(--hkui-sys-color-brand-border-normal);
+  }
+
+  .cp-resizer:focus-visible {
+    outline: none;
+  }
+
+  .pane-guide[hidden],
+  .pane-options[hidden],
+  .pane-code[hidden],
+  .pane-api[hidden],
+  .code-presets[hidden],
+  .code-custom[hidden],
+  .cp-stage[hidden],
+  .cp-extra-canvas[hidden],
+  .scene-pill[hidden],
+  .cp-scene-note[hidden] {
+    display: none;
+  }
+
+  /* 추가 갤러리(프리셋·일러스트) 화면에서는 스테이지 전용 컨트롤을 숨긴다. */
+  .cp-playground[data-canvas-view="extra"] .cp-stage-only {
+    display: none;
+  }
+
+  /* ---------- 가이드 패널 ---------- */
+  .pane-guide {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+    min-width: 0;
+  }
+
+  .guide-intro {
+    display: grid;
+    gap: 0.4375rem;
+  }
+
+  .guide-intro h1 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+
+  .guide-lead {
     margin: 0;
     font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--hkui-sys-color-text-quiet);
-  }
-
-  h1 {
-    margin: 0;
-    font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem);
-    font-weight: 700;
-    line-height: 1.25;
-  }
-
-  .lead {
-    margin: 0;
-    font-size: 1.0625rem;
     line-height: 1.65;
     color: var(--hkui-sys-color-text-quiet);
   }
 
-  /*
-   * 구현 고르기(밑줄 탭)를 담는 줄. 탭 목록은 자기 선을 긋지 않고, 이 줄이 바닥에 가는 선을 안쪽 그림자로 그어
-   * 고른 탭의 밑줄과 같은 높이에서 오른쪽 끝까지 잇는다. 탭이 줄에서 가장 높아 탭 바닥이 줄 바닥에 닿는다.
-   */
-  .impl-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    min-width: 0;
-    margin-top: 0.5rem;
-    box-shadow: inset 0 calc(var(--hkui-sys-border-width-s) * -1) 0
-      var(--hkui-sys-color-surface-border);
+  .guide-section {
+    display: grid;
+    gap: 0.75rem;
   }
 
-  .impl-bar-end {
+  .guide-section h2 {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .usage-card,
+  .guide-surface {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.875rem 0.9375rem;
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-l);
+    corner-shape: var(--hkui-sys-corner-box);
+    background: var(--hkui-sys-color-surface-raised);
+  }
+
+  .usage-card[data-tone="success"] {
+    border-color: var(--hkui-sys-color-success-border-quiet);
+    background: color-mix(
+      in oklch,
+      var(--hkui-sys-color-success-fill-quiet) 32%,
+      var(--hkui-sys-color-surface-default)
+    );
+  }
+
+  .usage-card[data-tone="danger"] {
+    border-color: var(--hkui-sys-color-danger-border-quiet);
+    background: color-mix(
+      in oklch,
+      var(--hkui-sys-color-danger-fill-quiet) 32%,
+      var(--hkui-sys-color-surface-default)
+    );
+  }
+
+  .usage-head {
     display: flex;
     align-items: center;
     gap: 0.5rem;
   }
 
-  .impl-logo {
-    flex: none;
-    width: 1.25rem;
-    height: 1.25rem;
-    /* 브랜드 로고는 채움, HTML 기호(자체 아이콘)는 선으로 그려서 둘 다 같은 흐린 색을 준다. */
-    color: var(--hkui-sys-color-text-quiet);
-    fill: currentColor;
-  }
-
-  section {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-    min-width: 0;
-  }
-
-  h2 {
+  .usage-head h3 {
     margin: 0;
-    font-size: 1.25rem;
+    font-size: 0.8125rem;
     font-weight: 600;
   }
 
-  h3 {
-    margin: 0;
-    font-size: 1rem;
-    font-weight: 600;
-  }
-
-  /* 쓰임 콜아웃의 아이콘은 그 색의 동그란 면 안에 둔다. 접근성 카드의 표지와 같은 크기이고, 제목 줄 가운데에 맞춘다. */
-  .usage {
-    align-items: center;
-  }
-
-  .usage-icon {
+  .usage-mark {
     display: grid;
     place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    margin: 0;
+    flex: none;
+    width: 1.375rem;
+    height: 1.375rem;
     border-radius: var(--hkui-sys-radius-pill);
-    background: var(--hkui-sys-color-fill-normal);
-    color: var(--hkui-sys-color-on-normal);
   }
 
-  .usage-icon :global(svg) {
-    width: 1rem;
-    height: 1rem;
+  .usage-card[data-tone="success"] .usage-mark {
+    background: var(--hkui-sys-color-success-fill-normal);
+    color: var(--hkui-sys-color-success-on-normal);
   }
 
-  /* 쓰임 콜아웃 안의 목록. 콜아웃이 제목과 목록 사이 간격을 정하므로 항목 사이만 띄운다. */
-  .usage li + li {
-    margin-top: 0.375rem;
+  .usage-card[data-tone="danger"] .usage-mark {
+    background: var(--hkui-sys-color-danger-fill-normal);
+    color: var(--hkui-sys-color-danger-on-normal);
   }
 
-  .usage .alternatives {
+  .usage-mark[data-neutral] {
+    background: var(--hkui-sys-color-neutral-fill-quiet);
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .usage-list {
+    margin: 0;
+    padding-inline-start: 1.125rem;
     display: grid;
-    gap: 0.5rem;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--hkui-sys-color-text-normal);
   }
 
-  .usage dd {
-    color: inherit;
-  }
-
-  /* 접근성은 살펴보기 카드와 같은 테두리 면(카드)에 담아 페이지 위아래의 무게를 맞춘다. */
-  .pair {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
-    gap: 1rem;
-  }
-
-  /* 디자인 시스템 카드. 안쪽 줄 목록이 카드 폭을 보고 쌓이도록 컨테이너로 둔다. */
-  .a11y-card {
-    container-type: inline-size;
-  }
-
-  .card-title {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-  }
-
-  /* 접근성 카드 제목 앞 동그란 표지(디자인 시스템 배지). 쓰임 콜아웃의 아이콘과 같은 크기로 맞춘다. */
-  .card-mark {
-    padding: 0;
-    font-size: 1rem;
-  }
-
-  .card-mark :global(svg) {
-    width: 1em;
-    height: 1em;
-  }
-
-  /* 항목을 구분선으로 나눈 줄 목록. 글머리표 대신 줄 간격과 선으로 읽힌다. */
-  .rows {
+  .spec-rows {
     display: grid;
     margin: 0;
     padding: 0;
     list-style: none;
+    font-size: 0.8125rem;
     line-height: 1.6;
+    color: var(--hkui-sys-color-text-normal);
   }
 
-  .rows > * {
-    margin: 0;
-    padding-block: 0.625rem;
+  .spec-rows > li {
+    padding-block: 0.5rem;
     border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
       var(--hkui-sys-color-surface-border);
   }
 
-  .rows > :first-child {
-    padding-top: 0.25rem;
+  .spec-rows > li:first-child {
+    padding-top: 0.125rem;
     border-top: 0;
   }
 
-  /* 이름(또는 키)과 설명을 한 줄에 나란히 두고, 좁으면 위아래로 쌓는다. */
-  .alternatives > div,
-  .keys > div {
+  .spec-rows > li:last-child {
+    padding-bottom: 0;
+  }
+
+  .alt-list,
+  .key-rows {
     display: grid;
-    grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
-    gap: 0.25rem 1rem;
-  }
-
-  @container (max-width: 28rem) {
-    .alternatives > div,
-    .keys > div {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  dt {
-    font-weight: 600;
-  }
-
-  dd {
     margin: 0;
+  }
+
+  .alt-row,
+  .key-row {
+    display: grid;
+    gap: 0.1875rem;
+    padding-block: 0.5rem;
+    border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    font-size: 0.8125rem;
+  }
+
+  .alt-row:first-child,
+  .key-row:first-child {
+    padding-top: 0.125rem;
+    border-top: 0;
+  }
+
+  .alt-row:last-child,
+  .key-row:last-child {
+    padding-bottom: 0;
+  }
+
+  .alt-row dt {
+    font-weight: 600;
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .alt-row dd,
+  .key-row dd {
+    margin: 0;
+    line-height: 1.55;
     color: var(--hkui-sys-color-text-quiet);
   }
 
-  .keys dt {
+  .key-row {
+    grid-template-columns: minmax(5.5rem, auto) minmax(0, 1fr);
+    gap: 0.25rem 0.75rem;
+    align-items: start;
+  }
+
+  .key-row dt {
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem;
-    align-items: start;
   }
 
   kbd {
     display: inline-block;
-    min-width: 1.5rem;
-    padding: 0.0625rem 0.4375rem;
+    min-width: 1.375rem;
+    padding: 0.0625rem 0.375rem;
     border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
       var(--hkui-sys-color-surface-border);
     border-bottom-width: 2px;
     border-radius: var(--hkui-sys-radius-s);
-    background: var(--hkui-sys-color-neutral-fill-quiet);
+    background: var(--hkui-sys-color-surface-lowered);
     font-size: 0.75rem;
     font-weight: 500;
-    line-height: 1.5;
+    line-height: 1.45;
     text-align: center;
+    color: var(--hkui-sys-color-text-normal);
   }
 
-  .api-panel {
+  /* ---------- 옵션 패널 ---------- */
+  .pane-options {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
+    gap: 1.125rem;
+    align-content: start;
     min-width: 0;
   }
 
-  /* 고른 구현의 미리보기와 API만 보인다. 아무것도 고르지 않았으면 웹 컴포넌트다. */
+  .opt-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    padding: 0.3125rem 0.625rem;
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-m);
+    background: var(--hkui-sys-color-surface-lowered);
+  }
+
+  .opt-status-text {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .cp-playground[data-mode="custom"] .opt-status {
+    border-color: var(--hkui-sys-color-brand-border-quiet);
+    background: color-mix(
+      in oklch,
+      var(--hkui-sys-color-brand-fill-quiet) 40%,
+      var(--hkui-sys-color-surface-default)
+    );
+  }
+
+  .cp-playground[data-mode="custom"] .opt-status-text {
+    color: var(--hkui-sys-color-brand-on-quiet);
+  }
+
+  .opt-groups {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+
+  .opt-group {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .opt-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .opt-group-title {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .opt-prop {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.6875rem;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  /* 긴 라벨은 2열 정돈 그리드, XS~XL 같은 짧은 순서 척도는 1줄 균등 그리드 */
+  .opt-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.375rem;
+  }
+
+  .opt-choices[data-compact] {
+    grid-template-columns: repeat(auto-fit, minmax(2.5rem, 1fr));
+  }
+
+  .opt-choice {
+    appearance: none;
+    min-height: 2rem;
+    padding: 0.3125rem 0.5rem;
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-field);
+    corner-shape: var(--hkui-sys-corner-field);
+    background: var(--hkui-sys-color-surface-lowered);
+    color: var(--hkui-sys-color-text-normal);
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .opt-choice:hover {
+    background: var(--hkui-sys-color-neutral-fill-quiet);
+  }
+
+  .cp-playground[data-mode="scene"] .opt-choice[aria-pressed="true"] {
+    border-color: var(--hkui-sys-color-neutral-border-loud);
+    background: var(--hkui-sys-color-surface-default);
+    color: var(--hkui-sys-color-text-normal);
+    font-weight: 600;
+  }
+
+  .cp-playground[data-mode="custom"] .opt-choice[aria-pressed="true"] {
+    border-color: var(--hkui-sys-color-brand-border-normal);
+    background: var(--hkui-sys-color-brand-fill-quiet);
+    color: var(--hkui-sys-color-brand-on-quiet);
+    font-weight: 600;
+  }
+
+  .opt-switches {
+    display: grid;
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-m);
+    background: var(--hkui-sys-color-surface-raised);
+    overflow: hidden;
+  }
+
+  .opt-switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.375rem;
+    padding: 0.375rem 0.75rem;
+    cursor: pointer;
+    transition: background-color 140ms ease;
+  }
+
+  .opt-switch-row + .opt-switch-row {
+    border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+  }
+
+  .opt-switch-row:hover {
+    background: var(--hkui-sys-color-surface-lowered);
+  }
+
+  .opt-switch-label {
+    display: inline-flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .opt-empty {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  /* ---------- 코드 · API 패널 ---------- */
+  .pane-code,
+  .pane-api {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    align-content: start;
+    min-width: 0;
+  }
+
+  .pane-meta-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+  }
+
+  .pane-impl-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .pane-context {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .code-presets,
+  .code-custom,
+  .api-panel {
+    min-width: 0;
+  }
+
+  /* 직접 조작 라이브 코드 블록: 복사 버튼과 코드 줄이 겹치지 않도록 머리 바를 분리한다. */
+  .live-code-block {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: 0.75rem;
+    background: color-mix(
+      in oklch,
+      var(--hkui-sys-color-text-normal) 3.5%,
+      var(--hkui-sys-color-surface-default)
+    );
+  }
+
+  .live-code-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.375rem 0.5rem 0.375rem 0.875rem;
+    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    background: var(--hkui-sys-color-surface-raised);
+  }
+
+  .live-code-lang {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .live-code-block pre {
+    max-width: 100%;
+    margin: 0;
+    padding: 0.875rem 1rem;
+    color: var(--hkui-sys-color-text-normal);
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    overflow-x: auto;
+  }
+
+  .cp-backdrop {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: var(--hkui-sys-color-overlay-modal);
+    z-index: 14;
+  }
+
+  /* ---------- 우측 플레이그라운드 캔버스 ---------- */
+  .cp-canvas {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+    container-name: cp-canvas;
+  }
+
+  .cp-canvas[data-fullscreen] {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    width: 100dvw;
+    height: 100dvh;
+    background: var(--hkui-sys-color-surface-lowered);
+  }
+
+  .cp-stage-bar {
+    flex: none;
+    height: var(--cp-bar-h);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    background: var(--hkui-sys-color-surface-default);
+  }
+
+  .cp-bar-start,
+  .cp-bar-center,
+  .cp-bar-end {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-width: 0;
+  }
+
+  .cp-bar-center {
+    justify-content: center;
+  }
+
+  .cp-bar-end {
+    justify-content: flex-end;
+  }
+
+  .cp-menu-toggle {
+    display: none;
+    flex: none;
+  }
+
+  .cp-inspector-btn,
+  .cp-icon-btn {
+    flex: none;
+  }
+
+  .cp-mobile-title {
+    display: none;
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .cp-canvas[data-fullscreen] .cp-menu-toggle,
+  .cp-canvas[data-fullscreen] .cp-inspector-btn,
+  .cp-canvas[data-fullscreen] .cp-mobile-title,
+  .cp-canvas[data-fullscreen] .cp-bar-sep {
+    display: none;
+  }
+
+  .cp-bar-sep {
+    width: var(--hkui-sys-border-width-s);
+    height: 1rem;
+    background: var(--hkui-sys-color-surface-border);
+    flex: none;
+  }
+
+  .cp-icon-btn :global(svg),
+  .cp-inspector-btn :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .cp-inspector-btn[aria-pressed="true"],
+  .cp-icon-btn[aria-pressed="true"] {
+    background: var(--hkui-sys-color-brand-fill-quiet);
+    color: var(--hkui-sys-color-brand-on-quiet);
+  }
+
+  .fs-icon {
+    display: contents;
+  }
+
+  .cp-playground:not([data-fullscreen]) .fs-icon[data-when="open"],
+  .cp-playground[data-fullscreen] .fs-icon[data-when="closed"] {
+    display: none;
+  }
+
+  .seg-switch {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    gap: 2px;
+    border-radius: var(--hkui-sys-radius-field);
+    corner-shape: var(--hkui-sys-corner-field);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    background: var(--hkui-sys-color-surface-lowered);
+    flex: none;
+  }
+
+  .seg-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3125rem;
+    height: 1.6875rem;
+    padding: 0 0.5625rem;
+    border: var(--hkui-sys-border-width-s) solid transparent;
+    border-radius: calc(var(--hkui-sys-radius-field) - 2px);
+    background: transparent;
+    color: var(--hkui-sys-color-text-quiet);
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .seg-btn:hover {
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .seg-btn[aria-pressed="true"] {
+    border-color: var(--hkui-sys-color-surface-border);
+    background: var(--hkui-sys-color-surface-default);
+    color: var(--hkui-sys-color-text-normal);
+    font-weight: 600;
+    box-shadow: var(--hkui-sys-shadow-s);
+  }
+
+  .impl-short {
+    display: none;
+  }
+
+  @container cp-canvas (max-width: 48rem) {
+    .impl-full {
+      display: none;
+    }
+
+    .impl-short {
+      display: inline;
+    }
+  }
+
+  @container cp-canvas (max-width: 38rem) {
+    .cp-btn-label,
+    .vp-label {
+      display: none;
+    }
+
+    .seg-btn {
+      padding-inline: 0.4375rem;
+    }
+  }
+
+  @container cp-canvas (max-width: 28rem) {
+    .cp-stage-bar {
+      display: flex;
+      justify-content: space-between;
+      padding-inline: 0.5rem;
+      gap: 0.25rem;
+    }
+
+    .cp-bar-center,
+    .cp-bar-sep {
+      display: none;
+    }
+  }
+
+  /* 2줄: 보기 전환 + 장면 선택 바 */
+  .cp-scene-bar {
+    flex: none;
+    height: var(--cp-subbar-h);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    background: var(--hkui-sys-color-surface-default);
+    min-width: 0;
+  }
+
+  .cp-scene-scroll {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .scene-pill {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: 1.75rem;
+    padding: 0 0.6875rem;
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) transparent;
+    border-radius: var(--hkui-sys-radius-pill);
+    background: transparent;
+    color: var(--hkui-sys-color-text-quiet);
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .scene-pill:hover {
+    background: var(--hkui-sys-color-surface-lowered);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .scene-pill[aria-pressed="true"] {
+    border-color: var(--hkui-sys-color-brand-border-quiet);
+    background: var(--hkui-sys-color-brand-fill-quiet);
+    color: var(--hkui-sys-color-brand-on-quiet);
+    font-weight: 600;
+  }
+
+  .custom-chip-dot {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: var(--hkui-sys-radius-pill);
+    background: var(--hkui-sys-color-brand-fill-loud);
+  }
+
+  /* 빗금 워크벤치 무대 + 중앙 프레임 셸 */
+  .cp-stage {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    place-items: center;
+    padding: clamp(0.875rem, 1.75vw, 1.375rem);
+    overflow: hidden;
+    background-color: var(--hkui-sys-color-surface-lowered);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      color-mix(in oklch, var(--hkui-sys-color-text-normal) 7%, transparent) 0,
+      color-mix(in oklch, var(--hkui-sys-color-text-normal) 7%, transparent) 1px,
+      transparent 1px,
+      transparent 10px
+    );
+  }
+
+  .cp-frame-shell {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: 0;
+    background: var(--hkui-sys-color-surface-default);
+    box-shadow: var(--hkui-sys-shadow-m);
+    transition: box-shadow 200ms ease;
+  }
+
+  .cp-playground[data-viewport="mobile"] .cp-frame-shell {
+    width: min(390px, 100%);
+    height: min(780px, 100%);
+    box-shadow: var(--hkui-sys-shadow-l);
+  }
+
+  .cp-scene-note {
+    flex: none;
+    margin: 0;
+    padding: 0.5rem 1rem;
+    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    background: var(--hkui-sys-color-surface-raised);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  /* 실제 컴포넌트가 그려지는 점 격자 무대 */
+  .sandbox-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: safe center;
+    justify-items: center;
+    overflow: auto;
+    --stage-pad-block: 2.25rem;
+    --stage-pad-inline: 1.75rem;
+    --stage-height: max(18rem, var(--stage-min, 0px));
+    padding: var(--stage-pad-block) var(--stage-pad-inline);
+    background-color: var(--hkui-sys-color-surface-default);
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--hkui-sys-color-text-normal) 10%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 16px 16px;
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .stage-panel {
+    grid-area: 1 / 1 / 2 / 2;
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    container-type: inline-size;
+    overflow: clip;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 170ms ease-out,
+      visibility 170ms ease-out;
+  }
+
+  .sandbox-stage[data-stage-impl="wc"] > [data-stage-panel="wc"],
+  .sandbox-stage[data-stage-impl="react"] > [data-stage-panel="react"],
+  .sandbox-stage[data-stage-impl="angular"] > [data-stage-panel="angular"] {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    justify-self: stretch;
+    overflow: visible;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .sandbox-stage > .example-angular {
+    inset: calc(var(--stage-pad-block) * -1) calc(var(--stage-pad-inline) * -1);
+    align-content: stretch;
+  }
+
+  .sandbox-stage[data-stage-impl="angular"] > .example-angular {
+    align-self: stretch;
+    width: calc(100% + var(--stage-pad-inline) * 2);
+    margin: calc(var(--stage-pad-block) * -1) calc(var(--stage-pad-inline) * -1);
+  }
+
+  .sandbox-stage[data-align="start"] {
+    align-items: start;
+  }
+
+  .sandbox-stage[data-align="start"] > .stage-panel:not(.example-angular) {
+    align-content: start;
+  }
+
+  .stage-loading {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+    z-index: 2;
+    display: flex;
+    padding: 0.375rem;
+    border-radius: var(--hkui-sys-radius-pill);
+    background: color-mix(in srgb, var(--hkui-sys-color-surface-raised) 85%, transparent);
+    color: var(--hkui-sys-color-text-quiet);
+    pointer-events: none;
+  }
+
+  .stage-loading[hidden] {
+    display: none;
+  }
+
+  /* 재질 장면: 뒤 흐림 재질(frost·glass) 확인용 그라데이션 */
+  .sandbox-stage[data-material-stage] {
+    background-color: var(--hkui-sys-color-surface-default);
+    background-image:
+      radial-gradient(
+        circle closest-side,
+        light-dark(
+          color-mix(in oklch, var(--hkui-sys-color-focus) 50%, transparent),
+          color-mix(in oklch, var(--hkui-sys-color-focus) 46%, transparent)
+        ),
+        transparent
+      ),
+      radial-gradient(
+        circle closest-side,
+        light-dark(
+          color-mix(in oklch, var(--hkui-sys-color-danger-fill-loud) 42%, transparent),
+          color-mix(in oklch, var(--hkui-sys-color-danger-fill-loud) 40%, transparent)
+        ),
+        transparent
+      ),
+      radial-gradient(
+        circle closest-side,
+        light-dark(
+          color-mix(in oklch, var(--hkui-sys-color-success-fill-loud) 42%, transparent),
+          color-mix(in oklch, var(--hkui-sys-color-success-fill-loud) 38%, transparent)
+        ),
+        transparent
+      ),
+      linear-gradient(
+        125deg,
+        light-dark(
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-focus) 30%,
+            var(--hkui-sys-color-surface-default)
+          ),
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-focus) 42%,
+            var(--hkui-sys-color-surface-default)
+          )
+        ),
+        light-dark(
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-warning-fill-loud) 30%,
+            var(--hkui-sys-color-surface-default)
+          ),
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-warning-fill-loud) 34%,
+            var(--hkui-sys-color-surface-default)
+          )
+        ),
+        light-dark(
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-danger-fill-loud) 28%,
+            var(--hkui-sys-color-surface-default)
+          ),
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-danger-fill-loud) 38%,
+            var(--hkui-sys-color-surface-default)
+          )
+        ),
+        light-dark(
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-success-fill-loud) 28%,
+            var(--hkui-sys-color-surface-default)
+          ),
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-success-fill-loud) 36%,
+            var(--hkui-sys-color-surface-default)
+          )
+        ),
+        light-dark(
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-focus) 30%,
+            var(--hkui-sys-color-surface-default)
+          ),
+          color-mix(
+            in oklch,
+            var(--hkui-sys-color-focus) 42%,
+            var(--hkui-sys-color-surface-default)
+          )
+        )
+      );
+    background-size:
+      80vmax 80vmax,
+      72vmax 72vmax,
+      76vmax 76vmax,
+      280% 280%;
+    background-repeat: no-repeat;
+    background-position:
+      15% 20%,
+      85% 80%,
+      50% 100%,
+      0% 50%;
+    animation: sandbox-material-drift 18s ease-in-out infinite;
+  }
+
+  @keyframes sandbox-material-drift {
+    0%,
+    100% {
+      background-position:
+        15% 20%,
+        85% 80%,
+        50% 100%,
+        0% 50%;
+    }
+
+    25% {
+      background-position:
+        70% 10%,
+        20% 90%,
+        90% 40%,
+        50% 0%;
+    }
+
+    50% {
+      background-position:
+        90% 75%,
+        10% 30%,
+        30% 0%,
+        100% 50%;
+    }
+
+    75% {
+      background-position:
+        30% 90%,
+        80% 15%,
+        0% 60%,
+        50% 100%;
+    }
+  }
+
+  /* 견본 배치 (shared/ui/stage.css와 동일 값 유지) */
+  .sandbox-stage :global(.example-items) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: end;
+    gap: 1.5rem 1.75rem;
+  }
+
+  .sandbox-stage :global(.example-items[data-fill]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    align-items: start;
+    gap: 1.25rem 1.5rem;
+  }
+
+  .sandbox-stage :global(.example-items[data-fill][data-single]) {
+    grid-template-columns: minmax(0, 28rem);
+    justify-content: center;
+  }
+
+  .sandbox-stage :global(.example-items[data-divided="horizontal"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 36rem);
+    justify-content: center;
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .sandbox-stage :global(.example-items[data-divided="vertical"]) {
+    flex-wrap: nowrap;
+  }
+
+  @container (max-width: 34rem) {
+    .sandbox-stage :global(.example-items[data-divided="vertical"]) {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .sandbox-stage :global(.example-items[data-divided="vertical"] > .hkui-divider) {
+      display: none;
+    }
+  }
+
+  .sandbox-stage :global(.example-item) {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+  }
+
+  .sandbox-stage :global(.example-items[data-fill] .example-item) {
+    justify-items: stretch;
+  }
+
+  .sandbox-stage :global(.example-item[data-full]) {
+    flex: 1 0 100%;
+    justify-items: stretch;
+  }
+
+  .sandbox-stage :global(.example-caption) {
+    font-size: 0.75rem;
+    color: var(--hkui-sys-color-text-quiet);
+    text-align: center;
+  }
+
+  /* 재질 그라데이션 위에서도 캡션 대비를 안정적으로 확보한다. */
+  .sandbox-stage[data-material-stage] :global(.example-caption) {
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--hkui-sys-radius-pill);
+    background: color-mix(in oklch, var(--hkui-sys-color-surface-default) 82%, transparent);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .sandbox-stage :global(.example-caption code) {
+    font-family: var(--hkui-sys-font-family-code);
+  }
+
+  .example-angular iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: max(100%, var(--stage-height), var(--angular-height, 0px));
+    border: 0;
+    background: transparent;
+  }
+
+  /* 추가 갤러리 캔버스 (아바타 프리셋 · 빈 상태 일러스트) */
+  .cp-extra-canvas {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    background: var(--hkui-sys-color-surface-default);
+  }
+
+  .cp-extra-inner {
+    max-width: 64rem;
+    margin-inline: auto;
+    padding: clamp(1.25rem, 2.5vw, 2.25rem) clamp(1.125rem, 2.5vw, 2.25rem) 3rem;
+  }
+
+  /* 고른 구현의 코드·API만 보인다. */
   :global(:root:not([data-site-impl])) [data-impl-panel]:not([data-impl-panel="wc"]),
   :global(:root[data-site-impl="react"]) [data-impl-panel]:not([data-impl-panel="react"]),
   :global(:root[data-site-impl="angular"]) [data-impl-panel]:not([data-impl-panel="angular"]) {
     display: none;
+  }
+
+  :global(:root[data-sandbox-fullscreen]) {
+    overflow: hidden;
+  }
+
+  /* ---------- 중간 화면 (< 64rem): 2단 보조 패널 오버레이 ---------- */
+  @media (max-width: 63.99rem) {
+    .cp-mobile-title {
+      display: inline-block;
+    }
+
+    .cp-inspector {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: var(--cp-menu-w, 15.5rem);
+      max-width: calc(100% - var(--cp-menu-w, 15.5rem));
+      z-index: 16;
+      box-shadow: var(--hkui-sys-shadow-l);
+    }
+
+    .cp-inspector-close {
+      display: inline-flex;
+      min-width: 2.25rem;
+      min-height: 2.25rem;
+    }
+
+    .cp-playground[data-inspector="open"] .cp-backdrop {
+      display: block;
+    }
+  }
+
+  /* ---------- 좁은 화면 (< 48rem): 1단·2단 모두 오버레이 ---------- */
+  @media (max-width: 47.99rem) {
+    .cp-stage-bar {
+      height: auto;
+      min-height: var(--cp-bar-h);
+      padding: 0.25rem 0.5rem;
+    }
+
+    .cp-menu-toggle {
+      display: inline-flex;
+    }
+
+    .cp-menu-toggle,
+    .cp-inspector-btn,
+    .cp-icon-btn {
+      min-width: 2.25rem;
+      min-height: 2.25rem;
+    }
+
+    .cp-fs-btn {
+      display: none;
+    }
+
+    .seg-btn {
+      height: 2rem;
+    }
+
+    .scene-pill {
+      height: 2rem;
+    }
+
+    .cp-scene-bar {
+      height: auto;
+      min-height: var(--cp-subbar-h);
+      padding: 0.25rem 0.5rem;
+    }
+
+    .cp-inspector {
+      inset-inline-start: 0;
+      width: min(24rem, 92vw);
+      max-width: 100%;
+      z-index: 18;
+    }
+
+    .cp-resizer {
+      display: none;
+    }
+
+    .cp-backdrop {
+      z-index: 15;
+    }
+
+    .cp-playground[data-menu="open"] .cp-backdrop {
+      display: block;
+    }
+
+    .cp-stage {
+      padding: 0.625rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cp-frame-shell,
+    .seg-btn,
+    .cp-tab,
+    .opt-choice,
+    .opt-switch-row,
+    .scene-pill,
+    .cp-resizer::after {
+      transition: none;
+    }
+
+    .sandbox-stage[data-material-stage] {
+      animation: none;
+    }
+
+    .stage-panel {
+      transition-duration: 0ms;
+    }
   }
 </style>

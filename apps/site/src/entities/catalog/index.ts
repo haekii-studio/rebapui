@@ -1,6 +1,7 @@
 // 서버(.astro)용 공개 API. 브라우저 스크립트는 ./client를 쓴다.
 export type { ComponentGuide, Impl } from "./model/types";
 export { buildExamples } from "./model/examples";
+export { defaultValues, type Control } from "./model/sandbox";
 export { default as ApiTable } from "./ui/api-table.astro";
 export { default as PreviewCard } from "./ui/preview-card.astro";
 export { previewSpan, tileHtml, variantTable } from "./lib/preview";

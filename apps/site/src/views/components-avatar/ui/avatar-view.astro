@@ -71,154 +71,154 @@ const MARKUP = `<!-- 웹 컴포넌트: 위에서 만든 data URI를 src로 준�
 <span hkuiAvatar [src]="src" name="김지현" size="l"></span>`;
 ---
 
-<ComponentDoc guide={{ ...AVATAR_GUIDE, slug: "avatar" }} impls={IMPLS} />
-
-<section class="preset-gallery" aria-labelledby="avatar-presets">
-  <h2 id="avatar-presets">기본 아바타 프리셋</h2>
-  <p class="lead">
-    프로필 사진이 없는 사람이나 팀에 붙이는 기본 아바타 프리셋을{" "}
-    <code>@haekii-studio/ui/assets/avatars</code>에서 제공합니다. 외부 이미지 요청 없이 SVG로 바로
-    만들고, 사용자 ID 같은 시드를 넘기면 늘 같은 그림을 돌려줍니다.
-  </p>
-
-  <div class="subsection">
-    <h3 id="avatar-seed-preview">시드 미리보기</h3>
-    <p class="group-note">
-      시드를 바꿔 보면 스타일마다 어떤 그림이 고정되는지 바로 볼 수 있습니다.
+<ComponentDoc guide={{ ...AVATAR_GUIDE, slug: "avatar" }} impls={IMPLS} extraLabel="프리셋">
+  <section class="preset-gallery" slot="extra" aria-labelledby="avatar-presets">
+    <h2 id="avatar-presets">기본 아바타 프리셋</h2>
+    <p class="lead">
+      프로필 사진이 없는 사람이나 팀에 붙이는 기본 아바타 프리셋을{" "}
+      <code>@haekii-studio/ui/assets/avatars</code>에서 제공합니다. 외부 이미지 요청 없이 SVG로 바로
+      만들고, 사용자 ID 같은 시드를 넘기면 늘 같은 그림을 돌려줍니다.
     </p>
 
-    <div class="seed-panel" data-avatar-seed>
-      <div class="seed-controls">
-        <div class="seed-field">
-          <label for="avatar-seed">시드</label>
-          <input
-            id="avatar-seed"
-            class="hkui-text-field"
-            type="text"
-            value={SEED}
-            placeholder="사용자 ID나 이메일 입력..."
-            autocomplete="off"
-            spellcheck="false"
-            data-seed-input
-          />
+    <div class="subsection">
+      <h3 id="avatar-seed-preview">시드 미리보기</h3>
+      <p class="group-note">
+        시드를 바꿔 보면 스타일마다 어떤 그림이 고정되는지 바로 볼 수 있습니다.
+      </p>
+
+      <div class="seed-panel" data-avatar-seed>
+        <div class="seed-controls">
+          <div class="seed-field">
+            <label for="avatar-seed">시드</label>
+            <input
+              id="avatar-seed"
+              class="hkui-text-field"
+              type="text"
+              value={SEED}
+              placeholder="사용자 ID나 이메일 입력..."
+              autocomplete="off"
+              spellcheck="false"
+              data-seed-input
+            />
+          </div>
+          <fieldset class="option">
+            <legend>모양</legend>
+            <div class="hkui-segmented-control" data-size="m">
+              {SHAPES.map((shape, index) => (
+                <label>
+                  <input
+                    type="radio"
+                    name="avatar-shape"
+                    value={shape.value}
+                    checked={index === 0}
+                    data-seed-option="shape"
+                  />
+                  {shape.label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset class="option">
+            <legend>크기</legend>
+            <div class="hkui-segmented-control" data-size="m">
+              {SIZES.map((size) => (
+                <label>
+                  <input
+                    type="radio"
+                    name="avatar-size"
+                    value={size.value}
+                    checked={size.value === "xl"}
+                    data-seed-option="size"
+                  />
+                  {size.label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
         </div>
-        <fieldset class="option">
-          <legend>모양</legend>
-          <div class="hkui-segmented-control" data-size="m">
-            {SHAPES.map((shape, index) => (
-              <label>
-                <input
-                  type="radio"
-                  name="avatar-shape"
-                  value={shape.value}
-                  checked={index === 0}
-                  data-seed-option="shape"
-                />
-                {shape.label}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        <fieldset class="option">
-          <legend>크기</legend>
-          <div class="hkui-segmented-control" data-size="m">
-            {SIZES.map((size) => (
-              <label>
-                <input
-                  type="radio"
-                  name="avatar-size"
-                  value={size.value}
-                  checked={size.value === "xl"}
-                  data-seed-option="size"
-                />
-                {size.label}
-              </label>
-            ))}
-          </div>
-        </fieldset>
+
+        <ul class="seed-results" aria-live="polite">
+          {SEEDED.map((item) => (
+            <li class="seed-result" data-seed-style={item.style}>
+              <div class="seed-avatar-box">
+                <span class="hkui-avatar" data-size="xl" data-seed-avatar>
+                  <img src={item.dataUri} alt={item.name} />
+                </span>
+              </div>
+              <div class="seed-meta">
+                <strong>{item.label}</strong>
+                <span class="seed-name">
+                  <span data-seed-name>{item.name}</span> ·{" "}
+                  <code>
+                    {item.style} #<span data-seed-index>{item.index}</span>
+                  </code>
+                </span>
+              </div>
+              <button
+                type="button"
+                class="hkui-button"
+                data-size="s"
+                data-variant="outlined"
+                data-seed-copy={item.style}
+              >
+                <span slot="start" aria-hidden="true">
+                  <Icon name="copy" />
+                </span>
+                <span data-copy-label>코드 복사</span>
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
+    </div>
 
-      <ul class="seed-results" aria-live="polite">
-        {SEEDED.map((item) => (
-          <li class="seed-result" data-seed-style={item.style}>
-            <div class="seed-avatar-box">
-              <span class="hkui-avatar" data-size="xl" data-seed-avatar>
-                <img src={item.dataUri} alt={item.name} />
-              </span>
-            </div>
-            <div class="seed-meta">
-              <strong>{item.label}</strong>
-              <span class="seed-name">
-                <span data-seed-name>{item.name}</span> ·{" "}
-                <code>
-                  {item.style} #<span data-seed-index>{item.index}</span>
-                </code>
-              </span>
-            </div>
-            <button
-              type="button"
-              class="hkui-button"
-              data-size="s"
-              data-variant="outlined"
-              data-seed-copy={item.style}
-            >
-              <span slot="start" aria-hidden="true">
-                <Icon name="copy" />
-              </span>
-              <span data-copy-label>코드 복사</span>
-            </button>
-          </li>
+    <div class="subsection" data-avatar-gallery>
+      <h3 id="avatar-all-presets">전체 프리셋</h3>
+      <p class="group-note">원하는 그림을 누르면 해당 프리셋을 바로 불러오는 코드가 복사됩니다.</p>
+
+      <div class="preset-groups">
+        {GROUPS.map((group) => (
+          <div class="preset-group">
+            <h4>
+              {group.name} <code class="style-code">{group.style}</code>
+            </h4>
+            <p class="group-note">{group.description}</p>
+            <ul class="preset-grid">
+              {group.presets.map((preset) => (
+                <li>
+                  <button
+                    type="button"
+                    class="preset"
+                    data-preset-style={group.style}
+                    data-preset-index={preset.index}
+                    data-preset-name={preset.name}
+                    aria-label={`${preset.name} 코드 복사`}
+                  >
+                    <span class="hkui-avatar" data-size="l">
+                      <img src={preset.src} alt="" />
+                    </span>
+                    <span class="preset-name">{preset.name}</span>
+                    <span class="preset-index">#{preset.index}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
+      <hkui-toaster></hkui-toaster>
     </div>
-  </div>
 
-  <div class="subsection" data-avatar-gallery>
-    <h3 id="avatar-all-presets">전체 프리셋</h3>
-    <p class="group-note">원하는 그림을 누르면 해당 프리셋을 바로 불러오는 코드가 복사됩니다.</p>
-
-    <div class="preset-groups">
-      {GROUPS.map((group) => (
-        <div class="preset-group">
-          <h4>
-            {group.name} <code class="style-code">{group.style}</code>
-          </h4>
-          <p class="group-note">{group.description}</p>
-          <ul class="preset-grid">
-            {group.presets.map((preset) => (
-              <li>
-                <button
-                  type="button"
-                  class="preset"
-                  data-preset-style={group.style}
-                  data-preset-index={preset.index}
-                  data-preset-name={preset.name}
-                  aria-label={`${preset.name} 코드 복사`}
-                >
-                  <span class="hkui-avatar" data-size="l">
-                    <img src={preset.src} alt="" />
-                  </span>
-                  <span class="preset-name">{preset.name}</span>
-                  <span class="preset-index">#{preset.index}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+    <div class="subsection">
+      <h3 id="avatar-preset-usage">코드에서 쓰기</h3>
+      <p class="group-note">
+        아바타 옆에 이름 글이 함께 있으면 이미지 대체 텍스트를 비워 이름이 두 번 읽히지 않게 합니다.
+      </p>
+      <CodeBlock code={USAGE} lang="ts" />
+      <CodeBlock code={MARKUP} lang="html" />
     </div>
-    <hkui-toaster></hkui-toaster>
-  </div>
-
-  <div class="subsection">
-    <h3 id="avatar-preset-usage">코드에서 쓰기</h3>
-    <p class="group-note">
-      아바타 옆에 이름 글이 함께 있으면 이미지 대체 텍스트를 비워 이름이 두 번 읽히지 않게 합니다.
-    </p>
-    <CodeBlock code={USAGE} lang="ts" />
-    <CodeBlock code={MARKUP} lang="html" />
-  </div>
-</section>
+  </section>
+</ComponentDoc>
 
 <script>
   import { pickAvatar, type AvatarPresetStyle } from "@haekii-studio/ui/assets/avatars";
@@ -342,10 +342,6 @@ const MARKUP = `<!-- 웹 컴포넌트: 위에서 만든 data URI를 src로 준�
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
-    margin-top: 2.5rem;
-    padding-top: 2rem;
-    border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
   }
 
   .preset-gallery > h2 {

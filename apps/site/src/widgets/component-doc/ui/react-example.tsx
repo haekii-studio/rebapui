@@ -46,7 +46,7 @@ export function ReactExample({
     if (!active || !render) return;
     const frame = requestAnimationFrame(() => onReadyRef.current?.());
     return () => cancelAnimationFrame(frame);
-  }, [active, render]);
+  }, [active, render, sectionId]);
 
   if (!active || !render) return null;
 

@@ -1,10 +1,10 @@
 ---
-// 컴포넌트 목록은 사이드바와 같은 원천(shared/config/components)에서 읽고, 같은 분류로 묶어 카드 격자로 보인다.
-// 카드 그림 자리에는 그 컴포넌트의 기본 모습(샌드박스 첫 장면)을 놓는다. 넓거나 긴 컴포넌트는 카드가 가로·세로 두 칸을
-// 차지해, 크기가 다른 카드가 빈칸 없이 맞물리는 벤토 격자가 된다.
+// 컴포넌트 개요 화면. 1단 컴포넌트 목록 사이드바를 그대로 둔 채 오른쪽 영역에 분류별 벤토 격자를 보인다.
 import { PreviewCard, previewSpan, type SANDBOXES } from "@/entities/catalog";
 import { CATEGORIES } from "@/shared/config/categories";
 import { COMPONENTS } from "@/shared/config/components";
+import { Icon } from "@/shared/ui";
+import { ComponentMenu } from "@/widgets/component-doc";
 
 // 세로 두 칸 카드는 분류의 맨 앞에 둔다. 뒤에 놓이면 앞줄이 이미 차 있어 그 옆에 빈칸이 남는다.
 const GROUPS = CATEGORIES.map((category) => ({
@@ -18,67 +18,203 @@ const GROUPS = CATEGORIES.map((category) => ({
 })).filter((group) => group.components.length > 0);
 ---
 
-<article class="overview-doc">
-  <header class="doc-header">
-    <p class="eyebrow">컴포넌트</p>
-    <h1>개요(Overview)</h1>
-    <p class="lead">
-      Haekii UI가 제공하는 웹 컴포넌트 목록입니다. 생김새는 공통 CSS가 맡고, 모든 컴포넌트는 설정한
-      테마·컬러 스킴·배율을 그대로 따릅니다.
-    </p>
-  </header>
+<div class="overview-shell" data-component-shell data-overview-shell data-menu="closed">
+  <div class="overview-workspace">
+    <ComponentMenu currentSlug="overview" />
+    <div class="overview-backdrop" data-overview-backdrop aria-hidden="true"></div>
 
-  {GROUPS.map(({ category, components }) => (
-    <section aria-labelledby={category.id}>
-      <h2 id={category.id}>{category.labelKo}</h2>
-      <p class="section-lead">{category.description}</p>
-      <ul class="card-grid">
-        {components.map((component) => (
-          <li data-span={component.span}>
-            <PreviewCard
-              slug={component.slug}
-              title={component.name}
-              href={component.href}
-              description={component.description}
-              span={component.span}
-            />
-          </li>
-        ))}
-      </ul>
-    </section>
-  ))}
-</article>
+    <div class="overview-canvas">
+      <div class="overview-bar">
+        <button
+          type="button"
+          class="hkui-button overview-menu-toggle"
+          data-variant="plain"
+          data-size="s"
+          data-icon-only
+          data-overview-menu-toggle
+          aria-expanded="false"
+          aria-label="컴포넌트 목록 열기"
+        >
+          <Icon name="menu" />
+        </button>
+        <span class="overview-bar-title">전체 개요</span>
+      </div>
+
+      <div class="overview-scroll">
+        <article class="overview-doc">
+          <header class="doc-header">
+            <h1>컴포넌트 개요</h1>
+            <p class="lead">
+              Haekii UI가 제공하는 전체 컴포넌트 목록입니다. 공통 CSS 위에 웹 컴포넌트·리액트·앵귤러
+              구현을 함께 제공하며, 설정한 테마·컬러 스킴·배율을 그대로 따릅니다.
+            </p>
+          </header>
+
+          {GROUPS.map(({ category, components }) => (
+            <section aria-labelledby={category.id}>
+              <div class="section-head">
+                <h2 id={category.id}>{category.labelKo}</h2>
+                <p class="section-lead">{category.description}</p>
+              </div>
+              <ul class="card-grid">
+                {components.map((component) => (
+                  <li data-span={component.span}>
+                    <PreviewCard
+                      slug={component.slug}
+                      title={component.name}
+                      href={component.href}
+                      description={component.description}
+                      span={component.span}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </article>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let controller: AbortController | null = null;
+
+  const init = () => {
+    const root = document.querySelector<HTMLElement>("[data-overview-shell]:not([data-bound])");
+    if (!root) return;
+    root.dataset.bound = "1";
+    controller?.abort();
+    controller = new AbortController();
+    const { signal } = controller;
+
+    const toggle = root.querySelector<HTMLButtonElement>("[data-overview-menu-toggle]");
+    const backdrop = root.querySelector<HTMLElement>("[data-overview-backdrop]");
+
+    const setMenu = (mode: "open" | "closed") => {
+      root.dataset.menu = mode;
+      toggle?.setAttribute("aria-expanded", String(mode === "open"));
+      toggle?.setAttribute(
+        "aria-label",
+        mode === "open" ? "컴포넌트 목록 닫기" : "컴포넌트 목록 열기",
+      );
+    };
+
+    toggle?.addEventListener(
+      "click",
+      () => setMenu(root.dataset.menu === "open" ? "closed" : "open"),
+      { signal },
+    );
+    backdrop?.addEventListener("click", () => setMenu("closed"), { signal });
+    document.addEventListener("hkui:cp-menu-close", () => setMenu("closed"), { signal });
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.key === "Escape" && root.dataset.menu === "open") setMenu("closed");
+      },
+      { signal },
+    );
+  };
+
+  init();
+  document.addEventListener("astro:page-load", init);
+  document.addEventListener("astro:before-swap", () => {
+    controller?.abort();
+    controller = null;
+  });
+</script>
 
 <style>
-  /* 카드 격자의 열 수는 화면 폭이 아니라 본문 폭으로 정한다(사이드바·목차가 본문 폭을 줄인다). */
-  .overview-doc {
+  .overview-shell {
+    --cp-bar-h: 2.75rem;
+    --cp-subbar-h: 2.5rem;
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background: var(--hkui-sys-color-surface-default);
+  }
+
+  .overview-workspace {
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .overview-backdrop {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: var(--hkui-sys-color-overlay-modal);
+    z-index: 15;
+  }
+
+  .overview-canvas {
+    flex: 1 1 auto;
     display: grid;
-    gap: 2.5rem;
+    grid-template-rows: minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+    background: var(--hkui-sys-color-surface-default);
+  }
+
+  .overview-bar {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline: 0.5rem;
+    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    background: var(--hkui-sys-color-surface-default);
+  }
+
+  .overview-menu-toggle {
+    flex: none;
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+  }
+
+  .overview-bar-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .overview-scroll {
+    min-height: 0;
+    overflow-y: auto;
+    padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem) 3.5rem;
+  }
+
+  .overview-doc {
+    max-width: 68rem;
+    margin-inline: auto;
+    display: grid;
+    gap: 2.75rem;
     container-type: inline-size;
   }
 
   .doc-header {
     display: grid;
-    gap: 0.75rem;
-  }
-
-  .eyebrow {
-    margin: 0;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--hkui-sys-color-text-quiet);
+    gap: 0.5rem;
+    max-width: 44rem;
   }
 
   h1 {
     margin: 0;
-    font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem);
+    font-size: 1.75rem;
     font-weight: 700;
+    letter-spacing: -0.02em;
     line-height: 1.25;
   }
 
   .lead {
     margin: 0;
-    font-size: 1.0625rem;
+    font-size: 0.9375rem;
     line-height: 1.65;
     color: var(--hkui-sys-color-text-quiet);
   }
@@ -88,17 +224,24 @@ const GROUPS = CATEGORIES.map((category) => ({
     gap: 1rem;
   }
 
-  h2 {
-    margin: 0;
-    font-size: 1.25rem;
-    font-weight: 600;
+  .section-head {
+    display: grid;
+    gap: 0.25rem;
   }
 
-  /*
-   * 같은 분류의 카드를 벤토 격자로 늘어놓는다. 본문이 좁으면 한 열에 차례로 쌓고, 넓어지면 두 열·세 열로 나눈다.
-   * 가로·세로 두 칸 카드는 열이 둘 이상일 때만 칸을 늘리고, 남는 빈칸은 뒤 카드가 당겨 채운다(dense).
-   * 카드 높이는 줄마다 맞춘다.
-   */
+  h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .section-lead {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
   .card-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -128,14 +271,23 @@ const GROUPS = CATEGORIES.map((category) => ({
     }
   }
 
-  @container (width >= 48rem) {
+  @container (width >= 52rem) {
     .card-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
-  .section-lead {
-    margin: 0;
-    color: var(--hkui-sys-color-text-quiet);
+  @media (max-width: 47.99rem) {
+    .overview-canvas {
+      grid-template-rows: var(--cp-bar-h) minmax(0, 1fr);
+    }
+
+    .overview-bar {
+      display: flex;
+    }
+
+    .overview-shell[data-menu="open"] .overview-backdrop {
+      display: block;
+    }
   }
 </style>

@@ -10,6 +10,12 @@ interface Scene {
   divided?: StageDivided;
 }
 
+interface CustomSceneDetail {
+  items: StageItem[];
+  fill?: boolean;
+  divided?: StageDivided;
+}
+
 interface Props {
   slug: string;
   scenes: Scene[];
@@ -27,16 +33,12 @@ const readStageImpl = (slug: string) =>
     "wc") as Impl;
 
 /**
- * 단일 샌드박스의 React 무대. 샌드박스가 장면을 바꿀 때 보내는 hkui:sandbox-scene을 듣고 그 장면만 그린다.
- *
- * 무대에 무엇을 보일지는 샌드박스가 정한다(data-stage-impl, hkui:sandbox-stage). React는 고른 구현이 React이거나
- * 무대가 아직 React를 보이는 동안 그려 두어, 다른 구현이 준비될 때까지 화면이 비지 않게 한다.
- * 무대가 넘어가면 겹침 전환이 끝난 뒤 비운다. React 탭으로 다 그리면 hkui:react-ready를 알리고,
- * 카드에 data-react-scene(그려 둔 장면)을 남겨 샌드박스가 늦게 붙어도 바로 바꿀 수 있게 한다.
+ * 컴포넌트 플레이그라운드의 React 무대.
+ * 장면 전환뿐 아니라 옵션 패널에서 값을 직접 바꾼 custom 장면도 hkui:sandbox-scene으로 받아 바로 그린다.
  */
 export function ReactSandbox({ slug, scenes, icons, link }: Props) {
-  // 아일랜드가 늦게 붙어도 그사이 고른 장면·구현에서 시작한다.
   const [sceneId, setSceneId] = useState(() => findCard(slug)?.dataset.scene ?? scenes[0]?.id);
+  const [customScene, setCustomScene] = useState<Scene | null>(null);
   const [siteImpl, setSiteImpl] = useState(readSiteImpl);
   const [stageImpl, setStageImpl] = useState(() => readStageImpl(slug));
   const [fadingOut, setFadingOut] = useState(false);
@@ -46,8 +48,22 @@ export function ReactSandbox({ slug, scenes, icons, link }: Props) {
     let fadeTimer: number | undefined;
 
     const syncScene = (event: Event) => {
-      const detail = (event as CustomEvent<{ slug: string; scene: string }>).detail;
-      if (detail?.slug === slug) setSceneId(detail.scene);
+      const detail = (
+        event as CustomEvent<{ slug: string; scene: string; custom?: CustomSceneDetail }>
+      ).detail;
+      if (detail?.slug !== slug) return;
+      if (detail.custom) {
+        setCustomScene({
+          id: detail.scene,
+          items: detail.custom.items,
+          fill: detail.custom.fill,
+          divided: detail.custom.divided,
+        });
+        setSceneId(detail.scene);
+      } else {
+        setCustomScene(null);
+        setSceneId(detail.scene);
+      }
     };
     const syncImpl = () => setSiteImpl(readSiteImpl());
     const syncStage = (event: Event) => {
@@ -73,9 +89,11 @@ export function ReactSandbox({ slug, scenes, icons, link }: Props) {
   }, [slug]);
 
   const active = siteImpl === "react" || stageImpl === "react" || fadingOut;
-  const scene = scenes.find((item) => item.id === sceneId) ?? scenes[0];
+  const scene =
+    customScene && customScene.id === sceneId
+      ? customScene
+      : (scenes.find((item) => item.id === sceneId) ?? scenes[0]);
 
-  // 비우면 그려 둔 장면 표시도 지워, 샌드박스가 빈 React 무대로 바꾸지 않게 한다.
   useEffect(() => {
     if (active) return;
     const card = findCard(slug);

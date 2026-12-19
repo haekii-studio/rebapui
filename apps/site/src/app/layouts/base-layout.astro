@@ -68,6 +68,17 @@ const { title = "Haekii UI" } = Astro.props;
             `${Math.round(sidebarW)}px`,
           );
         }
+        const cpMenuW = Number(localStorage.getItem("hkui-cp-menu-w"));
+        if (Number.isFinite(cpMenuW) && cpMenuW >= 200 && cpMenuW <= 340) {
+          document.documentElement.style.setProperty("--cp-menu-w", `${Math.round(cpMenuW)}px`);
+        }
+        const cpInspectorW = Number(localStorage.getItem("hkui-cp-inspector-w"));
+        if (Number.isFinite(cpInspectorW) && cpInspectorW >= 300 && cpInspectorW <= 600) {
+          document.documentElement.style.setProperty(
+            "--cp-inspector-w",
+            `${Math.round(cpInspectorW)}px`,
+          );
+        }
       } catch {
         // 저장소에 접근할 수 없으면 기본값을 따른다.
       }
@@ -101,8 +112,10 @@ const { title = "Haekii UI" } = Astro.props;
           if (name.startsWith("data-hkui-") || name === "data-site-impl")
             next.documentElement.setAttribute(name, value);
         }
-        const sidebarW = root.style.getPropertyValue("--site-sidebar-w");
-        if (sidebarW) next.documentElement.style.setProperty("--site-sidebar-w", sidebarW);
+        for (const prop of ["--site-sidebar-w", "--cp-menu-w", "--cp-inspector-w"]) {
+          const val = root.style.getPropertyValue(prop);
+          if (val) next.documentElement.style.setProperty(prop, val);
+        }
         for (const link of document.head.querySelectorAll<HTMLLinkElement>(
           'link[rel="stylesheet"][href^="https:"]',
         )) {
@@ -173,8 +186,6 @@ const { title = "Haekii UI" } = Astro.props;
     height: 0.1875rem;
     overflow: hidden;
     background: color-mix(in oklch, var(--hkui-sys-color-brand-fill-loud) 35%, transparent);
-    box-shadow: 0 0 0.625rem
-      color-mix(in oklch, var(--hkui-sys-color-brand-fill-loud) 55%, transparent);
     opacity: 0;
     pointer-events: none;
     transition: opacity 200ms ease-out;

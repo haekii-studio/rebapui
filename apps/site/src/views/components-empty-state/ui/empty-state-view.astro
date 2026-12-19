@@ -50,211 +50,222 @@ emptyStateAssetSpecifier("modern-3d", "not-found", variant);
 // → "@haekii-studio/ui/assets/empty-state/modern-3d/not-found-0N.webp"`;
 ---
 
-<ComponentDoc guide={{ ...EMPTY_STATE_GUIDE, slug: "empty-state" }} impls={IMPLS} />
-
-<section class="asset-gallery" aria-labelledby="empty-state-assets">
-  <h2 id="empty-state-assets">빈 상태 일러스트</h2>
-  <p class="lead">
-    <code>@haekii-studio/ui/assets/empty-state</code>에서 스타일과 상황별로 투명 바탕 일러스트를
-    제공합니다. 파일 단위로 내보내므로 쓰는 화면에 필요한 그림만 번들에 들어갑니다.
-  </p>
-
-  <div class="subsection">
-    <h3 id="empty-state-recolor">드로잉 재착색 체험</h3>
-    <p class="note">
-      드로잉 스타일은 검은 선과 포인트 두 색만 사용해 다크 모드에서는 선이 자동으로 밝아집니다.
-      브랜드 색에 맞추려면 SVG 필터 하나로 선과 포인트 색을 따로 바꿀 수 있습니다.
+<ComponentDoc
+  guide={{ ...EMPTY_STATE_GUIDE, slug: "empty-state" }}
+  impls={IMPLS}
+  extraLabel="일러스트"
+>
+  <section class="asset-gallery" slot="extra" aria-labelledby="empty-state-assets">
+    <h2 id="empty-state-assets">빈 상태 일러스트</h2>
+    <p class="lead">
+      <code>@haekii-studio/ui/assets/empty-state</code>에서 스타일과 상황별로 투명 바탕 일러스트를
+      제공합니다. 파일 단위로 내보내므로 쓰는 화면에 필요한 그림만 번들에 들어갑니다.
     </p>
 
-    <div class="recolor" data-recolor data-defaults={JSON.stringify(RECOLOR_DEFAULTS)}>
-      <svg class="recolor-filter" width="0" height="0" aria-hidden="true" focusable="false">
-        <filter id="empty-state-recolor" color-interpolation-filters="sRGB">
-          <feColorMatrix
-            type="matrix"
-            values={drawingRecolorMatrix(RECOLOR_DEFAULTS.light.ink, RECOLOR_DEFAULTS.light.accent)}
-            data-recolor-matrix
-          ></feColorMatrix>
-        </filter>
-      </svg>
+    <div class="subsection">
+      <h3 id="empty-state-recolor">드로잉 재착색 체험</h3>
+      <p class="note">
+        드로잉 스타일은 검은 선과 포인트 두 색만 사용해 다크 모드에서는 선이 자동으로 밝아집니다.
+        브랜드 색에 맞추려면 SVG 필터 하나로 선과 포인트 색을 따로 바꿀 수 있습니다.
+      </p>
 
-      <div class="recolor-stage">
-        <div class="hkui-empty-state recolor-preview">
-          <div slot="illustration" data-art="drawing">
-            <img src={emptyStateAssetUrl(PREVIEW_ART)} alt="" width="640" height="427" />
-          </div>
-          <h4>아직 프로젝트가 없습니다</h4>
-          <p>첫 프로젝트를 만들어 팀과 일정을 정리해 보세요.</p>
-          <div slot="actions">
-            <button type="button" class="hkui-button" data-color="brand" tabindex="-1">
-              새 프로젝트
-            </button>
+      <div class="recolor" data-recolor data-defaults={JSON.stringify(RECOLOR_DEFAULTS)}>
+        <svg class="recolor-filter" width="0" height="0" aria-hidden="true" focusable="false">
+          <filter id="empty-state-recolor" color-interpolation-filters="sRGB">
+            <feColorMatrix
+              type="matrix"
+              values={drawingRecolorMatrix(
+                RECOLOR_DEFAULTS.light.ink,
+                RECOLOR_DEFAULTS.light.accent,
+              )}
+              data-recolor-matrix
+            ></feColorMatrix>
+          </filter>
+        </svg>
+
+        <div class="recolor-stage">
+          <div class="hkui-empty-state recolor-preview">
+            <div slot="illustration" data-art="drawing">
+              <img src={emptyStateAssetUrl(PREVIEW_ART)} alt="" width="640" height="427" />
+            </div>
+            <h4>아직 프로젝트가 없습니다</h4>
+            <p>첫 프로젝트를 만들어 팀과 일정을 정리해 보세요.</p>
+            <div slot="actions">
+              <button type="button" class="hkui-button" data-color="brand" tabindex="-1">
+                새 프로젝트
+              </button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="recolor-controls">
-        <div class="color-fields">
-          <label class="color-field">
-            <input type="color" value={RECOLOR_DEFAULTS.light.ink} data-recolor-input="ink" />
-            <span class="color-text">
-              <span class="color-label">선 색</span>
-              <code data-recolor-value="ink">{RECOLOR_DEFAULTS.light.ink}</code>
-            </span>
-          </label>
-          <label class="color-field">
-            <input type="color" value={RECOLOR_DEFAULTS.light.accent} data-recolor-input="accent" />
-            <span class="color-text">
-              <span class="color-label">포인트 색</span>
-              <code data-recolor-value="accent">{RECOLOR_DEFAULTS.light.accent}</code>
-            </span>
-          </label>
-          <button
-            type="button"
-            class="hkui-button"
-            data-variant="outlined"
-            data-size="s"
-            data-recolor-reset
-          >
-            <span slot="start" aria-hidden="true">
-              <Icon name="refresh" />
-            </span>
-            처음 색으로
-          </button>
-        </div>
-
-        <div class="live-code">
-          <div class="live-code-bar">
-            <span>필터 코드</span>
+        <div class="recolor-controls">
+          <div class="color-fields">
+            <label class="color-field">
+              <input type="color" value={RECOLOR_DEFAULTS.light.ink} data-recolor-input="ink" />
+              <span class="color-text">
+                <span class="color-label">선 색</span>
+                <code data-recolor-value="ink">{RECOLOR_DEFAULTS.light.ink}</code>
+              </span>
+            </label>
+            <label class="color-field">
+              <input
+                type="color"
+                value={RECOLOR_DEFAULTS.light.accent}
+                data-recolor-input="accent"
+              />
+              <span class="color-text">
+                <span class="color-label">포인트 색</span>
+                <code data-recolor-value="accent">{RECOLOR_DEFAULTS.light.accent}</code>
+              </span>
+            </label>
             <button
               type="button"
               class="hkui-button"
               data-variant="outlined"
-              data-size="xs"
-              data-recolor-copy
-            >
-              복사
-            </button>
-          </div>
-          <pre><code data-recolor-code></code></pre>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="subsection">
-    <h3 id="empty-state-all-art">전체 일러스트</h3>
-    <p class="note">
-      스타일과 상황별로 필터링해 보고, 필요한 그림의 import 코드를 바로 복사해 쓸 수 있습니다.
-    </p>
-
-    <div class="gallery" data-art-gallery>
-      <div class="filters">
-        <fieldset class="option">
-          <legend>스타일</legend>
-          <div class="hkui-segmented-control" data-size="s">
-            <label>
-              <input type="radio" name="art-style" value="" checked data-art-filter="style" />
-              전체
-            </label>
-            {EMPTY_STATE_STYLES.map((style) => (
-              <label>
-                <input type="radio" name="art-style" value={style} data-art-filter="style" />
-                {STYLE_SHORT[style]}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        <div class="option">
-          <p class="option-label" id="art-kind-label">
-            상황
-          </p>
-          <div class="kinds" role="group" aria-labelledby="art-kind-label">
-            <button
-              type="button"
-              class="hkui-button"
               data-size="s"
-              data-variant="accent"
-              aria-pressed="true"
-              data-art-kind=""
+              data-recolor-reset
             >
-              전체
+              <span slot="start" aria-hidden="true">
+                <Icon name="refresh" />
+              </span>
+              처음 색으로
             </button>
-            {EMPTY_STATE_KINDS.map((kind) => (
-              <button
-                type="button"
-                class="hkui-button"
-                data-size="s"
-                data-variant="outlined"
-                aria-pressed="false"
-                data-art-kind={kind}
-              >
-                {EMPTY_STATE_KIND_META[kind].title}
-              </button>
-            ))}
           </div>
-        </div>
-      </div>
 
-      <p class="count" aria-live="polite" data-art-count>
-        {EMPTY_STATE_ASSETS.length}장
-      </p>
-
-      <ul class="art-grid">
-        {EMPTY_STATE_ASSETS.map((asset) => (
-          <li
-            class="hkui-empty-state art-item"
-            data-size="s"
-            data-art-style={asset.style}
-            data-art-item-kind={asset.kind}
-          >
-            <div slot="illustration" data-art={asset.style}>
-              <img
-                src={emptyStateAssetUrl(asset)}
-                alt=""
-                width="640"
-                height="427"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="art-badges">
-              <span class="hkui-badge" data-size="xs">
-                {EMPTY_STATE_STYLE_META[asset.style].name}
-              </span>
-              <span class="hkui-badge" data-size="xs" data-variant="outlined">
-                종류 {asset.variant}
-              </span>
-            </div>
-            <strong>{EMPTY_STATE_KIND_META[asset.kind].title}</strong>
-            <p>{asset.scene}</p>
-            <div slot="actions">
+          <div class="live-code">
+            <div class="live-code-bar">
+              <span>필터 코드</span>
               <button
                 type="button"
                 class="hkui-button"
                 data-variant="outlined"
                 data-size="xs"
-                data-art-copy={asset.specifier}
-                data-art-name={`${EMPTY_STATE_STYLE_META[asset.style].name} · ${asset.scene}`}
+                data-recolor-copy
               >
-                import 복사
+                복사
               </button>
             </div>
-          </li>
-        ))}
-      </ul>
-      <hkui-toaster></hkui-toaster>
+            <pre><code data-recolor-code></code></pre>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
 
-  <div class="subsection">
-    <h3 id="empty-state-art-usage">코드에서 쓰기</h3>
-    <p class="note">
-      그림 파일을 직접 불러와 빈 상태 컴포넌트에 넣으면 됩니다. 시드로 종류를 고르면 같은 화면을
-      다시 열어도 늘 같은 그림이 나옵니다.
-    </p>
-    <CodeBlock code={USAGE} lang="ts" />
-  </div>
-</section>
+    <div class="subsection">
+      <h3 id="empty-state-all-art">전체 일러스트</h3>
+      <p class="note">
+        스타일과 상황별로 필터링해 보고, 필요한 그림의 import 코드를 바로 복사해 쓸 수 있습니다.
+      </p>
+
+      <div class="gallery" data-art-gallery>
+        <div class="filters">
+          <fieldset class="option">
+            <legend>스타일</legend>
+            <div class="hkui-segmented-control" data-size="s">
+              <label>
+                <input type="radio" name="art-style" value="" checked data-art-filter="style" />
+                전체
+              </label>
+              {EMPTY_STATE_STYLES.map((style) => (
+                <label>
+                  <input type="radio" name="art-style" value={style} data-art-filter="style" />
+                  {STYLE_SHORT[style]}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div class="option">
+            <p class="option-label" id="art-kind-label">
+              상황
+            </p>
+            <div class="kinds" role="group" aria-labelledby="art-kind-label">
+              <button
+                type="button"
+                class="hkui-button"
+                data-size="s"
+                data-variant="accent"
+                aria-pressed="true"
+                data-art-kind=""
+              >
+                전체
+              </button>
+              {EMPTY_STATE_KINDS.map((kind) => (
+                <button
+                  type="button"
+                  class="hkui-button"
+                  data-size="s"
+                  data-variant="outlined"
+                  aria-pressed="false"
+                  data-art-kind={kind}
+                >
+                  {EMPTY_STATE_KIND_META[kind].title}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <p class="count" aria-live="polite" data-art-count>
+          {EMPTY_STATE_ASSETS.length}장
+        </p>
+
+        <ul class="art-grid">
+          {EMPTY_STATE_ASSETS.map((asset) => (
+            <li
+              class="hkui-empty-state art-item"
+              data-size="s"
+              data-art-style={asset.style}
+              data-art-item-kind={asset.kind}
+            >
+              <div slot="illustration" data-art={asset.style}>
+                <img
+                  src={emptyStateAssetUrl(asset)}
+                  alt=""
+                  width="640"
+                  height="427"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="art-badges">
+                <span class="hkui-badge" data-size="xs">
+                  {EMPTY_STATE_STYLE_META[asset.style].name}
+                </span>
+                <span class="hkui-badge" data-size="xs" data-variant="outlined">
+                  종류 {asset.variant}
+                </span>
+              </div>
+              <strong>{EMPTY_STATE_KIND_META[asset.kind].title}</strong>
+              <p>{asset.scene}</p>
+              <div slot="actions">
+                <button
+                  type="button"
+                  class="hkui-button"
+                  data-variant="outlined"
+                  data-size="xs"
+                  data-art-copy={asset.specifier}
+                  data-art-name={`${EMPTY_STATE_STYLE_META[asset.style].name} · ${asset.scene}`}
+                >
+                  import 복사
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <hkui-toaster></hkui-toaster>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3 id="empty-state-art-usage">코드에서 쓰기</h3>
+      <p class="note">
+        그림 파일을 직접 불러와 빈 상태 컴포넌트에 넣으면 됩니다. 시드로 종류를 고르면 같은 화면을
+        다시 열어도 늘 같은 그림이 나옵니다.
+      </p>
+      <CodeBlock code={USAGE} lang="ts" />
+    </div>
+  </section>
+</ComponentDoc>
 
 <script>
   import { drawingRecolorMatrix } from "@haekii-studio/ui/assets/empty-state";
@@ -459,10 +470,6 @@ document.body.insertAdjacentHTML(
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
-    margin-top: 2.5rem;
-    padding-top: 2rem;
-    border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
   }
 
   .asset-gallery > h2 {

@@ -1344,15 +1344,24 @@ const usedComponents = entry.components.flatMap((slug) => {
     border-radius: var(--hkui-sys-radius-m);
     border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
       var(--hkui-sys-color-surface-border);
-    border-inline-start-width: 3px;
   }
 
   .rule-item[data-kind="do"] {
-    border-inline-start-color: var(--hkui-sys-color-success-border-loud);
+    border-color: var(--hkui-sys-color-success-border-quiet);
+    background: color-mix(
+      in oklch,
+      var(--hkui-sys-color-success-fill-quiet) 26%,
+      var(--hkui-sys-color-surface-default)
+    );
   }
 
   .rule-item[data-kind="avoid"] {
-    border-inline-start-color: var(--hkui-sys-color-danger-border-loud);
+    border-color: var(--hkui-sys-color-danger-border-quiet);
+    background: color-mix(
+      in oklch,
+      var(--hkui-sys-color-danger-fill-quiet) 26%,
+      var(--hkui-sys-color-surface-default)
+    );
   }
 
   .rule-item strong {
@@ -1550,7 +1559,6 @@ const usedComponents = entry.components.flatMap((slug) => {
       transparent 1px,
       transparent 10px
     );
-    transition: padding 200ms ease;
   }
 
   .pg-frame-shell {
@@ -1562,10 +1570,7 @@ const usedComponents = entry.components.flatMap((slug) => {
     border-radius: 0;
     background: var(--hkui-sys-color-surface-default);
     box-shadow: var(--hkui-sys-shadow-m);
-    transition:
-      width 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      height 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 220ms ease;
+    transition: box-shadow 200ms ease;
   }
 
   .playground[data-viewport="mobile"] .pg-frame-shell {

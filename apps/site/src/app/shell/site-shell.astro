@@ -30,6 +30,9 @@ const sectionNav = section?.nav ?? [];
     data-wide={wide ? "" : undefined}
     data-flush={flush ? "" : undefined}
   >
+    <a class="skip-link" href="#main-content">
+      본문으로 건너뛰기
+    </a>
     <!--
       헤더는 사이트 안 이동에서 같은 요소를 그대로 둔다. 사이드바 없는 화면과 오가도 바꾸지 않도록 메뉴 버튼은
       늘 두고 CSS로 숨기며, 메뉴 강조(aria-current)는 아래 스크립트가 주소에 맞춰 고친다.
@@ -130,7 +133,7 @@ const sectionNav = section?.nav ?? [];
       </>
     )}
 
-    <main transition:name="site-main">
+    <main id="main-content" tabindex="-1" transition:name="site-main">
       <div class="content">
         <div class="doc">
           <slot />
@@ -148,7 +151,12 @@ const sectionNav = section?.nav ?? [];
           <Icon name="list" />이 페이지
         </p>
         <!-- 빌드 때 astro-better-toc가 본문 제목(h2)으로 채운다. 현재 절 강조는 아래 스크립트가 맡는다. -->
-        <nav id="toc-container" data-server-toc data-max-depth="2"></nav>
+        <nav
+          id="toc-container"
+          aria-labelledby="toc-title"
+          data-server-toc
+          data-max-depth="2"
+        ></nav>
       </aside>
     )}
 
@@ -336,7 +344,7 @@ const sectionNav = section?.nav ?? [];
   // 모아 사이트 안 이동 뒤에는 앞 페이지 제목을 보므로 쓰지 않고, 페이지마다 목차 링크가 가리키는 제목을 다시 모은다.
   // 화면 위쪽(SPY_OFFSET)을 지난 마지막 제목의 절을 강조하고, 페이지 끝에 닿으면 마지막 절을 강조한다.
   // 끝에서는 마지막 제목이 그 높이까지 올라오지 못해 강조가 앞 절에 머물기 때문이다.
-  const SPY_OFFSET = 100;
+  const spyOffset = () => Math.min(220, Math.max(120, Math.round(innerHeight * 0.25)));
   let spy: { items: HTMLElement[]; targets: HTMLElement[] } | null = null;
   let spyFrame = 0;
 
@@ -344,12 +352,13 @@ const sectionNav = section?.nav ?? [];
     spyFrame = 0;
     if (!spy) return;
     const { items, targets } = spy;
+    const offset = spyOffset();
     const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
     let index = 0;
     if (atBottom) index = targets.length - 1;
     else
       targets.forEach((target, i) => {
-        if (target.getBoundingClientRect().top < SPY_OFFSET) index = i;
+        if (target.getBoundingClientRect().top < offset) index = i;
       });
     items.forEach((item, i) => item.classList.toggle("active", i === index));
 
@@ -433,6 +442,28 @@ const sectionNav = section?.nav ?? [];
 </script>
 
 <style>
+  .skip-link {
+    position: fixed;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 0.5rem;
+    z-index: 400;
+    padding: 0.5rem 0.875rem;
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-brand-border-loud);
+    border-radius: var(--hkui-sys-radius-field);
+    background: var(--hkui-sys-color-surface-default);
+    color: var(--hkui-sys-color-text-normal);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: var(--hkui-sys-shadow-m);
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+
   /*
    * 바깥 틀(Level 1). 좁은 화면은 header·main 한 열이고 사이드바는 위에 뜨는 드로어다.
    * 넓은 화면에서 sidebar 트랙을 연다. 스크롤은 페이지 하나가 맡는다.
@@ -507,6 +538,12 @@ const sectionNav = section?.nav ?? [];
     .header-nav a {
       flex: 1 1 auto;
       justify-content: center;
+      min-height: 2.375rem;
+    }
+
+    .menu-button {
+      min-width: 2.25rem;
+      min-height: 2.25rem;
     }
   }
 
@@ -576,11 +613,13 @@ const sectionNav = section?.nav ?? [];
   }
 
   .header-nav a:hover {
+    background: var(--hkui-sys-color-neutral-fill-quiet);
     color: var(--hkui-sys-color-text-normal);
   }
 
   .header-nav a[aria-current] {
-    color: var(--hkui-sys-color-text-normal);
+    background: var(--hkui-sys-color-brand-fill-quiet);
+    color: var(--hkui-sys-color-brand-on-quiet);
     font-weight: 600;
   }
 
@@ -605,6 +644,10 @@ const sectionNav = section?.nav ?? [];
     grid-area: main;
     min-width: 0;
     padding: 2rem 1rem 3rem;
+  }
+
+  main:focus {
+    outline: none;
   }
 
   /* 읽기 폭. 본문 트랙이 넓어도 글 줄은 이 폭 안에서 가운데에 둔다. */

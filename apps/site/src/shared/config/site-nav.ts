@@ -1,5 +1,4 @@
 import type { IconName } from "./site-icons";
-import { CATEGORIES } from "./categories";
 import { COMPONENTS } from "./components";
 import { TEMPLATES } from "./templates";
 
@@ -88,26 +87,18 @@ const SITE_SECTIONS: readonly SiteSection[] = [
     label: "Templates",
     href: TEMPLATES[0].href,
     icon: "layout",
+    hidden: true,
     match: ["/templates/"],
     // 플레이그라운드 전용 화면이라 사이트 셸 사이드바 목록이 없다(ADR 0058 · 0060).
     nav: [],
   },
   {
     label: "Components",
-    href: "/components/overview/",
+    href: COMPONENTS[0].href,
     icon: "grid",
-    hidden: true,
     match: ["/components/"],
-    // 개요 다음에 분류마다 묶음을 둔다. 만든 컴포넌트가 없는 분류는 보이지 않는다.
-    nav: [
-      { group: "시작하기", items: [{ href: "/components/overview/", label: "개요" }] },
-      ...CATEGORIES.map((category) => ({
-        group: category.labelKo,
-        items: COMPONENTS.filter((component) => component.category === category.id).map(
-          ({ href, label }) => ({ href, label }),
-        ),
-      })).filter((group) => group.items.length > 0),
-    ],
+    // 2단 사이드바 + 우측 플레이그라운드 전용 화면이라 사이트 셸 사이드바 목록을 쓰지 않는다.
+    nav: [],
   },
   {
     label: "Customize",
