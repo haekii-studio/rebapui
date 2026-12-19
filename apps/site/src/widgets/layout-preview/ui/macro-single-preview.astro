@@ -1,7 +1,5 @@
 ---
 import "./wireframe.css";
-
-const BLOCKS = ["BLOCK 01", "BLOCK 02", "BLOCK 03", "BLOCK 04"] as const;
 ---
 
 <div
@@ -11,70 +9,19 @@ const BLOCKS = ["BLOCK 01", "BLOCK 02", "BLOCK 03", "BLOCK 04"] as const;
   data-max-width="medium"
   data-scroll="page"
 >
-  <div class="sg-gutter sg-gutter-start" aria-hidden="true">
-    <span class="wf-meta">MARGIN</span>
-  </div>
+  <div class="sg-gutter sg-gutter-start" aria-hidden="true"></div>
 
-  <section class="sg-panel-a" aria-label="보조 패널">
-    <div class="sg-region-head">
-      <span class="wf-tag">PANEL A · MEDIA / INFO</span>
-      <span class="wf-meta">50%</span>
-    </div>
-    <div class="sg-panel-a-body">
-      <div class="wf-block sg-panel-a-box">
-        <span class="wf-tag">MEDIA SLOT</span>
-        <p class="wf-note">데스크톱 50% 고정 분할 영역입니다. 모바일에서는 숨겨집니다.</p>
-        <span class="wf-meta">{">= 52rem"}</span>
-      </div>
-    </div>
+  <section class="sg-panel-a" aria-label="좌측 분할 패널">
+    <span class="wf-label">PANEL A</span>
   </section>
 
   <main class="sg-main" aria-label="본문 영역">
-    <div class="sg-region-head">
-      <span class="wf-tag" data-sg-main-label>
-        MAIN CONTAINER
-      </span>
-      <span class="wf-meta" data-sg-main-meta>
-        720px · page scroll
-      </span>
-    </div>
-
-    <div class="sg-scroll-content">
-      {BLOCKS.map((label, index) => (
-        <article class="wf-block">
-          <div class="sg-block-top">
-            <span class="wf-tag">{label}</span>
-            <span class="wf-meta">{`SECTION 0${index + 1}`}</span>
-          </div>
-          <p class="wf-note">
-            전역 헤더나 사이드바 없이 단일 흐름을 확인하는 점선 스크롤 블록입니다.
-          </p>
-          <span class="wf-meta" data-sg-block-meta>
-            width: 720px max
-          </span>
-        </article>
-      ))}
-    </div>
-
-    <div class="sg-fixed-content">
-      <div class="wf-block sg-fixed-box">
-        <div class="sg-block-top">
-          <span class="wf-tag">CANVAS · 100dvh FIXED</span>
-          <span class="wf-meta" data-sg-fixed-dim>
-            720px
-          </span>
-        </div>
-        <p class="wf-note">뷰포트 높이를 100dvh로 고정하고 넘침을 숨긴 단일 캔버스 상태입니다.</p>
-        <span class="wf-meta" data-sg-fixed-hint>
-          height: 100dvh · overflow: hidden
-        </span>
-      </div>
-    </div>
+    <span class="wf-label" data-sg-main-label>
+      MAIN
+    </span>
   </main>
 
-  <div class="sg-gutter sg-gutter-end" aria-hidden="true">
-    <span class="wf-meta">MARGIN</span>
-  </div>
+  <div class="sg-gutter sg-gutter-end" aria-hidden="true"></div>
 </div>
 
 <script>
@@ -91,39 +38,14 @@ const BLOCKS = ["BLOCK 01", "BLOCK 02", "BLOCK 03", "BLOCK 04"] as const;
   const root = document.querySelector<HTMLElement>("[data-sg-preview]");
   if (root) {
     const mainLabel = root.querySelector<HTMLElement>("[data-sg-main-label]");
-    const mainMeta = root.querySelector<HTMLElement>("[data-sg-main-meta]");
-    const fixedDim = root.querySelector<HTMLElement>("[data-sg-fixed-dim]");
-    const fixedHint = root.querySelector<HTMLElement>("[data-sg-fixed-hint]");
-    const blockMetas = [...root.querySelectorAll<HTMLElement>("[data-sg-block-meta]")];
 
     const syncLabels = () => {
       const align = root.dataset.align ?? "center";
       const maxWidthKey = (root.dataset.maxWidth ?? "medium") as keyof typeof WIDTH_MAP;
-      const scroll = root.dataset.scroll ?? "page";
       const px = WIDTH_MAP[maxWidthKey] ?? "720px";
-      const scrollLabel = scroll === "fixed" ? "100dvh fixed" : "page scroll";
 
       root.style.setProperty("--sg-max-w", px);
-
-      if (align === "full") {
-        if (mainLabel) mainLabel.textContent = "MAIN";
-        if (mainMeta) mainMeta.textContent = `100% · full canvas · ${scrollLabel}`;
-        if (fixedDim) fixedDim.textContent = "100%";
-        if (fixedHint) fixedHint.textContent = "full canvas · height: 100dvh";
-        for (const el of blockMetas) el.textContent = "width: 100%";
-      } else if (align === "split") {
-        if (mainLabel) mainLabel.textContent = "PANEL B · PRIMARY";
-        if (mainMeta) mainMeta.textContent = `50% desktop / 100% mobile · ${scrollLabel}`;
-        if (fixedDim) fixedDim.textContent = "50% | 100%";
-        if (fixedHint) fixedHint.textContent = "< 52rem: PANEL A 숨김 · 1열 전환";
-        for (const el of blockMetas) el.textContent = "desktop: 50% · mobile: 100%";
-      } else {
-        if (mainLabel) mainLabel.textContent = "MAIN CONTAINER";
-        if (mainMeta) mainMeta.textContent = `${px} · ${scrollLabel}`;
-        if (fixedDim) fixedDim.textContent = px;
-        if (fixedHint) fixedHint.textContent = `max-width: ${px} · mobile: 100%`;
-        for (const el of blockMetas) el.textContent = `max-width: ${px}`;
-      }
+      if (mainLabel) mainLabel.textContent = align === "split" ? "PANEL B" : "MAIN";
     };
 
     const applyRecipe = (recipe: Record<string, string | undefined>) => {
@@ -154,10 +76,11 @@ const BLOCKS = ["BLOCK 01", "BLOCK 02", "BLOCK 03", "BLOCK 04"] as const;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "main";
-    min-height: 100dvh;
+    min-height: 160dvh;
   }
 
   .sg-shell[data-scroll="fixed"] {
+    min-height: 0;
     height: 100dvh;
     overflow: hidden;
   }
@@ -170,63 +93,17 @@ const BLOCKS = ["BLOCK 01", "BLOCK 02", "BLOCK 03", "BLOCK 04"] as const;
   .sg-main {
     grid-area: main;
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
+    justify-items: center;
+    align-items: start;
     min-width: 0;
     min-height: 0;
-    padding: 1rem;
-    gap: 1rem;
+    padding: 2.5rem 1.5rem;
+    background: var(--wf-bg);
   }
 
-  .sg-region-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.25rem 0.75rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px dashed var(--wf-line-subtle);
-  }
-
-  .sg-block-top {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem;
-  }
-
-  .sg-scroll-content {
-    display: grid;
-    align-content: start;
-    gap: 1rem;
-  }
-
-  .sg-fixed-content {
-    display: none;
-    place-items: center;
-    min-height: 0;
-  }
-
-  .sg-shell[data-scroll="fixed"] .sg-scroll-content {
-    display: none;
-  }
-
-  .sg-shell[data-scroll="fixed"] .sg-fixed-content {
-    display: grid;
-  }
-
-  .sg-fixed-box {
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-  }
-
-  .sg-panel-a-body {
-    display: grid;
-    min-height: 0;
-  }
-
-  .sg-panel-a-box {
-    min-height: 100%;
+  .sg-shell[data-scroll="fixed"] .sg-main {
+    align-items: center;
+    padding: 1.5rem;
   }
 
   @media (min-width: 52rem) {
@@ -236,9 +113,8 @@ const BLOCKS = ["BLOCK 01", "BLOCK 02", "BLOCK 03", "BLOCK 04"] as const;
     }
 
     .sg-shell[data-align="center"] .sg-gutter {
-      display: grid;
-      place-items: start center;
-      padding: 1rem 0.5rem;
+      display: block;
+      background: var(--wf-surface-quiet);
     }
 
     .sg-gutter-start {
@@ -259,10 +135,9 @@ const BLOCKS = ["BLOCK 01", "BLOCK 02", "BLOCK 03", "BLOCK 04"] as const;
     .sg-shell[data-align="split"] .sg-panel-a {
       grid-area: panel-a;
       display: grid;
-      grid-template-rows: auto minmax(0, 1fr);
-      gap: 1rem;
-      padding: 1rem;
+      place-items: center;
       min-width: 0;
+      background: var(--wf-surface-quiet);
       border-inline-end: 1px solid var(--wf-line);
     }
 

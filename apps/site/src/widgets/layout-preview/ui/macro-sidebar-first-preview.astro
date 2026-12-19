@@ -1,9 +1,5 @@
 ---
 import "./wireframe.css";
-
-const SIDEBAR_ITEMS = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0"));
-const MAIN_BLOCKS = Array.from({ length: 5 }, (_, i) => `BLOCK ${String(i + 1).padStart(2, "0")}`);
-const ASIDE_SLOTS = Array.from({ length: 8 }, (_, i) => `SLOT ${String(i + 1).padStart(2, "0")}`);
 ---
 
 <div
@@ -25,10 +21,9 @@ const ASIDE_SLOTS = Array.from({ length: 8 }, (_, i) => `SLOT ${String(i + 1).pa
       >
         [=]
       </button>
-      <span class="wf-tag">MOBILE BAR</span>
     </div>
+    <span class="wf-label">HEADER</span>
     <div class="sf-bar-end">
-      <span class="wf-meta">48px</span>
       <button
         type="button"
         class="wf-btn sf-mobile-right-btn"
@@ -43,11 +38,8 @@ const ASIDE_SLOTS = Array.from({ length: 8 }, (_, i) => `SLOT ${String(i + 1).pa
 
   <aside class="sf-sidebar" aria-label="좌측 사이드바">
     <div class="sf-sidebar-head">
-      <div class="sf-sidebar-title">
-        <span class="wf-tag sf-label-expanded">SIDEBAR</span>
-        <span class="wf-tag sf-label-rail">SIDE</span>
-        <span class="wf-meta sf-label-expanded">248px</span>
-      </div>
+      <span class="wf-label sf-label-expanded">SIDEBAR</span>
+      <span class="wf-label sf-label-rail">SIDE</span>
       <button
         type="button"
         class="wf-btn sf-collapse-btn"
@@ -58,45 +50,16 @@ const ASIDE_SLOTS = Array.from({ length: 8 }, (_, i) => `SLOT ${String(i + 1).pa
         {"[<]"}
       </button>
     </div>
-    <div class="sf-scroll-body sf-sidebar-body">
-      {SIDEBAR_ITEMS.map((num) => (
-        <div class="wf-slot sf-nav-slot">
-          <span class="sf-label-expanded">{`ITEM ${num}`}</span>
-          <span class="sf-label-expanded">NAV</span>
-          <span class="sf-label-rail">{num}</span>
-        </div>
-      ))}
-    </div>
+    <div class="sf-scroll-space" aria-hidden="true"></div>
   </aside>
 
   <header class="sf-topbar" aria-label="본문 상단 바">
-    <span class="wf-tag">TOP BAR</span>
-    <span class="wf-meta">48px · body only</span>
+    <span class="wf-label">TOP BAR</span>
   </header>
 
   <main class="sf-main" aria-label="본문 영역">
-    <div class="sf-main-head">
-      <span class="wf-tag">MAIN</span>
-      <span class="wf-meta" data-sf-main-meta>
-        minmax(0, 1fr) · split scroll
-      </span>
-    </div>
-    <div class="sf-main-body">
-      {MAIN_BLOCKS.map((block, index) => (
-        <article class="wf-block">
-          <div class="sf-block-top">
-            <span class="wf-tag">{block}</span>
-            <span class="wf-meta">{`ROW 0${index + 1}`}</span>
-          </div>
-          <p class="wf-note">
-            좌측 SIDEBAR가 최상단부터 최하단까지 세로 전체를 지배합니다. 상단 바를 켜면 본문
-            위쪽에만 가로선이 생깁니다.
-          </p>
-          <span class="wf-meta" data-sf-scroll-meta>
-            scroll: split
-          </span>
-        </article>
-      ))}
+    <div class="sf-main-inner">
+      <span class="wf-label">MAIN</span>
     </div>
   </main>
 
@@ -112,19 +75,8 @@ const ASIDE_SLOTS = Array.from({ length: 8 }, (_, i) => `SLOT ${String(i + 1).pa
       aria-valuenow="360"
       tabindex="0"
     ></div>
-    <div class="sf-region-head">
-      <span class="wf-tag">ASIDE</span>
-      <span class="wf-meta" data-sf-right-meta>
-        240px
-      </span>
-    </div>
-    <div class="sf-scroll-body">
-      {ASIDE_SLOTS.map((slot) => (
-        <div class="wf-slot">
-          <span>{slot}</span>
-          <span>AUX</span>
-        </div>
-      ))}
+    <div class="sf-aside-inner">
+      <span class="wf-label">ASIDE</span>
     </div>
   </aside>
 
@@ -140,19 +92,12 @@ const ASIDE_SLOTS = Array.from({ length: 8 }, (_, i) => `SLOT ${String(i + 1).pa
     hidden
   >
     <div class="wf-drawer-head">
-      <span class="wf-tag">DRAWER · SIDEBAR</span>
+      <span class="wf-label">SIDEBAR</span>
       <button type="button" class="wf-btn" data-sf-close aria-label="닫기">
-        [x]
+        [×]
       </button>
     </div>
-    <div class="wf-drawer-body">
-      {SIDEBAR_ITEMS.map((num) => (
-        <div class="wf-slot">
-          <span>{`ITEM ${num}`}</span>
-          <span>OVERLAY</span>
-        </div>
-      ))}
-    </div>
+    <div class="wf-drawer-body"></div>
   </div>
 
   <div
@@ -165,19 +110,12 @@ const ASIDE_SLOTS = Array.from({ length: 8 }, (_, i) => `SLOT ${String(i + 1).pa
     hidden
   >
     <div class="wf-drawer-head">
-      <span class="wf-tag">DRAWER · ASIDE</span>
+      <span class="wf-label">ASIDE</span>
       <button type="button" class="wf-btn" data-sf-close aria-label="닫기">
-        [x]
+        [×]
       </button>
     </div>
-    <div class="wf-drawer-body">
-      {ASIDE_SLOTS.map((slot) => (
-        <div class="wf-slot">
-          <span>{slot}</span>
-          <span>OVERLAY</span>
-        </div>
-      ))}
-    </div>
+    <div class="wf-drawer-body"></div>
   </div>
 </div>
 
@@ -190,9 +128,6 @@ const ASIDE_SLOTS = Array.from({ length: 8 }, (_, i) => `SLOT ${String(i + 1).pa
   const root = document.querySelector<HTMLElement>("[data-sf-preview]");
   if (root) {
     const collapseBtn = root.querySelector<HTMLButtonElement>("[data-sf-collapse]");
-    const mainMeta = root.querySelector<HTMLElement>("[data-sf-main-meta]");
-    const rightMeta = root.querySelector<HTMLElement>("[data-sf-right-meta]");
-    const scrollMetas = [...root.querySelectorAll<HTMLElement>("[data-sf-scroll-meta]")];
     const asideEl = root.querySelector<HTMLElement>("[data-sf-aside]");
     const resizer = root.querySelector<HTMLElement>("[data-sf-resizer]");
     const backdrop = root.querySelector<HTMLElement>("[data-sf-backdrop]");
@@ -225,32 +160,17 @@ const ASIDE_SLOTS = Array.from({ length: 8 }, (_, i) => `SLOT ${String(i + 1).pa
       wideWidth = Math.round(Math.min(520, Math.max(240, next)));
       root.style.setProperty("--sf-right-wide-w", `${wideWidth}px`);
       resizer?.setAttribute("aria-valuenow", String(wideWidth));
-      if (root.dataset.right === "wide" && rightMeta) {
-        rightMeta.textContent = `${wideWidth}px`;
-      }
     };
 
     const syncUi = () => {
       const isRail = root.dataset.sidebar === "rail";
       const right = root.dataset.right ?? "off";
-      const scroll = root.dataset.scroll ?? "split";
 
       if (collapseBtn) {
         collapseBtn.textContent = isRail ? "[>]" : "[<]";
         collapseBtn.setAttribute("aria-label", isRail ? "사이드바 펼치기" : "사이드바 접기");
         collapseBtn.setAttribute("aria-pressed", String(isRail));
       }
-      if (mainMeta) {
-        mainMeta.textContent =
-          scroll === "page" ? "minmax(0, 1fr) · page scroll" : "minmax(0, 1fr) · split scroll";
-      }
-      if (rightMeta) {
-        rightMeta.textContent = right === "wide" ? `${wideWidth}px` : "240px";
-      }
-      for (const el of scrollMetas) {
-        el.textContent = `scroll: ${scroll}`;
-      }
-
       if (right === "off" && rightDrawer && !rightDrawer.hidden) closeDrawers();
     };
 
@@ -370,21 +290,24 @@ const ASIDE_SLOTS = Array.from({ length: 8 }, (_, i) => `SLOT ${String(i + 1).pa
     position: sticky;
     top: 0;
     z-index: 20;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
     padding: 0 0.75rem;
     background: var(--wf-bg);
     border-bottom: 1px solid var(--wf-line);
   }
 
-  .sf-bar-start,
+  .sf-bar-start {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
   .sf-bar-end {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    min-width: 0;
+    justify-content: flex-end;
   }
 
   .sf-mobile-right-btn {
@@ -415,59 +338,36 @@ const ASIDE_SLOTS = Array.from({ length: 8 }, (_, i) => `SLOT ${String(i + 1).pa
     display: inline;
   }
 
-  .sf-region-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.75rem 0.875rem;
-    border-bottom: 1px dashed var(--wf-line-subtle);
+  .sf-scroll-space {
+    min-height: 160dvh;
   }
 
-  .sf-scroll-body {
+  .sf-aside-inner {
     display: grid;
-    align-content: start;
-    gap: 0.375rem;
-    padding: 0.75rem;
-    min-height: 0;
-    overflow-y: auto;
+    justify-items: center;
+    align-items: start;
+    min-height: 160dvh;
+    padding-top: 2rem;
   }
 
   /* ---------- 본문 ---------- */
   .sf-main {
     grid-area: main;
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
     min-width: 0;
     min-height: 0;
+    background: var(--wf-surface-quiet);
   }
 
   .sf-shell[data-scroll="split"] .sf-main {
     overflow-y: auto;
   }
 
-  .sf-main-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.25rem 0.75rem;
-    padding: 0.75rem 1rem;
-    border-bottom: 1px dashed var(--wf-line-subtle);
-  }
-
-  .sf-main-body {
+  .sf-main-inner {
     display: grid;
-    align-content: start;
-    gap: 1rem;
-    padding: 1rem;
-  }
-
-  .sf-block-top {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem;
+    justify-items: center;
+    align-items: start;
+    min-height: 160dvh;
+    padding-top: 2rem;
   }
 
   /* ---------- 데스크톱 (>= 52rem) ---------- */
@@ -511,7 +411,8 @@ const ASIDE_SLOTS = Array.from({ length: 8 }, (_, i) => `SLOT ${String(i + 1).pa
       grid-template-rows: auto minmax(0, 1fr);
       min-width: 0;
       min-height: 0;
-      overflow: hidden;
+      overflow-y: auto;
+      background: var(--wf-bg);
       border-inline-end: 1px solid var(--wf-line);
     }
 
@@ -522,14 +423,6 @@ const ASIDE_SLOTS = Array.from({ length: 8 }, (_, i) => `SLOT ${String(i + 1).pa
       gap: 0.5rem;
       min-height: var(--sf-topbar-h);
       padding: 0.5rem 0.75rem;
-      border-bottom: 1px dashed var(--wf-line-subtle);
-    }
-
-    .sf-sidebar-title {
-      display: flex;
-      align-items: baseline;
-      gap: 0.5rem;
-      min-width: 0;
     }
 
     .sf-shell[data-sidebar="rail"] .sf-sidebar-head {
@@ -539,22 +432,11 @@ const ASIDE_SLOTS = Array.from({ length: 8 }, (_, i) => `SLOT ${String(i + 1).pa
       padding: 0.5rem 0.25rem;
     }
 
-    .sf-shell[data-sidebar="rail"] .sf-sidebar-body {
-      padding: 0.5rem 0.375rem;
-    }
-
-    .sf-shell[data-sidebar="rail"] .sf-nav-slot {
-      justify-content: center;
-      padding-inline: 0.25rem;
-    }
-
     .sf-shell[data-top-bar="on"] .sf-topbar {
       grid-area: topbar;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0 1rem;
+      justify-content: center;
       background: var(--wf-bg);
       border-bottom: 1px solid var(--wf-line);
     }
@@ -563,11 +445,11 @@ const ASIDE_SLOTS = Array.from({ length: 8 }, (_, i) => `SLOT ${String(i + 1).pa
     .sf-shell[data-right="wide"] .sf-aside {
       grid-area: aside;
       position: relative;
-      display: grid;
-      grid-template-rows: auto minmax(0, 1fr);
+      display: block;
       min-width: 0;
       min-height: 0;
-      overflow: hidden;
+      overflow-y: auto;
+      background: var(--wf-bg);
       border-inline-start: 1px solid var(--wf-line);
     }
 

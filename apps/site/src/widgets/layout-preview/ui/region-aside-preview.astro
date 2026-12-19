@@ -1,73 +1,53 @@
 ---
 import "./wireframe.css";
 
-const TOC_SECTIONS = Array.from({ length: 7 }, (_, i) => {
-  const num = String(i + 1).padStart(2, "0");
-  return { id: num, label: `SEC ${num}`, title: `SECTION ${num}` };
-});
-const PROP_ITEMS = Array.from({ length: 12 }, (_, i) => `PROP ${String(i + 1).padStart(2, "0")}`);
-const HISTORY_ITEMS = Array.from(
-  { length: 10 },
-  (_, i) => `REV ${String(10 - i).padStart(2, "0")}`,
-);
-const DUAL_PROPS = Array.from({ length: 10 }, (_, i) => `PROP ${String(i + 1).padStart(2, "0")}`);
-const DUAL_LOGS = Array.from({ length: 12 }, (_, i) => `LOG ${String(i + 1).padStart(2, "0")}`);
+const TOC_WIDTHS = ["76%", "60%", "84%", "54%", "70%", "48%"] as const;
+const TOC_SECTIONS = TOC_WIDTHS.map((width, i) => ({
+  id: String(i + 1).padStart(2, "0"),
+  width,
+}));
+const INSPECTOR_FIELDS = Array.from({ length: 10 }, (_, i) => i);
+const TAB2_FIELDS = Array.from({ length: 6 }, (_, i) => i);
+const DUAL_BARS = Array.from({ length: 10 }, (_, i) => i);
 ---
 
 <div class="wf-shell ra-shell" data-ra-preview data-role="toc-rail" data-open="open">
-  <main class="ra-main" aria-label="배경 본문 맥락 영역">
-    <header class="ra-main-bar">
-      <div class="ra-main-bar-start">
-        <span class="wf-meta">MAIN (CONTEXT · MUTED)</span>
-        <span class="wf-meta" data-ra-status>
-          toc-rail · 224px · open
-        </span>
-      </div>
-      <div class="ra-main-bar-end">
-        <button
-          type="button"
-          class="wf-btn ra-desktop-toggle"
-          data-ra-toggle
-          aria-label="보조 패널 닫기"
-          aria-pressed="true"
-        >
-          [|] ASIDE
-        </button>
-        <button
-          type="button"
-          class="wf-btn ra-mobile-open"
-          data-ra-open
-          aria-label="보조 패널 드로어 열기"
-          aria-expanded="false"
-        >
-          [|] ASIDE
-        </button>
-      </div>
-    </header>
+  <main class="ra-main" aria-label="빈 배경 영역">
+    <div class="ra-main-top">
+      <button
+        type="button"
+        class="wf-btn ra-desktop-toggle"
+        data-ra-toggle
+        aria-label="보조 패널 열기"
+        aria-pressed="false"
+      >
+        [|]
+      </button>
+      <button
+        type="button"
+        class="wf-btn ra-mobile-open"
+        data-ra-open
+        aria-label="보조 패널 드로어 열기"
+        aria-expanded="false"
+      >
+        [|]
+      </button>
+    </div>
 
-    <div class="ra-context-body">
+    <div class="ra-toc-anchors" aria-hidden="true">
       {TOC_SECTIONS.map((sec) => (
-        <article class="ra-muted-block" id={`ra-sec-${sec.id}`} data-ra-section={sec.id}>
-          <div class="ra-muted-top">
-            <span class="wf-meta">{sec.title}</span>
-            <span class="wf-meta">CONTEXT</span>
-          </div>
-          <p class="wf-note">
-            우측 보조 패널의 역할과 열림 상태 전환을 확인하기 위한 배경 본문입니다. 목차 레일에서
-            항목을 클릭하면 왼쪽 가이드선 위 활성 막대가 이동합니다.
-          </p>
-        </article>
+        <div class="ra-toc-anchor" id={`ra-sec-${sec.id}`} data-ra-section={sec.id}></div>
       ))}
     </div>
   </main>
 
-  <aside class="ra-aside" data-ra-aside aria-label="우측 보조 패널 크롬 영역">
+  <aside class="ra-aside" data-ra-aside aria-label="우측 보조 패널 영역">
     <div
       class="wf-resizer ra-resizer"
       data-ra-resizer
       role="separator"
       aria-orientation="vertical"
-      aria-label="작업 인스펙터 폭 조절"
+      aria-label="보조 패널 폭 조절"
       aria-valuemin="240"
       aria-valuemax="520"
       aria-valuenow="340"
@@ -77,21 +57,19 @@ const DUAL_LOGS = Array.from({ length: 12 }, (_, i) => `LOG ${String(i + 1).padS
     <!-- 1) toc-rail -->
     <div class="ra-pane-toc">
       <div class="ra-region-head">
-        <span class="wf-tag">TOC RAIL</span>
-        <span class="wf-meta">224px · sticky</span>
+        <span class="wf-label">ASIDE</span>
       </div>
       <nav class="ra-toc-body" aria-label="목차 레일">
-        <span class="wf-meta ra-toc-caption">ON THIS PAGE</span>
         <div class="ra-toc-list">
           {TOC_SECTIONS.map((sec, index) => (
             <button
               type="button"
               class="ra-toc-item"
               data-ra-toc={sec.id}
+              aria-label={`섹션 ${sec.id}`}
               aria-current={index === 0 ? "true" : "false"}
             >
-              <span>{sec.label}</span>
-              <span class="wf-meta">{`#${sec.id}`}</span>
+              <span class="ra-toc-line" style={`width: ${sec.width}`}></span>
             </button>
           ))}
         </div>
@@ -100,79 +78,59 @@ const DUAL_LOGS = Array.from({ length: 12 }, (_, i) => `LOG ${String(i + 1).padS
 
     <!-- 2) inspector -->
     <div class="ra-pane-inspector">
-      <div class="ra-region-head">
-        <div class="ra-head-title">
-          <span class="wf-tag">INSPECTOR</span>
-          <span class="wf-meta" data-ra-width-meta>
-            340px
-          </span>
-        </div>
-        <button type="button" class="wf-btn" data-ra-close-desktop aria-label="인스펙터 닫기">
-          [x]
+      <div class="ra-region-head ra-region-head-split">
+        <span class="wf-label">ASIDE</span>
+        <button type="button" class="wf-btn" data-ra-close-desktop aria-label="보조 패널 닫기">
+          [×]
         </button>
       </div>
 
-      <div class="ra-tabs" role="tablist" aria-label="인스펙터 탭">
+      <div class="ra-tabs" role="tablist" aria-label="보조 패널 탭">
         <button type="button" class="ra-tab" role="tab" data-ra-tab="props" aria-selected="true">
-          PROPS
+          TAB 1
         </button>
         <button type="button" class="ra-tab" role="tab" data-ra-tab="history" aria-selected="false">
-          HISTORY
+          TAB 2
         </button>
       </div>
 
       <div class="ra-inspector-body" data-ra-tabpanel="props" role="tabpanel">
-        {PROP_ITEMS.map((item) => (
-          <div class="wf-slot">
-            <span>{item}</span>
-            <span>VAL</span>
-          </div>
+        {INSPECTOR_FIELDS.map(() => (
+          <div class="wf-bar" aria-hidden="true"></div>
         ))}
       </div>
 
       <div class="ra-inspector-body" data-ra-tabpanel="history" role="tabpanel" hidden>
-        {HISTORY_ITEMS.map((item, index) => (
-          <div class="wf-slot">
-            <span>{item}</span>
-            <span>{`T-${String(index + 1).padStart(2, "0")}m`}</span>
-          </div>
+        {TAB2_FIELDS.map(() => (
+          <div class="wf-bar ra-tall-bar" aria-hidden="true"></div>
         ))}
       </div>
 
-      <footer class="ra-inspector-foot" aria-label="인스펙터 고정 액션 영역">
-        <span class="wf-slot ra-foot-slot">RESET</span>
-        <span class="wf-slot ra-foot-slot ra-foot-primary">APPLY</span>
+      <footer class="ra-inspector-foot" aria-label="보조 패널 하단 고정 영역">
+        <span class="wf-label">FOOTER</span>
       </footer>
     </div>
 
     <!-- 3) dual-stack -->
     <div class="ra-pane-dual">
-      <section class="ra-dual-half" aria-label="상단 인스펙터 창">
+      <section class="ra-dual-half" aria-label="상단 보조 영역">
         <div class="ra-region-head">
-          <span class="wf-tag">TOP: INSPECTOR</span>
-          <span class="wf-meta">1fr scroll</span>
+          <span class="wf-label">TOP</span>
         </div>
         <div class="ra-dual-scroll">
-          {DUAL_PROPS.map((item) => (
-            <div class="wf-slot">
-              <span>{item}</span>
-              <span>VAL</span>
-            </div>
+          {DUAL_BARS.map(() => (
+            <div class="wf-bar" aria-hidden="true"></div>
           ))}
         </div>
       </section>
 
-      <section class="ra-dual-half ra-dual-bottom" aria-label="하단 로그 및 활동 창">
+      <section class="ra-dual-half ra-dual-bottom" aria-label="하단 보조 영역">
         <div class="ra-region-head">
-          <span class="wf-tag">BOTTOM: LOG / ACTIVITY</span>
-          <span class="wf-meta">1fr scroll</span>
+          <span class="wf-label">BOTTOM</span>
         </div>
         <div class="ra-dual-scroll">
-          {DUAL_LOGS.map((item) => (
-            <div class="wf-slot">
-              <span>{item}</span>
-              <span>EVT</span>
-            </div>
+          {DUAL_BARS.map(() => (
+            <div class="wf-bar" aria-hidden="true"></div>
           ))}
         </div>
       </section>
@@ -191,28 +149,25 @@ const DUAL_LOGS = Array.from({ length: 12 }, (_, i) => `LOG ${String(i + 1).padS
     hidden
   >
     <div class="wf-drawer-head">
-      <span class="wf-tag" data-ra-drawer-title>
-        ASIDE · TOC RAIL
-      </span>
+      <span class="wf-label">ASIDE</span>
       <button type="button" class="wf-btn" data-ra-close-drawer aria-label="닫기">
-        [x]
+        [×]
       </button>
     </div>
 
     <div class="ra-drawer-content">
       <div class="ra-pane-toc">
         <nav class="ra-toc-body" aria-label="드로어 목차 레일">
-          <span class="wf-meta ra-toc-caption">ON THIS PAGE</span>
           <div class="ra-toc-list">
             {TOC_SECTIONS.map((sec, index) => (
               <button
                 type="button"
                 class="ra-toc-item"
                 data-ra-toc={sec.id}
+                aria-label={`섹션 ${sec.id}`}
                 aria-current={index === 0 ? "true" : "false"}
               >
-                <span>{sec.label}</span>
-                <span class="wf-meta">{`#${sec.id}`}</span>
+                <span class="ra-toc-line" style={`width: ${sec.width}`}></span>
               </button>
             ))}
           </div>
@@ -220,9 +175,9 @@ const DUAL_LOGS = Array.from({ length: 12 }, (_, i) => `LOG ${String(i + 1).padS
       </div>
 
       <div class="ra-pane-inspector">
-        <div class="ra-tabs" role="tablist" aria-label="드로어 인스펙터 탭">
+        <div class="ra-tabs" role="tablist" aria-label="드로어 보조 패널 탭">
           <button type="button" class="ra-tab" role="tab" data-ra-tab="props" aria-selected="true">
-            PROPS
+            TAB 1
           </button>
           <button
             type="button"
@@ -231,61 +186,46 @@ const DUAL_LOGS = Array.from({ length: 12 }, (_, i) => `LOG ${String(i + 1).padS
             data-ra-tab="history"
             aria-selected="false"
           >
-            HISTORY
+            TAB 2
           </button>
         </div>
 
         <div class="ra-inspector-body" data-ra-tabpanel="props" role="tabpanel">
-          {PROP_ITEMS.map((item) => (
-            <div class="wf-slot">
-              <span>{item}</span>
-              <span>VAL</span>
-            </div>
+          {INSPECTOR_FIELDS.map(() => (
+            <div class="wf-bar" aria-hidden="true"></div>
           ))}
         </div>
 
         <div class="ra-inspector-body" data-ra-tabpanel="history" role="tabpanel" hidden>
-          {HISTORY_ITEMS.map((item, index) => (
-            <div class="wf-slot">
-              <span>{item}</span>
-              <span>{`T-${String(index + 1).padStart(2, "0")}m`}</span>
-            </div>
+          {TAB2_FIELDS.map(() => (
+            <div class="wf-bar ra-tall-bar" aria-hidden="true"></div>
           ))}
         </div>
 
-        <footer class="ra-inspector-foot" aria-label="드로어 인스펙터 고정 액션 영역">
-          <span class="wf-slot ra-foot-slot">RESET</span>
-          <span class="wf-slot ra-foot-slot ra-foot-primary">APPLY</span>
+        <footer class="ra-inspector-foot" aria-label="드로어 하단 고정 영역">
+          <span class="wf-label">FOOTER</span>
         </footer>
       </div>
 
       <div class="ra-pane-dual">
-        <section class="ra-dual-half" aria-label="드로어 상단 인스펙터 창">
+        <section class="ra-dual-half" aria-label="드로어 상단 보조 영역">
           <div class="ra-region-head">
-            <span class="wf-tag">TOP: INSPECTOR</span>
-            <span class="wf-meta">1fr</span>
+            <span class="wf-label">TOP</span>
           </div>
           <div class="ra-dual-scroll">
-            {DUAL_PROPS.map((item) => (
-              <div class="wf-slot">
-                <span>{item}</span>
-                <span>VAL</span>
-              </div>
+            {DUAL_BARS.map(() => (
+              <div class="wf-bar" aria-hidden="true"></div>
             ))}
           </div>
         </section>
 
-        <section class="ra-dual-half ra-dual-bottom" aria-label="드로어 하단 로그 창">
+        <section class="ra-dual-half ra-dual-bottom" aria-label="드로어 하단 보조 영역">
           <div class="ra-region-head">
-            <span class="wf-tag">BOTTOM: LOG</span>
-            <span class="wf-meta">1fr</span>
+            <span class="wf-label">BOTTOM</span>
           </div>
           <div class="ra-dual-scroll">
-            {DUAL_LOGS.map((item) => (
-              <div class="wf-slot">
-                <span>{item}</span>
-                <span>EVT</span>
-              </div>
+            {DUAL_BARS.map(() => (
+              <div class="wf-bar" aria-hidden="true"></div>
             ))}
           </div>
         </section>
@@ -300,13 +240,10 @@ const DUAL_LOGS = Array.from({ length: 12 }, (_, i) => `LOG ${String(i + 1).padS
 
   const root = document.querySelector<HTMLElement>("[data-ra-preview]");
   if (root) {
-    const statusEl = root.querySelector<HTMLElement>("[data-ra-status]");
-    const widthMeta = root.querySelector<HTMLElement>("[data-ra-width-meta]");
     const toggleBtn = root.querySelector<HTMLButtonElement>("[data-ra-toggle]");
     const closeDesktopBtn = root.querySelector<HTMLButtonElement>("[data-ra-close-desktop]");
     const openBtn = root.querySelector<HTMLButtonElement>("[data-ra-open]");
     const drawer = root.querySelector<HTMLElement>("[data-ra-drawer]");
-    const drawerTitle = root.querySelector<HTMLElement>("[data-ra-drawer-title]");
     const backdrop = root.querySelector<HTMLElement>("[data-ra-backdrop]");
     const asideEl = root.querySelector<HTMLElement>("[data-ra-aside]");
     const resizer = root.querySelector<HTMLElement>("[data-ra-resizer]");
@@ -332,20 +269,11 @@ const DUAL_LOGS = Array.from({ length: 12 }, (_, i) => `LOG ${String(i + 1).padS
       inspectorWidth = Math.round(Math.min(520, Math.max(240, next)));
       root.style.setProperty("--ra-inspector-w", `${inspectorWidth}px`);
       resizer?.setAttribute("aria-valuenow", String(inspectorWidth));
-      if (widthMeta) widthMeta.textContent = `${inspectorWidth}px`;
-      syncStatus();
     };
 
     const syncToc = () => {
       for (const el of root.querySelectorAll<HTMLElement>("[data-ra-toc]")) {
         el.setAttribute("aria-current", el.dataset.raToc === activeToc ? "true" : "false");
-      }
-      for (const el of root.querySelectorAll<HTMLElement>("[data-ra-section]")) {
-        if (el.dataset.raSection === activeToc) {
-          el.dataset.active = "true";
-        } else {
-          delete el.dataset.active;
-        }
       }
     };
 
@@ -358,24 +286,11 @@ const DUAL_LOGS = Array.from({ length: 12 }, (_, i) => `LOG ${String(i + 1).padS
       }
     };
 
-    const syncStatus = () => {
-      const role = root.dataset.role ?? "toc-rail";
-      const open = root.dataset.open ?? "open";
-      const isOpen = open === "open";
-      const widthLabel =
-        role === "toc-rail" ? "224px" : role === "inspector" ? `${inspectorWidth}px` : "320px";
-
-      if (statusEl) {
-        statusEl.textContent = `${role} · ${widthLabel} · ${open}`;
-      }
+    const syncToggle = () => {
+      const isOpen = (root.dataset.open ?? "open") === "open";
       if (toggleBtn) {
         toggleBtn.setAttribute("aria-pressed", String(isOpen));
         toggleBtn.setAttribute("aria-label", isOpen ? "보조 패널 닫기" : "보조 패널 열기");
-      }
-      if (drawerTitle) {
-        const label =
-          role === "toc-rail" ? "TOC RAIL" : role === "inspector" ? "INSPECTOR" : "DUAL STACK";
-        drawerTitle.textContent = `ASIDE · ${label}`;
       }
     };
 
@@ -385,17 +300,17 @@ const DUAL_LOGS = Array.from({ length: 12 }, (_, i) => `LOG ${String(i + 1).padS
         root.dataset.open = options.open;
         if (options.open === "closed") closeDrawer();
       }
-      syncStatus();
+      syncToggle();
     };
 
     toggleBtn?.addEventListener("click", () => {
       root.dataset.open = root.dataset.open === "closed" ? "open" : "closed";
-      syncStatus();
+      syncToggle();
     });
 
     closeDesktopBtn?.addEventListener("click", () => {
       root.dataset.open = "closed";
-      syncStatus();
+      syncToggle();
     });
 
     openBtn?.addEventListener("click", openDrawer);
@@ -501,80 +416,43 @@ const DUAL_LOGS = Array.from({ length: 12 }, (_, i) => `LOG ${String(i + 1).padS
     --ra-w: var(--ra-dual-w);
   }
 
-  /* ---------- 배경 본문 맥락 ---------- */
+  /* ---------- 본문 (비초점 영역: 완전한 빈 공간) ---------- */
   .ra-main {
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
+    position: relative;
     min-width: 0;
     min-height: 0;
-    background-color: var(--wf-bg);
-    background-image: repeating-linear-gradient(
-      -45deg,
-      color-mix(in oklch, var(--wf-ink) 5%, transparent) 0,
-      color-mix(in oklch, var(--wf-ink) 5%, transparent) 1px,
-      transparent 1px,
-      transparent 12px
-    );
+    background: var(--wf-bg);
   }
 
-  .ra-main-bar {
+  .ra-main-top {
     position: sticky;
     top: 0;
     z-index: 10;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    min-height: 48px;
-    padding: 0 0.875rem;
+    justify-content: flex-end;
+    padding: 0.75rem;
+    pointer-events: none;
+  }
+
+  .ra-main-top > .wf-btn {
+    pointer-events: auto;
     background: var(--wf-bg);
-    border-bottom: 1px dashed var(--wf-line);
-  }
-
-  .ra-main-bar-start,
-  .ra-main-bar-end {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-width: 0;
-  }
-
-  .ra-main-bar-start {
-    flex-wrap: wrap;
-    row-gap: 0.125rem;
   }
 
   .ra-desktop-toggle {
     display: none;
   }
 
-  .ra-context-body {
-    display: grid;
-    align-content: start;
-    gap: 0.875rem;
-    padding: 0.875rem;
+  .ra-toc-anchors {
+    display: none;
   }
 
-  .ra-muted-block {
-    display: grid;
-    align-content: space-between;
-    gap: 0.75rem;
-    min-height: 11rem;
-    padding: 0.875rem;
-    border: 1px dashed var(--wf-line-subtle);
-    background: color-mix(in oklch, var(--wf-bg) 72%, transparent);
-    scroll-margin-top: 60px;
+  .ra-shell[data-role="toc-rail"] .ra-toc-anchors {
+    display: block;
   }
 
-  .ra-muted-block[data-active="true"] {
-    border-color: var(--wf-line);
-  }
-
-  .ra-muted-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
+  .ra-toc-anchor {
+    height: 30dvh;
   }
 
   /* ---------- 우측 트랙 (모바일 숨김) ---------- */
@@ -598,6 +476,10 @@ const DUAL_LOGS = Array.from({ length: 12 }, (_, i) => `LOG ${String(i + 1).padS
     overflow: hidden;
   }
 
+  .ra-shell[data-role="toc-rail"] .ra-drawer .ra-pane-toc {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
   .ra-shell[data-role="inspector"] .ra-pane-inspector {
     display: grid;
     grid-template-rows: auto auto minmax(0, 1fr) auto;
@@ -607,11 +489,6 @@ const DUAL_LOGS = Array.from({ length: 12 }, (_, i) => `LOG ${String(i + 1).padS
 
   .ra-shell[data-role="inspector"] .ra-drawer .ra-pane-inspector {
     grid-template-rows: auto minmax(0, 1fr) auto;
-  }
-
-  .ra-shell[data-role="toc-rail"] .ra-drawer .ra-pane-toc {
-    grid-template-rows: minmax(0, 1fr);
-    height: 100%;
   }
 
   .ra-shell[data-role="dual-stack"] .ra-pane-dual {
@@ -624,32 +501,23 @@ const DUAL_LOGS = Array.from({ length: 12 }, (_, i) => `LOG ${String(i + 1).padS
   .ra-region-head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
+    justify-content: center;
     min-height: 48px;
-    padding: 0 0.75rem;
+    padding-inline: 0.75rem;
     border-bottom: 1px solid var(--wf-line);
   }
 
-  .ra-head-title {
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-    min-width: 0;
+  .ra-region-head-split {
+    justify-content: space-between;
   }
 
-  /* 목차 레일 */
+  /* 목차 레일: 수직 가이드선 + 클릭 가능한 미니멀 막대 */
   .ra-toc-body {
     display: grid;
     align-content: start;
-    gap: 0.625rem;
-    padding: 0.875rem;
+    padding: 1.25rem 1rem;
     min-height: 0;
     overflow-y: auto;
-  }
-
-  .ra-toc-caption {
-    padding-inline-start: 0.125rem;
   }
 
   .ra-toc-list {
@@ -661,30 +529,33 @@ const DUAL_LOGS = Array.from({ length: 12 }, (_, i) => `LOG ${String(i + 1).padS
     appearance: none;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
     width: calc(100% + 1px);
     margin-inline-start: -1px;
-    min-height: 32px;
-    padding: 0 0.5rem 0 0.75rem;
+    height: 2rem;
+    padding: 0 0 0 0.875rem;
     border: 0;
     border-inline-start: 2px solid transparent;
     background: transparent;
-    color: var(--wf-muted);
-    font-family: var(--hkui-sys-font-family-code);
-    font-size: 0.6875rem;
-    text-align: left;
     cursor: pointer;
   }
 
-  .ra-toc-item:hover {
-    color: var(--wf-ink);
+  .ra-toc-line {
+    display: block;
+    height: 0.5rem;
+    border: 1px dashed var(--wf-line-subtle);
+  }
+
+  .ra-toc-item:hover .ra-toc-line {
+    border-color: var(--wf-line);
   }
 
   .ra-toc-item[aria-current="true"] {
     border-inline-start-color: var(--wf-line-strong);
-    color: var(--wf-ink);
-    font-weight: 700;
+  }
+
+  .ra-toc-item[aria-current="true"] .ra-toc-line {
+    border-style: solid;
+    border-color: var(--wf-line);
   }
 
   /* 인스펙터 */
@@ -704,8 +575,8 @@ const DUAL_LOGS = Array.from({ length: 12 }, (_, i) => `LOG ${String(i + 1).padS
     color: var(--wf-muted);
     font-family: var(--hkui-sys-font-family-code);
     font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-weight: 500;
+    letter-spacing: 0.1em;
     cursor: pointer;
   }
 
@@ -721,8 +592,8 @@ const DUAL_LOGS = Array.from({ length: 12 }, (_, i) => `LOG ${String(i + 1).padS
   .ra-inspector-body {
     display: grid;
     align-content: start;
-    gap: 0.375rem;
-    padding: 0.75rem;
+    gap: 0.5rem;
+    padding: 0.875rem 0.75rem;
     min-height: 0;
     overflow-y: auto;
   }
@@ -731,27 +602,16 @@ const DUAL_LOGS = Array.from({ length: 12 }, (_, i) => `LOG ${String(i + 1).padS
     display: none;
   }
 
+  .ra-tall-bar {
+    height: 3rem;
+  }
+
   .ra-inspector-foot {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-    padding: 0.625rem 0.75rem;
+    place-items: center;
+    min-height: 48px;
     border-top: 1px solid var(--wf-line);
     background: var(--wf-bg);
-  }
-
-  .ra-foot-slot {
-    justify-content: center;
-    min-height: 32px;
-    border-color: var(--wf-line);
-    color: var(--wf-muted);
-  }
-
-  .ra-foot-primary {
-    border-style: solid;
-    border-color: var(--wf-line-strong);
-    color: var(--wf-ink);
-    font-weight: 700;
   }
 
   /* 상하 2분할 */
@@ -763,19 +623,19 @@ const DUAL_LOGS = Array.from({ length: 12 }, (_, i) => `LOG ${String(i + 1).padS
   }
 
   .ra-dual-bottom {
-    border-top: 1px solid var(--wf-line-strong);
+    border-top: 1px solid var(--wf-line);
   }
 
   .ra-dual-scroll {
     display: grid;
     align-content: start;
-    gap: 0.375rem;
+    gap: 0.5rem;
     padding: 0.75rem;
     min-height: 0;
     overflow-y: auto;
   }
 
-  /* 모바일 드로어 본문 컨테이너 */
+  /* 모바일 드로어 본문 */
   .ra-drawer-content {
     display: grid;
     grid-template-rows: minmax(0, 1fr);
@@ -789,7 +649,7 @@ const DUAL_LOGS = Array.from({ length: 12 }, (_, i) => `LOG ${String(i + 1).padS
       display: none;
     }
 
-    .ra-desktop-toggle {
+    .ra-shell[data-open="closed"] .ra-desktop-toggle {
       display: inline-flex;
     }
 
@@ -797,11 +657,6 @@ const DUAL_LOGS = Array.from({ length: 12 }, (_, i) => `LOG ${String(i + 1).padS
     .ra-shell[data-role="dual-stack"] {
       height: 100dvh;
       overflow: hidden;
-    }
-
-    .ra-shell[data-role="inspector"] .ra-main,
-    .ra-shell[data-role="dual-stack"] .ra-main {
-      overflow-y: auto;
     }
 
     .ra-shell[data-open="open"] {

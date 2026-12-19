@@ -1,10 +1,7 @@
 ---
 import "./wireframe.css";
 
-const SIDE_ITEMS = Array.from({ length: 12 }, (_, i) => `ITEM ${String(i + 1).padStart(2, "0")}`);
-const MAIN_BLOCKS = Array.from({ length: 5 }, (_, i) => `BLOCK ${String(i + 1).padStart(2, "0")}`);
-const ASIDE_SLOTS = Array.from({ length: 8 }, (_, i) => `SLOT ${String(i + 1).padStart(2, "0")}`);
-const MOBILE_TABS = ["TAB 1", "TAB 2", "TAB 3", "TAB 4"] as const;
+const MOBILE_TABS = ["1", "2", "3", "4"] as const;
 ---
 
 <div
@@ -26,12 +23,9 @@ const MOBILE_TABS = ["TAB 1", "TAB 2", "TAB 3", "TAB 4"] as const;
       >
         [=]
       </button>
-      <span class="wf-tag">HEADER</span>
     </div>
+    <span class="wf-label hf-header-label">HEADER</span>
     <div class="hf-header-end">
-      <span class="wf-meta hf-header-meta" data-hf-header-meta>
-        56px · page scroll
-      </span>
       <button
         type="button"
         class="wf-btn hf-right-btn"
@@ -45,43 +39,14 @@ const MOBILE_TABS = ["TAB 1", "TAB 2", "TAB 3", "TAB 4"] as const;
   </header>
 
   <aside class="hf-side" aria-label="좌측 열">
-    <div class="hf-region-head">
-      <span class="wf-tag">SIDE</span>
-      <span class="wf-meta">240px</span>
-    </div>
-    <div class="hf-scroll-body">
-      {SIDE_ITEMS.map((item) => (
-        <div class="wf-slot">
-          <span>{item}</span>
-          <span>NAV</span>
-        </div>
-      ))}
+    <div class="hf-scroll-inner">
+      <span class="wf-label">SIDE</span>
     </div>
   </aside>
 
   <main class="hf-main" aria-label="본문 영역">
-    <div class="hf-main-head">
-      <span class="wf-tag">MAIN</span>
-      <span class="wf-meta" data-hf-main-meta>
-        minmax(0, 1fr) · three-col
-      </span>
-    </div>
-    <div class="hf-main-body">
-      {MAIN_BLOCKS.map((block, index) => (
-        <article class="wf-block">
-          <div class="hf-block-top">
-            <span class="wf-tag">{block}</span>
-            <span class="wf-meta">{`ROW 0${index + 1}`}</span>
-          </div>
-          <p class="wf-note">
-            상단 HEADER 아래 본문 스크롤을 내려 page(sticky)와 split(영역 독립 스크롤) 차이를
-            확인합니다.
-          </p>
-          <span class="wf-meta" data-hf-scroll-meta>
-            scroll: page
-          </span>
-        </article>
-      ))}
+    <div class="hf-main-inner">
+      <span class="wf-label">MAIN</span>
     </div>
   </main>
 
@@ -97,30 +62,18 @@ const MOBILE_TABS = ["TAB 1", "TAB 2", "TAB 3", "TAB 4"] as const;
       aria-valuenow="360"
       tabindex="0"
     ></div>
-    <div class="hf-region-head">
-      <span class="wf-tag">ASIDE</span>
-      <span class="wf-meta" data-hf-right-meta>
-        224px
-      </span>
-    </div>
-    <div class="hf-scroll-body">
-      {ASIDE_SLOTS.map((slot) => (
-        <div class="wf-slot">
-          <span>{slot}</span>
-          <span>AUX</span>
-        </div>
-      ))}
+    <div class="hf-scroll-inner">
+      <span class="wf-label">ASIDE</span>
     </div>
   </aside>
 
   <footer class="hf-footer" aria-label="푸터">
-    <span class="wf-tag">FOOTER</span>
-    <span class="wf-meta">64px · border-top: 1px solid</span>
+    <span class="wf-label">FOOTER</span>
   </footer>
 
   <nav class="hf-tabbar" aria-label="모바일 하단 탭 바">
     {MOBILE_TABS.map((tab) => (
-      <span class="hf-tab-item wf-meta">{tab}</span>
+      <span class="hf-tab-item wf-label">{tab}</span>
     ))}
   </nav>
 
@@ -136,19 +89,12 @@ const MOBILE_TABS = ["TAB 1", "TAB 2", "TAB 3", "TAB 4"] as const;
     hidden
   >
     <div class="wf-drawer-head">
-      <span class="wf-tag">DRAWER · LEFT</span>
+      <span class="wf-label">SIDE</span>
       <button type="button" class="wf-btn" data-hf-close aria-label="닫기">
-        [x]
+        [×]
       </button>
     </div>
-    <div class="wf-drawer-body">
-      {SIDE_ITEMS.map((item) => (
-        <div class="wf-slot">
-          <span>{item}</span>
-          <span>OVERLAY</span>
-        </div>
-      ))}
-    </div>
+    <div class="wf-drawer-body"></div>
   </div>
 
   <div
@@ -161,19 +107,12 @@ const MOBILE_TABS = ["TAB 1", "TAB 2", "TAB 3", "TAB 4"] as const;
     hidden
   >
     <div class="wf-drawer-head">
-      <span class="wf-tag">DRAWER · RIGHT</span>
+      <span class="wf-label">ASIDE</span>
       <button type="button" class="wf-btn" data-hf-close aria-label="닫기">
-        [x]
+        [×]
       </button>
     </div>
-    <div class="wf-drawer-body">
-      {ASIDE_SLOTS.map((slot) => (
-        <div class="wf-slot">
-          <span>{slot}</span>
-          <span>OVERLAY</span>
-        </div>
-      ))}
-    </div>
+    <div class="wf-drawer-body"></div>
   </div>
 </div>
 
@@ -185,10 +124,6 @@ const MOBILE_TABS = ["TAB 1", "TAB 2", "TAB 3", "TAB 4"] as const;
 
   const root = document.querySelector<HTMLElement>("[data-hf-preview]");
   if (root) {
-    const headerMeta = root.querySelector<HTMLElement>("[data-hf-header-meta]");
-    const mainMeta = root.querySelector<HTMLElement>("[data-hf-main-meta]");
-    const rightMeta = root.querySelector<HTMLElement>("[data-hf-right-meta]");
-    const scrollMetas = [...root.querySelectorAll<HTMLElement>("[data-hf-scroll-meta]")];
     const asideEl = root.querySelector<HTMLElement>("[data-hf-aside]");
     const resizer = root.querySelector<HTMLElement>("[data-hf-resizer]");
     const backdrop = root.querySelector<HTMLElement>("[data-hf-backdrop]");
@@ -221,30 +156,12 @@ const MOBILE_TABS = ["TAB 1", "TAB 2", "TAB 3", "TAB 4"] as const;
       wideWidth = Math.round(Math.min(520, Math.max(240, next)));
       root.style.setProperty("--hf-right-wide-w", `${wideWidth}px`);
       resizer?.setAttribute("aria-valuenow", String(wideWidth));
-      if (root.dataset.right === "wide" && rightMeta) {
-        rightMeta.textContent = `${wideWidth}px`;
-      }
     };
 
-    const syncLabels = () => {
+    const syncDrawers = () => {
       const columns = root.dataset.columns ?? "three-col";
-      const right = root.dataset.right ?? "rail";
-      const scroll = root.dataset.scroll ?? "page";
       const hasLeft = columns === "left-main" || columns === "three-col";
       const hasRight = columns === "main-right" || columns === "three-col";
-
-      if (headerMeta) {
-        headerMeta.textContent = scroll === "split" ? "56px · split scroll" : "56px · page scroll";
-      }
-      if (mainMeta) {
-        mainMeta.textContent = `minmax(0, 1fr) · ${columns}`;
-      }
-      if (rightMeta) {
-        rightMeta.textContent = right === "wide" ? `${wideWidth}px` : "224px";
-      }
-      for (const el of scrollMetas) {
-        el.textContent = `scroll: ${scroll}`;
-      }
 
       if (!hasLeft && leftDrawer && !leftDrawer.hidden) closeDrawers();
       if (!hasRight && rightDrawer && !rightDrawer.hidden) closeDrawers();
@@ -255,7 +172,7 @@ const MOBILE_TABS = ["TAB 1", "TAB 2", "TAB 3", "TAB 4"] as const;
       if (recipe.right && RIGHTS.has(recipe.right)) root.dataset.right = recipe.right;
       if (recipe.footer && TOGGLES.has(recipe.footer)) root.dataset.footer = recipe.footer;
       if (recipe.scroll && SCROLLS.has(recipe.scroll)) root.dataset.scroll = recipe.scroll;
-      syncLabels();
+      syncDrawers();
     };
 
     leftBtn?.addEventListener("click", () => openDrawer("left"));
@@ -367,21 +284,28 @@ const MOBILE_TABS = ["TAB 1", "TAB 2", "TAB 3", "TAB 4"] as const;
     position: sticky;
     top: 0;
     z-index: 20;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
     padding: 0 0.875rem;
     background: var(--wf-bg);
     border-bottom: 1px solid var(--wf-line);
   }
 
-  .hf-header-start,
+  .hf-header-start {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
   .hf-header-end {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    min-width: 0;
+    justify-content: flex-end;
+  }
+
+  .hf-header-label {
+    justify-self: center;
   }
 
   .hf-left-btn,
@@ -405,59 +329,32 @@ const MOBILE_TABS = ["TAB 1", "TAB 2", "TAB 3", "TAB 4"] as const;
     display: none;
   }
 
-  .hf-region-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.75rem 0.875rem;
-    border-bottom: 1px dashed var(--wf-line-subtle);
-  }
-
-  .hf-scroll-body {
+  .hf-scroll-inner {
     display: grid;
-    align-content: start;
-    gap: 0.375rem;
-    padding: 0.75rem;
-    min-height: 0;
-    overflow-y: auto;
+    justify-items: center;
+    align-items: start;
+    min-height: 160dvh;
+    padding-top: 2rem;
   }
 
   /* ---------- 본문 ---------- */
   .hf-main {
     grid-area: main;
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
     min-width: 0;
     min-height: 0;
+    background: var(--wf-surface-quiet);
   }
 
   .hf-shell[data-scroll="split"] .hf-main {
     overflow-y: auto;
   }
 
-  .hf-main-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.25rem 0.75rem;
-    padding: 0.75rem 1rem;
-    border-bottom: 1px dashed var(--wf-line-subtle);
-  }
-
-  .hf-main-body {
+  .hf-main-inner {
     display: grid;
-    align-content: start;
-    gap: 1rem;
-    padding: 1rem;
-  }
-
-  .hf-block-top {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem;
+    justify-items: center;
+    align-items: start;
+    min-height: 160dvh;
+    padding-top: 2rem;
   }
 
   /* ---------- 푸터 ---------- */
@@ -465,9 +362,7 @@ const MOBILE_TABS = ["TAB 1", "TAB 2", "TAB 3", "TAB 4"] as const;
     display: none;
     grid-area: footer;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0 1rem;
+    justify-content: center;
     background: var(--wf-bg);
     border-top: 1px solid var(--wf-line);
   }
@@ -572,11 +467,11 @@ const MOBILE_TABS = ["TAB 1", "TAB 2", "TAB 3", "TAB 4"] as const;
     .hf-shell[data-columns="left-main"] .hf-side,
     .hf-shell[data-columns="three-col"] .hf-side {
       grid-area: side;
-      display: grid;
-      grid-template-rows: auto minmax(0, 1fr);
+      display: block;
       min-width: 0;
       min-height: 0;
-      overflow: hidden;
+      overflow-y: auto;
+      background: var(--wf-bg);
       border-inline-end: 1px solid var(--wf-line);
     }
 
@@ -584,11 +479,11 @@ const MOBILE_TABS = ["TAB 1", "TAB 2", "TAB 3", "TAB 4"] as const;
     .hf-shell[data-columns="three-col"] .hf-aside {
       grid-area: aside;
       position: relative;
-      display: grid;
-      grid-template-rows: auto minmax(0, 1fr);
+      display: block;
       min-width: 0;
       min-height: 0;
-      overflow: hidden;
+      overflow-y: auto;
+      background: var(--wf-bg);
       border-inline-start: 1px solid var(--wf-line);
     }
 

@@ -1,90 +1,10 @@
 ---
 import "./wireframe.css";
 
-const ITEMS = [
-  {
-    id: "01",
-    code: "ITEM 01",
-    title: "요구사항 검토 요청",
-    group: "PROJECT A",
-    status: "OPEN",
-    updated: "2026-12-19",
-    summary:
-      "첫 번째 항목의 요약 설명입니다. 목록을 유지한 채 상세 구획을 독립 스크롤로 확인합니다.",
-  },
-  {
-    id: "02",
-    code: "ITEM 02",
-    title: "일정표 조정 초안",
-    group: "PROJECT B",
-    status: "REVIEW",
-    updated: "2026-12-18",
-    summary: "두 번째 항목을 선택하면 상세 영역의 제목·메타·본문 슬롯이 즉시 교체됩니다.",
-  },
-  {
-    id: "03",
-    code: "ITEM 03",
-    title: "문서 구조 정리안",
-    group: "DOCS",
-    status: "OPEN",
-    updated: "2026-12-17",
-    summary:
-      "목록 폭 비율(280px / 360px / 50%)을 바꾸어도 상세 본문은 최소 폭 0 규칙으로 안전하게 줄어듭니다.",
-  },
-  {
-    id: "04",
-    code: "ITEM 04",
-    title: "접근성 점검 목록",
-    group: "QA",
-    status: "DONE",
-    updated: "2026-12-16",
-    summary:
-      "오버레이 드로어 모드에서는 목록이 100% 폭을 쓰고 상세가 우측 440px 점선 패널로 뜹니다.",
-  },
-  {
-    id: "05",
-    code: "ITEM 05",
-    title: "릴리스 노트 검토",
-    group: "RELEASE",
-    status: "REVIEW",
-    updated: "2026-12-15",
-    summary: "모바일(< 52rem)에서는 단일 화면 푸시 전환을 쓰며 상단 [<-] LIST 버튼으로 돌아갑니다.",
-  },
-  {
-    id: "06",
-    code: "ITEM 06",
-    title: "회의록 아카이브",
-    group: "NOTES",
-    status: "DONE",
-    updated: "2026-12-14",
-    summary:
-      "양쪽 패널이 독립적으로 스크롤되므로 긴 상세 문서를 내려도 목록 위치가 흔들리지 않습니다.",
-  },
-  {
-    id: "07",
-    code: "ITEM 07",
-    title: "데이터 스키마 논의",
-    group: "PROJECT A",
-    status: "OPEN",
-    updated: "2026-12-13",
-    summary: "Split 경계는 실선, Drawer 오버레이는 점선으로 층위를 구분합니다.",
-  },
-  {
-    id: "08",
-    code: "ITEM 08",
-    title: "분기 목표 회고록",
-    group: "TEAM",
-    status: "DONE",
-    updated: "2026-12-12",
-    summary: "여덟 번째 항목까지 스크롤해 좌측 목록의 독립 스크롤 동작을 검증합니다.",
-  },
-] as const;
-
-const DETAIL_SECTIONS = [
-  { id: "SECTION 01", label: "CONTENT BLOCK" },
-  { id: "SECTION 02", label: "ATTACHMENT / REFERENCE SLOTS" },
-  { id: "SECTION 03", label: "ACTIVITY / HISTORY LOG" },
-] as const;
+const ITEMS = Array.from({ length: 8 }, (_, i) => ({
+  id: String(i + 1).padStart(2, "0"),
+  barWidth: i % 3 === 0 ? "72%" : i % 3 === 1 ? "58%" : "66%",
+}));
 ---
 
 <div
@@ -97,14 +17,9 @@ const DETAIL_SECTIONS = [
 >
   <section class="vld-list-pane" aria-label="목록 패널">
     <div class="vld-pane-head">
-      <div class="vld-head-start">
-        <span class="wf-tag">LIST PANE</span>
-        <span class="wf-meta" data-vld-list-meta>
-          360px · split
-        </span>
-      </div>
+      <span class="wf-tag">LIST</span>
       <button type="button" class="wf-btn vld-reopen-btn" data-vld-open-drawer>
-        [OPEN DETAIL]
+        DETAIL
       </button>
     </div>
 
@@ -114,23 +29,11 @@ const DETAIL_SECTIONS = [
           type="button"
           class="vld-item"
           data-vld-item={item.id}
-          data-code={item.code}
-          data-title={item.title}
-          data-group={item.group}
-          data-status={item.status}
-          data-updated={item.updated}
-          data-summary={item.summary}
           aria-pressed={index === 0 ? "true" : "false"}
+          aria-label={`항목 ${item.id}`}
         >
-          <div class="vld-item-top">
-            <span class="wf-tag">{item.code}</span>
-            <span class="wf-meta">{item.status}</span>
-          </div>
-          <span class="vld-item-title">{item.title}</span>
-          <div class="vld-item-bottom">
-            <span class="wf-meta">{item.group}</span>
-            <span class="wf-meta">{item.updated}</span>
-          </div>
+          <span class="wf-meta">{item.id}</span>
+          <span class="vld-row-bar" style={`width: ${item.barWidth};`} aria-hidden="true"></span>
         </button>
       ))}
     </div>
@@ -142,13 +45,10 @@ const DETAIL_SECTIONS = [
     <div class="vld-pane-head">
       <div class="vld-head-start">
         <button type="button" class="wf-btn vld-back-btn" data-vld-back>
-          {"[<-] LIST"}
+          ← LIST
         </button>
         <span class="wf-tag" data-vld-detail-tag>
-          DETAIL PANE
-        </span>
-        <span class="wf-meta" data-vld-detail-meta>
-          minmax(0, 1fr) · ITEM 01
+          DETAIL · 01
         </span>
       </div>
       <button
@@ -157,124 +57,43 @@ const DETAIL_SECTIONS = [
         data-vld-close-drawer
         aria-label="상세 오버레이 닫기"
       >
-        [x]
+        ×
       </button>
     </div>
 
-    <div class="vld-detail-body">
-      <div class="vld-detail-header">
-        <span class="wf-meta" data-vld-item-code>
-          ITEM 01 · PROJECT A
-        </span>
-        <h2 class="vld-detail-heading" data-vld-item-title>
-          요구사항 검토 요청
-        </h2>
-        <div class="vld-meta-strip">
-          <span class="wf-meta" data-vld-item-status>
-            STATUS: OPEN
-          </span>
-          <span class="wf-meta" data-vld-item-updated>
-            UPDATED: 2026-12-19
-          </span>
-        </div>
-      </div>
-
-      <article class="wf-block vld-summary-block">
-        <span class="wf-tag">SUMMARY SLOT</span>
-        <p class="wf-note" data-vld-item-summary>
-          첫 번째 항목의 요약 설명입니다. 목록을 유지한 채 상세 구획을 독립 스크롤로 확인합니다.
-        </p>
-        <span class="wf-meta">independent scroll · min-height: 0</span>
-      </article>
-
-      {DETAIL_SECTIONS.map((sec) => (
-        <article class="wf-block vld-detail-block">
-          <div class="vld-item-top">
-            <span class="wf-tag">{sec.id}</span>
-            <span class="wf-meta">{sec.label}</span>
-          </div>
-          <div class="wf-slot">
-            <span>SLOT A</span>
-            <span>VALUE</span>
-          </div>
-          <div class="wf-slot">
-            <span>SLOT B</span>
-            <span>VALUE</span>
-          </div>
-          <div class="wf-slot">
-            <span>SLOT C</span>
-            <span>VALUE</span>
-          </div>
-        </article>
-      ))}
-    </div>
+    <div class="vld-detail-body" aria-hidden="true"></div>
   </section>
 </div>
 
 <script>
   const MODES = new Set(["split", "drawer"]);
   const RATIOS = new Set(["narrow", "balanced", "equal"]);
-  const RATIO_LABEL: Record<string, string> = {
-    narrow: "280px",
-    balanced: "360px",
-    equal: "50%",
-  };
 
   const root = document.querySelector<HTMLElement>("[data-vld-preview]");
   if (root) {
-    const listMeta = root.querySelector<HTMLElement>("[data-vld-list-meta]");
     const detailTag = root.querySelector<HTMLElement>("[data-vld-detail-tag]");
-    const detailMeta = root.querySelector<HTMLElement>("[data-vld-detail-meta]");
-    const codeEl = root.querySelector<HTMLElement>("[data-vld-item-code]");
-    const titleEl = root.querySelector<HTMLElement>("[data-vld-item-title]");
-    const statusEl = root.querySelector<HTMLElement>("[data-vld-item-status]");
-    const updatedEl = root.querySelector<HTMLElement>("[data-vld-item-updated]");
-    const summaryEl = root.querySelector<HTMLElement>("[data-vld-item-summary]");
     const itemButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-vld-item]")];
     const backBtn = root.querySelector<HTMLButtonElement>("[data-vld-back]");
     const closeBtn = root.querySelector<HTMLButtonElement>("[data-vld-close-drawer]");
     const reopenBtn = root.querySelector<HTMLButtonElement>("[data-vld-open-drawer]");
     const backdrop = root.querySelector<HTMLElement>("[data-vld-backdrop]");
 
-    let selectedCode = "ITEM 01";
+    let selectedId = "01";
 
-    const syncLabels = () => {
-      const mode = root.dataset.mode ?? "split";
-      const ratio = root.dataset.ratio ?? "balanced";
-      const ratioText = RATIO_LABEL[ratio] ?? "360px";
-
-      if (listMeta) {
-        listMeta.textContent = mode === "drawer" ? "100% · drawer" : `${ratioText} · split`;
-      }
-      if (detailTag) {
-        detailTag.textContent = mode === "drawer" ? "DETAIL OVERLAY" : "DETAIL PANE";
-      }
-      if (detailMeta) {
-        detailMeta.textContent =
-          mode === "drawer"
-            ? `440px overlay · ${selectedCode}`
-            : `minmax(0, 1fr) · ${selectedCode}`;
-      }
+    const syncLabel = () => {
+      if (detailTag) detailTag.textContent = `DETAIL · ${selectedId}`;
     };
 
-    const selectItem = (btn: HTMLButtonElement, navigateMobile: boolean) => {
-      selectedCode = btn.dataset.code ?? "ITEM 01";
+    const selectItem = (btn: HTMLButtonElement) => {
+      selectedId = btn.dataset.vldItem ?? "01";
       for (const item of itemButtons) {
         item.setAttribute("aria-pressed", item === btn ? "true" : "false");
       }
-      if (codeEl) codeEl.textContent = `${selectedCode} · ${btn.dataset.group ?? ""}`;
-      if (titleEl) titleEl.textContent = btn.dataset.title ?? "";
-      if (statusEl) statusEl.textContent = `STATUS: ${btn.dataset.status ?? ""}`;
-      if (updatedEl) updatedEl.textContent = `UPDATED: ${btn.dataset.updated ?? ""}`;
-      if (summaryEl) summaryEl.textContent = btn.dataset.summary ?? "";
-
       if (root.dataset.mode === "drawer") {
         root.dataset.drawerOpen = "true";
       }
-      if (navigateMobile) {
-        root.dataset.mobileView = "detail";
-      }
-      syncLabels();
+      root.dataset.mobileView = "detail";
+      syncLabel();
     };
 
     const applyOptions = (options: Record<string, string | undefined>) => {
@@ -284,11 +103,11 @@ const DETAIL_SECTIONS = [
       if (root.dataset.mode === "drawer" && prevMode !== "drawer") {
         root.dataset.drawerOpen = "true";
       }
-      syncLabels();
+      syncLabel();
     };
 
     for (const btn of itemButtons) {
-      btn.addEventListener("click", () => selectItem(btn, true));
+      btn.addEventListener("click", () => selectItem(btn));
     }
 
     backBtn?.addEventListener("click", () => {
@@ -347,11 +166,10 @@ const DETAIL_SECTIONS = [
 
   .vld-pane-head {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    min-height: 52px;
+    min-height: 48px;
     padding: 0.5rem 0.875rem;
     border-bottom: 1px solid var(--wf-line);
     background: var(--wf-bg);
@@ -359,14 +177,12 @@ const DETAIL_SECTIONS = [
 
   .vld-head-start {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
     min-width: 0;
   }
 
-  .vld-list-body,
-  .vld-detail-body {
+  .vld-list-body {
     display: grid;
     align-content: start;
     gap: 0.5rem;
@@ -376,16 +192,18 @@ const DETAIL_SECTIONS = [
   }
 
   .vld-detail-body {
-    gap: 0.875rem;
-    padding: 1rem;
+    min-height: 0;
+    overflow-y: auto;
   }
 
   .vld-item {
     appearance: none;
-    display: grid;
-    gap: 0.375rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     width: 100%;
-    padding: 0.75rem;
+    min-height: 52px;
+    padding: 0 0.75rem;
     border: 1px solid var(--wf-line-subtle);
     background: transparent;
     color: var(--wf-ink);
@@ -399,58 +217,22 @@ const DETAIL_SECTIONS = [
 
   .vld-item[aria-pressed="true"] {
     border-color: var(--wf-line-strong);
-    outline: 1px solid var(--wf-line-strong);
-    outline-offset: -2px;
+    border-inline-start: 2px solid var(--wf-line-strong);
   }
 
   .vld-item:focus-visible {
     outline: 1px solid var(--wf-line-strong);
-    outline-offset: 2px;
+    outline-offset: 1px;
   }
 
-  .vld-item-top,
-  .vld-item-bottom {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem;
+  .vld-row-bar {
+    display: block;
+    height: 10px;
+    border: 1px dashed var(--wf-line-subtle);
   }
 
-  .vld-item-title {
-    font-size: 0.875rem;
-    font-weight: 600;
-    line-height: 1.3;
-    color: var(--wf-ink);
-  }
-
-  .vld-detail-header {
-    display: grid;
-    gap: 0.375rem;
-    padding-bottom: 0.875rem;
-    border-bottom: 1px dashed var(--wf-line-subtle);
-  }
-
-  .vld-detail-heading {
-    margin: 0;
-    font-size: 1.125rem;
-    font-weight: 700;
-    line-height: 1.3;
-    color: var(--wf-ink);
-  }
-
-  .vld-meta-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-  }
-
-  .vld-summary-block {
-    min-height: 7rem;
-  }
-
-  .vld-detail-block {
-    min-height: 11rem;
-    align-content: start;
+  .vld-item[aria-pressed="true"] .vld-row-bar {
+    border-color: var(--wf-line);
   }
 
   .vld-backdrop,
@@ -459,7 +241,7 @@ const DETAIL_SECTIONS = [
     display: none;
   }
 
-  /* ---------- 모바일 (< 52rem): 단일 화면 푸시 내비게이션 ---------- */
+  /* ---------- 모바일 (< 52rem): 단일 화면 푸시 전환 ---------- */
   .vld-shell[data-mobile-view="list"] .vld-detail-pane {
     display: none;
   }
@@ -468,7 +250,6 @@ const DETAIL_SECTIONS = [
     display: none;
   }
 
-  /* ---------- 데스크톱 (>= 52rem) ---------- */
   @media (min-width: 52rem) {
     .vld-back-btn {
       display: none;
