@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/base-layout.astro";
 import { BrandFox, Icon } from "@/shared/ui";
-import { SITE_SECTIONS, sectionOf } from "@/shared/config/site-nav";
+import { VISIBLE_SITE_SECTIONS, sectionOf } from "@/shared/config/site-nav";
 import SiteNavList from "./site-nav-list.astro";
 import ViewSettings from "./view-settings.astro";
 
@@ -51,7 +51,7 @@ const sectionNav = section?.nav ?? [];
         </a>
       </div>
       <nav class="header-nav" aria-label="주요">
-        {SITE_SECTIONS.map((item) => (
+        {VISIBLE_SITE_SECTIONS.map((item) => (
           <a
             href={item.href}
             data-section-match={item.match.join(" ")}

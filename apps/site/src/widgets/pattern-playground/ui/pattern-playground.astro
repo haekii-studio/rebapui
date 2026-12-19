@@ -5,7 +5,7 @@
 import type { PatternEntry } from "@/entities/pattern";
 import { COMPONENTS } from "@/shared/config/components";
 import { PATTERN_GROUPS, PATTERNS } from "@/shared/config/patterns";
-import { SITE_SECTIONS } from "@/shared/config/site-nav";
+import { VISIBLE_SITE_SECTIONS } from "@/shared/config/site-nav";
 import { THEME } from "@/shared/config/theme";
 import { BrandFox, CodeBlock, Icon } from "@/shared/ui";
 
@@ -79,7 +79,7 @@ const usedComponents = entry.components.flatMap((slug) => {
       </a>
 
       <nav class="pg-site-nav" aria-label="주요">
-        {SITE_SECTIONS.map((item) => (
+        {VISIBLE_SITE_SECTIONS.map((item) => (
           <a href={item.href} aria-current={item.label === "Patterns" ? "true" : undefined}>
             {item.label}
           </a>
@@ -232,6 +232,19 @@ const usedComponents = entry.components.flatMap((slug) => {
           })}
         </div>
       </nav>
+
+      <div
+        class="pg-resizer"
+        data-pg-resizer="menu"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="패턴 목록 패널 너비 조절"
+        aria-valuemin="160"
+        aria-valuemax="360"
+        aria-valuenow="240"
+        tabindex="0"
+        title="드래그해 너비 조절 (더블클릭 시 기본값)"
+      ></div>
     </aside>
 
     <!-- 2단: 보조 사이드바 (옵션 / 코드 / 가이드) -->
@@ -457,6 +470,19 @@ const usedComponents = entry.components.flatMap((slug) => {
           )}
         </div>
       </div>
+
+      <div
+        class="pg-resizer"
+        data-pg-resizer="inspector"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="보조 패널 너비 조절"
+        aria-valuemin="260"
+        aria-valuemax="560"
+        aria-valuenow="384"
+        tabindex="0"
+        title="드래그해 너비 조절 (더블클릭 시 기본값)"
+      ></div>
     </aside>
 
     <!-- 중간·좁은 화면 오버레이 바깥 클릭 영역 -->
@@ -483,6 +509,19 @@ const usedComponents = entry.components.flatMap((slug) => {
   const IMPL_KEY = "hkui-site-impl";
   const THEME_KEY = "hkui-site-theme";
   const SCHEME_KEY = "hkui-site-color-scheme";
+  const MENU_W_KEY = "hkui-pg-menu-w";
+  const INSPECTOR_W_KEY = "hkui-pg-inspector-w";
+
+  const PANEL_LIMITS = {
+    menu: { cssVar: "--pg-menu-w", key: MENU_W_KEY, defaultPx: 240, min: 160, max: 360 },
+    inspector: {
+      cssVar: "--pg-inspector-w",
+      key: INSPECTOR_W_KEY,
+      defaultPx: 384,
+      min: 260,
+      max: 560,
+    },
+  } as const;
 
   let controller: AbortController | null = null;
 
@@ -523,6 +562,9 @@ const usedComponents = entry.components.flatMap((slug) => {
     const menuToggle = root.querySelector<HTMLButtonElement>("[data-pg-menu-toggle]");
     const menuClose = root.querySelector<HTMLButtonElement>("[data-pg-menu-close]");
     const menuLinks = [...root.querySelectorAll<HTMLAnchorElement>("[data-pg-menu-slug]")];
+    const menuEl = root.querySelector<HTMLElement>("[data-pg-menu]");
+    const inspectorEl = root.querySelector<HTMLElement>("[data-pg-inspector]");
+    const resizers = [...root.querySelectorAll<HTMLElement>("[data-pg-resizer]")];
     const inspectorToggle = root.querySelector<HTMLButtonElement>("[data-pg-inspector-toggle]");
     const inspectorClose = root.querySelector<HTMLButtonElement>("[data-pg-inspector-close]");
     const backdrop = root.querySelector<HTMLElement>("[data-pg-backdrop]");
@@ -851,6 +893,107 @@ const usedComponents = entry.components.flatMap((slug) => {
       { signal },
     );
 
+    // 좌측 1단·2단 패널 경계 드래그 리사이즈 (저장·복원·키보드·더블클릭 초기화 지원)
+    const setPanelWidth = (which: keyof typeof PANEL_LIMITS, px: number, persist = true) => {
+      const cfg = PANEL_LIMITS[which];
+      const clamped = Math.round(Math.min(cfg.max, Math.max(cfg.min, px)));
+      root.style.setProperty(cfg.cssVar, `${clamped}px`);
+      const handle = resizers.find((el) => el.dataset.pgResizer === which);
+      handle?.setAttribute("aria-valuenow", String(clamped));
+      if (persist) {
+        try {
+          localStorage.setItem(cfg.key, String(clamped));
+        } catch {
+          // ignore
+        }
+      }
+      return clamped;
+    };
+
+    for (const which of ["menu", "inspector"] as const) {
+      const cfg = PANEL_LIMITS[which];
+      try {
+        const saved = Number(localStorage.getItem(cfg.key));
+        if (Number.isFinite(saved) && saved >= cfg.min && saved <= cfg.max) {
+          setPanelWidth(which, saved, false);
+        }
+      } catch {
+        // ignore
+      }
+    }
+
+    for (const handle of resizers) {
+      const which = handle.dataset.pgResizer as keyof typeof PANEL_LIMITS | undefined;
+      if (!which || !(which in PANEL_LIMITS)) continue;
+      const cfg = PANEL_LIMITS[which];
+      const targetEl = which === "menu" ? menuEl : inspectorEl;
+
+      let dragging = false;
+      let startX = 0;
+      let startW: number = cfg.defaultPx;
+
+      handle.addEventListener(
+        "pointerdown",
+        (event) => {
+          if (mobileMq.matches) return;
+          event.preventDefault();
+          dragging = true;
+          startX = event.clientX;
+          startW = targetEl ? targetEl.getBoundingClientRect().width : cfg.defaultPx;
+          handle.setPointerCapture(event.pointerId);
+          handle.dataset.active = "true";
+          root.dataset.resizing = "true";
+        },
+        { signal },
+      );
+
+      handle.addEventListener(
+        "pointermove",
+        (event) => {
+          if (!dragging) return;
+          setPanelWidth(which, startW + (event.clientX - startX), false);
+        },
+        { signal },
+      );
+
+      const finish = (event: PointerEvent) => {
+        if (!dragging) return;
+        dragging = false;
+        delete handle.dataset.active;
+        delete root.dataset.resizing;
+        setPanelWidth(which, startW + (event.clientX - startX), true);
+      };
+
+      handle.addEventListener("pointerup", finish, { signal });
+      handle.addEventListener("pointercancel", finish, { signal });
+
+      handle.addEventListener(
+        "dblclick",
+        () => {
+          setPanelWidth(which, cfg.defaultPx, true);
+        },
+        { signal },
+      );
+
+      handle.addEventListener(
+        "keydown",
+        (event) => {
+          const currentW = targetEl ? targetEl.getBoundingClientRect().width : cfg.defaultPx;
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            setPanelWidth(which, currentW + 16, true);
+          } else if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            setPanelWidth(which, currentW - 16, true);
+          } else if (event.key === "Home") {
+            event.preventDefault();
+            setPanelWidth(which, cfg.defaultPx, true);
+          }
+        },
+        { signal },
+      );
+    }
+
     postToPreview();
   };
 
@@ -864,6 +1007,9 @@ const usedComponents = entry.components.flatMap((slug) => {
 
 <style>
   .playground {
+    --pg-menu-w: 15rem;
+    --pg-inspector-w: 24rem;
+
     display: flex;
     flex-direction: column;
     height: 100dvh;
@@ -871,6 +1017,19 @@ const usedComponents = entry.components.flatMap((slug) => {
     overflow: hidden;
     background: var(--hkui-sys-color-surface-lowered);
     color: var(--hkui-sys-color-text-normal);
+  }
+
+  .playground[data-resizing="true"] {
+    user-select: none;
+    cursor: col-resize;
+  }
+
+  .playground[data-resizing="true"] .pg-iframe {
+    pointer-events: none;
+  }
+
+  .playground[data-resizing="true"] .pg-frame-shell {
+    transition: none;
   }
 
   /* ---------- 단일 상단 플레이그라운드 툴바 ---------- */
@@ -1032,8 +1191,9 @@ const usedComponents = entry.components.flatMap((slug) => {
 
   /* 1단: 패턴 목록 사이드바 */
   .pg-menu {
-    flex: 0 0 12.5rem;
-    width: 12.5rem;
+    position: relative;
+    flex: 0 0 var(--pg-menu-w);
+    width: var(--pg-menu-w);
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
     min-height: 0;
@@ -1071,8 +1231,9 @@ const usedComponents = entry.components.flatMap((slug) => {
 
   /* 2단: 보조 사이드바 (옵션 / 코드 / 가이드) */
   .pg-inspector {
-    flex: 0 0 19rem;
-    width: 19rem;
+    position: relative;
+    flex: 0 0 var(--pg-inspector-w);
+    width: var(--pg-inspector-w);
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
     min-height: 0;
@@ -1080,6 +1241,38 @@ const usedComponents = entry.components.flatMap((slug) => {
       var(--hkui-sys-color-surface-border);
     background: var(--hkui-sys-color-surface-default);
     z-index: 15;
+  }
+
+  /* 1단·2단 패널 오른쪽 경계선 위 드래그 너비 조절 핸들 */
+  .pg-resizer {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: -5px;
+    width: 10px;
+    z-index: 25;
+    cursor: col-resize;
+    touch-action: none;
+    background: transparent;
+  }
+
+  .pg-resizer::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 4px;
+    width: 2px;
+    background: transparent;
+    transition: background-color 140ms ease;
+  }
+
+  .pg-resizer:hover::after,
+  .pg-resizer:focus-visible::after,
+  .pg-resizer[data-active="true"]::after {
+    background: var(--hkui-sys-color-brand-border-normal);
+  }
+
+  .pg-resizer:focus-visible {
+    outline: none;
   }
 
   .playground[data-inspector="closed"] .pg-inspector {
@@ -1501,8 +1694,8 @@ const usedComponents = entry.components.flatMap((slug) => {
     .pg-inspector {
       position: absolute;
       inset-block: 0;
-      inset-inline-start: 12.5rem;
-      max-width: calc(100% - 12.5rem);
+      inset-inline-start: var(--pg-menu-w);
+      max-width: calc(100% - var(--pg-menu-w));
       z-index: 16;
       box-shadow: var(--hkui-sys-shadow-l);
     }
@@ -1550,9 +1743,13 @@ const usedComponents = entry.components.flatMap((slug) => {
 
     .pg-inspector {
       inset-inline-start: 0;
-      width: min(20.5rem, 92vw);
+      width: min(24rem, 92vw);
       max-width: 100%;
       z-index: 18;
+    }
+
+    .pg-resizer {
+      display: none;
     }
 
     .pg-backdrop {

@@ -18,6 +18,8 @@ interface SiteSection {
   label: string;
   href: string;
   icon: IconName;
+  /** true이면 헤더 메뉴·문서 이동 링크에서 숨긴다. 주소 직접 접근과 sectionOf 판별은 유지한다. */
+  hidden?: boolean;
   /** 이 갈래에 속하는 주소 앞부분. 헤더 메뉴 강조와 사이드바 목록 고르기에 쓴다. */
   match: readonly string[];
   nav: readonly NavGroup[];
@@ -26,7 +28,7 @@ interface SiteSection {
 // 사이트의 큰 갈래와 갈래마다의 사이드바 목록. 만든 페이지만 넣는다.
 // 문서는 사용법과 원리를, 컴포넌트는 개요와 컴포넌트 목록을, 패턴은 화면 구조와 조합 기준을 다룬다.
 // 아이콘은 메뉴 항목에 둔다. 컴포넌트 항목은 이름에 맞는 아이콘이 없는 경우가 많아 글자만 둔다.
-export const SITE_SECTIONS: readonly SiteSection[] = [
+const SITE_SECTIONS: readonly SiteSection[] = [
   {
     label: "Docs",
     href: "/guide/introduction/",
@@ -94,6 +96,7 @@ export const SITE_SECTIONS: readonly SiteSection[] = [
     label: "Patterns",
     href: PATTERNS[0].href,
     icon: "layers",
+    hidden: true,
     match: ["/patterns/"],
     // 플레이그라운드 전용 화면이라 사이트 셸 사이드바 목록이 없다(ADR 0058).
     nav: [],
@@ -102,11 +105,17 @@ export const SITE_SECTIONS: readonly SiteSection[] = [
     label: "Customize",
     href: "/customize/",
     icon: "wand",
+    hidden: true,
     match: ["/customize/"],
     // 작업대와 미리보기만 있는 한 화면이라 사이드바 목록이 없다.
     nav: [],
   },
 ];
+
+/** 헤더 탐색과 문서 이동에 노출하는 갈래 목록. */
+export const VISIBLE_SITE_SECTIONS: readonly SiteSection[] = SITE_SECTIONS.filter(
+  (section) => !section.hidden,
+);
 
 /** 주소가 속한 갈래. 어느 갈래에도 속하지 않으면(예: 첫 화면) undefined. */
 export const sectionOf = (path: string) =>
