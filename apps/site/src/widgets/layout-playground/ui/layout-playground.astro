@@ -1,6 +1,6 @@
 ---
 // 사이트 공통 헤더 아래 남은 뷰포트를 채우는 레이아웃 플레이그라운드(ADR 0058 · 0059).
-// 왼쪽 2단 사이드바(1단 레이아웃 목록 + 2단 옵션·코드·가이드 보조 패널)에서 레이아웃과 옵션을 고르고,
+// 왼쪽 2단 사이드바(1단 레이아웃 목록 + 2단 가이드·옵션·코드 보조 패널)에서 레이아웃과 옵션을 고르고,
 // 오른쪽 캔버스 열 상단 툴바(데스크톱·모바일 전환, 옵션 패널, 초기화, 새 탭) 아래 독립 iframe 미리보기를 확인한다.
 import type { LayoutEntry } from "@/entities/layout";
 import { LAYOUT_GROUPS, LAYOUTS } from "@/shared/config/layouts";
@@ -110,8 +110,8 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
       ></div>
     </aside>
 
-    <!-- 2단: 보조 사이드바 (옵션 / 코드 / 가이드) -->
-    <aside class="pg-inspector" data-pg-inspector aria-label="레이아웃 옵션 및 정보">
+    <!-- 2단: 보조 사이드바 (가이드 / 옵션 / 코드) -->
+    <aside class="pg-inspector" data-pg-inspector aria-label="레이아웃 가이드 및 옵션">
       <div class="inspector-head">
         <div class="inspector-title-row">
           <h2>{entry.label}</h2>
@@ -133,8 +133,18 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
             type="button"
             role="tab"
             class="inspector-tab"
-            data-pg-tab="options"
+            data-pg-tab="guide"
             aria-selected="true"
+          >
+            <Icon name="book" size={14} />
+            <span>가이드</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="inspector-tab"
+            data-pg-tab="options"
+            aria-selected="false"
           >
             <Icon name="sliders" size={14} />
             <span>옵션</span>
@@ -149,21 +159,84 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
             <Icon name="code" size={14} />
             <span>코드</span>
           </button>
-          <button
-            type="button"
-            role="tab"
-            class="inspector-tab"
-            data-pg-tab="guide"
-            aria-selected="false"
-          >
-            <Icon name="book" size={14} />
-            <span>가이드</span>
-          </button>
         </div>
       </div>
 
       <div class="inspector-body">
-        <div class="pane-options" data-pg-pane="options">
+        <div class="pane-guide" data-pg-pane="guide">
+          <section class="guide-block">
+            <h1>{entry.name}</h1>
+            <p class="guide-lead">{entry.summary}</p>
+          </section>
+
+          <section class="guide-block">
+            <h2>시각 규율</h2>
+            <ul class="rule-list">
+              {doRules.map((rule) => (
+                <li class="rule-item" data-kind="do">
+                  <strong>{rule.title}</strong>
+                  <p>{rule.detail}</p>
+                </li>
+              ))}
+              {avoidRules.map((rule) => (
+                <li class="rule-item" data-kind="avoid">
+                  <strong>{rule.title}</strong>
+                  <p>{rule.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section class="guide-block">
+            <h2>데스크톱 · 모바일 전환</h2>
+            <dl class="resp-list">
+              {entry.responsiveRules.map((row) => (
+                <div class="resp-item">
+                  <dt>{row.area}</dt>
+                  <dd>
+                    <span>데스크톱:</span> {row.desktop}
+                  </dd>
+                  <dd>
+                    <span>모바일:</span> {row.mobile}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section class="guide-block">
+            <h2>쓰임</h2>
+            <div class="usage-group">
+              <h3>쓸 때</h3>
+              <ul>
+                {entry.whenToUse.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="usage-group">
+              <h3>쓰지 않을 때</h3>
+              <ul>
+                {entry.whenNotToUse.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="usage-group">
+              <h3>대신 쓸 것</h3>
+              <dl class="alt-list">
+                {entry.alternatives.map((alt) => (
+                  <div>
+                    <dt>{alt.name}</dt>
+                    <dd>{alt.reason}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+        </div>
+
+        <div class="pane-options" data-pg-pane="options" hidden>
           <p class="opt-summary">{entry.summary}</p>
 
           {controls.length > 0 ? (
@@ -246,79 +319,6 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
             </div>
           ))}
         </div>
-
-        <div class="pane-guide" data-pg-pane="guide" hidden>
-          <section class="guide-block">
-            <h1>{entry.name}</h1>
-            <p class="guide-lead">{entry.summary}</p>
-          </section>
-
-          <section class="guide-block">
-            <h2>시각 규율</h2>
-            <ul class="rule-list">
-              {doRules.map((rule) => (
-                <li class="rule-item" data-kind="do">
-                  <strong>{rule.title}</strong>
-                  <p>{rule.detail}</p>
-                </li>
-              ))}
-              {avoidRules.map((rule) => (
-                <li class="rule-item" data-kind="avoid">
-                  <strong>{rule.title}</strong>
-                  <p>{rule.detail}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section class="guide-block">
-            <h2>데스크톱 · 모바일 전환</h2>
-            <dl class="resp-list">
-              {entry.responsiveRules.map((row) => (
-                <div class="resp-item">
-                  <dt>{row.area}</dt>
-                  <dd>
-                    <span>데스크톱:</span> {row.desktop}
-                  </dd>
-                  <dd>
-                    <span>모바일:</span> {row.mobile}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-
-          <section class="guide-block">
-            <h2>쓰임</h2>
-            <div class="usage-group">
-              <h3>쓸 때</h3>
-              <ul>
-                {entry.whenToUse.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-            <div class="usage-group">
-              <h3>쓰지 않을 때</h3>
-              <ul>
-                {entry.whenNotToUse.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-            <div class="usage-group">
-              <h3>대신 쓸 것</h3>
-              <dl class="alt-list">
-                {entry.alternatives.map((alt) => (
-                  <div>
-                    <dt>{alt.name}</dt>
-                    <dd>{alt.reason}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </section>
-        </div>
       </div>
 
       <div
@@ -363,11 +363,11 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
             data-size="s"
             data-pg-inspector-toggle
             aria-pressed="true"
-            aria-label="옵션 패널 닫기"
-            title="옵션 패널 열기 · 닫기"
+            aria-label="보조 패널 닫기"
+            title="가이드 · 옵션 패널 열기 · 닫기"
           >
-            <Icon name="sliders" />
-            <span class="opt-btn-label">옵션</span>
+            <Icon name="book" />
+            <span class="opt-btn-label">가이드</span>
           </button>
         </div>
 
@@ -443,7 +443,7 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
 
 <script>
   type TabsEl = HTMLElement & { value?: string };
-  type InspectorTab = "options" | "code" | "guide";
+  type InspectorTab = "guide" | "options" | "code";
 
   const IMPL_KEY = "hkui-site-impl";
   const MENU_W_KEY = "hkui-pg-menu-w";
@@ -602,7 +602,7 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
       inspectorToggle?.setAttribute("aria-pressed", String(mode === "open"));
       inspectorToggle?.setAttribute(
         "aria-label",
-        mode === "open" ? "옵션 패널 닫기" : "옵션 패널 열기",
+        mode === "open" ? "보조 패널 닫기" : "보조 패널 열기",
       );
     };
 
@@ -626,7 +626,7 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
     syncImpl(currentImpl());
     syncOptionConditions();
     syncStandaloneHref();
-    setTab("options");
+    setTab("guide");
     setMenu("closed");
     setInspector(overlayMq.matches ? "closed" : "open");
     iframe?.addEventListener("load", postToPreview, { signal });
@@ -732,14 +732,14 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
           event.preventDefault();
           if (mobileMq.matches) {
             setMenu("closed");
-            setTab("options");
+            setTab("guide");
             setInspector("open");
             return;
           }
           if (root.dataset.inspector === "open") {
             setInspector("closed");
           } else {
-            setTab("options");
+            setTab("guide");
             setInspector("open");
           }
         },
@@ -1004,7 +1004,7 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
     padding: 0.625rem 0.5rem;
   }
 
-  /* 2단: 보조 사이드바 (옵션 / 코드 / 가이드) */
+  /* 2단: 보조 사이드바 (가이드 / 옵션 / 코드) */
   .pg-inspector {
     position: relative;
     flex: 0 0 var(--pg-inspector-w);
