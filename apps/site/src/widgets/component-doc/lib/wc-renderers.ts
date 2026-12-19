@@ -156,6 +156,7 @@ export const RENDERERS: Record<string, (values: Values, context: WcContext) => N
     const node = element("hkui-segmented-control", {
       label: set.label,
       size: item.size,
+      fit: item.fit === "content" ? item.fit : undefined,
       // 줄 폭은 속성이 아니라 CSS로 준다. 태그에 준 폭을 안쪽 묶음이 이어받는다.
       style: item.fullWidth ? "width: 100%" : undefined,
       disabled: item.disabled,

@@ -25,6 +25,8 @@ describe("hkui-chat-thread", () => {
     expect(root.querySelector(":scope > [slot='header']")!.textContent).toBe("상단 안내");
     expect(root.querySelectorAll(".hkui-chat-thread-stream hkui-chat-message")).toHaveLength(2);
     expect(root.querySelector(":scope > [slot='composer']")).not.toBeNull();
+    const viewport = root.querySelector<HTMLElement>(".hkui-chat-thread-viewport")!;
+    expect(getComputedStyle(viewport).getPropertyValue("--_thread-fade-top").trim()).toBe("0px");
     expect(await axeViolations()).toEqual([]);
   });
 

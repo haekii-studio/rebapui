@@ -66,6 +66,7 @@
               [label]="set.label"
               [options]="[...set.options]"
               [size]="values.size"
+              [fit]="values.fit === 'content' ? 'content' : undefined"
               [style.width]="values.fullWidth ? '100%' : null"
               [disabled]="values.disabled"
             />

@@ -44,6 +44,18 @@ describe("hkui-segmented-control", () => {
     expect(host.querySelector<HTMLInputElement>("input[value=list]")!.checked).toBe(true);
   });
 
+  it("fit=content를 주면 각 칸을 내용 폭에 맞춘다", async () => {
+    const [host] = (await mount(
+      `<hkui-segmented-control label="필터" fit="content">
+        <option value="all" selected>전체</option>
+        <option value="pending">승인 대기 항목</option>
+      </hkui-segmented-control>`,
+    )) as [HkuiSegmentedControl];
+    const group = host.querySelector<HTMLElement>(".hkui-segmented-control")!;
+    expect(group.dataset.fit).toBe("content");
+    expect(getComputedStyle(group).gridAutoColumns).toBe("max-content");
+  });
+
   it("접근성 규칙 위반이 없다", async () => {
     await mount(MARKUP);
     expect(await axeViolations()).toEqual([]);

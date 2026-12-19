@@ -66,6 +66,61 @@
     display: none;
   }
 
+  /* 가로 목록이 실제로 넘칠 때만 스크롤 가능한 가장자리를 부드럽게 흐려 숨은 탭이 있음을 알린다. */
+  @keyframes hkui-tabs-fade-inline {
+    0% {
+      --_tabs-fade-start: 0px;
+      --_tabs-fade-end: 2rem;
+    }
+    5%,
+    95% {
+      --_tabs-fade-start: 2rem;
+      --_tabs-fade-end: 2rem;
+    }
+    100% {
+      --_tabs-fade-start: 2rem;
+      --_tabs-fade-end: 0px;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .hkui-tabs:not([data-orientation="vertical"]) > .hkui-tabs-list {
+      animation: hkui-tabs-fade-inline linear both;
+      animation-timeline: scroll(self inline);
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        black var(--_tabs-fade-start),
+        black calc(100% - var(--_tabs-fade-end)),
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        black var(--_tabs-fade-start),
+        black calc(100% - var(--_tabs-fade-end)),
+        transparent 100%
+      );
+    }
+
+    .hkui-tabs:not([data-orientation="vertical"]) > .hkui-tabs-list:dir(rtl) {
+      -webkit-mask-image: linear-gradient(
+        to left,
+        transparent 0,
+        black var(--_tabs-fade-start),
+        black calc(100% - var(--_tabs-fade-end)),
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to left,
+        transparent 0,
+        black var(--_tabs-fade-start),
+        black calc(100% - var(--_tabs-fade-end)),
+        transparent 100%
+      );
+    }
+  }
+
   .hkui-tabs-tab {
     position: relative;
     display: inline-flex;
@@ -279,4 +334,16 @@
       color: GrayText;
     }
   }
+}
+
+@property --_tabs-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --_tabs-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
 }

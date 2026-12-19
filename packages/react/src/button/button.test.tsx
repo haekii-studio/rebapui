@@ -72,6 +72,29 @@ describe("Button", () => {
     expect(link.getAttribute("aria-disabled")).toBe("true");
   });
 
+  it("render로 넘긴 요소에 버튼 속성과 아이콘 전용 표시를 입혀 중첩 없이 그린다", async () => {
+    const { container } = await render(
+      <>
+        <Button render={<a href="/docs" className="custom-link" />} variant="outlined" size="s">
+          문서로 이동
+        </Button>
+        <Button render={<a href="/back" />} aria-label="뒤로" disabled>
+          <svg aria-hidden="true" />
+        </Button>
+      </>,
+    );
+    const [first, second] = container.querySelectorAll("a");
+    expect(container.querySelector("button")).toBeNull();
+    expect(first.className).toContain("hkui-button");
+    expect(first.className).toContain("custom-link");
+    expect(first.dataset.variant).toBe("outlined");
+    expect(first.dataset.size).toBe("s");
+    expect(first.textContent).toBe("문서로 이동");
+    expect(second.dataset.iconOnly).toBe("");
+    expect(second.getAttribute("aria-disabled")).toBe("true");
+    expect(second.tabIndex).toBe(-1);
+  });
+
   it("디자인 시스템 CSS가 적용되고 접근성 규칙을 어기지 않는다", async () => {
     const { container } = await render(<Button>저장</Button>);
     const button = container.querySelector("button")!;

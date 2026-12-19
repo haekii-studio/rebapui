@@ -28,6 +28,7 @@ export const SEGMENT_SETS = {
 /** 세그먼트 컨트롤 예시 하나의 값. 조작 이름과 같다. */
 export interface SegmentedControlValues {
   size: Contract["segmentedControl"]["size"];
+  fit: Contract["segmentedControl"]["fit"];
   /** 줄 폭을 채운다. 속성이 아니라 CSS width로 준다 */
   fullWidth: boolean;
   disabled: boolean;
@@ -39,6 +40,7 @@ export const SEGMENTED_CONTROL_SANDBOX: SandboxSpec = {
   controls: [
     ...contractControls(contract.segmentedControl, {
       size: SIZE_LABEL,
+      fit: { label: "칸 폭", values: { equal: "균등", content: "내용 맞춤" } },
     }),
     { kind: "flag", name: "fullWidth", label: "전체 너비", group: "모양" },
     {

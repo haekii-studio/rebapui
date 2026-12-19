@@ -161,6 +161,7 @@ export const RENDERERS: Record<string, (values: Values, context: ReactContext) =
         label={set.label}
         options={[...set.options]}
         size={item.size}
+        fit={item.fit === "content" ? item.fit : undefined}
         style={item.fullWidth ? { width: "100%" } : undefined}
         disabled={item.disabled}
       />

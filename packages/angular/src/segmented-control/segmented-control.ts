@@ -32,6 +32,7 @@ let nextId = 0;
       [attr.aria-label]="label()"
       [attr.aria-disabled]="disabled() ? 'true' : null"
       [attr.data-size]="size() ?? null"
+      [attr.data-fit]="fit() ?? null"
     >
       @for (option of options(); track option.value) {
         <label>
@@ -62,6 +63,11 @@ export class HkuiSegmentedControl {
    * @default "m"
    */
   readonly size = input<SegmentedControlContract["size"]>();
+  /**
+   * 칸 폭 맞추기. equal은 모든 칸을 같은 폭으로, content는 각 칸 내용 길이에 맞춘다
+   * @default "equal"
+   */
+  readonly fit = input<SegmentedControlContract["fit"]>();
   /** 묶음 전체 비활성 */
   readonly disabled = input(false, { transform: booleanAttribute });
 

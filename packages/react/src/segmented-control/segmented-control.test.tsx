@@ -35,6 +35,15 @@ describe("SegmentedControl", () => {
     expect(container.querySelectorAll<HTMLInputElement>("input")[1].checked).toBe(true);
   });
 
+  it("fit=content를 주면 data-fit=content와 max-content 열 폭이 적용된다", async () => {
+    const { container } = await render(
+      <SegmentedControl options={OPTIONS} label="보기" fit="content" />,
+    );
+    const group = container.querySelector<HTMLElement>(".hkui-segmented-control")!;
+    expect(group.dataset.fit).toBe("content");
+    expect(getComputedStyle(group).gridAutoColumns).toBe("max-content");
+  });
+
   it("접근성 규칙을 어기지 않는다", async () => {
     const { container } = await render(<SegmentedControl options={OPTIONS} label="보기" />);
     expect((await axe.run(container)).violations).toEqual([]);

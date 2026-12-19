@@ -23,9 +23,10 @@
 | 5    | `tokens/scale.css`        | `theme`      | 배율(`data-hkui-scale`)과 배수(`--hkui-sys-scale-*`)·여백·글자·그림자 눈금       |
 | 6    | `base/web-components.css` | `base`       | 웹 컴포넌트 태그 자신의 배치(`display: contents`)                                |
 | 7    | `base/icons.css`          | `base`       | 방향이 있는 아이콘(`svg[data-flip-rtl]`)의 RTL 좌우 뒤집기                       |
-| 8    | `components/<slug>.css`   | `components` | 개별 컴포넌트 스타일 (예: `components/button.css`)                               |
-| 9    | `tokens/material.css`     | `components` | 재질(테마 자동 추종과 컴포넌트 개별 `data-material` 덮어쓰기)                    |
-| 10   | `utilities/cloak.css`     | `utilities`  | 등록 전 웹 컴포넌트를 가리는 `.hkui-cloak`                                       |
+| 8    | `base/selection.css`      | `base`       | 글 선택 영역(`::selection`)과 입력 커서(`caret-color`)의 브랜드 토큰 기본 색     |
+| 9    | `components/<slug>.css`   | `components` | 개별 컴포넌트 스타일 (예: `components/button.css`)                               |
+| 10   | `tokens/material.css`     | `components` | 재질(테마 자동 추종과 컴포넌트 개별 `data-material` 덮어쓰기)                    |
+| 11   | `utilities/cloak.css`     | `utilities`  | 등록 전 웹 컴포넌트를 가리는 `.hkui-cloak`                                       |
 
 ## 2. 토큰 층과 참조 순서
 

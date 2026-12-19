@@ -1,0 +1,16 @@
+/*
+ * 글 선택 영역과 입력 커서의 기본 색. 테마의 브랜드 색 토큰을 따른다.
+ * @layer base에 두므로 쓰는 쪽 앱이나 유틸리티에서 쉽게 덮어쓸 수 있다.
+ *
+ * 들어가는 레이어: base
+ */
+@layer base {
+  ::selection {
+    background-color: var(--hkui-sys-color-brand-fill-normal);
+    color: var(--hkui-sys-color-brand-on-normal);
+  }
+
+  :where(input, textarea, [contenteditable]) {
+    caret-color: var(--hkui-sys-color-brand-fill-loud);
+  }
+}

@@ -29,6 +29,11 @@ export interface SegmentedControlProps {
    * @default "m"
    */
   size?: SegmentedControlContract["size"];
+  /**
+   * 칸 폭 맞추기. equal은 모든 칸을 같은 폭으로, content는 각 칸 내용 길이에 맞춘다
+   * @default "equal"
+   */
+  fit?: SegmentedControlContract["fit"];
   /** 묶음 전체 비활성 */
   disabled?: boolean;
   /** 바깥에서 더할 클래스 */
@@ -49,6 +54,7 @@ export function SegmentedControl({
   onValueChange,
   name,
   size,
+  fit,
   disabled = false,
   className,
   style,
@@ -65,6 +71,7 @@ export function SegmentedControl({
       aria-label={label}
       aria-disabled={disabled ? true : undefined}
       data-size={size}
+      data-fit={fit}
     >
       {options.map((option) => (
         <label key={option.value}>

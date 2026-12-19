@@ -35,7 +35,9 @@
  * 행(tr)의 data-selected나 aria-selected="true"는 고른 행을 강조한다.
  *
  * 감싸는 .hkui-table-scroll은 표가 담는 칸보다 넓으면 가로로 스크롤한다. 머리 줄 고정은 가장 가까운 스크롤 상자를
- * 기준으로 하므로, 감싸는 상자를 쓰면 그 상자에 max-height를 주어 상자 안에서 고정한다. 감싸지 않으면 페이지를 기준으로 고정한다.
+ * 기준으로 하므로, data-sticky-header가 켜진 표를 감싼 상자에는 기본 max-height(min(70dvh, 45rem))를 두어
+ * 추가 스타일 없이도 상자 안에서 머리 줄이 고정된다. 다른 높이가 필요하면 감싸는 상자의 max-height로 덮어쓴다.
+ * 감싸지 않으면 페이지를 기준으로 고정한다.
  * 칸 경계는 칸마다 그려 머리 줄이 고정된 채 스크롤해도 아래 선이 따라온다.
  *
  * 정렬: 정렬할 수 있는 열의 머리 칸에 .hkui-table-sort 버튼을 두고, 머리 칸 aria-sort 값(ascending · descending · none)이 화살표를 정한다.
@@ -53,6 +55,12 @@
     max-width: 100%;
     overflow-x: auto;
     border-radius: var(--hkui-sys-radius-s);
+  }
+
+  /* 가로 스크롤 상자는 세로 스크롤 컨테이너가 되므로, 머리 줄 고정이 켜지면 기본 최대 높이를 두어 상자 안에서 고정되게 한다. */
+  .hkui-table-scroll:has(> .hkui-table[data-sticky-header]) {
+    overflow-y: auto;
+    max-height: min(70dvh, 45rem);
   }
 
   .hkui-table-scroll:focus-visible {

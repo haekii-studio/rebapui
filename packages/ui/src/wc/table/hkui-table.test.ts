@@ -35,6 +35,7 @@ describe("hkui-table", () => {
     expect(table.dataset.size).toBe("s");
     expect(table.hasAttribute("data-striped")).toBe(true);
     expect(table.hasAttribute("data-sticky-header")).toBe(true);
+    expect(getComputedStyle(host).maxHeight).not.toBe("none");
     expect(getComputedStyle(table.querySelector("th")!).position).toBe("sticky");
   });
 

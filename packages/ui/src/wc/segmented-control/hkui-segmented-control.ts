@@ -28,6 +28,7 @@ interface Choice {
  * @attr name - 라디오 이름. 없으면 자동으로 정한다
  * @attr value - 고른 값
  * @attr size - 크기
+ * @attr fit - 칸 폭 맞추기(equal · content)
  * @attr disabled - 묶음 전체 비활성
  * @fires change - 고른 값이 바뀔 때(브라우저 라디오 이벤트)
  */
@@ -37,6 +38,7 @@ export class HkuiSegmentedControl extends HkuiElement {
   @property() name = `hkui-segmented-${++nextId}`;
   @property({ reflect: true }) value?: string;
   @property({ reflect: true }) size?: string;
+  @property({ reflect: true }) fit?: string;
   @property({ type: Boolean, reflect: true }) disabled = false;
 
   private choices: Choice[] = [];
@@ -71,6 +73,7 @@ export class HkuiSegmentedControl extends HkuiElement {
       aria-label=${this.label ?? nothing}
       aria-disabled=${this.disabled ? "true" : nothing}
       data-size=${this.size ?? nothing}
+      data-fit=${this.fit ?? nothing}
     >
       ${this.choices.map(
         (choice) =>

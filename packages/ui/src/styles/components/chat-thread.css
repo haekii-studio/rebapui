@@ -61,27 +61,42 @@
     box-sizing: border-box;
   }
 
-  /* 스크롤 영역. 위쪽 가장자리만 옅게 가려 헤더 아래로 자연스럽게 스며들게 한다. */
+  /* 스크롤 영역. 맨 위(scrollTop 0)에서는 첫 메시지를 가리지 않고, 아래로 스크롤한 상태에서만 위쪽 가장자리를 흐린다. */
   .hkui-chat-thread-viewport {
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: var(--hkui-sys-space-l) var(--hkui-sys-space-l) var(--hkui-sys-space-xl);
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent 0,
-      rgb(0 0 0 / 35%) 6px,
-      black 20px,
-      black 100%
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      transparent 0,
-      rgb(0 0 0 / 35%) 6px,
-      black 20px,
-      black 100%
-    );
+  }
+
+  @keyframes hkui-chat-thread-top-fade {
+    from {
+      --_thread-fade-top: 0px;
+    }
+    to {
+      --_thread-fade-top: 20px;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .hkui-chat-thread-viewport {
+      animation: hkui-chat-thread-top-fade linear both;
+      animation-timeline: scroll(self block);
+      animation-range: 0px 24px;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0,
+        black var(--_thread-fade-top),
+        black 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0,
+        black var(--_thread-fade-top),
+        black 100%
+      );
+    }
   }
 
   .hkui-chat-thread-stream {
@@ -139,4 +154,10 @@
       padding-inline: var(--hkui-sys-space-m);
     }
   }
+}
+
+@property --_thread-fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
 }

@@ -4,10 +4,12 @@ import {
   useCallback,
   type AnchorHTMLAttributes,
   type ButtonHTMLAttributes,
+  type MouseEvent,
+  type ReactElement,
   type ReactNode,
   type Ref,
 } from "react";
-import { assignRef } from "../shared/merge-props.js";
+import { assignRef, mergeProps, renderWithElement } from "../shared/merge-props.js";
 
 type ButtonContract = Contract["button"];
 
@@ -55,6 +57,8 @@ export interface ButtonProps extends Omit<
   href?: string;
   /** 링크로 그릴 때 a에 그대로 옮길 속성(target·rel 등) */
   linkProps?: Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "className" | "color">;
+  /** 라우터 링크처럼 다른 요소로 그린다. 예: render={<Link to="/schedule" />} */
+  render?: ReactElement;
   /** 바깥에서 더할 클래스 */
   className?: string;
   children?: ReactNode;
@@ -97,6 +101,7 @@ export function Button({
   end,
   href,
   linkProps,
+  render,
   className,
   type = "button",
   disabled = false,
@@ -120,6 +125,28 @@ export function Button({
       {end !== undefined && <span slot="end">{end}</span>}
     </>
   );
+
+  // 라우터 링크처럼 다른 요소로 그릴 때는 버튼 속성과 내용을 그 요소에 합친다.
+  if (render !== undefined) {
+    const { onClick, tabIndex, ...otherRest } = rest;
+    const own: Record<string, unknown> = {
+      ...shared,
+      "data-loading": loading ? "" : undefined,
+      "aria-busy": loading ? true : undefined,
+      "aria-disabled": disabled ? true : undefined,
+      tabIndex: disabled ? -1 : tabIndex,
+      onClick: disabled
+        ? (event: MouseEvent) => {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        : onClick,
+      children: content,
+    };
+    // renderWithElement는 ref 값을 읽지 않고 대상 요소의 ref와 composeRefs로 합쳐 넘길 뿐이다.
+    // eslint-disable-next-line react-hooks/refs
+    return renderWithElement(render, { ...mergeProps(otherRest, own), ref: elementRef });
+  }
 
   // 링크는 a로 그린다. 비활성 링크는 href를 빼고 aria-disabled로 알린다.
   if (href !== undefined) {
