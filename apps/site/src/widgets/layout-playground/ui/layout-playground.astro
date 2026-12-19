@@ -1,12 +1,10 @@
 ---
-// 전체 화면(100dvh) 레이아웃 플레이그라운드(ADR 0058 · 0059).
-// 모든 레이아웃이 동일한 단일 상단 바를 쓰고, 왼쪽 2단 사이드바(1단 레이아웃 목록 + 2단 옵션·코드·가이드 보조 패널)에서
-// 레이아웃 전환·옵션 조합·코드·가이드를 다루며, 오른쪽 빗금 무대에서 독립 iframe 순수 선 미리보기를 확인한다.
+// 사이트 공통 헤더 아래 남은 뷰포트를 채우는 레이아웃 플레이그라운드(ADR 0058 · 0059).
+// 왼쪽 2단 사이드바(1단 레이아웃 목록 + 2단 옵션·코드·가이드 보조 패널)에서 레이아웃과 옵션을 고르고,
+// 오른쪽 캔버스 열 상단 툴바(데스크톱·모바일 전환, 옵션 패널, 초기화, 새 탭) 아래 독립 iframe 미리보기를 확인한다.
 import type { LayoutEntry } from "@/entities/layout";
 import { LAYOUT_GROUPS, LAYOUTS } from "@/shared/config/layouts";
-import { VISIBLE_SITE_SECTIONS } from "@/shared/config/site-nav";
-import { THEME } from "@/shared/config/theme";
-import { BrandFox, CodeBlock, Icon } from "@/shared/ui";
+import { CodeBlock, Icon } from "@/shared/ui";
 
 interface Props {
   entry: LayoutEntry;
@@ -51,135 +49,6 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
   data-initial-scene={firstScene.id}
   data-initial-options={JSON.stringify(initialOptions)}
 >
-  <header class="pg-bar">
-    <div class="pg-bar-start">
-      <button
-        type="button"
-        class="hkui-button pg-icon-btn pg-menu-toggle"
-        data-variant="plain"
-        data-size="s"
-        data-icon-only
-        data-pg-menu-toggle
-        aria-expanded="false"
-        aria-label="레이아웃 목록 열기"
-        title="레이아웃 목록"
-      >
-        <Icon name="menu" />
-      </button>
-
-      <a class="pg-brand" href="/" aria-label="Haekii UI 첫 화면">
-        <BrandFox size="header" idPrefix="pg-fox" />
-        <span class="pg-brand-name">Haekii UI</span>
-      </a>
-
-      <nav class="pg-site-nav" aria-label="주요">
-        {VISIBLE_SITE_SECTIONS.map((item) => (
-          <a href={item.href} aria-current={item.label === "Layouts" ? "true" : undefined}>
-            {item.label}
-          </a>
-        ))}
-      </nav>
-    </div>
-
-    <div class="pg-bar-center">
-      <div class="vp-switch" role="group" aria-label="화면 크기">
-        <button
-          type="button"
-          class="vp-btn"
-          data-pg-vp="desktop"
-          aria-pressed="true"
-          title="데스크톱 전체 화면"
-        >
-          <Icon name="monitor" size={16} />
-          <span class="vp-label">데스크톱</span>
-        </button>
-        <button
-          type="button"
-          class="vp-btn"
-          data-pg-vp="mobile"
-          aria-pressed="false"
-          title="모바일 (390px)"
-        >
-          <Icon name="smartphone" size={16} />
-          <span class="vp-label">모바일</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="pg-bar-end">
-      <button
-        type="button"
-        class="hkui-button pg-inspector-btn"
-        data-variant="plain"
-        data-size="s"
-        data-pg-inspector-toggle
-        aria-pressed="true"
-        aria-label="옵션 패널 닫기"
-        title="옵션 패널 열기 · 닫기"
-      >
-        <Icon name="sliders" />
-        <span class="opt-btn-label">옵션</span>
-      </button>
-
-      <select
-        class="hkui-select pg-select pg-theme-select"
-        data-size="s"
-        aria-label="테마 선택"
-        data-pg-theme
-      >
-        {THEME.options.map((option) => (
-          <option value={option.value}>{option.label}</option>
-        ))}
-      </select>
-
-      <button
-        type="button"
-        class="hkui-button pg-icon-btn"
-        data-variant="plain"
-        data-size="s"
-        data-icon-only
-        data-pg-scheme
-        aria-label="컬러 스킴 전환"
-        title="라이트 · 다크 전환"
-      >
-        <span class="scheme-icon-light" aria-hidden="true">
-          <Icon name="sun" />
-        </span>
-        <span class="scheme-icon-dark" aria-hidden="true">
-          <Icon name="moon" />
-        </span>
-      </button>
-
-      <button
-        type="button"
-        class="hkui-button pg-icon-btn"
-        data-variant="plain"
-        data-size="s"
-        data-icon-only
-        data-pg-reload
-        aria-label="미리보기 초기화"
-        title="미리보기 초기화"
-      >
-        <Icon name="refresh" />
-      </button>
-
-      <a
-        class="hkui-button pg-icon-btn"
-        data-variant="plain"
-        data-size="s"
-        data-icon-only
-        href={initialIframeSrc}
-        target="_blank"
-        rel="noopener"
-        data-pg-standalone
-        aria-label="새 탭에서 전체 화면 열기"
-        title="새 탭에서 전체 화면 열기"
-      >
-        <Icon name="external-link" />
-      </a>
-    </div>
-  </header>
-
   <div class="pg-workspace">
     <!-- 1단: 레이아웃 목록 사이드바 -->
     <aside class="pg-menu" data-pg-menu aria-label="레이아웃 목록">
@@ -469,17 +338,106 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
     <!-- 중간·좁은 화면 오버레이 바깥 클릭 영역 -->
     <div class="pg-backdrop" data-pg-backdrop aria-hidden="true"></div>
 
-    <!-- 오른쪽 전체 높이 실시간 프리뷰 캔버스 -->
-    <main class="pg-stage" aria-label={`${entry.label} 실시간 미리보기`}>
-      <div class="pg-frame-shell">
-        <iframe
-          class="pg-iframe"
-          src={initialIframeSrc}
-          title={`${entry.name} 실시간 미리보기`}
-          data-pg-iframe
-        ></iframe>
+    <!-- 오른쪽 캔버스 열: 상단 플레이그라운드 툴바 + 하단 실시간 프리뷰 무대 -->
+    <section class="pg-canvas" aria-label={`${entry.label} 실시간 미리보기`}>
+      <div class="pg-stage-bar" role="toolbar" aria-label="미리보기 도구">
+        <div class="pg-bar-start">
+          <button
+            type="button"
+            class="hkui-button pg-icon-btn pg-menu-toggle"
+            data-variant="plain"
+            data-size="s"
+            data-icon-only
+            data-pg-menu-toggle
+            aria-expanded="false"
+            aria-label="레이아웃 목록 열기"
+            title="레이아웃 목록"
+          >
+            <Icon name="menu" />
+          </button>
+
+          <button
+            type="button"
+            class="hkui-button pg-inspector-btn"
+            data-variant="plain"
+            data-size="s"
+            data-pg-inspector-toggle
+            aria-pressed="true"
+            aria-label="옵션 패널 닫기"
+            title="옵션 패널 열기 · 닫기"
+          >
+            <Icon name="sliders" />
+            <span class="opt-btn-label">옵션</span>
+          </button>
+        </div>
+
+        <div class="pg-bar-center">
+          <div class="vp-switch" role="group" aria-label="화면 크기">
+            <button
+              type="button"
+              class="vp-btn"
+              data-pg-vp="desktop"
+              aria-pressed="true"
+              title="데스크톱 전체 화면"
+            >
+              <Icon name="monitor" size={16} />
+              <span class="vp-label">데스크톱</span>
+            </button>
+            <button
+              type="button"
+              class="vp-btn"
+              data-pg-vp="mobile"
+              aria-pressed="false"
+              title="모바일 (390px)"
+            >
+              <Icon name="smartphone" size={16} />
+              <span class="vp-label">모바일</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pg-bar-end">
+          <button
+            type="button"
+            class="hkui-button pg-icon-btn"
+            data-variant="plain"
+            data-size="s"
+            data-icon-only
+            data-pg-reload
+            aria-label="미리보기 초기화"
+            title="미리보기 초기화"
+          >
+            <Icon name="refresh" />
+          </button>
+
+          <a
+            class="hkui-button pg-icon-btn"
+            data-variant="plain"
+            data-size="s"
+            data-icon-only
+            href={initialIframeSrc}
+            target="_blank"
+            rel="noopener"
+            data-pg-standalone
+            aria-label="새 탭에서 전체 화면 열기"
+            title="새 탭에서 전체 화면 열기"
+          >
+            <Icon name="external-link" />
+          </a>
+        </div>
       </div>
-    </main>
+
+      <div class="pg-stage">
+        <div class="pg-frame-shell">
+          <iframe
+            class="pg-iframe"
+            src={initialIframeSrc}
+            title={`${entry.name} 실시간 미리보기`}
+            data-pg-iframe
+          ></iframe>
+        </div>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -488,8 +446,6 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
   type InspectorTab = "options" | "code" | "guide";
 
   const IMPL_KEY = "hkui-site-impl";
-  const THEME_KEY = "hkui-site-theme";
-  const SCHEME_KEY = "hkui-site-color-scheme";
   const MENU_W_KEY = "hkui-pg-menu-w";
   const INSPECTOR_W_KEY = "hkui-pg-inspector-w";
 
@@ -505,10 +461,14 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
   } as const;
 
   let controller: AbortController | null = null;
+  let rootObserver: MutationObserver | null = null;
 
-  const isDarkNow = () => {
+  const currentTheme = () => document.documentElement.dataset.hkuiTheme ?? "modern";
+
+  const currentScheme = () => {
     const scheme = document.documentElement.dataset.hkuiColorScheme;
-    return scheme ? scheme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    if (scheme === "dark" || scheme === "light") return scheme;
+    return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   };
 
   const currentImpl = () => {
@@ -528,16 +488,16 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
     if (!root) return;
     root.dataset.bound = "";
     controller?.abort();
+    rootObserver?.disconnect();
     controller = new AbortController();
     const { signal } = controller;
 
     const overlayMq = matchMedia("(max-width: 63.99rem)");
     const mobileMq = matchMedia("(max-width: 47.99rem)");
+    const darkMq = matchMedia("(prefers-color-scheme: dark)");
     const currentSlug = root.dataset.currentSlug ?? "";
     const previewBase = root.dataset.previewBase ?? "";
     const iframe = root.querySelector<HTMLIFrameElement>("[data-pg-iframe]");
-    const themeSelect = root.querySelector<HTMLSelectElement>("[data-pg-theme]");
-    const schemeBtn = root.querySelector<HTMLButtonElement>("[data-pg-scheme]");
     const reloadBtn = root.querySelector<HTMLButtonElement>("[data-pg-reload]");
     const standaloneLink = root.querySelector<HTMLAnchorElement>("[data-pg-standalone]");
     const menuToggle = root.querySelector<HTMLButtonElement>("[data-pg-menu-toggle]");
@@ -569,8 +529,8 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
     const state = {
       scene: root.dataset.initialScene ?? "",
       options: { ...initialOptions },
-      theme: document.documentElement.dataset.hkuiTheme ?? "modern",
-      scheme: isDarkNow() ? "dark" : "light",
+      theme: currentTheme(),
+      scheme: currentScheme(),
     };
 
     const previewUrl = () => {
@@ -611,13 +571,22 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
       );
     };
 
-    const syncSchemeUi = () => {
-      root.dataset.previewScheme = state.scheme;
-      schemeBtn?.setAttribute(
-        "aria-label",
-        state.scheme === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환",
-      );
+    // 사이트 공통 헤더에서 테마·컬러 스킴을 바꾸면 미리보기 iframe에도 즉시 반영한다.
+    const syncSiteAppearance = () => {
+      const nextTheme = currentTheme();
+      const nextScheme = currentScheme();
+      if (nextTheme === state.theme && nextScheme === state.scheme) return;
+      state.theme = nextTheme;
+      state.scheme = nextScheme;
+      postToPreview();
     };
+
+    rootObserver = new MutationObserver(syncSiteAppearance);
+    rootObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-hkui-theme", "data-hkui-color-scheme"],
+    });
+    darkMq.addEventListener("change", syncSiteAppearance, { signal });
 
     const setMenu = (mode: "open" | "closed") => {
       root.dataset.menu = mode;
@@ -654,8 +623,6 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
     };
 
     // 초기 상태 반영 (< 64rem에서는 프리뷰를 가리지 않도록 보조 패널을 닫아 둔다)
-    if (themeSelect) themeSelect.value = state.theme;
-    syncSchemeUi();
     syncImpl(currentImpl());
     syncOptionConditions();
     syncStandaloneHref();
@@ -663,41 +630,6 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
     setMenu("closed");
     setInspector(overlayMq.matches ? "closed" : "open");
     iframe?.addEventListener("load", postToPreview, { signal });
-
-    // 테마 전환 (플레이그라운드와 사이트 루트·미리보기 동시 반영)
-    themeSelect?.addEventListener(
-      "change",
-      () => {
-        state.theme = themeSelect.value;
-        if (state.theme === "modern") delete document.documentElement.dataset.hkuiTheme;
-        else document.documentElement.dataset.hkuiTheme = state.theme;
-        try {
-          if (state.theme === "modern") localStorage.removeItem(THEME_KEY);
-          else localStorage.setItem(THEME_KEY, state.theme);
-        } catch {
-          // ignore
-        }
-        postToPreview();
-      },
-      { signal },
-    );
-
-    // 라이트/다크 전환
-    schemeBtn?.addEventListener(
-      "click",
-      () => {
-        state.scheme = state.scheme === "dark" ? "light" : "dark";
-        document.documentElement.dataset.hkuiColorScheme = state.scheme;
-        try {
-          localStorage.setItem(SCHEME_KEY, state.scheme);
-        } catch {
-          // ignore
-        }
-        syncSchemeUi();
-        postToPreview();
-      },
-      { signal },
-    );
 
     // 뷰포트 전환 (데스크톱 ↔ 모바일)
     for (const btn of vpButtons) {
@@ -989,6 +921,8 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
   document.addEventListener("astro:before-swap", () => {
     controller?.abort();
     controller = null;
+    rootObserver?.disconnect();
+    rootObserver = null;
   });
 </script>
 
@@ -997,9 +931,11 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
     --pg-menu-w: 15rem;
     --pg-inspector-w: 24rem;
 
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
-    height: 100dvh;
+    height: 100%;
     width: 100%;
     overflow: hidden;
     background: var(--hkui-sys-color-surface-lowered);
@@ -1019,155 +955,7 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
     transition: none;
   }
 
-  /* ---------- 단일 상단 플레이그라운드 툴바 ---------- */
-  .pg-bar {
-    flex: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 0.75rem;
-    min-height: 3.125rem;
-    padding: 0.375rem 0.75rem;
-    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-    background: var(--hkui-sys-color-surface-default);
-    z-index: 20;
-  }
-
-  .pg-bar-start,
-  .pg-bar-center,
-  .pg-bar-end {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    min-width: 0;
-  }
-
-  .pg-menu-toggle {
-    display: none;
-  }
-
-  .pg-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4375rem;
-    padding: 0.25rem 0.5rem 0.25rem 0.25rem;
-    border-radius: var(--hkui-sys-radius-m);
-    color: var(--hkui-sys-color-text-normal);
-    font-family: var(--site-font-brand);
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    line-height: 1;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .pg-brand:hover {
-    background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 6%, transparent);
-  }
-
-  .pg-site-nav {
-    display: flex;
-    align-items: center;
-    gap: 0.125rem;
-    margin-inline-start: 0.25rem;
-    padding-inline-start: 0.5rem;
-    border-inline-start: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-  }
-
-  .pg-site-nav a {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.3125rem 0.625rem;
-    border-radius: var(--hkui-sys-radius-m);
-    corner-shape: var(--hkui-sys-corner-box);
-    font-size: 0.8125rem;
-    font-weight: 500;
-    color: var(--hkui-sys-color-text-quiet);
-    text-decoration: none;
-    white-space: nowrap;
-    transition:
-      background-color 140ms ease,
-      color 140ms ease;
-  }
-
-  .pg-site-nav a:hover {
-    background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 5%, transparent);
-    color: var(--hkui-sys-color-text-normal);
-  }
-
-  .pg-site-nav a[aria-current="true"] {
-    color: var(--hkui-sys-color-text-normal);
-    font-weight: 600;
-  }
-
-  .pg-select {
-    width: auto;
-    max-width: 11rem;
-  }
-
-  .pg-icon-btn :global(svg),
-  .pg-inspector-btn :global(svg) {
-    width: 1rem;
-    height: 1rem;
-  }
-
-  .pg-inspector-btn[aria-pressed="true"] {
-    background: var(--hkui-sys-color-brand-fill-quiet);
-    color: var(--hkui-sys-color-brand-on-quiet);
-  }
-
-  .playground[data-preview-scheme="dark"] .scheme-icon-dark,
-  .playground:not([data-preview-scheme="dark"]) .scheme-icon-light {
-    display: none;
-  }
-
-  .vp-switch {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px;
-    gap: 2px;
-    border-radius: var(--hkui-sys-radius-field);
-    corner-shape: var(--hkui-sys-corner-field);
-    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-    background: var(--hkui-sys-color-surface-lowered);
-  }
-
-  .vp-btn {
-    appearance: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3125rem;
-    padding: 0.25rem 0.5625rem;
-    border: 0;
-    border-radius: calc(var(--hkui-sys-radius-field) - 2px);
-    background: transparent;
-    color: var(--hkui-sys-color-text-quiet);
-    font: inherit;
-    font-size: 0.75rem;
-    font-weight: 500;
-    cursor: pointer;
-    white-space: nowrap;
-    transition:
-      background-color 140ms ease,
-      color 140ms ease;
-  }
-
-  .vp-btn:hover {
-    color: var(--hkui-sys-color-text-normal);
-  }
-
-  .vp-btn[aria-pressed="true"] {
-    background: var(--hkui-sys-color-surface-default);
-    color: var(--hkui-sys-color-text-normal);
-    font-weight: 600;
-    box-shadow: var(--hkui-sys-shadow-s);
-  }
-
-  /* ---------- 작업 공간: 1단 레이아웃 목록 + 2단 보조 패널 + 오른쪽 프리뷰 무대 ---------- */
+  /* ---------- 작업 공간: 1단 레이아웃 목록 + 2단 보조 패널 + 오른쪽 캔버스 열 ---------- */
   .pg-workspace {
     flex: 1 1 auto;
     display: flex;
@@ -1329,7 +1117,6 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
 
   .inspector-tab:focus-visible,
   .opt-choice:focus-visible,
-  .pg-site-nav a:focus-visible,
   .vp-btn:focus-visible {
     outline: var(--hkui-sys-focus-ring);
     outline-offset: -2px;
@@ -1614,7 +1401,113 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
     z-index: 14;
   }
 
-  /* ---------- 오른쪽 빗금 프리뷰 무대: 제어 패널과 여백을 둔 박스 프레임 ↔ 모바일 390px 프레임 ---------- */
+  /* ---------- 오른쪽 캔버스 열: 상단 도구 바 + 하단 빗금 프리뷰 무대 ---------- */
+  .pg-canvas {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+    container-name: pg-canvas;
+  }
+
+  .pg-stage-bar {
+    flex: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.3125rem 0.75rem;
+    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    background: var(--hkui-sys-color-surface-default);
+  }
+
+  .pg-bar-start,
+  .pg-bar-center,
+  .pg-bar-end {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-width: 0;
+  }
+
+  .pg-bar-center {
+    justify-content: center;
+  }
+
+  .pg-bar-end {
+    justify-content: flex-end;
+  }
+
+  .pg-menu-toggle {
+    display: none;
+  }
+
+  .pg-icon-btn :global(svg),
+  .pg-inspector-btn :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .pg-inspector-btn[aria-pressed="true"] {
+    background: var(--hkui-sys-color-brand-fill-quiet);
+    color: var(--hkui-sys-color-brand-on-quiet);
+  }
+
+  .vp-switch {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    gap: 2px;
+    border-radius: var(--hkui-sys-radius-field);
+    corner-shape: var(--hkui-sys-corner-field);
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    background: var(--hkui-sys-color-surface-lowered);
+  }
+
+  .vp-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3125rem;
+    padding: 0.25rem 0.5625rem;
+    border: 0;
+    border-radius: calc(var(--hkui-sys-radius-field) - 2px);
+    background: transparent;
+    color: var(--hkui-sys-color-text-quiet);
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .vp-btn:hover {
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .vp-btn[aria-pressed="true"] {
+    background: var(--hkui-sys-color-surface-default);
+    color: var(--hkui-sys-color-text-normal);
+    font-weight: 600;
+    box-shadow: var(--hkui-sys-shadow-s);
+  }
+
+  @container pg-canvas (max-width: 28rem) {
+    .vp-label,
+    .opt-btn-label {
+      display: none;
+    }
+  }
+
+  /* 빗금 프리뷰 무대: 데스크톱·모바일 모두 직각(0) 프레임 */
   .pg-stage {
     flex: 1 1 auto;
     min-width: 0;
@@ -1646,15 +1539,13 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
     transition:
       width 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
       height 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      border-radius 220ms ease,
       box-shadow 220ms ease;
   }
 
   .playground[data-viewport="mobile"] .pg-frame-shell {
     width: min(390px, 100%);
     height: min(820px, 100%);
-    border-radius: 1.5rem;
-    corner-shape: var(--hkui-sys-corner-box);
+    border-radius: 0;
     box-shadow: var(--hkui-sys-shadow-l);
   }
 
@@ -1666,12 +1557,8 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
     background: var(--hkui-sys-color-surface-default);
   }
 
-  /* ---------- 중간 화면 (< 64rem): 사이트 탐색 숨김 · 보조 패널 오버레이 ---------- */
+  /* ---------- 중간 화면 (< 64rem): 보조 패널 오버레이 ---------- */
   @media (max-width: 63.99rem) {
-    .pg-site-nav {
-      display: none;
-    }
-
     .pg-inspector {
       position: absolute;
       inset-block: 0;
@@ -1688,7 +1575,7 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
 
   /* ---------- 좁은 화면 (< 48rem): 1단 목록도 오버레이 전환 ---------- */
   @media (max-width: 47.99rem) {
-    .pg-bar {
+    .pg-stage-bar {
       padding-inline: 0.5rem;
       gap: 0.375rem;
     }
@@ -1704,7 +1591,6 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
     }
 
     .vp-label,
-    .pg-theme-select,
     .opt-btn-label {
       display: none;
     }
@@ -1742,21 +1628,9 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
     }
   }
 
-  @media (width >= 72rem) {
-    .pg-bar {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    }
-
-    .pg-bar-end {
-      justify-content: flex-end;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .pg-stage,
     .pg-frame-shell,
-    .pg-site-nav a,
     .vp-btn,
     .inspector-tab,
     .opt-choice {

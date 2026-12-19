@@ -1,5 +1,5 @@
 ---
-import BaseLayout from "@/app/layouts/base-layout.astro";
+import SiteShell from "@/app/shell/site-shell.astro";
 import { LAYOUT_ENTRIES } from "@/entities/layout";
 import { LAYOUTS, type LayoutSlug } from "@/shared/config/layouts";
 import { LayoutDetailView } from "@/views/layouts-detail";
@@ -19,6 +19,6 @@ const { slug } = Astro.props;
 const entry = LAYOUT_ENTRIES[slug];
 ---
 
-<BaseLayout title={`${entry.name} · Haekii UI`}>
+<SiteShell title={entry.name} nav={false} flush>
   <LayoutDetailView entry={entry} />
-</BaseLayout>
+</SiteShell>

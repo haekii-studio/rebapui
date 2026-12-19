@@ -11,9 +11,11 @@ interface Props {
   nav?: boolean;
   /** 본문 읽기 폭을 풀어 화면 폭을 다 쓴다(커스터마이징처럼 작업대와 미리보기를 나란히 두는 화면). */
   wide?: boolean;
+  /** 헤더 아래 남은 뷰포트(100dvh)를 여백 없이 전체 작업 공간으로 쓴다(레이아웃 플레이그라운드 등). */
+  flush?: boolean;
 }
 
-const { title, nav = true, wide = false } = Astro.props;
+const { title, nav = true, wide = false, flush = false } = Astro.props;
 const current = Astro.url.pathname;
 // 지금 주소가 속한 갈래의 목록만 사이드바에 둔다.
 const section = sectionOf(current);
@@ -22,7 +24,12 @@ const sectionNav = section?.nav ?? [];
 
 <BaseLayout title={`${title} · Haekii UI`}>
   <slot name="head" slot="head" />
-  <div class="shell" data-nav={nav ? undefined : "off"} data-wide={wide ? "" : undefined}>
+  <div
+    class="shell"
+    data-nav={nav ? undefined : "off"}
+    data-wide={wide ? "" : undefined}
+    data-flush={flush ? "" : undefined}
+  >
     <!--
       헤더는 사이트 안 이동에서 같은 요소를 그대로 둔다. 사이드바 없는 화면과 오가도 바꾸지 않도록 메뉴 버튼은
       늘 두고 CSS로 숨기며, 메뉴 강조(aria-current)는 아래 스크립트가 주소에 맞춰 고친다.
@@ -795,6 +802,38 @@ const sectionNav = section?.nav ?? [];
     max-width: none;
   }
 
+  /* 헤더 아래 남은 뷰포트 전체를 여백 없이 작업 공간으로 쓴다(예: 레이아웃 플레이그라운드). */
+  .shell[data-flush] {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .shell[data-flush] header {
+    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+  }
+
+  .shell[data-flush] header::after {
+    display: none;
+  }
+
+  .shell[data-flush] main {
+    padding: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .shell[data-flush] .content,
+  .shell[data-flush] .doc {
+    max-width: none;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .shell[data-flush] .scroll-top {
+    display: none;
+  }
+
   /*
    * 테마 재질(--hkui-sys-material)에 따른 사이트 셸 외관 분기.
    * - frost(기본·모던): 위 기본 규칙 유지(불투명 헤더 + 하단 페이드, 사이드바 일부 페이드 선).
@@ -836,8 +875,14 @@ const sectionNav = section?.nav ?? [];
       view-transition-name: none !important;
       gap: 0.5rem;
       padding: 0.625rem 0.75rem;
+      border-bottom: 0;
       background: transparent;
       pointer-events: none;
+    }
+
+    .shell[data-flush] main {
+      border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+        var(--hkui-sys-color-surface-border);
     }
 
     header::after {
