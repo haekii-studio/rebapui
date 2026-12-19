@@ -104,7 +104,7 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
         aria-label="레이아웃 목록 패널 너비 조절"
         aria-valuemin="160"
         aria-valuemax="360"
-        aria-valuenow="240"
+        aria-valuenow="360"
         tabindex="0"
         title="드래그해 너비 조절 (더블클릭 시 기본값)"
       ></div>
@@ -329,7 +329,7 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
         aria-label="보조 패널 너비 조절"
         aria-valuemin="260"
         aria-valuemax="560"
-        aria-valuenow="384"
+        aria-valuenow="560"
         tabindex="0"
         title="드래그해 너비 조절 (더블클릭 시 기본값)"
       ></div>
@@ -446,15 +446,15 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
   type InspectorTab = "guide" | "options" | "code";
 
   const IMPL_KEY = "hkui-site-impl";
-  const MENU_W_KEY = "hkui-pg-menu-w";
-  const INSPECTOR_W_KEY = "hkui-pg-inspector-w";
+  const MENU_W_KEY = "hkui-pg-menu-w-v2";
+  const INSPECTOR_W_KEY = "hkui-pg-inspector-w-v2";
 
   const PANEL_LIMITS = {
-    menu: { cssVar: "--pg-menu-w", key: MENU_W_KEY, defaultPx: 240, min: 160, max: 360 },
+    menu: { cssVar: "--pg-menu-w", key: MENU_W_KEY, defaultPx: 360, min: 160, max: 360 },
     inspector: {
       cssVar: "--pg-inspector-w",
       key: INSPECTOR_W_KEY,
-      defaultPx: 384,
+      defaultPx: 560,
       min: 260,
       max: 560,
     },
@@ -928,8 +928,8 @@ const avoidRules = entry.visualRules.filter((r) => r.kind === "avoid");
 
 <style>
   .playground {
-    --pg-menu-w: 15rem;
-    --pg-inspector-w: 24rem;
+    --pg-menu-w: 22.5rem;
+    --pg-inspector-w: 35rem;
 
     position: relative;
     isolation: isolate;

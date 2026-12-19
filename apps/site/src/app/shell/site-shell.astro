@@ -86,7 +86,21 @@ const sectionNav = section?.nav ?? [];
           transition:persist={`site-sidebar-${section?.label ?? "none"}`}
           transition:name="site-sidebar"
         >
-          <SiteNavList sections={sectionNav} current={current} idPrefix="sidebar" />
+          <div class="sidebar-scroll" data-sidebar-scroll>
+            <SiteNavList sections={sectionNav} current={current} idPrefix="sidebar" />
+          </div>
+          <div
+            class="sidebar-resizer"
+            data-sidebar-resizer
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="사이드바 너비 조절"
+            aria-valuemin="180"
+            aria-valuemax="480"
+            aria-valuenow="304"
+            tabindex="0"
+            title="드래그해 너비 조절 (더블클릭 시 기본값)"
+          ></div>
         </aside>
         <dialog
           id="site-drawer"
@@ -193,17 +207,17 @@ const sectionNav = section?.nav ?? [];
 
   // 강조된 사이드바 항목이 사이드바 스크롤 밖에 있으면(아래쪽 항목을 주소로 바로 열었을 때 등) 가장 가까운 끝으로
   // 사이드바만 스크롤해 보이게 한다. 이미 보이는 항목(남은 사이드바에서 누른 항목)은 움직이지 않는다.
-  // 위아래 끝은 흐리게 지워지므로(마스크) 그만큼 안쪽까지 들인다. 페이지 스크롤은 건드리지 않는다.
+  // 페이지 스크롤은 건드리지 않는다.
   const revealCurrent = () => {
-    const sidebar = document.querySelector<HTMLElement>(".sidebar");
-    const item = sidebar?.querySelector<HTMLElement>('a[aria-current="page"]');
-    if (!sidebar || !item || sidebar.clientHeight === 0) return;
-    const edge = parseFloat(getComputedStyle(document.documentElement).fontSize) * 2;
-    const box = sidebar.getBoundingClientRect();
+    const scroller = document.querySelector<HTMLElement>("[data-sidebar-scroll]");
+    const item = scroller?.querySelector<HTMLElement>('a[aria-current="page"]');
+    if (!scroller || !item || scroller.clientHeight === 0) return;
+    const edge = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5;
+    const box = scroller.getBoundingClientRect();
     const rect = item.getBoundingClientRect();
-    if (rect.top < box.top + edge) sidebar.scrollTop -= box.top + edge - rect.top;
+    if (rect.top < box.top + edge) scroller.scrollTop -= box.top + edge - rect.top;
     else if (rect.bottom > box.bottom - edge)
-      sidebar.scrollTop += rect.bottom - (box.bottom - edge);
+      scroller.scrollTop += rect.bottom - (box.bottom - edge);
   };
 
   // 남는 사이드바는 요소를 옮겨 붙이는데, 요소를 옮길 때 상태를 지키는 기능이 없는 브라우저는 스크롤 위치가 처음으로
@@ -211,22 +225,111 @@ const sectionNav = section?.nav ?? [];
   let sidebarScroll: { id: string; top: number } | null = null;
   document.addEventListener("astro:before-swap", () => {
     const sidebar = document.querySelector<HTMLElement>(".sidebar");
+    const scroller = sidebar?.querySelector<HTMLElement>("[data-sidebar-scroll]");
     const id = sidebar?.dataset.astroTransitionPersist;
-    sidebarScroll = sidebar && id ? { id, top: sidebar.scrollTop } : null;
+    sidebarScroll = scroller && id ? { id, top: scroller.scrollTop } : null;
   });
   document.addEventListener("astro:after-swap", () => {
     const sidebar = document.querySelector<HTMLElement>(".sidebar");
+    const scroller = sidebar?.querySelector<HTMLElement>("[data-sidebar-scroll]");
     if (
       sidebar &&
+      scroller &&
       sidebarScroll &&
       sidebar.dataset.astroTransitionPersist === sidebarScroll.id &&
-      sidebar.scrollTop !== sidebarScroll.top
+      scroller.scrollTop !== sidebarScroll.top
     )
-      sidebar.scrollTop = sidebarScroll.top;
+      scroller.scrollTop = sidebarScroll.top;
     sidebarScroll = null;
     // 새 그림을 찍기 전에 강조를 맞춰, 앞 페이지 강조가 전환 그림에 남지 않게 한다.
     syncCurrent();
   });
+
+  // ---------- 문서 사이드바 너비 조절 ----------
+  const SIDEBAR_W_KEY = "hkui-site-sidebar-w";
+  const SIDEBAR_LIMITS = { defaultPx: 304, min: 180, max: 480 } as const;
+
+  const setSidebarWidth = (px: number, persist = true) => {
+    const clamped = Math.round(Math.min(SIDEBAR_LIMITS.max, Math.max(SIDEBAR_LIMITS.min, px)));
+    document.documentElement.style.setProperty("--site-sidebar-w", `${clamped}px`);
+    const handle = document.querySelector<HTMLElement>("[data-sidebar-resizer]");
+    handle?.setAttribute("aria-valuenow", String(clamped));
+    if (persist) {
+      try {
+        localStorage.setItem(SIDEBAR_W_KEY, String(clamped));
+      } catch {
+        // ignore
+      }
+    }
+    return clamped;
+  };
+
+  const setupSidebarResizer = () => {
+    const handle = document.querySelector<HTMLElement>("[data-sidebar-resizer]");
+    if (!handle) return;
+    try {
+      const saved = Number(localStorage.getItem(SIDEBAR_W_KEY));
+      if (Number.isFinite(saved) && saved >= SIDEBAR_LIMITS.min && saved <= SIDEBAR_LIMITS.max) {
+        setSidebarWidth(saved, false);
+      }
+    } catch {
+      // ignore
+    }
+    if (handle.dataset.bound) return;
+    handle.dataset.bound = "1";
+
+    const desktopMq = matchMedia("(min-width: 48rem)");
+    let dragging = false;
+    let startX = 0;
+    let startW: number = SIDEBAR_LIMITS.defaultPx;
+
+    handle.addEventListener("pointerdown", (event) => {
+      if (!desktopMq.matches) return;
+      event.preventDefault();
+      const sidebar = handle.closest<HTMLElement>(".sidebar");
+      dragging = true;
+      startX = event.clientX;
+      startW = sidebar ? sidebar.getBoundingClientRect().width : SIDEBAR_LIMITS.defaultPx;
+      handle.setPointerCapture(event.pointerId);
+      handle.dataset.active = "true";
+      document.documentElement.dataset.siteResizing = "true";
+    });
+
+    handle.addEventListener("pointermove", (event) => {
+      if (!dragging) return;
+      setSidebarWidth(startW + (event.clientX - startX), false);
+    });
+
+    const finish = (event: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      delete handle.dataset.active;
+      delete document.documentElement.dataset.siteResizing;
+      setSidebarWidth(startW + (event.clientX - startX), true);
+    };
+
+    handle.addEventListener("pointerup", finish);
+    handle.addEventListener("pointercancel", finish);
+
+    handle.addEventListener("dblclick", () => {
+      setSidebarWidth(SIDEBAR_LIMITS.defaultPx, true);
+    });
+
+    handle.addEventListener("keydown", (event) => {
+      const sidebar = handle.closest<HTMLElement>(".sidebar");
+      const currentW = sidebar ? sidebar.getBoundingClientRect().width : SIDEBAR_LIMITS.defaultPx;
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        setSidebarWidth(currentW + 16, true);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setSidebarWidth(currentW - 16, true);
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        setSidebarWidth(SIDEBAR_LIMITS.defaultPx, true);
+      }
+    });
+  };
 
   // ---------- 빠른 목차의 현재 절 ----------
   // 목차 마크업은 빌드 때 astro-better-toc가 채운다. 라이브러리의 스크롤 강조 스크립트는 첫 문서에서 한 번만 제목을
@@ -294,6 +397,7 @@ const sectionNav = section?.nav ?? [];
   const onPage = () => {
     syncCurrent();
     revealCurrent();
+    setupSidebarResizer();
     setupToc();
   };
   onPage();
@@ -367,17 +471,9 @@ const sectionNav = section?.nav ?? [];
     gap: 0.25rem 0.375rem;
     min-height: var(--header-height);
     padding: 0.5rem 0.75rem 0.25rem;
+    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
     background: var(--hkui-sys-color-surface-default);
-  }
-
-  /* 경계선 대신 헤더 아래로 바탕색을 짧게 흘려, 스크롤된 본문이 헤더 밑으로 서서히 사라지게 한다. */
-  header::after {
-    content: "";
-    position: absolute;
-    inset: 100% 0 auto;
-    height: 1.5rem;
-    background: linear-gradient(var(--hkui-sys-color-surface-default), transparent);
-    pointer-events: none;
   }
 
   .header-start {
@@ -629,10 +725,15 @@ const sectionNav = section?.nav ?? [];
     font-weight: 600;
   }
 
+  :global(html[data-site-resizing="true"]) {
+    user-select: none;
+    cursor: col-resize;
+  }
+
   @media (min-width: 48rem) {
     .shell {
       grid-template-rows: var(--header-height) minmax(0, 1fr);
-      grid-template-columns: 19rem minmax(0, 1fr);
+      grid-template-columns: var(--site-sidebar-w, 19rem) minmax(0, 1fr);
       grid-template-areas:
         "header header"
         "sidebar main";
@@ -646,43 +747,61 @@ const sectionNav = section?.nav ?? [];
       padding-inline: 2.5rem;
     }
 
-    /* sidebar 트랙에 놓는다. 머리 아래에 붙어 페이지와 따로 스크롤된다. */
+    /* sidebar 트랙에 놓는다. 머리 아래에 붙어 페이지와 따로 스크롤되고 오른쪽 경계선으로 너비를 조절한다. */
     .sidebar {
       grid-area: sidebar;
-      display: block;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr);
       position: sticky;
       top: var(--header-height);
       align-self: start;
-      padding: 1.25rem 1rem;
       border-right: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
         var(--hkui-sys-color-surface-border);
-      overflow-y: auto;
+      background: var(--hkui-sys-color-surface-default);
       /*
        * 남은 화면보다 1px 짧게 둔다. 화면 배율이 소수(예: 180%)면 뷰포트 높이는 소수 픽셀인데
        * 끝까지 내린 스크롤 위치는 그보다 조금 덜 내려가, 꼭 맞는 사이드바가 grid 영역 바닥에 걸려
        * 1px 안쪽으로 밀려 올라간다(마지막 스크롤에서만 흔들림).
        */
       height: calc(100dvh - var(--header-height) - 1px);
+    }
 
-      /* 스크롤바를 숨기고, 목록 위아래를 흐리게 지워 더 있다는 것을 알린다. */
-      scrollbar-width: none;
-      mask-image: linear-gradient(
-        to bottom,
-        transparent,
-        #000 1.5rem,
-        #000 calc(100% - 1.5rem),
-        transparent
-      );
+    .sidebar-scroll {
+      min-height: 0;
+      padding: 1.25rem 1rem;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
 
-      /* 오른쪽 경계선은 위아래 끝으로 갈수록 사라진다. 헤더에는 경계선을 두지 않는다. */
-      border-image: linear-gradient(
-          to bottom,
-          transparent,
-          var(--hkui-sys-color-surface-border) 4rem,
-          var(--hkui-sys-color-surface-border) calc(100% - 4rem),
-          transparent
-        )
-        1;
+    .sidebar-resizer {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: -5px;
+      width: 10px;
+      z-index: 10;
+      cursor: col-resize;
+      touch-action: none;
+      background: transparent;
+    }
+
+    .sidebar-resizer::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 4px;
+      width: 2px;
+      background: transparent;
+      transition: background-color 140ms ease;
+    }
+
+    .sidebar-resizer:hover::after,
+    .sidebar-resizer:focus-visible::after,
+    .sidebar-resizer[data-active="true"]::after {
+      background: var(--hkui-sys-color-brand-border-normal);
+    }
+
+    .sidebar-resizer:focus-visible {
+      outline: none;
     }
   }
 
@@ -693,7 +812,7 @@ const sectionNav = section?.nav ?? [];
    */
   @media (min-width: 90rem) {
     .shell:not([data-nav="off"]) {
-      grid-template-columns: 19rem minmax(0, 1fr) 19rem;
+      grid-template-columns: var(--site-sidebar-w, 19rem) minmax(0, 1fr) 19rem;
       grid-template-areas:
         "header header header"
         "sidebar main toc";
@@ -806,15 +925,6 @@ const sectionNav = section?.nav ?? [];
   .shell[data-flush] {
     height: 100dvh;
     overflow: hidden;
-  }
-
-  .shell[data-flush] header {
-    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-  }
-
-  .shell[data-flush] header::after {
-    display: none;
   }
 
   .shell[data-flush] main {

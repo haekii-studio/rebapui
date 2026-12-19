@@ -88,6 +88,7 @@ const SITE_SECTIONS: readonly SiteSection[] = [
     label: "Components",
     href: "/components/overview/",
     icon: "grid",
+    hidden: true,
     match: ["/components/"],
     // 개요 다음에 분류마다 묶음을 둔다. 만든 컴포넌트가 없는 분류는 보이지 않는다.
     nav: [

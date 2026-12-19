@@ -61,6 +61,13 @@ const { title = "Haekii UI" } = Astro.props;
             document.head.append(link);
           }
         }
+        const sidebarW = Number(localStorage.getItem("hkui-site-sidebar-w"));
+        if (Number.isFinite(sidebarW) && sidebarW >= 180 && sidebarW <= 480) {
+          document.documentElement.style.setProperty(
+            "--site-sidebar-w",
+            `${Math.round(sidebarW)}px`,
+          );
+        }
       } catch {
         // 저장소에 접근할 수 없으면 기본값을 따른다.
       }
@@ -94,6 +101,8 @@ const { title = "Haekii UI" } = Astro.props;
           if (name.startsWith("data-hkui-") || name === "data-site-impl")
             next.documentElement.setAttribute(name, value);
         }
+        const sidebarW = root.style.getPropertyValue("--site-sidebar-w");
+        if (sidebarW) next.documentElement.style.setProperty("--site-sidebar-w", sidebarW);
         for (const link of document.head.querySelectorAll<HTMLLinkElement>(
           'link[rel="stylesheet"][href^="https:"]',
         )) {
