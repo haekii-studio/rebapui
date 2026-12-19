@@ -48,7 +48,7 @@ export interface PatternEntry {
   readonly name: string;
   readonly summary: string;
   readonly scenes: readonly PatternScene[];
-  /** 다축 조합 레시피 컨트롤. 있으면 플레이그라운드 상단에 조합 바를 띄운다. */
+  /** 다축 조합 레시피 컨트롤. 있으면 왼쪽 보조 패널의 옵션 탭에 표시한다. */
   readonly recipeControls?: readonly PatternRecipeControl[];
   readonly whenToUse: readonly string[];
   readonly whenNotToUse: readonly string[];

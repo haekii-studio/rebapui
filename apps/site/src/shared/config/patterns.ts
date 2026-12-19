@@ -3,30 +3,18 @@
 
 export const PATTERN_GROUPS = [
   {
-    id: "layouts",
-    label: "Layouts",
-    labelKo: "레이아웃",
+    id: "macro-layout",
+    label: "Macro Layout",
+    labelKo: "매크로 레이아웃",
     description:
-      "화면 전체를 큰 영역으로 나누고 스크롤과 경계 연출, 모바일 전환을 정하는 바깥 1차 골격입니다.",
-  },
-  {
-    id: "blocks",
-    label: "Blocks",
-    labelKo: "블록",
-    description:
-      "레이아웃 안쪽에서 페이지 헤더·툴바·사이드바 구성 등을 조합하는 표준 UI 블록입니다.",
-  },
-  {
-    id: "pages",
-    label: "Pages",
-    labelKo: "페이지",
-    description: "레이아웃과 블록을 묶어 하나의 업무 화면으로 완성한 페이지 예시입니다.",
+      "컴포넌트와 스타일을 배제하고 뷰포트 전체를 선으로 나누는 가장 거시적인 1차 분할 구조입니다.",
   },
 ] as const;
 
 export type PatternGroupId = (typeof PATTERN_GROUPS)[number]["id"];
 
-export type PatternSlug = "layouts/header-first" | "layouts/sidebar-first";
+export type PatternSlug =
+  "macro-layout/single" | "macro-layout/header-first" | "macro-layout/sidebar-first";
 
 export interface PatternMeta {
   readonly slug: PatternSlug;
@@ -40,23 +28,33 @@ export interface PatternMeta {
 
 export const PATTERNS = [
   {
-    slug: "layouts/header-first",
-    href: "/patterns/layouts/header-first/",
-    previewHref: "/patterns/preview/layouts/header-first/",
-    group: "layouts",
-    label: "헤더 우선",
-    name: "헤더 우선 레이아웃(Header-First)",
+    slug: "macro-layout/single",
+    href: "/patterns/macro-layout/single/",
+    previewHref: "/patterns/preview/macro-layout/single/",
+    group: "macro-layout",
+    label: "단일",
+    name: "단일 (Single)",
     description:
-      "상단 헤더를 기준으로 단일·좌측·우측·3단 열 구조와 우측 패널 폭, 실선·소프트 페이드·톤 분리·인셋·리퀴드 글래스 경계 연출을 조합하는 앱 셸 레시피입니다.",
+      "전역 헤더나 사이드바 없이 화면 전체를 하나의 영역으로 쓰는 1차 구조입니다. 전체 캔버스, 중앙 집중 컨테이너, 좌우 2분할의 세 가지 변형과 모바일 1열 전환을 확인합니다.",
   },
   {
-    slug: "layouts/sidebar-first",
-    href: "/patterns/layouts/sidebar-first/",
-    previewHref: "/patterns/preview/layouts/sidebar-first/",
-    group: "layouts",
-    label: "사이드바 우선",
-    name: "사이드바 우선 레이아웃(Sidebar-First)",
+    slug: "macro-layout/header-first",
+    href: "/patterns/macro-layout/header-first/",
+    previewHref: "/patterns/preview/macro-layout/header-first/",
+    group: "macro-layout",
+    label: "헤더 우선",
+    name: "헤더 우선 (Header-First)",
     description:
-      "왼쪽 사이드바와 오른쪽 본문 영역으로 화면을 나누고, 좁은 화면에서는 사이드바를 오버레이 드로어로 접는 업무용 앱 기본 골격입니다.",
+      "가로선으로 상단 HEADER를 먼저 잘라내고, 그 아래 BODY를 1~3단 열과 푸터로 나누는 1차 구조입니다. 페이지 스크롤과 영역 독립 스크롤, 모바일 드로어 전환을 순수 선으로 확인합니다.",
+  },
+  {
+    slug: "macro-layout/sidebar-first",
+    href: "/patterns/macro-layout/sidebar-first/",
+    previewHref: "/patterns/preview/macro-layout/sidebar-first/",
+    group: "macro-layout",
+    label: "사이드바 우선",
+    name: "사이드바 우선 (Sidebar-First)",
+    description:
+      "세로선으로 좌측 SIDEBAR를 위아래 끝까지 먼저 잘라내고, 오른쪽 BODY에 선택적 상단 바와 우측 패널을 조합하는 1차 구조입니다. 좁은 화면에서는 상단 바와 점선 드로어로 접힙니다.",
   },
 ] as const satisfies readonly PatternMeta[];

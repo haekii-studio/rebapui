@@ -1,468 +1,290 @@
 ---
-import { avatarPresetDataUri } from "@haekii-studio/ui/assets/avatars";
-import type { IconName } from "@/shared/config/site-icons";
-import { Icon } from "@/shared/ui";
+import "./wireframe.css";
 
-const USER_AVATAR = avatarPresetDataUri({ style: "pastel", seed: "minsu-kim" });
-
-const TOP_NAV = [
-  { id: "overview", label: "개요" },
-  { id: "docs", label: "문서" },
-  { id: "components", label: "컴포넌트" },
-  { id: "patterns", label: "패턴" },
-] as const;
-
-const LEFT_GROUPS: readonly {
-  id: string;
-  heading: string;
-  items: readonly { id: string; label: string; icon: IconName }[];
-}[] = [
-  {
-    id: "start",
-    heading: "시작하기",
-    items: [
-      { id: "intro", label: "소개", icon: "book" },
-      { id: "install", label: "설치", icon: "download" },
-      { id: "tokens", label: "디자인 토큰", icon: "palette" },
-    ],
-  },
-  {
-    id: "structure",
-    heading: "구조",
-    items: [
-      { id: "layouts", label: "레이아웃", icon: "layers" },
-      { id: "blocks", label: "블록", icon: "grid" },
-      { id: "pages", label: "페이지", icon: "document" },
-    ],
-  },
-  {
-    id: "extra",
-    heading: "관리",
-    items: [
-      { id: "team", label: "팀원", icon: "users" },
-      { id: "settings", label: "설정", icon: "settings" },
-    ],
-  },
-];
-
-const RAIL_ITEMS = [
-  { id: "sec-1", label: "01. 상단 영역" },
-  { id: "sec-2", label: "02. 본문 구획" },
-  { id: "sec-3", label: "03. 보조 콘텐츠" },
-  { id: "sec-4", label: "04. 하단 영역" },
-] as const;
-
-const MAIN_BLOCKS = [
-  {
-    id: "sec-1",
-    tag: "main · 01",
-    title: "본문 상단 영역",
-    note: "헤더 아래로 본문을 스크롤해 경계선 · 소프트 페이드 · 리퀴드 글래스 반응을 확인해 보세요.",
-    height: "15rem",
-    tint: "brand",
-  },
-  {
-    id: "sec-2",
-    tag: "main · 02",
-    title: "주요 콘텐츠 영역",
-    note: "레이아웃 검수에 집중하도록 실제 위젯 대신 중립적인 자리표시 블록을 배치했습니다.",
-    height: "18rem",
-    tint: "neutral",
-  },
-  {
-    id: "sec-3",
-    tag: "main · 03",
-    title: "보조 콘텐츠 영역",
-    note: "좌측 사이드바 · 우측 패널(보조 레일 또는 넓은 작업 패널)과의 비율과 스크롤 경계를 확인합니다.",
-    height: "16rem",
-    tint: "success",
-  },
-  {
-    id: "sec-4",
-    tag: "main · 04",
-    title: "하단 확장 영역",
-    note: "푸터를 켜면 이 영역 아래에 하단 푸터가 배치됩니다.",
-    height: "14rem",
-    tint: "neutral",
-  },
-] as const;
+const SIDE_ITEMS = Array.from({ length: 12 }, (_, i) => `ITEM ${String(i + 1).padStart(2, "0")}`);
+const MAIN_BLOCKS = Array.from({ length: 5 }, (_, i) => `BLOCK ${String(i + 1).padStart(2, "0")}`);
+const ASIDE_SLOTS = Array.from({ length: 8 }, (_, i) => `SLOT ${String(i + 1).padStart(2, "0")}`);
+const MOBILE_TABS = ["TAB 1", "TAB 2", "TAB 3", "TAB 4"] as const;
 ---
 
 <div
-  class="hf-shell"
+  class="wf-shell hf-shell"
   data-hf-preview
   data-columns="three-col"
   data-right="rail"
   data-footer="off"
-  data-edge="fade"
+  data-scroll="page"
 >
   <header class="hf-header">
     <div class="hf-header-start">
       <button
         type="button"
-        class="hkui-button hf-left-trigger"
-        data-variant="plain"
-        data-size="s"
-        data-icon-only
-        command="show-modal"
-        commandfor="hf-left-drawer"
-        aria-label="좌측 메뉴 열기"
+        class="wf-btn hf-left-btn"
+        data-hf-open="left"
+        aria-label="좌측 드로어 열기"
+        aria-expanded="false"
       >
-        <Icon name="menu" />
+        [=]
       </button>
-      <a class="hf-brand" href="#top" data-noop>
-        <span class="hf-brand-mark" aria-hidden="true">
-          H
-        </span>
-        <span>Workspace</span>
-      </a>
+      <span class="wf-tag">HEADER</span>
     </div>
-
-    <nav class="hf-nav" aria-label="전역 탐색">
-      {TOP_NAV.map((item, idx) => (
-        <button
-          type="button"
-          class="hf-nav-link"
-          data-top-nav={item.id}
-          aria-current={idx === 0 ? "page" : undefined}
-        >
-          {item.label}
-        </button>
-      ))}
-    </nav>
-
     <div class="hf-header-end">
-      <button
-        type="button"
-        class="hkui-button hf-right-trigger"
-        data-variant="plain"
-        data-size="s"
-        data-icon-only
-        command="show-modal"
-        commandfor="hf-right-drawer"
-        aria-label="우측 패널 열기"
-      >
-        <Icon name="panel-right" />
-      </button>
-      <button
-        type="button"
-        class="hkui-button hf-bell-btn"
-        data-variant="plain"
-        data-size="s"
-        data-icon-only
-        aria-label="알림"
-      >
-        <Icon name="bell" />
-      </button>
-      <span class="hkui-avatar" data-size="s">
-        <img src={USER_AVATAR} alt="김민수" />
+      <span class="wf-meta hf-header-meta" data-hf-header-meta>
+        56px · page scroll
       </span>
+      <button
+        type="button"
+        class="wf-btn hf-right-btn"
+        data-hf-open="right"
+        aria-label="우측 패널 드로어 열기"
+        aria-expanded="false"
+      >
+        [|]
+      </button>
     </div>
   </header>
 
-  <div class="hf-body">
-    <aside class="hf-left" aria-label="좌측 사이드바">
-      <nav class="hkui-sidebar-navigation" aria-label="세부 메뉴">
-        <div class="hkui-sidebar-navigation-body">
-          {LEFT_GROUPS.map((group, gIdx) => (
-            <section class="hkui-sidebar-navigation-group" aria-labelledby={`hf-grp-${group.id}`}>
-              <h2 id={`hf-grp-${group.id}`} class="hkui-sidebar-navigation-heading">
-                {group.heading}
-              </h2>
-              <ul class="hkui-sidebar-navigation-list">
-                {group.items.map((item, iIdx) => (
-                  <li>
-                    <button
-                      type="button"
-                      class="hkui-sidebar-navigation-item hf-side-btn"
-                      data-side-item={item.id}
-                      aria-current={gIdx === 0 && iIdx === 0 ? "page" : undefined}
-                    >
-                      <span class="hkui-sidebar-navigation-icon" aria-hidden="true">
-                        <Icon name={item.icon} />
-                      </span>
-                      <span class="hkui-sidebar-navigation-label">{item.label}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
-      </nav>
-    </aside>
-
-    <main class="hf-main">
-      <div class="hf-main-sheet">
-        <div class="hf-main-stack">
-          {MAIN_BLOCKS.map((block) => (
-            <section
-              id={block.id}
-              class="hf-slot-block"
-              data-tint={block.tint}
-              style={`min-height: ${block.height}`}
-            >
-              <div class="hf-slot-copy">
-                <span class="hf-slot-tag">{block.tag}</span>
-                <strong>{block.title}</strong>
-                <p>{block.note}</p>
-              </div>
-            </section>
-          ))}
-        </div>
-      </div>
-    </main>
-
-    <aside class="hf-right" aria-label="우측 패널" data-hf-right>
-      <!-- 작업형(wide)일 때 왼쪽 경계선에서 드래그로 너비를 조절하는 핸들 -->
-      <div
-        class="hf-resize-handle"
-        role="separator"
-        aria-orientation="vertical"
-        aria-label="우측 패널 너비 조절"
-        data-hf-resizer
-      ></div>
-
-      <!-- 보조 레일형 (좁음 · 목차/메타) -->
-      <div class="hf-right-rail">
-        <p class="rail-heading">
-          <Icon name="list" size={14} />이 페이지
-        </p>
-        <ul class="rail-list">
-          {RAIL_ITEMS.map((item, idx) => (
-            <li>
-              <a
-                class="rail-link"
-                href={`#${item.id}`}
-                data-rail-link={item.id}
-                aria-current={idx === 0 ? "true" : undefined}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- 작업 패널형 (넓음 · 벽 밀착 + 드래그 리사이즈) -->
-      <div class="hf-right-wide">
-        <div class="wide-head">
-          <div class="wide-title">
-            <span class="hf-slot-tag">aside · wide</span>
-            <strong>우측 작업 패널</strong>
-          </div>
-          <span class="wide-width-badge" data-hf-width-label>
-            384px
-          </span>
-        </div>
-        <div class="wide-body">
-          <div class="wide-slot">
-            <div class="hf-slot-copy">
-              <span class="hf-slot-tag">right panel</span>
-              <strong>벽 밀착 작업 영역</strong>
-              <p>
-                AI 어시스턴트, 상세 인스펙터, 실시간 미리보기 등이 들어옵니다. 왼쪽 경계선을
-                드래그해 폭을 조절해 보세요.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </aside>
-  </div>
-
-  <footer class="hf-footer">
-    <div class="hf-footer-inner">
-      <span class="footer-brand">Workspace · Header-First Shell</span>
-      <nav class="footer-links" aria-label="푸터 링크">
-        <a href="#terms" data-noop>
-          이용약관
-        </a>
-        <a href="#privacy" data-noop>
-          개인정보처리방침
-        </a>
-        <a href="#status" data-noop>
-          서비스 상태
-        </a>
-      </nav>
+  <aside class="hf-side" aria-label="좌측 열">
+    <div class="hf-region-head">
+      <span class="wf-tag">SIDE</span>
+      <span class="wf-meta">240px</span>
     </div>
+    <div class="hf-scroll-body">
+      {SIDE_ITEMS.map((item) => (
+        <div class="wf-slot">
+          <span>{item}</span>
+          <span>NAV</span>
+        </div>
+      ))}
+    </div>
+  </aside>
+
+  <main class="hf-main" aria-label="본문 영역">
+    <div class="hf-main-head">
+      <span class="wf-tag">MAIN</span>
+      <span class="wf-meta" data-hf-main-meta>
+        minmax(0, 1fr) · three-col
+      </span>
+    </div>
+    <div class="hf-main-body">
+      {MAIN_BLOCKS.map((block, index) => (
+        <article class="wf-block">
+          <div class="hf-block-top">
+            <span class="wf-tag">{block}</span>
+            <span class="wf-meta">{`ROW 0${index + 1}`}</span>
+          </div>
+          <p class="wf-note">
+            상단 HEADER 아래 본문 스크롤을 내려 page(sticky)와 split(영역 독립 스크롤) 차이를
+            확인합니다.
+          </p>
+          <span class="wf-meta" data-hf-scroll-meta>
+            scroll: page
+          </span>
+        </article>
+      ))}
+    </div>
+  </main>
+
+  <aside class="hf-aside" data-hf-aside aria-label="우측 패널">
+    <div
+      class="wf-resizer hf-resizer"
+      data-hf-resizer
+      role="separator"
+      aria-orientation="vertical"
+      aria-label="우측 패널 폭 조절"
+      aria-valuemin="240"
+      aria-valuemax="520"
+      aria-valuenow="360"
+      tabindex="0"
+    ></div>
+    <div class="hf-region-head">
+      <span class="wf-tag">ASIDE</span>
+      <span class="wf-meta" data-hf-right-meta>
+        224px
+      </span>
+    </div>
+    <div class="hf-scroll-body">
+      {ASIDE_SLOTS.map((slot) => (
+        <div class="wf-slot">
+          <span>{slot}</span>
+          <span>AUX</span>
+        </div>
+      ))}
+    </div>
+  </aside>
+
+  <footer class="hf-footer" aria-label="푸터">
+    <span class="wf-tag">FOOTER</span>
+    <span class="wf-meta">64px · border-top: 1px solid</span>
   </footer>
 
-  <!-- 모바일 좌측 메뉴 드로어 -->
-  <dialog
-    id="hf-left-drawer"
-    class="hkui-drawer hf-drawer"
-    data-placement="start"
-    closedby="any"
-    aria-labelledby="hf-left-drawer-title"
-  >
-    <div class="drawer-head">
-      <strong id="hf-left-drawer-title">메뉴</strong>
-      <button
-        type="button"
-        class="hkui-button"
-        data-variant="plain"
-        data-size="s"
-        data-icon-only
-        command="close"
-        commandfor="hf-left-drawer"
-        aria-label="닫기"
-      >
-        <Icon name="close" />
-      </button>
-    </div>
-    <nav class="hkui-sidebar-navigation" aria-label="모바일 세부 메뉴">
-      <div class="hkui-sidebar-navigation-body">
-        {LEFT_GROUPS.map((group, gIdx) => (
-          <section class="hkui-sidebar-navigation-group" aria-labelledby={`hfm-grp-${group.id}`}>
-            <h2 id={`hfm-grp-${group.id}`} class="hkui-sidebar-navigation-heading">
-              {group.heading}
-            </h2>
-            <ul class="hkui-sidebar-navigation-list">
-              {group.items.map((item, iIdx) => (
-                <li>
-                  <button
-                    type="button"
-                    class="hkui-sidebar-navigation-item hf-side-btn"
-                    data-side-item={item.id}
-                    command="close"
-                    commandfor="hf-left-drawer"
-                    aria-current={gIdx === 0 && iIdx === 0 ? "page" : undefined}
-                  >
-                    <span class="hkui-sidebar-navigation-icon" aria-hidden="true">
-                      <Icon name={item.icon} />
-                    </span>
-                    <span class="hkui-sidebar-navigation-label">{item.label}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
-    </nav>
-  </dialog>
+  <nav class="hf-tabbar" aria-label="모바일 하단 탭 바">
+    {MOBILE_TABS.map((tab) => (
+      <span class="hf-tab-item wf-meta">{tab}</span>
+    ))}
+  </nav>
 
-  <!-- 모바일 우측 패널 드로어 -->
-  <dialog
-    id="hf-right-drawer"
-    class="hkui-drawer hf-drawer"
-    data-placement="end"
-    closedby="any"
-    aria-labelledby="hf-right-drawer-title"
+  <div class="wf-drawer-backdrop" data-hf-backdrop hidden></div>
+
+  <div
+    class="wf-drawer"
+    data-side="left"
+    data-hf-drawer="left"
+    role="dialog"
+    aria-modal="true"
+    aria-label="좌측 드로어"
+    hidden
   >
-    <div class="drawer-head">
-      <strong id="hf-right-drawer-title">우측 패널</strong>
-      <button
-        type="button"
-        class="hkui-button"
-        data-variant="plain"
-        data-size="s"
-        data-icon-only
-        command="close"
-        commandfor="hf-right-drawer"
-        aria-label="닫기"
-      >
-        <Icon name="close" />
+    <div class="wf-drawer-head">
+      <span class="wf-tag">DRAWER · LEFT</span>
+      <button type="button" class="wf-btn" data-hf-close aria-label="닫기">
+        [x]
       </button>
     </div>
-    <div class="drawer-right-body">
-      <div class="wide-slot">
-        <div class="hf-slot-copy">
-          <span class="hf-slot-tag">aside · mobile</span>
-          <strong>모바일 우측 드로어</strong>
-          <p>좁은 화면에서는 우측 레일·작업 패널이 오른쪽 드로어로 접혀 본문 폭을 지킵니다.</p>
+    <div class="wf-drawer-body">
+      {SIDE_ITEMS.map((item) => (
+        <div class="wf-slot">
+          <span>{item}</span>
+          <span>OVERLAY</span>
         </div>
-      </div>
+      ))}
     </div>
-  </dialog>
+  </div>
+
+  <div
+    class="wf-drawer"
+    data-side="right"
+    data-hf-drawer="right"
+    role="dialog"
+    aria-modal="true"
+    aria-label="우측 패널 드로어"
+    hidden
+  >
+    <div class="wf-drawer-head">
+      <span class="wf-tag">DRAWER · RIGHT</span>
+      <button type="button" class="wf-btn" data-hf-close aria-label="닫기">
+        [x]
+      </button>
+    </div>
+    <div class="wf-drawer-body">
+      {ASIDE_SLOTS.map((slot) => (
+        <div class="wf-slot">
+          <span>{slot}</span>
+          <span>OVERLAY</span>
+        </div>
+      ))}
+    </div>
+  </div>
 </div>
 
 <script>
+  const COLUMNS = new Set(["single", "left-main", "main-right", "three-col"]);
+  const RIGHTS = new Set(["rail", "wide"]);
+  const TOGGLES = new Set(["off", "on"]);
+  const SCROLLS = new Set(["page", "split"]);
+
   const root = document.querySelector<HTMLElement>("[data-hf-preview]");
   if (root) {
+    const headerMeta = root.querySelector<HTMLElement>("[data-hf-header-meta]");
+    const mainMeta = root.querySelector<HTMLElement>("[data-hf-main-meta]");
+    const rightMeta = root.querySelector<HTMLElement>("[data-hf-right-meta]");
+    const scrollMetas = [...root.querySelectorAll<HTMLElement>("[data-hf-scroll-meta]")];
+    const asideEl = root.querySelector<HTMLElement>("[data-hf-aside]");
     const resizer = root.querySelector<HTMLElement>("[data-hf-resizer]");
-    const widthLabel = root.querySelector<HTMLElement>("[data-hf-width-label]");
+    const backdrop = root.querySelector<HTMLElement>("[data-hf-backdrop]");
+    const leftDrawer = root.querySelector<HTMLElement>('[data-hf-drawer="left"]');
+    const rightDrawer = root.querySelector<HTMLElement>('[data-hf-drawer="right"]');
+    const leftBtn = root.querySelector<HTMLButtonElement>('[data-hf-open="left"]');
+    const rightBtn = root.querySelector<HTMLButtonElement>('[data-hf-open="right"]');
 
-    const VALID = {
-      columns: new Set(["single", "left-main", "main-right", "three-col"]),
-      right: new Set(["rail", "wide"]),
-      footer: new Set(["off", "on"]),
-      edge: new Set(["hairline", "fade", "tonal", "inset", "glass"]),
+    let wideWidth = 360;
+
+    const closeDrawers = () => {
+      if (leftDrawer) leftDrawer.hidden = true;
+      if (rightDrawer) rightDrawer.hidden = true;
+      if (backdrop) backdrop.hidden = true;
+      leftBtn?.setAttribute("aria-expanded", "false");
+      rightBtn?.setAttribute("aria-expanded", "false");
+    };
+
+    const openDrawer = (side: "left" | "right") => {
+      closeDrawers();
+      const target = side === "left" ? leftDrawer : rightDrawer;
+      const trigger = side === "left" ? leftBtn : rightBtn;
+      if (!target || !backdrop) return;
+      target.hidden = false;
+      backdrop.hidden = false;
+      trigger?.setAttribute("aria-expanded", "true");
+    };
+
+    const setWideWidth = (next: number) => {
+      wideWidth = Math.round(Math.min(520, Math.max(240, next)));
+      root.style.setProperty("--hf-right-wide-w", `${wideWidth}px`);
+      resizer?.setAttribute("aria-valuenow", String(wideWidth));
+      if (root.dataset.right === "wide" && rightMeta) {
+        rightMeta.textContent = `${wideWidth}px`;
+      }
+    };
+
+    const syncLabels = () => {
+      const columns = root.dataset.columns ?? "three-col";
+      const right = root.dataset.right ?? "rail";
+      const scroll = root.dataset.scroll ?? "page";
+      const hasLeft = columns === "left-main" || columns === "three-col";
+      const hasRight = columns === "main-right" || columns === "three-col";
+
+      if (headerMeta) {
+        headerMeta.textContent = scroll === "split" ? "56px · split scroll" : "56px · page scroll";
+      }
+      if (mainMeta) {
+        mainMeta.textContent = `minmax(0, 1fr) · ${columns}`;
+      }
+      if (rightMeta) {
+        rightMeta.textContent = right === "wide" ? `${wideWidth}px` : "224px";
+      }
+      for (const el of scrollMetas) {
+        el.textContent = `scroll: ${scroll}`;
+      }
+
+      if (!hasLeft && leftDrawer && !leftDrawer.hidden) closeDrawers();
+      if (!hasRight && rightDrawer && !rightDrawer.hidden) closeDrawers();
     };
 
     const applyRecipe = (recipe: Record<string, string | undefined>) => {
-      if (recipe.columns && VALID.columns.has(recipe.columns)) {
-        root.dataset.columns = recipe.columns;
-      }
-      if (recipe.right && VALID.right.has(recipe.right)) {
-        root.dataset.right = recipe.right;
-      }
-      if (recipe.footer && VALID.footer.has(recipe.footer)) {
-        root.dataset.footer = recipe.footer;
-      }
-      if (recipe.edge && VALID.edge.has(recipe.edge)) {
-        root.dataset.edge = recipe.edge;
-      }
+      if (recipe.columns && COLUMNS.has(recipe.columns)) root.dataset.columns = recipe.columns;
+      if (recipe.right && RIGHTS.has(recipe.right)) root.dataset.right = recipe.right;
+      if (recipe.footer && TOGGLES.has(recipe.footer)) root.dataset.footer = recipe.footer;
+      if (recipe.scroll && SCROLLS.has(recipe.scroll)) root.dataset.scroll = recipe.scroll;
+      syncLabels();
     };
 
-    // 상단·좌측·우측 링크 활성 상태 전환
-    root.addEventListener("click", (event) => {
-      const target = event.target as Element | null;
-      if (target?.closest("[data-noop]")) {
-        event.preventDefault();
-        return;
-      }
-      const topBtn = target?.closest<HTMLButtonElement>("[data-top-nav]");
-      if (topBtn) {
-        const id = topBtn.dataset.topNav;
-        for (const el of root.querySelectorAll<HTMLButtonElement>("[data-top-nav]")) {
-          if (el.dataset.topNav === id) el.setAttribute("aria-current", "page");
-          else el.removeAttribute("aria-current");
-        }
-        return;
-      }
-      const sideBtn = target?.closest<HTMLButtonElement>("[data-side-item]");
-      if (sideBtn) {
-        const id = sideBtn.dataset.sideItem;
-        for (const el of root.querySelectorAll<HTMLButtonElement>("[data-side-item]")) {
-          if (el.dataset.sideItem === id) el.setAttribute("aria-current", "page");
-          else el.removeAttribute("aria-current");
-        }
-        return;
-      }
-      const railLink = target?.closest<HTMLAnchorElement>("[data-rail-link]");
-      if (railLink) {
-        const id = railLink.dataset.railLink;
-        for (const el of root.querySelectorAll<HTMLAnchorElement>("[data-rail-link]")) {
-          if (el.dataset.railLink === id) el.setAttribute("aria-current", "true");
-          else el.removeAttribute("aria-current");
-        }
-      }
+    leftBtn?.addEventListener("click", () => openDrawer("left"));
+    rightBtn?.addEventListener("click", () => openDrawer("right"));
+    backdrop?.addEventListener("click", closeDrawers);
+    for (const btn of root.querySelectorAll<HTMLButtonElement>("[data-hf-close]")) {
+      btn.addEventListener("click", closeDrawers);
+    }
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeDrawers();
     });
 
-    // 작업형 우측 패널 드래그 리사이즈 (260px ~ 520px)
     if (resizer) {
       let dragging = false;
       let startX = 0;
-      let startW = 384;
+      let startW = wideWidth;
 
       resizer.addEventListener("pointerdown", (event) => {
         if (root.dataset.right !== "wide") return;
         dragging = true;
         startX = event.clientX;
-        const rightEl = root.querySelector<HTMLElement>("[data-hf-right]");
-        startW = rightEl ? rightEl.getBoundingClientRect().width : 384;
+        startW = asideEl ? asideEl.getBoundingClientRect().width : wideWidth;
         resizer.setPointerCapture(event.pointerId);
         root.dataset.resizing = "true";
       });
 
       resizer.addEventListener("pointermove", (event) => {
         if (!dragging) return;
-        const delta = startX - event.clientX;
-        const next = Math.round(Math.min(520, Math.max(260, startW + delta)));
-        root.style.setProperty("--hf-right-wide-w", `${next}px`);
-        if (widthLabel) widthLabel.textContent = `${next}px`;
+        setWideWidth(startW + (startX - event.clientX));
       });
 
       const stop = () => {
@@ -472,6 +294,17 @@ const MAIN_BLOCKS = [
       };
       resizer.addEventListener("pointerup", stop);
       resizer.addEventListener("pointercancel", stop);
+
+      resizer.addEventListener("keydown", (event) => {
+        if (root.dataset.right !== "wide") return;
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          setWideWidth(wideWidth + 16);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          setWideWidth(wideWidth - 16);
+        }
+      });
     }
 
     window.addEventListener("hkui:pattern-recipe", (event) => {
@@ -480,750 +313,294 @@ const MAIN_BLOCKS = [
     });
 
     const params = new URLSearchParams(location.search);
+    setWideWidth(wideWidth);
     applyRecipe({
       columns: params.get("columns") ?? undefined,
       right: params.get("right") ?? undefined,
       footer: params.get("footer") ?? undefined,
-      edge: params.get("edge") ?? undefined,
+      scroll: params.get("scroll") ?? undefined,
     });
   }
 </script>
 
 <style>
   .hf-shell {
-    --hf-header-h: 3.5rem;
-    --hf-left-w: 15rem;
-    --hf-right-rail-w: 14rem;
-    --hf-right-wide-w: 24rem;
+    --hf-header-h: 56px;
+    --hf-side-w: 240px;
+    --hf-right-rail-w: 224px;
+    --hf-right-wide-w: 360px;
+    --hf-right-w: var(--hf-right-rail-w);
+    --hf-footer-h: 64px;
+    --hf-tabbar-h: 48px;
 
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--hf-header-h) minmax(0, 1fr) var(--hf-tabbar-h);
+    grid-template-areas:
+      "header"
+      "main"
+      "tabbar";
     min-height: 100dvh;
-    background: var(--hkui-sys-color-surface-default);
-    color: var(--hkui-sys-color-text-normal);
   }
 
-  .hf-shell[data-resizing="true"] {
-    user-select: none;
-    cursor: col-resize;
+  .hf-shell[data-right="wide"] {
+    --hf-right-w: var(--hf-right-wide-w);
+  }
+
+  .hf-shell[data-footer="on"] {
+    grid-template-rows: var(--hf-header-h) minmax(0, 1fr) var(--hf-footer-h) var(--hf-tabbar-h);
+    grid-template-areas:
+      "header"
+      "main"
+      "footer"
+      "tabbar";
+  }
+
+  .hf-shell[data-scroll="split"] {
+    height: 100dvh;
+    overflow: hidden;
   }
 
   /* ---------- 헤더 ---------- */
   .hf-header {
+    grid-area: header;
     position: sticky;
     top: 0;
     z-index: 20;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas:
-      "start . end"
-      "nav nav nav";
-    align-items: center;
-    gap: 0.25rem 0.5rem;
-    min-height: var(--hf-header-h);
-    padding: 0.4375rem 0.75rem;
-    background: var(--hkui-sys-color-surface-default);
-  }
-
-  .hf-header-start {
-    grid-area: start;
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    min-width: 0;
-  }
-
-  .hf-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: inherit;
-    text-decoration: none;
-    font-size: 0.9375rem;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  .hf-brand-mark {
-    display: grid;
-    place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    border-radius: var(--hkui-sys-radius-m);
-    background: var(--hkui-sys-color-brand-fill-loud);
-    color: var(--hkui-sys-color-brand-on-loud);
-    font-size: 0.8125rem;
-    font-weight: 700;
-  }
-
-  .hf-nav {
-    grid-area: nav;
-    display: flex;
-    align-items: center;
-    gap: 0.125rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .hf-nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .hf-nav-link {
-    appearance: none;
-    border: 0;
-    background: transparent;
-    color: var(--hkui-sys-color-text-quiet);
-    font: inherit;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    padding: 0.375rem 0.6875rem;
-    border-radius: var(--hkui-sys-radius-pill);
-    cursor: pointer;
-    white-space: nowrap;
-    transition:
-      background-color 140ms ease,
-      color 140ms ease;
-  }
-
-  .hf-nav-link:hover {
-    color: var(--hkui-sys-color-text-normal);
-    background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 5%, transparent);
-  }
-
-  .hf-nav-link[aria-current="page"] {
-    color: var(--hkui-sys-color-text-normal);
-    font-weight: 600;
-    background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 8%, transparent);
-  }
-
-  .hf-header-end {
-    grid-area: end;
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-  }
-
-  /* 모바일 전용 좌/우 드로어 트리거 버튼 노출 규칙 */
-  .hf-left-trigger,
-  .hf-right-trigger {
-    display: none;
-  }
-
-  .hf-shell[data-columns="left-main"] .hf-left-trigger,
-  .hf-shell[data-columns="three-col"] .hf-left-trigger {
-    display: inline-flex;
-  }
-
-  .hf-shell[data-columns="main-right"] .hf-right-trigger,
-  .hf-shell[data-columns="three-col"] .hf-right-trigger {
-    display: inline-flex;
-  }
-
-  /* ---------- 본문 영역 (모바일 기본: 1열) ---------- */
-  .hf-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    min-width: 0;
-    min-height: 0;
-  }
-
-  .hf-left,
-  .hf-right {
-    display: none;
-    min-width: 0;
-  }
-
-  .hf-main {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .hf-main-sheet {
-    flex: 1 1 auto;
-    padding: clamp(1rem, 2.5vw, 2rem);
-    min-width: 0;
-  }
-
-  .hf-main-stack {
-    display: grid;
-    gap: 1.125rem;
-    max-width: 56rem;
-    margin-inline: auto;
-  }
-
-  .hf-shell[data-right="wide"][data-columns="main-right"] .hf-main-stack,
-  .hf-shell[data-right="wide"][data-columns="three-col"] .hf-main-stack {
-    max-width: none;
-  }
-
-  .hf-slot-block {
-    display: grid;
-    place-items: center;
-    padding: 1.5rem;
-    border: 1.5px dashed color-mix(in oklch, var(--hkui-sys-color-text-normal) 14%, transparent);
-    border-radius: var(--hkui-sys-radius-l);
-    corner-shape: var(--hkui-sys-corner-box);
-    background-image: repeating-linear-gradient(
-      -45deg,
-      color-mix(in oklch, var(--hkui-sys-color-text-normal) 3%, transparent) 0,
-      color-mix(in oklch, var(--hkui-sys-color-text-normal) 3%, transparent) 1px,
-      transparent 1px,
-      transparent 10px
-    );
-  }
-
-  /* 리퀴드 글래스·소프트 페이드 스크롤 시 배경 투과가 한눈에 보이도록 은은한 색 힌트만 얹는다 */
-  .hf-slot-block[data-tint="brand"] {
-    background-color: color-mix(in oklch, var(--hkui-sys-color-brand-fill-quiet) 38%, transparent);
-  }
-
-  .hf-slot-block[data-tint="success"] {
-    background-color: color-mix(
-      in oklch,
-      var(--hkui-sys-color-success-fill-quiet) 34%,
-      transparent
-    );
-  }
-
-  .hf-slot-copy {
-    display: grid;
-    justify-items: center;
-    gap: 0.375rem;
-    max-width: 24rem;
-    text-align: center;
-    padding: 0.875rem 1.25rem;
-    border-radius: var(--hkui-sys-radius-m);
-    background: color-mix(in oklch, var(--hkui-sys-color-surface-default) 86%, transparent);
-  }
-
-  .hf-slot-tag {
-    font-family: var(--hkui-sys-font-family-code);
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 0.125rem 0.5rem;
-    border-radius: var(--hkui-sys-radius-pill);
-    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-    color: var(--hkui-sys-color-text-quiet);
-    background: var(--hkui-sys-color-surface-lowered);
-  }
-
-  .hf-slot-copy strong {
-    font-size: 0.9375rem;
-    font-weight: 600;
-  }
-
-  .hf-slot-copy p {
-    margin: 0;
-    font-size: 0.8125rem;
-    line-height: 1.55;
-    color: var(--hkui-sys-color-text-quiet);
-  }
-
-  .hf-side-btn {
-    width: 100%;
-    border: 0;
-    background: transparent;
-    font: inherit;
-    text-align: start;
-    cursor: pointer;
-  }
-
-  /* ---------- 우측 패널 내부 (보조 레일형 vs 작업형) ---------- */
-  .hf-resize-handle {
-    display: none;
-  }
-
-  .hf-right-rail {
-    display: grid;
-    align-content: start;
-    gap: 0.75rem;
-    padding: 1.25rem 1rem;
-  }
-
-  .rail-heading {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    margin: 0;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--hkui-sys-color-text-quiet);
-  }
-
-  .rail-list {
-    position: relative;
-    display: grid;
-    gap: 0.125rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .rail-list::before {
-    content: "";
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    width: 1px;
-    background: var(--hkui-sys-color-surface-border);
-  }
-
-  .rail-link {
-    display: block;
-    padding: 0.3125rem 0.75rem;
-    font-size: 0.8125rem;
-    color: var(--hkui-sys-color-text-quiet);
-    text-decoration: none;
-    border-inline-start: 2px solid transparent;
-    margin-inline-start: -0.5px;
-  }
-
-  .rail-link:hover {
-    color: var(--hkui-sys-color-text-normal);
-  }
-
-  .rail-link[aria-current="true"] {
-    color: var(--hkui-sys-color-brand-on-quiet);
-    font-weight: 600;
-    border-inline-start-color: var(--hkui-sys-color-brand-fill-loud);
-  }
-
-  .hf-right-wide {
-    display: none;
-    flex-direction: column;
-    height: 100%;
-    min-height: 0;
-  }
-
-  .wide-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.75rem 1rem;
-    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
+    gap: 0.75rem;
+    padding: 0 0.875rem;
+    background: var(--wf-bg);
+    border-bottom: 1px solid var(--wf-line);
   }
 
-  .wide-title {
+  .hf-header-start,
+  .hf-header-end {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.875rem;
+    min-width: 0;
   }
 
-  .wide-width-badge {
-    font-family: var(--hkui-sys-font-family-code);
-    font-size: 0.75rem;
-    color: var(--hkui-sys-color-text-quiet);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .wide-body {
-    flex: 1 1 auto;
-    display: flex;
-    padding: 1rem;
-    min-height: 0;
-  }
-
-  .wide-slot {
-    flex: 1 1 auto;
-    display: grid;
-    place-items: center;
-    padding: 1.25rem;
-    border: 1.5px dashed color-mix(in oklch, var(--hkui-sys-color-text-normal) 14%, transparent);
-    border-radius: var(--hkui-sys-radius-l);
-    background-image: repeating-linear-gradient(
-      -45deg,
-      color-mix(in oklch, var(--hkui-sys-color-text-normal) 3%, transparent) 0,
-      color-mix(in oklch, var(--hkui-sys-color-text-normal) 3%, transparent) 1px,
-      transparent 1px,
-      transparent 10px
-    );
-  }
-
-  .hf-shell[data-right="wide"] .hf-right-rail {
+  .hf-left-btn,
+  .hf-right-btn {
     display: none;
   }
 
-  .hf-shell[data-right="wide"] .hf-right-wide {
+  .hf-shell[data-columns="left-main"] .hf-left-btn,
+  .hf-shell[data-columns="three-col"] .hf-left-btn {
+    display: inline-flex;
+  }
+
+  .hf-shell[data-columns="main-right"] .hf-right-btn,
+  .hf-shell[data-columns="three-col"] .hf-right-btn {
+    display: inline-flex;
+  }
+
+  /* ---------- 좌·우측 트랙 (모바일 숨김) ---------- */
+  .hf-side,
+  .hf-aside {
+    display: none;
+  }
+
+  .hf-region-head {
     display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.75rem 0.875rem;
+    border-bottom: 1px dashed var(--wf-line-subtle);
+  }
+
+  .hf-scroll-body {
+    display: grid;
+    align-content: start;
+    gap: 0.375rem;
+    padding: 0.75rem;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  /* ---------- 본문 ---------- */
+  .hf-main {
+    grid-area: main;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .hf-shell[data-scroll="split"] .hf-main {
+    overflow-y: auto;
+  }
+
+  .hf-main-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px dashed var(--wf-line-subtle);
+  }
+
+  .hf-main-body {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .hf-block-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
   }
 
   /* ---------- 푸터 ---------- */
   .hf-footer {
-    position: relative;
-    padding: 1.25rem clamp(1rem, 2.5vw, 2rem);
-    font-size: 0.8125rem;
-    color: var(--hkui-sys-color-text-quiet);
-  }
-
-  .hf-shell[data-footer="off"] .hf-footer {
     display: none;
-  }
-
-  .hf-footer-inner {
-    display: flex;
-    flex-wrap: wrap;
+    grid-area: footer;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem 1rem;
-    max-width: 72rem;
-    margin-inline: auto;
+    gap: 0.75rem;
+    padding: 0 1rem;
+    background: var(--wf-bg);
+    border-top: 1px solid var(--wf-line);
   }
 
-  .footer-brand {
-    font-weight: 600;
-  }
-
-  .footer-links {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .footer-links a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .footer-links a:hover {
-    color: var(--hkui-sys-color-text-normal);
-  }
-
-  /* 모바일 드로어 */
-  .hf-drawer {
-    padding: 0;
-  }
-
-  .drawer-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.875rem;
-    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-  }
-
-  .drawer-right-body {
-    padding: 1rem;
-    height: calc(100% - 3.5rem);
+  .hf-shell[data-footer="on"] .hf-footer {
     display: flex;
   }
 
-  /* ---------- 데스크톱 분기 (>= 48rem 헤더 한 줄, >= 52rem 사이드바 노출) ---------- */
-  @media (min-width: 48rem) {
-    .hf-header {
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-      grid-template-areas: "start nav end";
-      padding: 0.5rem 1.25rem;
-    }
-
-    .hf-nav {
-      justify-self: center;
-    }
-
-    .hf-header-end {
-      justify-self: end;
-    }
+  /* ---------- 모바일 하단 탭 바 ---------- */
+  .hf-tabbar {
+    grid-area: tabbar;
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: var(--wf-bg);
+    border-top: 1px solid var(--wf-line);
   }
 
+  .hf-tab-item {
+    display: grid;
+    place-items: center;
+  }
+
+  .hf-tab-item + .hf-tab-item {
+    border-inline-start: 1px dashed var(--wf-line-subtle);
+  }
+
+  /* ---------- 데스크톱 (>= 52rem) ---------- */
   @media (min-width: 52rem) {
-    .hf-left-trigger {
+    .hf-left-btn,
+    .hf-right-btn,
+    .hf-tabbar {
       display: none !important;
     }
 
-    .hf-shell[data-columns="left-main"] .hf-body {
-      grid-template-columns: var(--hf-left-w) minmax(0, 1fr);
+    .hf-shell[data-columns="single"] {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: var(--hf-header-h) minmax(0, 1fr);
+      grid-template-areas:
+        "header"
+        "main";
     }
 
-    .hf-shell[data-columns="left-main"] .hf-left {
+    .hf-shell[data-columns="single"][data-footer="on"] {
+      grid-template-rows: var(--hf-header-h) minmax(0, 1fr) var(--hf-footer-h);
+      grid-template-areas:
+        "header"
+        "main"
+        "footer";
+    }
+
+    .hf-shell[data-columns="left-main"] {
+      grid-template-columns: var(--hf-side-w) minmax(0, 1fr);
+      grid-template-rows: var(--hf-header-h) minmax(0, 1fr);
+      grid-template-areas:
+        "header header"
+        "side   main";
+    }
+
+    .hf-shell[data-columns="left-main"][data-footer="on"] {
+      grid-template-rows: var(--hf-header-h) minmax(0, 1fr) var(--hf-footer-h);
+      grid-template-areas:
+        "header header"
+        "side   main"
+        "footer footer";
+    }
+
+    .hf-shell[data-columns="main-right"] {
+      grid-template-columns: minmax(0, 1fr) var(--hf-right-w);
+      grid-template-rows: var(--hf-header-h) minmax(0, 1fr);
+      grid-template-areas:
+        "header header"
+        "main   aside";
+    }
+
+    .hf-shell[data-columns="main-right"][data-footer="on"] {
+      grid-template-rows: var(--hf-header-h) minmax(0, 1fr) var(--hf-footer-h);
+      grid-template-areas:
+        "header header"
+        "main   aside"
+        "footer footer";
+    }
+
+    .hf-shell[data-columns="three-col"] {
+      grid-template-columns: var(--hf-side-w) minmax(0, 1fr) var(--hf-right-w);
+      grid-template-rows: var(--hf-header-h) minmax(0, 1fr);
+      grid-template-areas:
+        "header header header"
+        "side   main   aside";
+    }
+
+    .hf-shell[data-columns="three-col"][data-footer="on"] {
+      grid-template-rows: var(--hf-header-h) minmax(0, 1fr) var(--hf-footer-h);
+      grid-template-areas:
+        "header header header"
+        "side   main   aside"
+        "footer footer footer";
+    }
+
+    .hf-shell[data-columns="left-main"] .hf-side,
+    .hf-shell[data-columns="three-col"] .hf-side {
+      grid-area: side;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      border-inline-end: 1px solid var(--wf-line);
+    }
+
+    .hf-shell[data-columns="main-right"] .hf-aside,
+    .hf-shell[data-columns="three-col"] .hf-aside {
+      grid-area: aside;
+      position: relative;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      border-inline-start: 1px solid var(--wf-line);
+    }
+
+    .hf-shell[data-right="wide"] .hf-resizer {
       display: block;
     }
 
-    .hf-shell[data-columns="main-right"] .hf-right-trigger {
-      display: none !important;
-    }
-
-    .hf-shell[data-columns="main-right"] .hf-body {
-      grid-template-columns: minmax(0, 1fr) var(--hf-right-rail-w);
-    }
-
-    .hf-shell[data-columns="main-right"][data-right="wide"] .hf-body {
-      grid-template-columns: minmax(0, 1fr) var(--hf-right-wide-w);
-    }
-
-    .hf-shell[data-columns="main-right"] .hf-right {
-      display: block;
-    }
-
-    .hf-shell[data-columns="three-col"] .hf-body {
-      grid-template-columns: var(--hf-left-w) minmax(0, 1fr);
-    }
-
-    .hf-shell[data-columns="three-col"] .hf-left {
-      display: block;
-    }
-
-    .hf-left,
-    .hf-right {
+    .hf-shell[data-scroll="page"] :is(.hf-side, .hf-aside) {
       position: sticky;
       top: var(--hf-header-h);
+      height: calc(100dvh - var(--hf-header-h));
       align-self: start;
-      height: calc(100dvh - var(--hf-header-h) - 1px);
-      overflow-y: auto;
-    }
-
-    .hf-left {
-      padding: 0.875rem 0.625rem;
-    }
-
-    .hf-shell[data-right="wide"] .hf-right {
-      position: sticky;
-      overflow: hidden;
-    }
-
-    .hf-shell[data-right="wide"] .hf-resize-handle {
-      display: block;
-      position: absolute;
-      inset-block: 0;
-      inset-inline-start: 0;
-      width: 6px;
-      cursor: col-resize;
-      z-index: 5;
-      transition: background-color 140ms ease;
-    }
-
-    .hf-shell[data-right="wide"] .hf-resize-handle:hover,
-    .hf-shell[data-resizing="true"] .hf-resize-handle {
-      background: color-mix(in oklch, var(--hkui-sys-color-brand-fill-loud) 45%, transparent);
-    }
-  }
-
-  /* 3단 분할은 좌측+본문+우측이 충분히 숨 쉴 수 있는 62rem 이상에서 우측 패널까지 펼친다 */
-  @media (min-width: 62rem) {
-    .hf-shell[data-columns="three-col"] .hf-right-trigger {
-      display: none !important;
-    }
-
-    .hf-shell[data-columns="three-col"] .hf-body {
-      grid-template-columns: var(--hf-left-w) minmax(0, 1fr) var(--hf-right-rail-w);
-    }
-
-    .hf-shell[data-columns="three-col"][data-right="wide"] .hf-body {
-      grid-template-columns: var(--hf-left-w) minmax(0, 1fr) var(--hf-right-wide-w);
-    }
-
-    .hf-shell[data-columns="three-col"] .hf-right {
-      display: block;
-    }
-  }
-
-  /* =========================================================================
-   * 축 2: 5가지 경계 · 표면 연출 (hairline · fade · tonal · inset · glass)
-   * ========================================================================= */
-
-  /* 1. 실선 (Hairline) */
-  .hf-shell[data-edge="hairline"] .hf-header {
-    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-  }
-
-  .hf-shell[data-edge="hairline"] .hf-left {
-    border-inline-end: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-  }
-
-  .hf-shell[data-edge="hairline"] .hf-right {
-    border-inline-start: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-  }
-
-  .hf-shell[data-edge="hairline"] .hf-footer {
-    border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-  }
-
-  /* 2. 소프트 페이드 (Fade — Haekii UI 시그니처: 헤더 그라데이션 페이드 + 끝이 희미해지는 사이드바 선) */
-  .hf-shell[data-edge="fade"] .hf-header::after {
-    content: "";
-    position: absolute;
-    inset: 100% 0 auto;
-    height: 2.25rem;
-    background: linear-gradient(var(--hkui-sys-color-surface-default), transparent);
-    pointer-events: none;
-  }
-
-  .hf-shell[data-edge="fade"] .hf-left {
-    scrollbar-width: none;
-    mask-image: linear-gradient(
-      to bottom,
-      transparent,
-      #000 1.5rem,
-      #000 calc(100% - 1.5rem),
-      transparent
-    );
-    border-inline-end: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) transparent;
-    border-image: linear-gradient(
-        to bottom,
-        transparent,
-        var(--hkui-sys-color-surface-border) 4rem,
-        var(--hkui-sys-color-surface-border) calc(100% - 4rem),
-        transparent
-      )
-      1;
-  }
-
-  .hf-shell[data-edge="fade"] .hf-right {
-    border-inline-start: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) transparent;
-    border-image: linear-gradient(
-        to bottom,
-        transparent,
-        var(--hkui-sys-color-surface-border) 4rem,
-        var(--hkui-sys-color-surface-border) calc(100% - 4rem),
-        transparent
-      )
-      1;
-  }
-
-  .hf-shell[data-edge="fade"] .hf-footer::before {
-    content: "";
-    position: absolute;
-    inset: 0 2rem auto;
-    height: 1px;
-    background: linear-gradient(
-      to right,
-      transparent,
-      var(--hkui-sys-color-surface-border) 18%,
-      var(--hkui-sys-color-surface-border) 82%,
-      transparent
-    );
-  }
-
-  /* 3. 톤 분리 (Tonal — 경계선 없이 면의 명도 차이로만 구분) */
-  .hf-shell[data-edge="tonal"] .hf-header,
-  .hf-shell[data-edge="tonal"] .hf-left,
-  .hf-shell[data-edge="tonal"] .hf-footer {
-    background: var(--hkui-sys-color-surface-lowered);
-  }
-
-  .hf-shell[data-edge="tonal"][data-right="wide"] .hf-right {
-    background: var(--hkui-sys-color-surface-lowered);
-  }
-
-  /* 4. 인셋 시트 (Inset — 낮은 바탕 위에 둥근 작업 시트를 띄움) */
-  .hf-shell[data-edge="inset"] {
-    background: var(--hkui-sys-color-surface-lowered);
-  }
-
-  .hf-shell[data-edge="inset"] .hf-header,
-  .hf-shell[data-edge="inset"] .hf-left,
-  .hf-shell[data-edge="inset"] .hf-footer {
-    background: transparent;
-  }
-
-  @media (min-width: 52rem) {
-    .hf-shell[data-edge="inset"] .hf-body {
-      padding: 0 0.75rem 0.75rem;
-      gap: 0.75rem;
-    }
-
-    .hf-shell[data-edge="inset"] .hf-left {
-      padding-inline-start: 0.125rem;
-    }
-
-    .hf-shell[data-edge="inset"] .hf-main-sheet {
-      border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-        var(--hkui-sys-color-surface-border);
-      border-radius: var(--hkui-sys-radius-l);
-      corner-shape: var(--hkui-sys-corner-box);
-      background: var(--hkui-sys-color-surface-default);
-      box-shadow: var(--hkui-sys-shadow-s);
-    }
-
-    .hf-shell[data-edge="inset"][data-right="wide"] .hf-right {
-      height: calc(100dvh - var(--hf-header-h) - 0.875rem);
-      border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-        var(--hkui-sys-color-surface-border);
-      border-radius: var(--hkui-sys-radius-l);
-      corner-shape: var(--hkui-sys-corner-box);
-      background: var(--hkui-sys-color-surface-default);
-      box-shadow: var(--hkui-sys-shadow-s);
-    }
-  }
-
-  /* 5. 리퀴드 글래스 (Glass — 외곽 헤더 완전 투명, 중앙 메뉴 캡슐·액션 묶음만 유리 재질로 띄움) */
-  .hf-shell[data-edge="glass"] {
-    --hf-header-h: 4.25rem;
-  }
-
-  .hf-shell[data-edge="glass"] .hf-header {
-    background: transparent;
-    pointer-events: none;
-    padding: 0.625rem 1rem;
-  }
-
-  .hf-shell[data-edge="glass"] .hf-header-start,
-  .hf-shell[data-edge="glass"] .hf-nav,
-  .hf-shell[data-edge="glass"] .hf-header-end {
-    pointer-events: auto;
-    padding: 0.25rem 0.375rem;
-    border-radius: var(--hkui-sys-radius-pill);
-    background: color-mix(in oklch, var(--hkui-sys-color-surface-default) 66%, transparent);
-    backdrop-filter: blur(20px) saturate(1.8);
-    -webkit-backdrop-filter: blur(20px) saturate(1.8);
-    border: 1px solid color-mix(in oklch, var(--hkui-sys-color-text-normal) 11%, transparent);
-    box-shadow:
-      0 6px 24px color-mix(in oklch, var(--hkui-sys-color-text-normal) 8%, transparent),
-      inset 0 1px 0 color-mix(in oklch, white 55%, transparent);
-  }
-
-  .hf-shell[data-edge="glass"] .hf-header-start {
-    padding-inline: 0.375rem 0.75rem;
-  }
-
-  /* 본문이 헤더 뒤까지 올라가도록 겹쳐서 스크롤 시 유리 캡슐 뒤로 투과가 보이게 한다 */
-  .hf-shell[data-edge="glass"] .hf-body {
-    margin-top: calc(var(--hf-header-h) * -1);
-  }
-
-  .hf-shell[data-edge="glass"] .hf-main-sheet {
-    padding-top: calc(var(--hf-header-h) + 1rem);
-  }
-
-  @media (min-width: 52rem) {
-    .hf-shell[data-edge="glass"] .hf-left {
-      top: calc(var(--hf-header-h) + 0.5rem);
-      height: calc(100dvh - var(--hf-header-h) - 1.25rem);
-      margin-inline-start: 0.75rem;
-      margin-top: calc(var(--hf-header-h) + 0.5rem);
-      border-radius: var(--hkui-sys-radius-l);
-      corner-shape: var(--hkui-sys-corner-box);
-      background: color-mix(in oklch, var(--hkui-sys-color-surface-default) 70%, transparent);
-      backdrop-filter: blur(18px) saturate(1.6);
-      -webkit-backdrop-filter: blur(18px) saturate(1.6);
-      border: 1px solid color-mix(in oklch, var(--hkui-sys-color-text-normal) 10%, transparent);
-      box-shadow: var(--hkui-sys-shadow-m);
-    }
-
-    .hf-shell[data-edge="glass"] .hf-right {
-      top: calc(var(--hf-header-h) + 0.5rem);
-      height: calc(100dvh - var(--hf-header-h) - 1.25rem);
-      margin-top: calc(var(--hf-header-h) + 0.5rem);
-    }
-
-    .hf-shell[data-edge="glass"][data-right="wide"] .hf-right {
-      margin-inline-end: 0.75rem;
-      border-radius: var(--hkui-sys-radius-l);
-      corner-shape: var(--hkui-sys-corner-box);
-      background: color-mix(in oklch, var(--hkui-sys-color-surface-default) 70%, transparent);
-      backdrop-filter: blur(18px) saturate(1.6);
-      -webkit-backdrop-filter: blur(18px) saturate(1.6);
-      border: 1px solid color-mix(in oklch, var(--hkui-sys-color-text-normal) 10%, transparent);
-      box-shadow: var(--hkui-sys-shadow-m);
     }
   }
 </style>

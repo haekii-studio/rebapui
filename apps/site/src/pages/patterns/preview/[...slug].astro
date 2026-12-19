@@ -2,7 +2,7 @@
 import "@/app/styles/global.css";
 import { PATTERN_ENTRIES } from "@/entities/pattern";
 import { PATTERNS, type PatternSlug } from "@/shared/config/patterns";
-import { HeaderFirstPreview, SidebarFirstPreview } from "@/widgets/pattern-preview";
+import { HeaderFirstPreview, SidebarFirstPreview, SinglePreview } from "@/widgets/pattern-preview";
 
 export function getStaticPaths() {
   return PATTERNS.map((item) => ({
@@ -57,12 +57,11 @@ const entry = PATTERN_ENTRIES[slug];
     </script>
   </head>
   <body>
-    {slug === "layouts/header-first" && <HeaderFirstPreview />}
-    {slug === "layouts/sidebar-first" && <SidebarFirstPreview />}
+    {slug === "macro-layout/single" && <SinglePreview />}
+    {slug === "macro-layout/header-first" && <HeaderFirstPreview />}
+    {slug === "macro-layout/sidebar-first" && <SidebarFirstPreview />}
 
     <script>
-      import "@haekii-studio/ui";
-
       const root = document.documentElement;
       const apply = (attr: string, value: string | undefined, fallback: string) => {
         if (!value || value === fallback) delete root.dataset[attr];

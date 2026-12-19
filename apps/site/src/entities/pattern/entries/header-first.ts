@@ -1,25 +1,25 @@
 import type { PatternEntry } from "../model/types";
 
 export const HEADER_FIRST_PATTERN: PatternEntry = {
-  slug: "layouts/header-first",
-  previewHref: "/patterns/preview/layouts/header-first/",
-  group: "layouts",
+  slug: "macro-layout/header-first",
+  previewHref: "/patterns/preview/macro-layout/header-first/",
+  group: "macro-layout",
   label: "헤더 우선",
-  name: "헤더 우선 레이아웃(Header-First)",
+  name: "헤더 우선 (Header-First)",
   summary:
-    "상단 전역 헤더 아래에 단일·좌측·우측·3단 본문과 푸터를 조합하고, 실선·소프트 페이드·톤 분리·인셋·리퀴드 글래스 경계 연출을 독립적으로 갈아 끼우는 앱 셸 레시피입니다.",
+    "가로선으로 상단 HEADER를 먼저 잘라내고, 그 아래 BODY를 1~3단 열과 푸터로 나누는 1차 구조입니다. 페이지 스크롤과 영역 독립 스크롤, 모바일 드로어 전환을 순수 선으로 확인합니다.",
   scenes: [
     {
       id: "recipe",
-      label: "2축 조합",
+      label: "구조 조합",
       summary:
-        "왼쪽 보조 패널의 옵션 탭에서 구조(열 분할 · 우측 패널 성격 · 푸터)와 경계 연출(실선 · 소프트 페이드 · 톤 분리 · 인셋 · 리퀴드 글래스)을 자유롭게 조합하고 본문을 스크롤해 보세요.",
+        "왼쪽 옵션 탭에서 하단 열 구성·우측 패널 폭·푸터·스크롤 모델을 조합하고 스크롤과 모바일 전환을 확인합니다.",
     },
   ],
   recipeControls: [
     {
       id: "columns",
-      label: "구조",
+      label: "하단 열 구성",
       default: "three-col",
       options: [
         { value: "single", label: "단일 본문" },
@@ -30,12 +30,12 @@ export const HEADER_FIRST_PATTERN: PatternEntry = {
     },
     {
       id: "right",
-      label: "우측 패널",
+      label: "우측 패널 폭",
       default: "rail",
       when: { control: "columns", values: ["main-right", "three-col"] },
       options: [
-        { value: "rail", label: "보조 (좁음)" },
-        { value: "wide", label: "작업 (넓음 · 리사이즈)" },
+        { value: "rail", label: "보조 레일 · 224px" },
+        { value: "wide", label: "작업 패널 · 리사이즈" },
       ],
     },
     {
@@ -48,266 +48,195 @@ export const HEADER_FIRST_PATTERN: PatternEntry = {
       ],
     },
     {
-      id: "edge",
-      label: "경계 연출",
-      default: "fade",
+      id: "scroll",
+      label: "스크롤 모델",
+      default: "page",
       options: [
-        { value: "hairline", label: "실선" },
-        { value: "fade", label: "소프트 페이드" },
-        { value: "tonal", label: "톤 분리" },
-        { value: "inset", label: "인셋 시트" },
-        { value: "glass", label: "리퀴드 글래스" },
+        { value: "page", label: "페이지 스크롤" },
+        { value: "split", label: "영역 독립 스크롤" },
       ],
     },
   ],
   whenToUse: [
-    "상단 전역 메뉴·브랜드·계정 영역이 모든 화면에서 최상단에 고정되어야 하는 서비스·문서·워크스페이스",
-    "단일 본문부터 좌측 탐색, 우측 목차(TOC) 또는 넓은 작업 패널(AI·프리뷰·인스펙터), 3단 분할까지 하나의 외곽 프레임으로 통일할 때",
-    "경계선 대신 소프트 페이드나 리퀴드 글래스 플로팅 헤더처럼 브랜드 질감을 살려야 할 때",
+    "상단 전역 헤더가 뷰포트 가로 전체를 최우선으로 점유해야 하는 문서·포털·워크스페이스",
+    "하단 본문을 단일·2단·3단으로 바꾸면서도 동일한 외곽 가로 분할을 유지할 때",
+    "페이지 전체 스크롤과 영역별 독립 스크롤을 한 구조 안에서 비교·선택할 때",
   ],
   whenNotToUse: [
-    "상단 전역 바 없이 좌측 사이드바가 최상단부터 끝까지 세로 공간을 독점해야 하는 업무 앱(사이드바 우선 레이아웃 권장)",
-    "로그인·결제처럼 탐색 헤더가 오히려 이탈을 부르는 단일 집중 화면",
+    "좌측 사이드바가 화면 최상단부터 최하단까지 세로 전체를 지배해야 하는 업무 앱(사이드바 우선 권장)",
+    "전역 탐색 없이 단일 입력이나 캔버스에만 집중해야 하는 화면(단일 권장)",
   ],
   alternatives: [
     {
-      name: "사이드바 우선 레이아웃",
+      name: "사이드바 우선 (Sidebar-First)",
       reason:
-        "상단 전역 헤더를 없애고 좌측 사이드바를 최상단까지 올려 본문 세로 공간을 넓힐 때 씁니다.",
+        "상단 가로 바를 없애거나 본문 위로 한정하고 좌측 세로 공간을 끝까지 확보할 때 씁니다.",
+    },
+    {
+      name: "단일 (Single)",
+      reason: "헤더와 보조 열을 모두 제거하고 뷰포트 전체를 하나의 영역으로 쓸 때 씁니다.",
     },
   ],
   responsiveRules: [
     {
       area: "상단 헤더",
-      desktop:
-        "좌측 브랜드 · 중앙 탐색 메뉴 · 우측 액션 3구획 고정(리퀴드 글래스는 투명 외곽 위 중앙 캡슐)",
-      mobile:
-        "좌측 메뉴 버튼 + 브랜드, 우측 보조 패널·계정 버튼으로 압축하고 필요 시 2단 가로 스크롤 탐색",
+      desktop: "뷰포트 전체 폭의 고정 높이 트랙(56px)을 가로 실선으로 분리합니다.",
+      mobile: "활성화된 좌·우측 열이 있을 때만 드로어 열기 문자 버튼을 노출합니다.",
     },
     {
-      area: "좌측 사이드바",
-      desktop: "헤더 아래 고정 트랙(`15rem`)으로 독립 스크롤",
-      mobile: "화면에서 숨기고 상단 메뉴 버튼으로 여는 좌측 오버레이 드로어로 전환",
+      area: "좌측 열 · 우측 열",
+      desktop:
+        "하단 열 구성에 따라 좌측 240px, 우측 224px 레일 또는 리사이즈 패널 트랙으로 엽니다.",
+      mobile: "고정 트랙을 숨기고 점선 경계선의 오버레이 드로어로 전환합니다.",
     },
     {
-      area: "우측 패널",
-      desktop:
-        "보조형은 좁은 레일(`14.5rem`), 작업형은 우측 벽 밀착 넓이(`24rem` · 드래그 리사이즈)",
-      mobile: "화면에서 숨기고 헤더 우측 패널 버튼으로 여는 우측 오버레이 드로어로 전환",
+      area: "하단 탭 바",
+      desktop: "숨깁니다.",
+      mobile: "가로 우선 구조의 기본 탐색 슬롯으로 하단 48px 탭 바를 노출합니다.",
     },
   ],
   visualRules: [
     {
       kind: "do",
-      title: "구조(열 분할)와 경계 연출을 분리해 설계합니다",
+      title: "경계선은 본문이 아니라 주변 트랙이 소유합니다",
       detail:
-        "같은 3단 골격이라도 데이터 속성에 따라 실선·소프트 페이드·톤 분리·인셋·리퀴드 글래스 중 하나만 일관되게 입힙니다.",
+        "헤더 하단, 좌측 열 우측, 우측 열 좌측, 푸터 상단에만 실선을 두어 선 중복을 막습니다.",
     },
     {
       kind: "do",
-      title: "소프트 페이드 헤더는 border 대신 짧은 그라데이션을 씁니다",
+      title: "페이지 스크롤과 영역 독립 스크롤을 명확히 구분합니다",
       detail:
-        "헤더 아래 1.5~2rem 높이의 바탕색→투명 그라데이션을 깔아 스크롤된 본문이 자연스럽게 헤더 밑으로 사라지게 합니다.",
+        "페이지 스크롤은 고정 영역에 상단 정렬을, 독립 스크롤은 바깥 고정 높이와 내부 최소 높이 0을 함께 지정합니다.",
     },
     {
       kind: "do",
-      title: "리퀴드 글래스 헤더는 바깥을 투명하게 열어 둡니다",
-      detail:
-        "헤더 전체에 불투명 배경을 깔면 유리 질감이 죽습니다. 바깥은 비우고 중앙 메뉴 캡슐과 액션 묶음만 유리 재질로 띄웁니다.",
+      title: "오버레이 드로어는 점선 경계로 레이아웃 트랙과 분리합니다",
+      detail: "트랙을 밀지 않고 떠 있는 층임을 실선과 다른 선 스타일로 즉시 드러냅니다.",
     },
     {
       kind: "avoid",
-      title: "한 화면에 실선·톤 분리·그림자 인셋을 섞어 쓰지 않습니다",
-      detail:
-        "영역 경계 언어가 섞이면 위계가 흐려지므로 앱 전체에서 한 가지 경계 규칙을 유지합니다.",
+      title: "가변 본문 열에 최소 폭 제한을 빼지 않습니다",
+      detail: "본문 열이 0까지 줄어들지 못하면 넓은 표나 긴 문장이 양옆 트랙을 밀어냅니다.",
     },
   ],
-  components: ["sidebar-navigation", "drawer", "button", "avatar", "badge"],
+  components: [],
   code: {
-    wc: `<!-- 구조(data-columns · data-right)와 경계 연출(data-edge)을 분리한 헤더 우선 앱 셸 -->
-<div class="hf-shell" data-columns="three-col" data-right="rail" data-edge="fade">
-  <header class="hf-header">
-    <div class="hf-header-start">
-      <button
-        type="button"
-        class="hkui-button hf-mobile-only"
-        data-variant="plain"
-        data-size="s"
-        data-icon-only
-        command="show-modal"
-        commandfor="hf-left-drawer"
-        aria-label="메뉴 열기"
-      >
-        <svg aria-hidden="true">…</svg>
-      </button>
-      <a class="hf-brand" href="/">Workspace</a>
-    </div>
-
-    <nav class="hf-nav" aria-label="전역 탐색">
-      <a href="/overview" aria-current="page">개요</a>
-      <a href="/docs">문서</a>
-      <a href="/components">컴포넌트</a>
-      <a href="/patterns">패턴</a>
-    </nav>
-
-    <div class="hf-header-end">
-      <button type="button" class="hkui-button" data-variant="plain" data-size="s">설정</button>
-    </div>
-  </header>
-
-  <aside class="hf-left">
-    <nav class="hkui-sidebar-navigation" aria-label="사이드바 메뉴"><!-- 메뉴 --></nav>
-  </aside>
-
-  <main class="hf-main">
-    <!-- 본문 콘텐츠 -->
-  </main>
-
-  <aside class="hf-right" aria-label="보조 패널">
-    <!-- 보조 목차(rail) 또는 넓은 작업 패널(wide) -->
-  </aside>
-
-  <footer class="hf-footer"><!-- 선택 푸터 --></footer>
+    wc: `<div class="hf-shell" data-columns="three-col" data-right="rail" data-footer="off" data-scroll="page">
+  <header class="hf-header"><!-- 56px 전역 헤더 --></header>
+  <aside class="hf-side"><!-- 240px 좌측 열 --></aside>
+  <main class="hf-main"><!-- minmax(0, 1fr) 본문 --></main>
+  <aside class="hf-aside"><!-- 224px ~ 리사이즈 우측 열 --></aside>
+  <footer class="hf-footer"><!-- 64px 선택 푸터 --></footer>
+  <nav class="hf-tabbar" aria-label="하단 탐색"><!-- 모바일 48px 탭 바 --></nav>
 </div>
 
 <style>
   .hf-shell {
-    --hf-header-h: 3.5rem;
-    --hf-left-w: 15rem;
-    --hf-right-w: 14.5rem;
+    --hf-header-h: 56px;
+    --hf-side-w: 240px;
+    --hf-right-w: 224px;
+    --hf-footer-h: 64px;
     display: grid;
-    grid-template-rows: var(--hf-header-h) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--hf-header-h) minmax(0, 1fr) 48px;
+    grid-template-areas:
+      "header"
+      "main"
+      "tabbar";
     min-height: 100dvh;
   }
 
-  /* 소프트 페이드: 헤더 아래 경계선 대신 바탕색 그라데이션 페이드 */
-  .hf-shell[data-edge="fade"] .hf-header::after {
-    content: "";
-    position: absolute;
-    inset: 100% 0 auto;
-    height: 1.75rem;
-    background: linear-gradient(var(--hkui-sys-color-surface-default), transparent);
-    pointer-events: none;
+  .hf-shell[data-scroll="split"] {
+    height: 100dvh;
+    overflow: hidden;
   }
 
-  /* 소프트 페이드: 사이드바 경계선 위아래 끝을 투명하게 녹임 */
-  .hf-shell[data-edge="fade"] .hf-left {
-    border-inline-end: 1px solid transparent;
-    border-image: linear-gradient(
-      to bottom,
-      transparent,
-      var(--hkui-sys-color-surface-border) 4rem,
-      var(--hkui-sys-color-surface-border) calc(100% - 4rem),
-      transparent
-    ) 1;
-  }
+  .hf-header { grid-area: header; border-bottom: 1px solid var(--wf-line); }
+  .hf-side   { grid-area: side;   border-inline-end: 1px solid var(--wf-line); }
+  .hf-main   { grid-area: main;   min-width: 0; }
+  .hf-aside  { grid-area: aside;  border-inline-start: 1px solid var(--wf-line); }
+  .hf-footer { grid-area: footer; border-top: 1px solid var(--wf-line); }
+  .hf-tabbar { grid-area: tabbar; border-top: 1px solid var(--wf-line); }
 
-  /* 리퀴드 글래스: 외곽 헤더는 투명, 중앙 메뉴만 유리 캡슐로 띄움 */
-  .hf-shell[data-edge="glass"] .hf-header {
-    background: transparent;
-    pointer-events: none;
-  }
+  @media (min-width: 52rem) {
+    .hf-tabbar { display: none; }
 
-  .hf-shell[data-edge="glass"] .hf-nav {
-    pointer-events: auto;
-    border-radius: var(--hkui-sys-radius-pill);
-    background: color-mix(in oklch, var(--hkui-sys-color-surface-default) 72%, transparent);
-    backdrop-filter: blur(18px) saturate(1.7);
-    border: 1px solid color-mix(in oklch, var(--hkui-sys-color-surface-border) 80%, transparent);
-    box-shadow: var(--hkui-sys-shadow-m);
+    .hf-shell[data-columns="three-col"] {
+      grid-template-columns: var(--hf-side-w) minmax(0, 1fr) var(--hf-right-w);
+      grid-template-rows: var(--hf-header-h) minmax(0, 1fr);
+      grid-template-areas:
+        "header header header"
+        "side   main   aside";
+    }
+
+    .hf-shell[data-scroll="page"] :is(.hf-header, .hf-side, .hf-aside) {
+      position: sticky;
+      align-self: start;
+    }
+
+    .hf-shell[data-scroll="split"] :is(.hf-side, .hf-main, .hf-aside) {
+      min-height: 0;
+      overflow-y: auto;
+    }
   }
 </style>`,
-    react: `import { useRef } from "react";
-import { Button, Drawer, SidebarNavigation } from "@haekii-studio/ui-react";
-import { Menu } from "lucide-react";
+    react: `type Columns = "single" | "left-main" | "main-right" | "three-col";
+type RightMode = "rail" | "wide";
+type ScrollModel = "page" | "split";
 
-type Columns = "single" | "left-main" | "main-right" | "three-col";
-type Edge = "hairline" | "fade" | "tonal" | "inset" | "glass";
-
-interface HeaderFirstShellProps {
+interface HeaderFirstLayoutProps {
   columns?: Columns;
-  rightMode?: "rail" | "wide";
-  edge?: Edge;
-  left?: React.ReactNode;
-  right?: React.ReactNode;
-  footer?: React.ReactNode;
+  right?: RightMode;
+  footer?: boolean;
+  scroll?: ScrollModel;
+  header: React.ReactNode;
+  side?: React.ReactNode;
+  aside?: React.ReactNode;
+  footerSlot?: React.ReactNode;
   children: React.ReactNode;
 }
 
-export function HeaderFirstShell({
+export function HeaderFirstLayout({
   columns = "three-col",
-  rightMode = "rail",
-  edge = "fade",
-  left,
-  right,
-  footer,
+  right = "rail",
+  footer = false,
+  scroll = "page",
+  header,
+  side,
+  aside,
+  footerSlot,
   children,
-}: HeaderFirstShellProps) {
-  const leftDrawer = useRef<HTMLDialogElement>(null);
-
+}: HeaderFirstLayoutProps) {
   return (
-    <div className="hf-shell" data-columns={columns} data-right={rightMode} data-edge={edge}>
-      <header className="hf-header">
-        <div className="hf-header-start">
-          {left && (
-            <Button
-              variant="plain"
-              size="s"
-              iconOnly
-              aria-label="메뉴 열기"
-              onClick={() => leftDrawer.current?.showModal()}
-            >
-              <Menu size={16} aria-hidden="true" />
-            </Button>
-          )}
-          <a className="hf-brand" href="/">Workspace</a>
-        </div>
-        <nav className="hf-nav" aria-label="전역 탐색">
-          <a href="/overview" aria-current="page">개요</a>
-          <a href="/docs">문서</a>
-          <a href="/patterns">패턴</a>
-        </nav>
-        <div className="hf-header-end">{/* 계정 · 알림 */}</div>
-      </header>
-
-      {left && (
-        <>
-          <aside className="hf-left">{left}</aside>
-          <Drawer ref={leftDrawer} placement="start" label="주요 메뉴">
-            {left}
-          </Drawer>
-        </>
-      )}
-
+    <div
+      className="hf-shell"
+      data-columns={columns}
+      data-right={right}
+      data-footer={footer ? "on" : "off"}
+      data-scroll={scroll}
+    >
+      <header className="hf-header">{header}</header>
+      {side && <aside className="hf-side">{side}</aside>}
       <main className="hf-main">{children}</main>
-      {right && <aside className="hf-right">{right}</aside>}
-      {footer && <footer className="hf-footer">{footer}</footer>}
+      {aside && <aside className="hf-aside">{aside}</aside>}
+      {footer && <footer className="hf-footer">{footerSlot}</footer>}
     </div>
   );
 }`,
-    angular: `<div class="hf-shell" [attr.data-columns]="columns()" [attr.data-right]="rightMode()" [attr.data-edge]="edge()">
-  <header class="hf-header">
-    <div class="hf-header-start">
-      <button hkuiButton variant="plain" size="s" iconOnly aria-label="메뉴 열기" (click)="leftDrawer.showModal()">
-        <svg aria-hidden="true">…</svg>
-      </button>
-      <a class="hf-brand" routerLink="/">Workspace</a>
-    </div>
-    <nav class="hf-nav" aria-label="전역 탐색">
-      <a routerLink="/overview" aria-current="page">개요</a>
-      <a routerLink="/docs">문서</a>
-      <a routerLink="/patterns">패턴</a>
-    </nav>
-    <div class="hf-header-end"><!-- 계정 · 알림 --></div>
-  </header>
-
-  <aside class="hf-left"><ng-content select="[shellLeft]" /></aside>
+    angular: `<div
+  class="hf-shell"
+  [attr.data-columns]="columns()"
+  [attr.data-right]="right()"
+  [attr.data-footer]="footer() ? 'on' : 'off'"
+  [attr.data-scroll]="scroll()"
+>
+  <header class="hf-header"><ng-content select="[shellHeader]" /></header>
+  <aside class="hf-side"><ng-content select="[shellSide]" /></aside>
   <main class="hf-main"><ng-content /></main>
-  <aside class="hf-right"><ng-content select="[shellRight]" /></aside>
-
-  <dialog #leftDrawer hkuiDrawer placement="start" aria-label="주요 메뉴">
-    <!-- 모바일 메뉴 -->
-  </dialog>
+  <aside class="hf-aside"><ng-content select="[shellAside]" /></aside>
+  @if (footer()) {
+    <footer class="hf-footer"><ng-content select="[shellFooter]" /></footer>
+  }
 </div>`,
   },
 };
