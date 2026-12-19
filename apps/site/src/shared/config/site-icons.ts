@@ -31,6 +31,7 @@ export const SITE_ICONS = {
   info: "info-circle",
   keyboard: "keyboard",
   layers: "layers-minimalistic",
+  layout: "panels-top-left",
   list: "list",
   maximize: "maximize-square-minimalistic",
   menu: "hamburger-menu",

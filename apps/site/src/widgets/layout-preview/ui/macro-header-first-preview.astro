@@ -307,9 +307,9 @@ const MOBILE_TABS = ["TAB 1", "TAB 2", "TAB 3", "TAB 4"] as const;
       });
     }
 
-    window.addEventListener("hkui:pattern-recipe", (event) => {
-      const recipe = (event as CustomEvent<{ recipe?: Record<string, string> }>).detail?.recipe;
-      if (recipe) applyRecipe(recipe);
+    window.addEventListener("hkui:layout-options", (event) => {
+      const options = (event as CustomEvent<{ options?: Record<string, string> }>).detail?.options;
+      if (options) applyRecipe(options);
     });
 
     const params = new URLSearchParams(location.search);

@@ -18,7 +18,10 @@ const nextFirst = nextSection?.nav[0]?.items[0];
 const next =
   index >= 0 && index < pages.length - 1
     ? pages[index + 1]
-    : nextSection && nextFirst && { ...nextFirst, group: nextSection.label };
+    : nextSection &&
+      (nextFirst
+        ? { ...nextFirst, group: nextSection.label }
+        : { href: nextSection.href, label: "플레이그라운드 열기", group: nextSection.label });
 ---
 
 {(prev || next) && (

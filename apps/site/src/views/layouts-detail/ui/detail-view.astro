@@ -1,0 +1,12 @@
+---
+import type { LayoutEntry } from "@/entities/layout";
+import { LayoutPlayground } from "@/widgets/layout-playground";
+
+interface Props {
+  entry: LayoutEntry;
+}
+
+const { entry } = Astro.props;
+---
+
+<LayoutPlayground entry={entry} />

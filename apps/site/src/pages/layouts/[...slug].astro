@@ -1,0 +1,24 @@
+---
+import BaseLayout from "@/app/layouts/base-layout.astro";
+import { LAYOUT_ENTRIES } from "@/entities/layout";
+import { LAYOUTS, type LayoutSlug } from "@/shared/config/layouts";
+import { LayoutDetailView } from "@/views/layouts-detail";
+
+export function getStaticPaths() {
+  return LAYOUTS.map((item) => ({
+    params: { slug: item.slug },
+    props: { slug: item.slug },
+  }));
+}
+
+interface Props {
+  slug: LayoutSlug;
+}
+
+const { slug } = Astro.props;
+const entry = LAYOUT_ENTRIES[slug];
+---
+
+<BaseLayout title={`${entry.name} · Haekii UI`}>
+  <LayoutDetailView entry={entry} />
+</BaseLayout>

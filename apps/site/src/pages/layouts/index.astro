@@ -1,0 +1,22 @@
+---
+// 레이아웃 갈래의 첫 주소. 첫 레이아웃 플레이그라운드로 보낸다.
+import { LAYOUTS } from "@/shared/config/layouts";
+
+const href = LAYOUTS[0].href;
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={href} />
+    <meta http-equiv="refresh" content={`0; url=${href}`} />
+    <title>레이아웃 플레이그라운드로 이동</title>
+  </head>
+  <body>
+    <p>
+      <a href={href}>레이아웃 플레이그라운드로 이동합니다.</a>
+    </p>
+  </body>
+</html>

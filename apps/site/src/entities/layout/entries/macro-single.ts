@@ -1,9 +1,9 @@
-import type { PatternEntry } from "../model/types";
+import type { LayoutEntry } from "../model/types";
 
-export const SINGLE_PATTERN: PatternEntry = {
-  slug: "macro-layout/single",
-  previewHref: "/patterns/preview/macro-layout/single/",
-  group: "macro-layout",
+export const MACRO_SINGLE_LAYOUT: LayoutEntry = {
+  slug: "macro/single",
+  previewHref: "/layouts/preview/macro/single/",
+  group: "macro",
   label: "단일",
   name: "단일 (Single)",
   summary:
@@ -16,7 +16,7 @@ export const SINGLE_PATTERN: PatternEntry = {
         "왼쪽 옵션 탭에서 배치 방식(전체·중앙·좌우 분할)과 컨테이너 폭을 바꿔 데스크톱과 모바일 구조를 확인합니다.",
     },
   ],
-  recipeControls: [
+  controls: [
     {
       id: "align",
       label: "배치",
@@ -108,7 +108,6 @@ export const SINGLE_PATTERN: PatternEntry = {
       detail: "단일 구조의 목적은 시선 분산 제거이므로 불필요한 상단·측면 트랙을 만들지 않습니다.",
     },
   ],
-  components: [],
   code: {
     wc: `<div class="sg-shell" data-align="center" data-max-width="medium" data-scroll="page">
   <div class="sg-gutter" aria-hidden="true"></div>

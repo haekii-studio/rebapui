@@ -316,9 +316,9 @@ const ASIDE_SLOTS = Array.from({ length: 8 }, (_, i) => `SLOT ${String(i + 1).pa
       });
     }
 
-    window.addEventListener("hkui:pattern-recipe", (event) => {
-      const recipe = (event as CustomEvent<{ recipe?: Record<string, string> }>).detail?.recipe;
-      if (recipe) applyRecipe(recipe);
+    window.addEventListener("hkui:layout-options", (event) => {
+      const options = (event as CustomEvent<{ options?: Record<string, string> }>).detail?.options;
+      if (options) applyRecipe(options);
     });
 
     const params = new URLSearchParams(location.search);

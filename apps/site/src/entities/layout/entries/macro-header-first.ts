@@ -1,9 +1,9 @@
-import type { PatternEntry } from "../model/types";
+import type { LayoutEntry } from "../model/types";
 
-export const HEADER_FIRST_PATTERN: PatternEntry = {
-  slug: "macro-layout/header-first",
-  previewHref: "/patterns/preview/macro-layout/header-first/",
-  group: "macro-layout",
+export const MACRO_HEADER_FIRST_LAYOUT: LayoutEntry = {
+  slug: "macro/header-first",
+  previewHref: "/layouts/preview/macro/header-first/",
+  group: "macro",
   label: "헤더 우선",
   name: "헤더 우선 (Header-First)",
   summary:
@@ -16,7 +16,7 @@ export const HEADER_FIRST_PATTERN: PatternEntry = {
         "왼쪽 옵션 탭에서 하단 열 구성·우측 패널 폭·푸터·스크롤 모델을 조합하고 스크롤과 모바일 전환을 확인합니다.",
     },
   ],
-  recipeControls: [
+  controls: [
     {
       id: "columns",
       label: "하단 열 구성",
@@ -119,7 +119,6 @@ export const HEADER_FIRST_PATTERN: PatternEntry = {
       detail: "본문 열이 0까지 줄어들지 못하면 넓은 표나 긴 문장이 양옆 트랙을 밀어냅니다.",
     },
   ],
-  components: [],
   code: {
     wc: `<div class="hf-shell" data-columns="three-col" data-right="rail" data-footer="off" data-scroll="page">
   <header class="hf-header"><!-- 56px 전역 헤더 --></header>

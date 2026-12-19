@@ -1,7 +1,7 @@
 import type { IconName } from "./site-icons";
 import { CATEGORIES } from "./categories";
 import { COMPONENTS } from "./components";
-import { PATTERNS } from "./patterns";
+import { LAYOUTS } from "./layouts";
 
 interface NavItem {
   href: string;
@@ -26,7 +26,7 @@ interface SiteSection {
 }
 
 // 사이트의 큰 갈래와 갈래마다의 사이드바 목록. 만든 페이지만 넣는다.
-// 문서는 사용법과 원리를, 컴포넌트는 개요와 컴포넌트 목록을, 패턴은 화면 구조와 조합 기준을 다룬다.
+// 문서는 사용법과 원리를, 레이아웃은 순수 선 기반 공간 구조를, 컴포넌트는 개요와 컴포넌트 목록을 다룬다.
 // 아이콘은 메뉴 항목에 둔다. 컴포넌트 항목은 이름에 맞는 아이콘이 없는 경우가 많아 글자만 둔다.
 const SITE_SECTIONS: readonly SiteSection[] = [
   {
@@ -77,6 +77,14 @@ const SITE_SECTIONS: readonly SiteSection[] = [
     ],
   },
   {
+    label: "Layouts",
+    href: LAYOUTS[0].href,
+    icon: "layout",
+    match: ["/layouts/"],
+    // 플레이그라운드 전용 화면이라 사이트 셸 사이드바 목록이 없다(ADR 0058 · 0059).
+    nav: [],
+  },
+  {
     label: "Components",
     href: "/components/overview/",
     icon: "grid",
@@ -91,15 +99,6 @@ const SITE_SECTIONS: readonly SiteSection[] = [
         ),
       })).filter((group) => group.items.length > 0),
     ],
-  },
-  {
-    label: "Patterns",
-    href: PATTERNS[0].href,
-    icon: "layers",
-    hidden: true,
-    match: ["/patterns/"],
-    // 플레이그라운드 전용 화면이라 사이트 셸 사이드바 목록이 없다(ADR 0058).
-    nav: [],
   },
   {
     label: "Customize",

@@ -1,9 +1,9 @@
-import type { PatternEntry } from "../model/types";
+import type { LayoutEntry } from "../model/types";
 
-export const SIDEBAR_FIRST_PATTERN: PatternEntry = {
-  slug: "macro-layout/sidebar-first",
-  previewHref: "/patterns/preview/macro-layout/sidebar-first/",
-  group: "macro-layout",
+export const MACRO_SIDEBAR_FIRST_LAYOUT: LayoutEntry = {
+  slug: "macro/sidebar-first",
+  previewHref: "/layouts/preview/macro/sidebar-first/",
+  group: "macro",
   label: "사이드바 우선",
   name: "사이드바 우선 (Sidebar-First)",
   summary:
@@ -16,7 +16,7 @@ export const SIDEBAR_FIRST_PATTERN: PatternEntry = {
         "왼쪽 옵션 탭에서 사이드바 상태·본문 상단 바·우측 패널·스크롤 모델을 조합하고 모바일 드로어 전환을 확인합니다.",
     },
   ],
-  recipeControls: [
+  controls: [
     {
       id: "sidebar",
       label: "좌측 사이드바",
@@ -114,7 +114,6 @@ export const SIDEBAR_FIRST_PATTERN: PatternEntry = {
       detail: "좁은 화면에서는 모바일 바 하나만 남겨 본문 세로 공간을 확보합니다.",
     },
   ],
-  components: [],
   code: {
     wc: `<div class="sf-shell" data-sidebar="expanded" data-top-bar="off" data-right="off" data-scroll="split">
   <header class="sf-mobile-bar"><!-- 모바일 48px 바 --></header>

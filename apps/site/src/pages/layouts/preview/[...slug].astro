@@ -1,22 +1,26 @@
 ---
 import "@/app/styles/global.css";
-import { PATTERN_ENTRIES } from "@/entities/pattern";
-import { PATTERNS, type PatternSlug } from "@/shared/config/patterns";
-import { HeaderFirstPreview, SidebarFirstPreview, SinglePreview } from "@/widgets/pattern-preview";
+import { LAYOUT_ENTRIES } from "@/entities/layout";
+import { LAYOUTS, type LayoutSlug } from "@/shared/config/layouts";
+import {
+  MacroHeaderFirstPreview,
+  MacroSidebarFirstPreview,
+  MacroSinglePreview,
+} from "@/widgets/layout-preview";
 
 export function getStaticPaths() {
-  return PATTERNS.map((item) => ({
+  return LAYOUTS.map((item) => ({
     params: { slug: item.slug },
     props: { slug: item.slug },
   }));
 }
 
 interface Props {
-  slug: PatternSlug;
+  slug: LayoutSlug;
 }
 
 const { slug } = Astro.props;
-const entry = PATTERN_ENTRIES[slug];
+const entry = LAYOUT_ENTRIES[slug];
 ---
 
 <!doctype html>
@@ -57,9 +61,9 @@ const entry = PATTERN_ENTRIES[slug];
     </script>
   </head>
   <body>
-    {slug === "macro-layout/single" && <SinglePreview />}
-    {slug === "macro-layout/header-first" && <HeaderFirstPreview />}
-    {slug === "macro-layout/sidebar-first" && <SidebarFirstPreview />}
+    {slug === "macro/single" && <MacroSinglePreview />}
+    {slug === "macro/header-first" && <MacroHeaderFirstPreview />}
+    {slug === "macro/sidebar-first" && <MacroSidebarFirstPreview />}
 
     <script>
       const root = document.documentElement;
@@ -68,7 +72,7 @@ const entry = PATTERN_ENTRIES[slug];
         else root.dataset[attr] = value;
       };
 
-      // 부모 플레이그라운드가 테마·컬러 스킴·장면·레시피 조합을 바꾸면 iframe을 다시 불러오지 않고 즉시 반영한다.
+      // 부모 플레이그라운드가 테마·컬러 스킴·장면·옵션 조합을 바꾸면 iframe을 다시 불러오지 않고 즉시 반영한다.
       window.addEventListener("message", (event) => {
         if (event.origin !== location.origin) return;
         const data = event.data as
@@ -77,20 +81,20 @@ const entry = PATTERN_ENTRIES[slug];
               theme?: string;
               scheme?: string;
               scene?: string;
-              recipe?: Record<string, string>;
+              options?: Record<string, string>;
             }
           | undefined;
-        if (!data || data.type !== "hkui-pattern-preview") return;
+        if (!data || data.type !== "hkui-layout-preview") return;
         if (data.theme !== undefined) apply("hkuiTheme", data.theme, "modern");
         if (data.scheme !== undefined) apply("hkuiColorScheme", data.scheme, "system");
         if (data.scene !== undefined) {
           window.dispatchEvent(
-            new CustomEvent("hkui:pattern-scene", { detail: { scene: data.scene } }),
+            new CustomEvent("hkui:layout-scene", { detail: { scene: data.scene } }),
           );
         }
-        if (data.recipe !== undefined) {
+        if (data.options !== undefined) {
           window.dispatchEvent(
-            new CustomEvent("hkui:pattern-recipe", { detail: { recipe: data.recipe } }),
+            new CustomEvent("hkui:layout-options", { detail: { options: data.options } }),
           );
         }
       });
