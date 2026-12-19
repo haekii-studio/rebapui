@@ -28,6 +28,7 @@ const data = {
 {look === "select" ? (
   <select
     class="hkui-select preference-select"
+    data-size="s"
     data-preference
     aria-label={preference.label}
     {...data}
@@ -43,7 +44,7 @@ const data = {
     <legend class={look === "icons" ? "visually-hidden" : undefined}>{preference.label}</legend>
     <div
       class="hkui-segmented-control"
-      data-size={look === "segmented" ? "s" : undefined}
+      data-size="s"
       style={look === "segmented" ? "width: 100%" : undefined}
     >
       {preference.options.map((option) => (
