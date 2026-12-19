@@ -1,0 +1,468 @@
+---
+import { sketchBox, sketchCurve, sketchLine } from "@/shared/lib/sketch-svg";
+import { CodeBlock, DocArticle, DocDiagram } from "@/shared/ui";
+
+const MAPPING_RULES = [
+  {
+    area: "고정 사이드바",
+    desktop: "시작 쪽 상시 탐색 열 (220~260px)",
+    mobile: "드로어(.hkui-drawer) 오버레이 패널",
+    note: '헤더에 열기 버튼을 두고 data-placement="start"로 엽니다.',
+  },
+  {
+    area: "상단 3슬롯 헤더",
+    desktop: "경로 · 검색 · 주요 액션 1줄 배치",
+    mobile: "2줄 배치 또는 드로어 · 오버플로 메뉴",
+    note: "주요 액션 1개만 바깥에 남깁니다.",
+  },
+  {
+    area: "Split 목록–상세",
+    desktop: "목록 열과 상세 열을 나란히 표시",
+    mobile: "목록 → 상세 푸시 화면 전환",
+    note: "뒤로 가기 버튼과 목록 스크롤 위치를 유지합니다.",
+  },
+  {
+    area: "2단 객체 상세",
+    desktop: "본문 열과 끝쪽 속성 열 나란히 배치",
+    mobile: "1열 스택 (핵심 요약 → 본문 → 속성)",
+    note: "시각 순서와 DOM 순서를 일치시킵니다.",
+  },
+  {
+    area: "고밀도 데이터 표",
+    desktop: "전체 폭 다열 비교 표",
+    mobile: ".hkui-table-scroll 가로 스크롤 래퍼",
+    note: "열을 억지로 줄여 한글 단어를 세로로 깨지 않습니다.",
+  },
+  {
+    area: "2단 설정 폼",
+    desktop: "좌측 구획 설명 + 우측 입력 열",
+    mobile: "1열 스택 + 하단 고정 저장 바",
+    note: "하단 바에 안전 영역 여백을 더합니다.",
+  },
+];
+
+const VIEWPORT_DEFAULTS = [
+  {
+    rule: "100dvh",
+    avoid: "100vh",
+    why: "모바일 브라우저 주소창 높이가 바뀔 때 하단 고정 바가 화면 밖으로 잘리지 않게 합니다.",
+  },
+  {
+    rule: "minmax(0, 1fr)",
+    avoid: "1fr 단독 사용",
+    why: "긴 코드 블록이나 넓은 표가 그리드 트랙을 강제로 밀어내 가로 넘침이 생기는 것을 막습니다.",
+  },
+  {
+    rule: "min-height: 0",
+    avoid: "기본값(auto) 방치",
+    why: "독립 스크롤이 필요한 패널이 부모 높이를 초과해 바깥 페이지까지 길어지지 않게 합니다.",
+  },
+  {
+    rule: "env(safe-area-inset-bottom)",
+    avoid: "하단 고정 padding: 0",
+    why: "화면 하단 제스처 바 영역과 저장 버튼·탭 바가 겹치지 않게 합니다.",
+  },
+  {
+    rule: 'data-hkui-pointer="coarse"',
+    avoid: "고정 px 터치 대상",
+    why: "터치 환경에서 조작 요소가 자동 확대되고 입력 칸 글자가 16px 아래로 내려가지 않게 합니다.",
+  },
+];
+
+const GRID_RECIPE = `.workspace-shell {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  grid-template-rows: 3.5rem minmax(0, 1fr);
+  height: 100dvh;
+}
+
+.workspace-pane {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.sticky-save-bar {
+  position: sticky;
+  bottom: 0;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  background: var(--hkui-sys-color-surface-raised);
+  border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+    var(--hkui-sys-color-surface-border);
+}
+
+@media (max-width: 48rem) {
+  .workspace-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}`;
+
+const CHECKLIST = [
+  {
+    title: "근접성 불등식",
+    detail: "모든 카드·섹션·폼에서 바깥 패딩 ≥ 자식 간격 ≥ 라벨–입력 간격을 만족하는가?",
+  },
+  {
+    title: "바 호흡 비율",
+    detail: "헤더·툴바 컨트롤 높이가 바 높이의 55~65% 범위에 들어오는가?",
+  },
+  {
+    title: "용도별 최대 폭",
+    detail: "단일 폼(420~480px), 문서(640~720px), 고밀도 표(100%) 기준을 지켰는가?",
+  },
+  {
+    title: "Primary 1개 원칙",
+    detail: "화면이나 모달당 가장 강한 브랜드 강조 버튼이 최대 1개인가?",
+  },
+  {
+    title: "툴바 공간 예산",
+    detail: "필터 조건이 5개 이상일 때 압축 팝오버 바 또는 좌측 패싯 열을 썼는가?",
+  },
+  {
+    title: "경계 단일 소유",
+    detail: "맞닿은 셸 구획에 2px 이중 선이 없고, 선·면·그림자를 같은 계층에 겹치지 않았는가?",
+  },
+  {
+    title: "가로 넘침 차단",
+    detail:
+      "360px 폭에서 표 래퍼 밖으로 가로 스크롤이 새지 않고 가변 트랙에 minmax(0, 1fr)을 썼는가?",
+  },
+  {
+    title: "모바일 뷰포트 · 안전 영역",
+    detail: "100dvh, min-height: 0, env(safe-area-inset-bottom)과 터치 배수를 반영했는가?",
+  },
+];
+---
+
+<DocArticle eyebrow="화면 설계" title="반응형과 모바일 전환">
+  <Fragment slot="lead">
+    데스크톱의 다단 구조를 좁은 화면에서 무조건 우겨 넣지 않고, 영역별로 정해진 1:1 규칙에 따라
+    드로어·푸시 화면·가로 스크롤 래퍼로 전환합니다. AI 에이전트와 리뷰어가 바로 대조할 수 있는
+    기본값과 점검표까지 함께 정리했습니다.
+  </Fragment>
+
+  <section aria-labelledby="responsive-mapping">
+    <p class="section-index" aria-hidden="true">
+      01
+    </p>
+    <h2 id="responsive-mapping">데스크톱 → 모바일 1:1 변형 규칙</h2>
+    <p>
+      반응형은 요소 크기를 줄이는 작업이 아니라, 동시에 보여 줄 트랙 수를 재배치하는 작업입니다.
+      핵심 흐름을 유지한 채 보조 탐색은 오버레이로, 연속 열람 열은 푸시 화면으로 바꿉니다.
+    </p>
+
+    <DocDiagram
+      caption="데스크톱 3트랙(사이드바·목록·상세)은 모바일에서 단일 열로 풀립니다. 탐색은 드로어로, 상세는 푸시 화면으로, 넓은 표는 자체 가로 스크롤 래퍼로 격리합니다."
+      maxWidth="44rem"
+    >
+      <svg
+        viewBox="0 0 680 264"
+        role="img"
+        aria-label="데스크톱과 모바일 전환 다이어그램. 데스크톱은 헤더 아래 사이드바, 목록, 상세 3열이 나란히 놓입니다. 모바일은 첫 번째 화면에서 오버레이 드로어가 목록 위에 열리고, 두 번째 화면에서 상세가 단일 열 스택과 하단 안전 영역 바로 전환됩니다."
+      >
+        <defs>
+          <marker
+            id="sk-resp-arrow"
+            markerWidth="12"
+            markerHeight="12"
+            refX="9.5"
+            refY="6"
+            orient="auto"
+            markerUnits="userSpaceOnUse"
+          >
+            <path class="dg-head-brand" d="M2 2 Q6 4.8 9.5 6 Q6 7.2 2 10"></path>
+          </marker>
+        </defs>
+
+        <!-- 데스크톱 프레임 -->
+        <text class="dg-text" x="14" y="22">
+          데스크톱 (넓은 화면)
+        </text>
+        <rect class="dg-shadow" x="16" y="38" width="366" height="198" rx="14" />
+        <path class="dg-surface-strong" d={sketchBox(12, 34, 366, 198, 14, 15)} />
+
+        <!-- 헤더 -->
+        <path class="dg-lowered" d={sketchBox(22, 44, 346, 28, 6, 19)} />
+        <text class="dg-quiet" x="34" y="63">
+          경로 · 검색 · 주요 액션
+        </text>
+
+        <!-- 사이드바 -->
+        <path class="dg-lowered" d={sketchBox(22, 78, 76, 144, 7, 23)} />
+        <text class="dg-text" x="60" y="146" text-anchor="middle">
+          사이드바
+        </text>
+        <text class="dg-code" x="60" y="164" text-anchor="middle">
+          240px
+        </text>
+
+        <!-- 목록 -->
+        <path class="dg-surface" d={sketchBox(104, 78, 102, 144, 7, 27)} />
+        <text class="dg-text" x="155" y="103" text-anchor="middle">
+          목록
+        </text>
+        <path class="dg-lowered" d={sketchBox(114, 114, 82, 22, 4, 28)} />
+        <path class="dg-lowered" d={sketchBox(114, 142, 82, 22, 4, 29)} />
+        <path class="dg-lowered" d={sketchBox(114, 170, 82, 22, 4, 30)} />
+
+        <!-- 상세 -->
+        <path class="dg-brand" d={sketchBox(212, 78, 156, 144, 7, 33)} />
+        <text class="dg-text dg-on-brand" x="290" y="144" text-anchor="middle">
+          상세 · 속성
+        </text>
+        <text class="dg-code" x="290" y="164" text-anchor="middle">
+          minmax(0, 1fr)
+        </text>
+
+        <!-- 전환 화살표 -->
+        <path
+          class="dg-line-brand"
+          d={sketchCurve(388, 134, 444, 134, -10)}
+          marker-end="url(#sk-resp-arrow)"
+        />
+        <text class="dg-code dg-on-brand" x="416" y="120" text-anchor="middle">
+          전환
+        </text>
+
+        <!-- 모바일 1: 드로어 + 목록 -->
+        <text class="dg-text" x="454" y="22">
+          모바일 (단일 열)
+        </text>
+        <rect class="dg-shadow-brand" x="458" y="38" width="102" height="198" rx="14" />
+        <path class="dg-surface-strong" d={sketchBox(454, 34, 102, 198, 14, 41)} />
+        <path class="dg-lowered" d={sketchBox(462, 44, 86, 22, 5, 42)} />
+        <text class="dg-quiet" x="505" y="59" text-anchor="middle">
+          메뉴 · 제목
+        </text>
+        <!-- 뒤 목록 -->
+        <path class="dg-lowered" d={sketchBox(462, 74, 86, 28, 4, 43)} />
+        <path class="dg-lowered" d={sketchBox(462, 108, 86, 28, 4, 44)} />
+        <path class="dg-lowered" d={sketchBox(462, 142, 86, 28, 4, 45)} />
+        <!-- 오버레이 드로어 -->
+        <path class="dg-brand-card dg-dash" d={sketchBox(458, 70, 58, 152, 7, 46)} />
+        <text class="dg-code dg-on-brand" x="487" y="144" text-anchor="middle">
+          드로어
+        </text>
+        <text class="dg-quiet" x="505" y="250" text-anchor="middle">
+          탐색 오버레이
+        </text>
+
+        <!-- 모바일 2: 푸시 상세 + 하단 안전 영역 -->
+        <rect class="dg-shadow-brand" x="572" y="38" width="102" height="198" rx="14" />
+        <path class="dg-surface-strong" d={sketchBox(568, 34, 102, 198, 14, 51)} />
+        <path class="dg-lowered" d={sketchBox(576, 44, 86, 22, 5, 52)} />
+        <text class="dg-quiet" x="619" y="59" text-anchor="middle">
+          ← 상세
+        </text>
+        <path class="dg-brand" d={sketchBox(576, 74, 86, 56, 6, 53)} />
+        <text class="dg-text dg-on-brand" x="619" y="106" text-anchor="middle">
+          본문
+        </text>
+        <path class="dg-lowered" d={sketchBox(576, 138, 86, 44, 6, 54)} />
+        <text class="dg-quiet" x="619" y="164" text-anchor="middle">
+          속성 스택
+        </text>
+        <!-- 하단 고정 바 + 안전 영역 -->
+        <path class="dg-brand-loud" d={sketchBox(576, 192, 86, 22, 5, 55)} />
+        <text class="dg-code dg-on-loud" x="619" y="207" text-anchor="middle">
+          저장 바
+        </text>
+        <path class="dg-line" d={sketchLine(598, 223, 640, 223, 56)} />
+        <text class="dg-quiet" x="619" y="250" text-anchor="middle">
+          푸시 · 안전 영역
+        </text>
+      </svg>
+    </DocDiagram>
+
+    <div class="doc-table-wrap">
+      <div
+        class="hkui-table-scroll"
+        role="region"
+        tabindex="0"
+        aria-labelledby="responsive-mapping"
+      >
+        <table class="hkui-table" data-size="s">
+          <thead>
+            <tr>
+              <th scope="col">영역</th>
+              <th scope="col">데스크톱 구조</th>
+              <th scope="col">모바일 전환</th>
+              <th scope="col">구현 단서</th>
+            </tr>
+          </thead>
+          <tbody>
+            {MAPPING_RULES.map((row) => (
+              <tr>
+                <th scope="row">{row.area}</th>
+                <td>{row.desktop}</td>
+                <td>{row.mobile}</td>
+                <td>{row.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="viewport-defaults">
+    <p class="section-index" aria-hidden="true">
+      02
+    </p>
+    <h2 id="viewport-defaults">뷰포트 · 터치 · 안전 영역 기본값</h2>
+    <p>
+      실제 기기에서 잘림과 가로 넘침이 생기는 이유는 대부분 같은 다섯 가지 기본값 누락입니다. 앱
+      셸과 독립 스크롤 패널을 만들 때 아래 값을 기본값으로 깔고 시작합니다.
+    </p>
+    <div class="doc-table-wrap">
+      <div class="hkui-table-scroll" role="region" tabindex="0" aria-labelledby="viewport-defaults">
+        <table class="hkui-table" data-size="s">
+          <thead>
+            <tr>
+              <th scope="col">기본값</th>
+              <th scope="col">지양</th>
+              <th scope="col">적용 이유</th>
+            </tr>
+          </thead>
+          <tbody>
+            {VIEWPORT_DEFAULTS.map((row) => (
+              <tr>
+                <th scope="row">
+                  <code>{row.rule}</code>
+                </th>
+                <td>
+                  <code>{row.avoid}</code>
+                </td>
+                <td>{row.why}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <CodeBlock code={GRID_RECIPE} lang="css" />
+    <p class="note">
+      포인터별 크기 배수와 입력 칸 최소 글자 기준은 <a href="/tokens/scale/">배율</a>과{" "}
+      <a href="/guide/accessibility/">접근성 · 적응형</a> 문서에서 확인할 수 있습니다.
+    </p>
+  </section>
+
+  <section aria-labelledby="self-checklist">
+    <p class="section-index" aria-hidden="true">
+      03
+    </p>
+    <h2 id="self-checklist">AI 에이전트 · 코드 리뷰 자가 점검표</h2>
+    <p>
+      화면을 새로 만들거나 손본 뒤 배포 전에 여덟 항목을 순서대로 확인합니다. 하나라도 어긋나면 해당
+      규칙 절로 돌아가 숫자와 구조를 먼저 바로잡습니다.
+    </p>
+    <ol class="check-list">
+      {CHECKLIST.map((item) => (
+        <li class="check-item">
+          <span class="check-mark" aria-hidden="true" />
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.detail}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="note">
+      모든 규칙이 실제 컴포넌트로 조립된 화면은 <a href="/templates/">템플릿 갤러리</a>에서
+      데스크톱·모바일 폭을 바꿔 가며 바로 확인할 수 있습니다.
+    </p>
+  </section>
+</DocArticle>
+
+<style>
+  .doc-table-wrap {
+    min-width: 0;
+    overflow: hidden;
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-l);
+    corner-shape: var(--hkui-sys-corner-box);
+    background: var(--hkui-sys-color-surface-raised);
+  }
+
+  .doc-table-wrap .hkui-table-scroll {
+    border-radius: 0;
+  }
+
+  .doc-table-wrap :is(th, td) {
+    vertical-align: top;
+  }
+
+  .doc-table-wrap thead th {
+    background: var(--hkui-sys-color-neutral-fill-quiet);
+  }
+
+  .doc-table-wrap tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .doc-table-wrap tbody th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .doc-table-wrap code {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+
+  .check-list {
+    display: grid;
+    gap: 0.625rem;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: item;
+  }
+
+  .check-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.875rem;
+    align-items: start;
+    padding: 0.875rem 1rem;
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-l);
+    corner-shape: var(--hkui-sys-corner-box);
+    background: var(--hkui-sys-color-surface-raised);
+    counter-increment: item;
+  }
+
+  .check-mark {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0.125rem;
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-brand-border-quiet);
+    border-radius: var(--hkui-sys-radius-s);
+    background: var(--hkui-sys-color-brand-fill-quiet);
+    color: var(--hkui-sys-color-brand-on-quiet);
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .check-mark::before {
+    content: counter(item);
+  }
+
+  .check-item p {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  a {
+    color: var(--hkui-sys-color-text-link);
+  }
+</style>

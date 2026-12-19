@@ -1,0 +1,545 @@
+---
+import { sketchBox, sketchBracket, sketchLine } from "@/shared/lib/sketch-svg";
+import { CodeBlock, DocArticle, DocDiagram } from "@/shared/ui";
+
+const SPACING_SCALE = [
+  {
+    level: "페이지 외곽 여백",
+    range: "24~32px (1.5~2rem)",
+    token: "--hkui-sys-space-l ~ xl",
+    role: "화면 가장자리와 주요 구획 사이. 좁은 화면에서는 16px로 줄입니다.",
+  },
+  {
+    level: "카드 · 섹션 패딩",
+    range: "16~20px (1~1.25rem)",
+    token: "--hkui-sys-space-m (기준)",
+    role: "독립된 면이 안쪽 요소를 감싸는 기본 호흡. 자식 간격보다 넓게 둡니다.",
+  },
+  {
+    level: "구획 · 필드 간격",
+    range: "12~16px (0.75~1rem)",
+    token: "--hkui-sys-space-s ~ m",
+    role: "서로 다른 입력 필드, 카드, 문단 사이를 구분합니다.",
+  },
+  {
+    level: "라벨 – 입력 간격",
+    range: "6~8px (0.375~0.5rem)",
+    token: "6px 또는 --hkui-sys-space-xs",
+    role: "한 쌍으로 묶인 라벨과 입력 칸, 아이콘과 글자를 가깝게 붙입니다.",
+  },
+  {
+    level: "인라인 보조 간격",
+    range: "4px (0.25rem)",
+    token: "--hkui-sys-space-2xs",
+    role: "배지 묶음, 상태 점과 텍스트처럼 가장 작은 결합 단위입니다.",
+  },
+];
+
+const BAR_RATIOS = [
+  {
+    bar: "44px",
+    size: "xs (28px)",
+    ratio: "64%",
+    pad: "상하 각 8px",
+    use: "조밀한 보조 바 · 표 인라인 툴바",
+  },
+  {
+    bar: "48px",
+    size: "xs (28px) / s (32px)",
+    ratio: "58% / 67%",
+    pad: "상하 각 10px / 8px",
+    use: "하위 탭 바 · 분할 패널 헤더",
+  },
+  {
+    bar: "56px",
+    size: "s (32px)",
+    ratio: "57%",
+    pad: "상하 각 12px",
+    use: "기본 앱 헤더 · 페이지 작업 툴바",
+  },
+  {
+    bar: "64px",
+    size: "m (40px)",
+    ratio: "63%",
+    pad: "상하 각 12px",
+    use: "브랜드 상단 바 · 주요 검색 헤더",
+  },
+];
+
+const MEASURES = [
+  {
+    use: "로그인 · 단일 폼",
+    width: "420~480px",
+    reason: "시선 이동을 중앙 한 열로 모아 입력 부담을 줄입니다.",
+  },
+  {
+    use: "설정 · 다단 입력 폼",
+    width: "560~920px",
+    reason: "1열 폼은 560~680px, 설명과 입력을 나눈 2열 구획은 800~920px에 맞춥니다.",
+  },
+  {
+    use: "문서 · 읽기 열",
+    width: "640~720px (60~75ch)",
+    reason: "한 줄이 너무 길어지면 다음 줄 시작점을 놓치기 쉽습니다.",
+  },
+  {
+    use: "중앙 목록 · 피드",
+    width: "760~960px",
+    reason: "제목과 끝쪽 상태·날짜가 한 시야에 이어지는 거리를 지킵니다.",
+  },
+  {
+    use: "고밀도 데이터 표",
+    width: "100%",
+    reason: "열 비교가 우선입니다. 최대 폭을 풀고 가로 스크롤을 허용합니다.",
+  },
+];
+
+const MEASURE_SNIPPET = `.reading-column {
+  width: 100%;
+  max-width: 45rem; /* 720px */
+  margin-inline: auto;
+  padding-inline: var(--hkui-sys-space-l);
+}
+
+.form-card {
+  width: 100%;
+  max-width: 28rem; /* 448px */
+  margin-inline: auto;
+  padding: var(--hkui-sys-space-l);
+}`;
+
+const HIERARCHY_SNIPPET = `<header class="page-toolbar">
+  <h1 class="toolbar-title">프로젝트 목록</h1>
+  <div class="toolbar-actions">
+    <button type="button" class="hkui-button" data-variant="plain" data-size="s">
+      초기화
+    </button>
+    <button type="button" class="hkui-button" data-variant="outlined" data-size="s">
+      내보내기
+    </button>
+    <!-- 화면당 가장 강한 주요 액션은 1개만 둡니다 -->
+    <button type="button" class="hkui-button" data-color="brand" data-variant="accent" data-size="s">
+      새 프로젝트
+    </button>
+  </div>
+</header>`;
+---
+
+<DocArticle eyebrow="화면 설계" title="여백과 비례">
+  <Fragment slot="lead">
+    여백을 감으로 고르지 않고 크기 관계와 비율로 정하는 기준입니다. 중첩 간격, 바 높이 대비 컨트롤
+    비율, 용도별 최대 폭, 강조 버튼 수만 지켜도 화면 밀도와 정돈감이 일정하게 유지됩니다.
+  </Fragment>
+
+  <section aria-labelledby="proximity-inequality">
+    <p class="section-index" aria-hidden="true">
+      01
+    </p>
+    <h2 id="proximity-inequality">근접성 불등식</h2>
+    <p>
+      시각적 묶음은 선보다 간격으로 먼저 결정됩니다. 모든 컨테이너는{" "}
+      <strong>바깥 패딩 ≥ 자식 간격 ≥ 요소 내부 간격</strong> 순서를 지켜야 합니다. 안쪽 간격이 바깥
+      패딩보다 커지면 라벨이 자기 입력 칸이 아니라 다른 요소와 묶여 보입니다.
+    </p>
+
+    <DocDiagram
+      caption="왼쪽은 바깥(페이지)에서 안쪽(라벨–입력)으로 갈수록 간격이 좁아집니다. 오른쪽은 카드 패딩이 줄고 라벨–입력 사이가 벌어져 어느 라벨이 어느 입력 칸의 것인지 즉시 읽히지 않습니다."
+      maxWidth="44rem"
+    >
+      <svg
+        viewBox="0 0 680 264"
+        role="img"
+        aria-label="근접성 불등식 비교 다이어그램. 권장은 페이지 여백 24에서 32px, 카드 패딩 16에서 20px, 필드 간격 14px, 라벨과 입력 사이 6px 순으로 좁아집니다. 지양은 페이지와 카드 패딩이 8px로 좁은데 라벨과 입력 사이가 18px로 벌어져 묶음이 무너집니다."
+      >
+        <!-- 왼쪽: 권장 -->
+        <text class="dg-text dg-on-success" x="14" y="21">
+          권장 · 바깥 ≥ 사이 ≥ 안쪽
+        </text>
+        <rect class="dg-shadow-success" x="14" y="38" width="314" height="218" rx="14" />
+        <path class="dg-success-card" d={sketchBox(10, 34, 314, 218, 14, 11)} />
+        <text class="dg-code" x="24" y="54">
+          페이지 여백 24~32px
+        </text>
+
+        <path class="dg-surface" d={sketchBox(36, 64, 262, 162, 11, 22)} />
+        <text class="dg-code" x="50" y="81">
+          카드 패딩 16~20px
+        </text>
+
+        <!-- 필드 1 -->
+        <text class="dg-quiet" x="56" y="99">
+          제목
+        </text>
+        <path class="dg-lowered" d={sketchBox(56, 108, 168, 28, 7, 31)} />
+        <!-- 필드 2 -->
+        <text class="dg-quiet" x="56" y="170">
+          담당자
+        </text>
+        <path class="dg-lowered" d={sketchBox(56, 179, 168, 28, 7, 35)} />
+
+        <!-- 치수 보조선 (권장) -->
+        <path class="dg-line-success" d={sketchLine(238, 100, 238, 108, 41)} />
+        <path class="dg-line-success" d={sketchLine(234, 100, 242, 100, 42)} />
+        <path class="dg-line-success" d={sketchLine(234, 108, 242, 108, 43)} />
+        <text class="dg-code dg-on-success" x="248" y="108">
+          6px
+        </text>
+
+        <path class="dg-line-success" d={sketchLine(238, 136, 238, 158, 44)} />
+        <path class="dg-line-success" d={sketchLine(234, 136, 242, 136, 45)} />
+        <path class="dg-line-success" d={sketchLine(234, 158, 242, 158, 46)} />
+        <text class="dg-code dg-on-success" x="248" y="151">
+          14px
+        </text>
+
+        <path class="dg-line-success" d={sketchLine(238, 171, 238, 179, 47)} />
+        <path class="dg-line-success" d={sketchLine(234, 171, 242, 171, 48)} />
+        <path class="dg-line-success" d={sketchLine(234, 179, 242, 179, 49)} />
+        <text class="dg-code dg-on-success" x="248" y="179">
+          6px
+        </text>
+
+        <!-- 오른쪽: 지양 -->
+        <text class="dg-text dg-on-warning" x="358" y="21">
+          {"지양 · 바깥 < 안쪽 (묶음 붕괴)"}
+        </text>
+        <rect class="dg-shadow-warning" x="358" y="38" width="314" height="218" rx="14" />
+        <path class="dg-warning-card" d={sketchBox(354, 34, 314, 218, 14, 53)} />
+
+        <path class="dg-surface" d={sketchBox(364, 46, 294, 194, 10, 61)} />
+        <text class="dg-code" x="376" y="63">
+          페이지 8px · 카드 패딩 8px
+        </text>
+
+        <!-- 필드 1 (깨진 간격) -->
+        <text class="dg-quiet" x="378" y="81">
+          제목
+        </text>
+        <path class="dg-lowered" d={sketchBox(378, 114, 172, 28, 7, 71)} />
+        <!-- 필드 2 (깨진 간격) -->
+        <text class="dg-quiet" x="378" y="166">
+          담당자
+        </text>
+        <path class="dg-lowered" d={sketchBox(378, 199, 172, 28, 7, 75)} />
+
+        <!-- 치수 보조선 (지양) -->
+        <path class="dg-line-warning" d={sketchLine(564, 83, 564, 114, 81)} />
+        <path class="dg-line-warning" d={sketchLine(560, 83, 568, 83, 82)} />
+        <path class="dg-line-warning" d={sketchLine(560, 114, 568, 114, 83)} />
+        <text class="dg-code dg-on-warning" x="574" y="102">
+          18px
+        </text>
+
+        <path class="dg-line-warning" d={sketchLine(564, 142, 564, 154, 84)} />
+        <path class="dg-line-warning" d={sketchLine(560, 142, 568, 142, 85)} />
+        <path class="dg-line-warning" d={sketchLine(560, 154, 568, 154, 86)} />
+        <text class="dg-code dg-on-warning" x="574" y="152">
+          6px
+        </text>
+
+        <path class="dg-line-warning" d={sketchLine(564, 168, 564, 199, 87)} />
+        <path class="dg-line-warning" d={sketchLine(560, 168, 568, 168, 88)} />
+        <path class="dg-line-warning" d={sketchLine(560, 199, 568, 199, 89)} />
+        <text class="dg-code dg-on-warning" x="574" y="187">
+          18px
+        </text>
+      </svg>
+    </DocDiagram>
+
+    <div class="doc-table-wrap">
+      <div
+        class="hkui-table-scroll"
+        role="region"
+        tabindex="0"
+        aria-labelledby="proximity-inequality"
+      >
+        <table class="hkui-table" data-size="s">
+          <thead>
+            <tr>
+              <th scope="col">계층 수준</th>
+              <th scope="col">권장 범위</th>
+              <th scope="col">대응 토큰</th>
+              <th scope="col">역할</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SPACING_SCALE.map((row) => (
+              <tr>
+                <th scope="row">{row.level}</th>
+                <td>{row.range}</td>
+                <td>
+                  <code>{row.token}</code>
+                </td>
+                <td>{row.role}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="bar-breathing-ratio">
+    <p class="section-index" aria-hidden="true">
+      02
+    </p>
+    <h2 id="bar-breathing-ratio">바와 컨트롤 호흡 비율 (55~65% 법칙)</h2>
+    <p>
+      헤더나 툴바 안에 들어가는 버튼·입력 칸의 높이는 바 전체 높이의 <strong>55~65%</strong>로
+      맞춥니다. 컨트롤이 너무 크면 위아래 테두리에 달라붙어 답답해 보이고, 너무 작으면 바가 텅 비어
+      보입니다.
+    </p>
+
+    <DocDiagram
+      caption="같은 56px 헤더에서도 컨트롤 크기에 따라 여백 인상이 크게 달라집니다. 터치 배수가 커지는 기기에서는 고정 height 대신 min-height를 써서 비율이 깨지지 않게 합니다."
+      maxWidth="44rem"
+    >
+      <svg
+        viewBox="0 0 680 176"
+        role="img"
+        aria-label="56px 바 내부 컨트롤 높이 비교. 권장은 32px 컨트롤(data-size s)로 비율 57%, 상하 각 12px 여백을 확보합니다. 지양은 40px 컨트롤(data-size m)로 비율 71%, 상하 각 8px만 남아 답답합니다."
+      >
+        <!-- 왼쪽: 권장 56px / 32px (57%) -->
+        <text class="dg-text dg-on-success" x="14" y="21">
+          권장 · 56px 바 + 32px 컨트롤
+        </text>
+        <rect class="dg-shadow-success" x="14" y="42" width="238" height="84" rx="12" />
+        <path class="dg-success-card" d={sketchBox(10, 38, 238, 84, 12, 17)} />
+        <text class="dg-text" x="24" y="85">
+          목록
+        </text>
+        <path class="dg-lowered" d={sketchBox(68, 56, 108, 48, 8, 23)} />
+        <text class="dg-quiet" x="80" y="85">
+          검색…
+        </text>
+        <path class="dg-brand-loud" d={sketchBox(184, 56, 52, 48, 8, 27)} />
+        <text class="dg-text dg-on-loud" x="210" y="85" text-anchor="middle">
+          추가
+        </text>
+
+        <!-- 치수 표기 (권장) -->
+        <path class="dg-line-success" d={sketchLine(258, 38, 258, 56, 31)} />
+        <path class="dg-line-success" d={sketchLine(254, 38, 262, 38, 32)} />
+        <path class="dg-line-success" d={sketchLine(254, 56, 262, 56, 33)} />
+        <text class="dg-code dg-on-success" x="268" y="51">
+          12px
+        </text>
+
+        <path class="dg-line-success" d={sketchLine(258, 56, 258, 104, 34)} />
+        <text class="dg-code" x="268" y="84">
+          32px
+        </text>
+
+        <path class="dg-line-success" d={sketchLine(258, 104, 258, 122, 35)} />
+        <path class="dg-line-success" d={sketchLine(254, 104, 262, 104, 36)} />
+        <path class="dg-line-success" d={sketchLine(254, 122, 262, 122, 37)} />
+        <text class="dg-code dg-on-success" x="268" y="117">
+          12px
+        </text>
+
+        <path class="dg-line-success" d={sketchBracket(10, 248, 129, 7)} />
+        <text class="dg-text dg-on-success" x="129" y="156" text-anchor="middle">
+          57% 비율 · data-size="s"
+        </text>
+
+        <!-- 오른쪽: 지양 56px / 40px (71%) -->
+        <text class="dg-text dg-on-warning" x="358" y="21">
+          지양 · 56px 바 + 40px 컨트롤
+        </text>
+        <rect class="dg-shadow-warning" x="358" y="42" width="238" height="84" rx="12" />
+        <path class="dg-warning-card" d={sketchBox(354, 38, 238, 84, 12, 47)} />
+        <text class="dg-text" x="368" y="85">
+          목록
+        </text>
+        <path class="dg-lowered" d={sketchBox(412, 50, 108, 60, 8, 53)} />
+        <text class="dg-quiet" x="424" y="85">
+          검색…
+        </text>
+        <path class="dg-warning" d={sketchBox(528, 50, 52, 60, 8, 57)} />
+        <text class="dg-text dg-on-warning" x="554" y="85" text-anchor="middle">
+          추가
+        </text>
+
+        <!-- 치수 표기 (지양) -->
+        <path class="dg-line-warning" d={sketchLine(602, 38, 602, 50, 61)} />
+        <path class="dg-line-warning" d={sketchLine(598, 38, 606, 38, 62)} />
+        <path class="dg-line-warning" d={sketchLine(598, 50, 606, 50, 63)} />
+        <text class="dg-code dg-on-warning" x="612" y="48">
+          8px
+        </text>
+
+        <path class="dg-line-warning" d={sketchLine(602, 50, 602, 110, 64)} />
+        <text class="dg-code" x="612" y="84">
+          40px
+        </text>
+
+        <path class="dg-line-warning" d={sketchLine(602, 110, 602, 122, 65)} />
+        <path class="dg-line-warning" d={sketchLine(598, 110, 606, 110, 66)} />
+        <path class="dg-line-warning" d={sketchLine(598, 122, 606, 122, 67)} />
+        <text class="dg-code dg-on-warning" x="612" y="121">
+          8px
+        </text>
+
+        <path class="dg-line-warning" d={sketchBracket(354, 592, 129, 7)} />
+        <text class="dg-text dg-on-warning" x="473" y="156" text-anchor="middle">
+          71% 비율 (과밀) · data-size="m"
+        </text>
+      </svg>
+    </DocDiagram>
+
+    <div class="doc-table-wrap">
+      <div
+        class="hkui-table-scroll"
+        role="region"
+        tabindex="0"
+        aria-labelledby="bar-breathing-ratio"
+      >
+        <table class="hkui-table" data-size="s">
+          <thead>
+            <tr>
+              <th scope="col">바 높이</th>
+              <th scope="col">권장 컨트롤 크기</th>
+              <th scope="col">높이 비율</th>
+              <th scope="col">상하 여백</th>
+              <th scope="col">적합한 위치</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BAR_RATIOS.map((row) => (
+              <tr>
+                <th scope="row">{row.bar}</th>
+                <td>
+                  <code>{row.size}</code>
+                </td>
+                <td class="num-cell">{row.ratio}</td>
+                <td>{row.pad}</td>
+                <td>{row.use}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="note">
+      버튼과 입력 칸 높이는 테마 크기 배수와 터치 배수에 따라 비례해 바뀝니다. 배수가 곱해지는
+      순서는 <a href="/tokens/scale/">배율</a> 문서에 있습니다.
+    </p>
+  </section>
+
+  <section aria-labelledby="content-measure">
+    <p class="section-index" aria-hidden="true">
+      03
+    </p>
+    <h2 id="content-measure">용도별 최대 폭 (읽기 폭 · Measure)</h2>
+    <p>
+      모니터가 넓다고 모든 본문을 끝에서 끝까지 늘리면 가독성이 급격히 떨어집니다. 데이터 비교용
+      표를 제외한 모든 콘텐츠에는 용도에 맞는 최대 폭을 지정하고 가운데 또는 시작선에 정렬합니다.
+    </p>
+    <div class="doc-table-wrap">
+      <div class="hkui-table-scroll" role="region" tabindex="0" aria-labelledby="content-measure">
+        <table class="hkui-table" data-size="s">
+          <thead>
+            <tr>
+              <th scope="col">화면 용도</th>
+              <th scope="col">권장 최대 폭</th>
+              <th scope="col">기준과 이유</th>
+            </tr>
+          </thead>
+          <tbody>
+            {MEASURES.map((row) => (
+              <tr>
+                <th scope="row">{row.use}</th>
+                <td>
+                  <code>{row.width}</code>
+                </td>
+                <td>{row.reason}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <CodeBlock code={MEASURE_SNIPPET} lang="css" />
+  </section>
+
+  <section aria-labelledby="primary-hierarchy">
+    <p class="section-index" aria-hidden="true">
+      04
+    </p>
+    <h2 id="primary-hierarchy">강조와 시선 위계 (Primary 1개 원칙)</h2>
+    <p>
+      한 화면이나 모달 안에서 가장 강한 채움 버튼은 <strong>최대 1개</strong>만 둡니다. 강조 버튼이
+      여러 개 나란히 놓이면 사용자가 다음 핵심 동작을 고르는 시간이 늘어납니다.
+    </p>
+    <ul class="doc-cards">
+      <li class="doc-card">
+        <h3>권장 위계</h3>
+        <p>
+          주요 완료·생성 동작 1개에만 강조 스타일과 브랜드 색을 씁니다. 보조 동작은 테두리,
+          취소·초기화·아이콘 조작은 플레인 스타일로 낮춥니다.
+        </p>
+      </li>
+      <li class="doc-card">
+        <h3>지양 패턴</h3>
+        <p>
+          검색·내보내기·추가 버튼에 모두 진한 채움을 쓰거나, 삭제 버튼에 평소부터 진한 위험 색을
+          칠해 주요 생성 버튼과 시선을 다투게 두지 않습니다.
+        </p>
+      </li>
+    </ul>
+    <p class="note">
+      Haekii UI 버튼에서는 진한 채움이 기본 스타일이며, 화면 밀도가 낮거나 카드 안 보조 강조가
+      필요할 때 연한 채움 스타일을 고릅니다. 삭제 같은 위험 동작은 확인 모달에서만 진한 위험 채움을
+      씁니다.
+    </p>
+    <CodeBlock code={HIERARCHY_SNIPPET} lang="html" />
+  </section>
+</DocArticle>
+
+<style>
+  .doc-table-wrap {
+    min-width: 0;
+    overflow: hidden;
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-l);
+    corner-shape: var(--hkui-sys-corner-box);
+    background: var(--hkui-sys-color-surface-raised);
+  }
+
+  .doc-table-wrap .hkui-table-scroll {
+    border-radius: 0;
+  }
+
+  .doc-table-wrap :is(th, td) {
+    vertical-align: top;
+  }
+
+  .doc-table-wrap thead th {
+    background: var(--hkui-sys-color-neutral-fill-quiet);
+  }
+
+  .doc-table-wrap tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .doc-table-wrap tbody th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .doc-table-wrap code {
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+
+  .num-cell {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  a {
+    color: var(--hkui-sys-color-text-link);
+  }
+</style>

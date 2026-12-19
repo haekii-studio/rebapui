@@ -1,0 +1,115 @@
+---
+import "@/app/styles/global.css";
+import { TEMPLATE_ENTRIES } from "@/entities/template";
+import { TEMPLATES, type TemplateSlug } from "@/shared/config/templates";
+import {
+  AuthLoginPreview,
+  DataTablePreview,
+  SettingsAccountPreview,
+  WorkspaceAppShellPreview,
+  WorkspaceInboxSplitPreview,
+} from "@/widgets/template-preview";
+
+export function getStaticPaths() {
+  return TEMPLATES.map((item) => ({
+    params: { slug: item.slug },
+    props: { slug: item.slug },
+  }));
+}
+
+interface Props {
+  slug: TemplateSlug;
+}
+
+const { slug } = Astro.props;
+const entry = TEMPLATE_ENTRIES[slug];
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>{entry.name} 미리보기 · Haekii UI</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&text=Haekii+UI&display=swap"
+    />
+    <script is:inline>
+      // 첫 페인트 전에 쿼리(?theme=…&scheme=…) 또는 사이트 저장 설정을 루트에 반영해 깜빡임을 막는다.
+      (() => {
+        const root = document.documentElement;
+        const params = new URLSearchParams(location.search);
+        const theme = params.get("theme");
+        const scheme = params.get("scheme");
+        const apply = (attr, value, fallback) => {
+          if (!value || value === fallback) delete root.dataset[attr];
+          else root.dataset[attr] = value;
+        };
+        try {
+          apply("hkuiTheme", theme ?? localStorage.getItem("hkui-site-theme"), "modern");
+          apply(
+            "hkuiColorScheme",
+            scheme ?? localStorage.getItem("hkui-site-color-scheme"),
+            "system",
+          );
+        } catch {
+          apply("hkuiTheme", theme, "modern");
+          apply("hkuiColorScheme", scheme, "system");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    {slug === "auth/login" && <AuthLoginPreview />}
+    {slug === "data/table" && <DataTablePreview />}
+    {slug === "workspace/app-shell" && <WorkspaceAppShellPreview />}
+    {slug === "workspace/inbox-split" && <WorkspaceInboxSplitPreview />}
+    {slug === "settings/account" && <SettingsAccountPreview />}
+
+    <script>
+      import "@haekii-studio/ui";
+
+      const root = document.documentElement;
+      const apply = (attr: string, value: string | undefined, fallback: string) => {
+        if (!value || value === fallback) delete root.dataset[attr];
+        else root.dataset[attr] = value;
+      };
+
+      // 부모 플레이그라운드가 테마·컬러 스킴·장면·옵션 조합을 바꾸면 iframe을 다시 불러오지 않고 즉시 반영한다.
+      window.addEventListener("message", (event) => {
+        if (event.origin !== location.origin) return;
+        const data = event.data as
+          | {
+              type?: string;
+              theme?: string;
+              scheme?: string;
+              scene?: string;
+              options?: Record<string, string>;
+            }
+          | undefined;
+        if (!data || data.type !== "hkui-template-preview") return;
+        if (data.theme !== undefined) apply("hkuiTheme", data.theme, "modern");
+        if (data.scheme !== undefined) apply("hkuiColorScheme", data.scheme, "system");
+        if (data.scene !== undefined) {
+          window.dispatchEvent(
+            new CustomEvent("hkui:template-scene", { detail: { scene: data.scene } }),
+          );
+        }
+        if (data.options !== undefined) {
+          window.dispatchEvent(
+            new CustomEvent("hkui:template-options", { detail: { options: data.options } }),
+          );
+        }
+      });
+    </script>
+  </body>
+</html>

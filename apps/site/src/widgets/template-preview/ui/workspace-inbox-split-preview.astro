@@ -1,0 +1,1226 @@
+---
+import { Icon } from "@/shared/ui";
+---
+
+<div
+  class="ib-shell"
+  data-ib-root
+  data-mode="split"
+  data-ratio="balanced"
+  data-drawer-open="true"
+  data-mobile-view="list"
+>
+  <!-- 목록 열 -->
+  <section class="ib-list-pane" aria-label="요청 및 알림 목록">
+    <header class="ib-list-header">
+      <div class="ib-list-title-row">
+        <h1>받은 항목</h1>
+        <span class="hkui-badge" data-color="brand" data-size="s" data-ib-unread-count>
+          3
+        </span>
+      </div>
+
+      <div class="hkui-text-field-control" data-size="s">
+        <span slot="start" aria-hidden="true">
+          <Icon name="search" />
+        </span>
+        <input
+          type="search"
+          class="hkui-text-field"
+          data-ib-search
+          placeholder="제목·보낸 사람 검색"
+          aria-label="제목 또는 보낸 사람 검색"
+        />
+      </div>
+
+      <div class="hkui-tabs ib-filter-tabs" data-variant="plain" data-size="s">
+        <div class="hkui-tabs-list" role="tablist" aria-label="목록 필터">
+          <button
+            type="button"
+            class="hkui-tabs-tab"
+            role="tab"
+            data-ib-filter="all"
+            aria-selected="true"
+          >
+            전체
+          </button>
+          <button
+            type="button"
+            class="hkui-tabs-tab"
+            role="tab"
+            data-ib-filter="unread"
+            aria-selected="false"
+          >
+            읽지 않음
+          </button>
+          <button
+            type="button"
+            class="hkui-tabs-tab"
+            role="tab"
+            data-ib-filter="starred"
+            aria-selected="false"
+          >
+            중요
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="ib-list-scroll" data-ib-list role="listbox" aria-label="항목 목록"></div>
+
+    <div class="ib-empty-wrap" data-ib-empty hidden>
+      <div class="hkui-empty-state" data-size="s" role="status">
+        <span slot="illustration" aria-hidden="true">
+          <Icon name="inbox" />
+        </span>
+        <h2>일치하는 항목이 없습니다</h2>
+        <p>검색어를 지우거나 다른 필터 탭을 선택해 보세요.</p>
+        <div slot="actions">
+          <button
+            type="button"
+            class="hkui-button"
+            data-variant="outlined"
+            data-size="s"
+            data-ib-reset-filter
+          >
+            필터 초기화
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 상세 열 (Split 오른쪽 / Drawer 우측 오버레이 / 모바일 전체 푸시) -->
+  <article class="ib-detail-pane" data-ib-detail aria-label="선택한 항목 상세">
+    <header class="ib-detail-topbar">
+      <div class="ib-detail-topbar-start">
+        <button
+          type="button"
+          class="hkui-button ib-mobile-back"
+          data-variant="plain"
+          data-size="s"
+          data-ib-back
+        >
+          <Icon name="arrow-left" />
+          <span>목록</span>
+        </button>
+      </div>
+
+      <div class="ib-detail-topbar-end">
+        <button
+          type="button"
+          class="hkui-button"
+          data-variant="outlined"
+          data-size="s"
+          data-ib-toggle-star
+          aria-pressed="false"
+        >
+          <Icon name="sparkles" />
+          <span data-ib-star-label>중요 표시</span>
+        </button>
+
+        <button
+          type="button"
+          class="hkui-button"
+          data-variant="outlined"
+          data-size="s"
+          data-ib-toggle-done
+          aria-pressed="false"
+        >
+          <Icon name="check-circle" />
+          <span data-ib-done-label>완료 표시</span>
+        </button>
+
+        <button
+          type="button"
+          class="hkui-button ib-drawer-close"
+          data-variant="plain"
+          data-size="s"
+          data-icon-only
+          data-ib-close-drawer
+          aria-label="상세 패널 닫기"
+        >
+          <Icon name="close" />
+        </button>
+      </div>
+    </header>
+
+    <div class="ib-detail-scroll" data-ib-detail-scroll>
+      <div class="ib-detail-content">
+        <div class="ib-detail-meta-row">
+          <span class="hkui-badge" data-color="brand" data-size="s" data-ib-detail-category>
+            검수
+          </span>
+          <span
+            class="hkui-badge"
+            data-color="success"
+            data-size="s"
+            data-ib-detail-done-badge
+            hidden
+          >
+            완료됨
+          </span>
+          <span class="ib-detail-time" data-ib-detail-time>
+            방금 전
+          </span>
+        </div>
+
+        <h2 class="ib-detail-title" data-ib-detail-title>
+          릴리스 노트 검수 요청
+        </h2>
+
+        <div class="ib-sender-row">
+          <span
+            class="hkui-avatar"
+            data-color="brand"
+            data-size="m"
+            data-ib-detail-avatar
+            aria-hidden="true"
+          >
+            <span class="hkui-avatar-fallback" data-ib-detail-initials>
+              서연
+            </span>
+          </span>
+          <div class="ib-sender-info">
+            <strong data-ib-detail-sender>김서연</strong>
+            <span data-ib-detail-role>프로덕트 디자이너 · 디자인 시스템 팀</span>
+          </div>
+        </div>
+
+        <div class="ib-detail-body" data-ib-detail-body></div>
+
+        <hr class="hkui-divider" aria-hidden="true" />
+
+        <section class="ib-comments-section" aria-label="답글 스레드">
+          <div class="ib-comments-head">
+            <h3>답글</h3>
+            <span class="hkui-badge" data-size="s" data-ib-comment-count>
+              0
+            </span>
+          </div>
+          <div class="ib-comment-list" data-ib-comment-list></div>
+        </section>
+      </div>
+    </div>
+
+    <form class="ib-reply-form" data-ib-reply-form>
+      <textarea
+        class="hkui-textarea"
+        data-size="s"
+        data-resize="none"
+        data-ib-reply-input
+        rows="2"
+        placeholder="답글을 입력하세요"
+        aria-label="답글 입력"
+      ></textarea>
+      <div class="ib-reply-actions">
+        <span class="ib-reply-hint" data-ib-reply-status aria-live="polite">
+          작성한 답글은 현재 스레드에 즉시 추가됩니다.
+        </span>
+        <button
+          type="submit"
+          class="hkui-button"
+          data-color="brand"
+          data-variant="accent"
+          data-size="s"
+        >
+          답글 남기기
+        </button>
+      </div>
+    </form>
+  </article>
+</div>
+
+<script>
+  interface ReplyItem {
+    author: string;
+    initials: string;
+    color: string;
+    time: string;
+    text: string;
+  }
+
+  interface InboxItem {
+    id: string;
+    title: string;
+    sender: string;
+    initials: string;
+    avatarColor: string;
+    role: string;
+    category: string;
+    categoryColor: string;
+    time: string;
+    preview: string;
+    body: string[];
+    unread: boolean;
+    starred: boolean;
+    done: boolean;
+    comments: ReplyItem[];
+  }
+
+  const ITEMS: InboxItem[] = [
+    {
+      id: "i-1",
+      title: "릴리스 노트 검수 요청",
+      sender: "김서연",
+      initials: "서연",
+      avatarColor: "brand",
+      role: "프로덕트 디자이너 · 디자인 시스템 팀",
+      category: "검수",
+      categoryColor: "brand",
+      time: "방금 전",
+      preview: "이번 배포에 포함될 변경 사항 문구와 접근성 항목을 확인해 주세요.",
+      body: [
+        "안녕하세요, 이번 주 정기 배포에 포함할 릴리스 노트 초안을 정리해 공유합니다.",
+        "새롭게 반영된 반응형 전환 안내와 키보드 탐색 개선 항목이 쉬운 용어로 정리되었는지 확인 부탁드립니다. 수정이 필요한 문장이 있다면 바로 답글로 남겨 주세요.",
+      ],
+      unread: true,
+      starred: true,
+      done: false,
+      comments: [
+        {
+          author: "박민수",
+          initials: "민수",
+          color: "success",
+          time: "4분 전",
+          text: "초안 확인했습니다. 드로어 초점 복귀 안내 한 줄만 더 보강하면 좋겠습니다.",
+        },
+      ],
+    },
+    {
+      id: "i-2",
+      title: "모바일 드로어 초점 이동 확인",
+      sender: "박민수",
+      initials: "민수",
+      avatarColor: "success",
+      role: "프론트엔드 개발자 · 웹 플랫폼 팀",
+      category: "접근성",
+      categoryColor: "warning",
+      time: "24분 전",
+      preview: "Escape 키로 드로어를 닫은 뒤 열기 버튼으로 초점이 돌아오는지 점검했습니다.",
+      body: [
+        "모바일 화면(390px)에서 좌측 탐색 드로어와 우측 활동 드로어를 열고 닫을 때 초점이 자연스럽게 복귀하는지 테스트했습니다.",
+        "가상 키보드가 열린 상태에서도 닫기 버튼이 가려지지 않도록 상단 여백을 확인해 주세요.",
+      ],
+      unread: true,
+      starred: false,
+      done: false,
+      comments: [],
+    },
+    {
+      id: "i-3",
+      title: "주간 일정 조정 안내",
+      sender: "이지은",
+      initials: "지은",
+      avatarColor: "warning",
+      role: "테크니컬 라이터 · 문서 팀",
+      category: "일정",
+      categoryColor: "neutral",
+      time: "1시간 전",
+      preview: "디자인 시스템 주간 점검 회의를 목요일 오후 3시로 옮기고자 합니다.",
+      body: [
+        "참석자 일정 충돌로 인해 이번 주 주간 점검 회의를 목요일 오후 3시로 조정하고자 합니다.",
+        "변경된 시간에 참여하기 어려운 분은 오늘 오후 5시 전까지 답글로 알려 주세요.",
+      ],
+      unread: false,
+      starred: true,
+      done: false,
+      comments: [],
+    },
+    {
+      id: "i-4",
+      title: "디자인 토큰 배율 점검",
+      sender: "정현우",
+      initials: "현우",
+      avatarColor: "neutral",
+      role: "프로젝트 매니저 · 운영 팀",
+      category: "디자인",
+      categoryColor: "brand",
+      time: "3시간 전",
+      preview: "배율 110%와 터치 포인터 설정에서 툴바 줄바꿈이 없는지 확인 요청드립니다.",
+      body: [
+        "고배율 설정과 터치 기기 환경에서 상단 바 버튼과 검색 칸이 겹치지 않는지 전체 화면을 한 번씩 확인해 주세요.",
+        "이상이 보이는 화면은 캡처와 함께 과제로 등록해 두면 우선 수정하겠습니다.",
+      ],
+      unread: true,
+      starred: false,
+      done: false,
+      comments: [],
+    },
+    {
+      id: "i-5",
+      title: "신규 팀원 권한 승인",
+      sender: "김서연",
+      initials: "서연",
+      avatarColor: "brand",
+      role: "프로덕트 디자이너 · 디자인 시스템 팀",
+      category: "운영",
+      categoryColor: "success",
+      time: "어제",
+      preview: "다음 주 합류하는 신규 팀원 두 명의 문서 편집 권한 승인을 부탁드립니다.",
+      body: [
+        "다음 주 월요일 합류 예정인 신규 팀원 두 명에게 프로젝트 문서 열람 및 편집 권한을 부여하려 합니다.",
+        "보안 범위는 팀 내부 공개 기준으로 맞출 예정입니다. 확인 후 완료 표시 부탁드립니다.",
+      ],
+      unread: false,
+      starred: false,
+      done: true,
+      comments: [
+        {
+          author: "정현우",
+          initials: "현우",
+          color: "neutral",
+          time: "어제",
+          text: "권한 설정 반영 완료했습니다.",
+        },
+      ],
+    },
+    {
+      id: "i-6",
+      title: "API 문서 오탈자 수정",
+      sender: "이지은",
+      initials: "지은",
+      avatarColor: "warning",
+      role: "테크니컬 라이터 · 문서 팀",
+      category: "문서",
+      categoryColor: "neutral",
+      time: "2일 전",
+      preview: "예제 코드의 주석과 표 머리말에 남아 있던 중복 단어를 정리했습니다.",
+      body: [
+        "최근 개편한 문서에서 발견된 오탈자와 중복 표현을 일괄 수정해 두었습니다.",
+        "추가로 어색한 표현을 발견하시면 편하게 답글로 남겨 주세요.",
+      ],
+      unread: false,
+      starred: false,
+      done: false,
+      comments: [],
+    },
+  ];
+
+  const root = document.querySelector<HTMLElement>("[data-ib-root]");
+  if (root) {
+    const listEl = root.querySelector<HTMLElement>("[data-ib-list]");
+    const emptyEl = root.querySelector<HTMLElement>("[data-ib-empty]");
+    const searchInput = root.querySelector<HTMLInputElement>("[data-ib-search]");
+    const filterButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-ib-filter]")];
+    const resetFilterBtn = root.querySelector<HTMLButtonElement>("[data-ib-reset-filter]");
+    const unreadCountEl = root.querySelector<HTMLElement>("[data-ib-unread-count]");
+    const backBtn = root.querySelector<HTMLButtonElement>("[data-ib-back]");
+    const closeDrawerBtn = root.querySelector<HTMLButtonElement>("[data-ib-close-drawer]");
+    const toggleStarBtn = root.querySelector<HTMLButtonElement>("[data-ib-toggle-star]");
+    const starLabelEl = root.querySelector<HTMLElement>("[data-ib-star-label]");
+    const toggleDoneBtn = root.querySelector<HTMLButtonElement>("[data-ib-toggle-done]");
+    const doneLabelEl = root.querySelector<HTMLElement>("[data-ib-done-label]");
+    const detailScroll = root.querySelector<HTMLElement>("[data-ib-detail-scroll]");
+    const detailCategory = root.querySelector<HTMLElement>("[data-ib-detail-category]");
+    const detailDoneBadge = root.querySelector<HTMLElement>("[data-ib-detail-done-badge]");
+    const detailTime = root.querySelector<HTMLElement>("[data-ib-detail-time]");
+    const detailTitle = root.querySelector<HTMLElement>("[data-ib-detail-title]");
+    const detailAvatar = root.querySelector<HTMLElement>("[data-ib-detail-avatar]");
+    const detailInitials = root.querySelector<HTMLElement>("[data-ib-detail-initials]");
+    const detailSender = root.querySelector<HTMLElement>("[data-ib-detail-sender]");
+    const detailRole = root.querySelector<HTMLElement>("[data-ib-detail-role]");
+    const detailBody = root.querySelector<HTMLElement>("[data-ib-detail-body]");
+    const commentCount = root.querySelector<HTMLElement>("[data-ib-comment-count]");
+    const commentList = root.querySelector<HTMLElement>("[data-ib-comment-list]");
+    const replyForm = root.querySelector<HTMLFormElement>("[data-ib-reply-form]");
+    const replyInput = root.querySelector<HTMLTextAreaElement>("[data-ib-reply-input]");
+    const replyStatus = root.querySelector<HTMLElement>("[data-ib-reply-status]");
+
+    let filter: "all" | "unread" | "starred" = "all";
+    let query = "";
+    let selectedId = ITEMS[0].id;
+
+    const getSelected = () => ITEMS.find((item) => item.id === selectedId) ?? ITEMS[0];
+
+    const filteredItems = () => {
+      const q = query.trim().toLowerCase();
+      return ITEMS.filter((item) => {
+        if (filter === "unread" && !item.unread) return false;
+        if (filter === "starred" && !item.starred) return false;
+        if (!q) return true;
+        return (
+          item.title.toLowerCase().includes(q) ||
+          item.sender.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q)
+        );
+      });
+    };
+
+    const renderList = () => {
+      if (!listEl || !emptyEl) return;
+      const unreadTotal = ITEMS.filter((i) => i.unread).length;
+      if (unreadCountEl) unreadCountEl.textContent = String(unreadTotal);
+
+      const visible = filteredItems();
+      listEl.replaceChildren();
+
+      if (visible.length === 0) {
+        listEl.hidden = true;
+        emptyEl.hidden = false;
+        return;
+      }
+
+      listEl.hidden = false;
+      emptyEl.hidden = true;
+
+      visible.forEach((item, index) => {
+        if (index > 0) {
+          const hr = document.createElement("hr");
+          hr.className = "hkui-divider";
+          hr.setAttribute("aria-hidden", "true");
+          listEl.append(hr);
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ib-row";
+        btn.setAttribute("role", "option");
+        const isSelected = item.id === selectedId;
+        btn.setAttribute("aria-selected", String(isSelected));
+        if (item.unread) btn.dataset.unread = "";
+        if (item.done) btn.dataset.done = "";
+
+        const avatar = document.createElement("span");
+        avatar.className = "hkui-avatar";
+        avatar.dataset.size = "s";
+        if (item.avatarColor !== "neutral") avatar.dataset.color = item.avatarColor;
+        avatar.setAttribute("aria-hidden", "true");
+        const fallback = document.createElement("span");
+        fallback.className = "hkui-avatar-fallback";
+        fallback.textContent = item.initials;
+        avatar.append(fallback);
+
+        const content = document.createElement("div");
+        content.className = "ib-row-content";
+
+        const top = document.createElement("div");
+        top.className = "ib-row-top";
+        const sender = document.createElement("span");
+        sender.className = "ib-row-sender";
+        sender.textContent = item.sender;
+        const time = document.createElement("span");
+        time.className = "ib-row-time";
+        time.textContent = item.time;
+        top.append(sender, time);
+
+        const title = document.createElement("div");
+        title.className = "ib-row-title";
+        if (item.unread) {
+          const dot = document.createElement("span");
+          dot.className = "ib-unread-dot";
+          dot.setAttribute("aria-label", "읽지 않음");
+          title.append(dot);
+        }
+        const titleText = document.createElement("span");
+        titleText.className = "ib-row-title-text";
+        titleText.textContent = item.title;
+        title.append(titleText);
+
+        const preview = document.createElement("p");
+        preview.className = "ib-row-preview";
+        preview.textContent = item.preview;
+
+        const tags = document.createElement("div");
+        tags.className = "ib-row-tags";
+        const badge = document.createElement("span");
+        badge.className = "hkui-badge";
+        badge.dataset.size = "xs";
+        if (item.categoryColor !== "neutral") badge.dataset.color = item.categoryColor;
+        badge.textContent = item.category;
+        tags.append(badge);
+
+        if (item.starred) {
+          const starBadge = document.createElement("span");
+          starBadge.className = "hkui-badge";
+          starBadge.dataset.size = "xs";
+          starBadge.dataset.color = "warning";
+          starBadge.dataset.variant = "outlined";
+          starBadge.textContent = "중요";
+          tags.append(starBadge);
+        }
+        if (item.done) {
+          const doneBadge = document.createElement("span");
+          doneBadge.className = "hkui-badge";
+          doneBadge.dataset.size = "xs";
+          doneBadge.dataset.color = "success";
+          doneBadge.dataset.variant = "outlined";
+          doneBadge.textContent = "완료";
+          tags.append(doneBadge);
+        }
+
+        content.append(top, title, preview, tags);
+        btn.append(avatar, content);
+
+        btn.addEventListener("click", () => {
+          selectedId = item.id;
+          item.unread = false;
+          root.dataset.drawerOpen = "true";
+          root.dataset.mobileView = "detail";
+          renderList();
+          renderDetail();
+        });
+
+        listEl.append(btn);
+      });
+    };
+
+    const renderDetail = () => {
+      const item = getSelected();
+
+      if (detailCategory) {
+        detailCategory.textContent = item.category;
+        if (item.categoryColor === "neutral") delete detailCategory.dataset.color;
+        else detailCategory.dataset.color = item.categoryColor;
+      }
+      if (detailDoneBadge) detailDoneBadge.hidden = !item.done;
+      if (detailTime) detailTime.textContent = item.time;
+      if (detailTitle) detailTitle.textContent = item.title;
+      if (detailAvatar) {
+        if (item.avatarColor === "neutral") delete detailAvatar.dataset.color;
+        else detailAvatar.dataset.color = item.avatarColor;
+      }
+      if (detailInitials) detailInitials.textContent = item.initials;
+      if (detailSender) detailSender.textContent = item.sender;
+      if (detailRole) detailRole.textContent = item.role;
+
+      if (detailBody) {
+        detailBody.replaceChildren();
+        for (const para of item.body) {
+          const p = document.createElement("p");
+          p.textContent = para;
+          detailBody.append(p);
+        }
+      }
+
+      if (toggleStarBtn && starLabelEl) {
+        toggleStarBtn.setAttribute("aria-pressed", String(item.starred));
+        starLabelEl.textContent = item.starred ? "중요 해제" : "중요 표시";
+      }
+      if (toggleDoneBtn && doneLabelEl) {
+        toggleDoneBtn.setAttribute("aria-pressed", String(item.done));
+        doneLabelEl.textContent = item.done ? "완료됨" : "완료 표시";
+      }
+
+      if (commentCount) commentCount.textContent = String(item.comments.length);
+      if (commentList) {
+        commentList.replaceChildren();
+        if (item.comments.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "ib-no-comments";
+          empty.textContent = "아직 등록된 답글이 없습니다. 첫 답글을 남겨 보세요.";
+          commentList.append(empty);
+        } else {
+          for (const comment of item.comments) {
+            const card = document.createElement("div");
+            card.className = "ib-comment-item";
+
+            const avatar = document.createElement("span");
+            avatar.className = "hkui-avatar";
+            avatar.dataset.size = "s";
+            if (comment.color !== "neutral") avatar.dataset.color = comment.color;
+            avatar.setAttribute("aria-hidden", "true");
+            const fallback = document.createElement("span");
+            fallback.className = "hkui-avatar-fallback";
+            fallback.textContent = comment.initials;
+            avatar.append(fallback);
+
+            const body = document.createElement("div");
+            body.className = "ib-comment-body";
+            const head = document.createElement("div");
+            head.className = "ib-comment-head";
+            const author = document.createElement("strong");
+            author.textContent = comment.author;
+            const time = document.createElement("time");
+            time.textContent = comment.time;
+            head.append(author, time);
+            const text = document.createElement("p");
+            text.textContent = comment.text;
+            body.append(head, text);
+
+            card.append(avatar, body);
+            commentList.append(card);
+          }
+        }
+      }
+    };
+
+    const applyOptions = (options: Record<string, string>) => {
+      if (options.mode === "split" || options.mode === "drawer") {
+        root.dataset.mode = options.mode;
+        if (options.mode === "drawer") root.dataset.drawerOpen = "true";
+      }
+      if (options.ratio === "narrow" || options.ratio === "balanced" || options.ratio === "wide") {
+        root.dataset.ratio = options.ratio;
+      }
+    };
+
+    // 초기 URL 쿼리 반영
+    const params = new URLSearchParams(location.search);
+    const initial: Record<string, string> = {};
+    for (const key of ["mode", "ratio"]) {
+      const value = params.get(key);
+      if (value) initial[key] = value;
+    }
+    applyOptions(initial);
+
+    // 플레이그라운드 옵션 이벤트 수신
+    window.addEventListener("hkui:template-options", (event) => {
+      const options = (event as CustomEvent<{ options?: Record<string, string> }>).detail?.options;
+      if (options) applyOptions(options);
+    });
+
+    // 검색 · 필터
+    searchInput?.addEventListener("input", () => {
+      query = searchInput.value;
+      renderList();
+    });
+
+    for (const btn of filterButtons) {
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.ibFilter;
+        if (next !== "all" && next !== "unread" && next !== "starred") return;
+        filter = next;
+        for (const other of filterButtons) {
+          other.setAttribute("aria-selected", String(other.dataset.ibFilter === next));
+        }
+        renderList();
+      });
+    }
+
+    resetFilterBtn?.addEventListener("click", () => {
+      filter = "all";
+      query = "";
+      if (searchInput) searchInput.value = "";
+      for (const other of filterButtons) {
+        other.setAttribute("aria-selected", String(other.dataset.ibFilter === "all"));
+      }
+      renderList();
+    });
+
+    // 상세 동작
+    toggleStarBtn?.addEventListener("click", () => {
+      const item = getSelected();
+      item.starred = !item.starred;
+      renderList();
+      renderDetail();
+    });
+
+    toggleDoneBtn?.addEventListener("click", () => {
+      const item = getSelected();
+      item.done = !item.done;
+      renderList();
+      renderDetail();
+    });
+
+    closeDrawerBtn?.addEventListener("click", () => {
+      root.dataset.drawerOpen = "false";
+    });
+
+    backBtn?.addEventListener("click", () => {
+      root.dataset.mobileView = "list";
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && root.dataset.mode === "drawer") {
+        root.dataset.drawerOpen = "false";
+      }
+    });
+
+    // 답글 추가
+    replyForm?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const text = replyInput?.value.trim() ?? "";
+      if (!text) {
+        if (replyStatus) replyStatus.textContent = "답글 내용을 입력한 뒤 등록해 주세요.";
+        replyInput?.focus();
+        return;
+      }
+
+      const item = getSelected();
+      item.comments.push({
+        author: "김서연",
+        initials: "서연",
+        color: "brand",
+        time: "방금 전",
+        text,
+      });
+
+      if (replyInput) replyInput.value = "";
+      if (replyStatus) replyStatus.textContent = "답글이 스레드에 추가되었습니다.";
+      renderDetail();
+      if (detailScroll) detailScroll.scrollTop = detailScroll.scrollHeight;
+    });
+
+    renderList();
+    renderDetail();
+  }
+</script>
+
+<style>
+  .ib-shell {
+    --_list-w: 360px;
+
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--_list-w) minmax(0, 1fr);
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--hkui-sys-color-surface-default);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .ib-shell[data-ratio="narrow"] {
+    --_list-w: 300px;
+  }
+
+  .ib-shell[data-ratio="wide"] {
+    --_list-w: 440px;
+  }
+
+  .ib-shell[data-mode="drawer"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* ---------- 목록 열 ---------- */
+  .ib-list-pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--hkui-sys-color-surface-default);
+    border-inline-end: var(--hkui-sys-border-width-s) solid var(--hkui-sys-color-surface-border);
+  }
+
+  .ib-shell[data-mode="drawer"] .ib-list-pane {
+    border-inline-end: 0;
+  }
+
+  .ib-list-header {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-s);
+    padding: var(--hkui-sys-space-m) var(--hkui-sys-space-m) 0;
+  }
+
+  .ib-list-title-row {
+    display: flex;
+    align-items: center;
+    gap: var(--hkui-sys-space-xs);
+  }
+
+  .ib-list-title-row h1 {
+    margin: 0;
+    font-size: var(--hkui-sys-font-size-l);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .ib-filter-tabs {
+    gap: 0;
+  }
+
+  .ib-list-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .ib-list-scroll[hidden],
+  .ib-empty-wrap[hidden] {
+    display: none;
+  }
+
+  .ib-empty-wrap {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+  }
+
+  /* ---------- 목록 항목 ---------- */
+  :global(.ib-row) {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--hkui-sys-space-s);
+    box-sizing: border-box;
+    width: 100%;
+    padding: var(--hkui-sys-space-s) var(--hkui-sys-space-m);
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: background-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
+  }
+
+  :global(.ib-row:hover) {
+    background: var(--hkui-sys-color-fill-quiet);
+  }
+
+  :global(.ib-row[aria-selected="true"]) {
+    background: var(--hkui-sys-color-brand-fill-quiet);
+  }
+
+  :global(.ib-row:focus-visible) {
+    outline: var(--hkui-sys-focus-ring);
+    outline-offset: calc(var(--hkui-sys-focus-ring-width) * -1);
+  }
+
+  :global(.ib-row-content) {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-2xs);
+    min-width: 0;
+  }
+
+  :global(.ib-row-top) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hkui-sys-space-xs);
+  }
+
+  :global(.ib-row-sender) {
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-xs);
+    font-weight: 500;
+  }
+
+  :global(.ib-row-time) {
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-2xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  :global(.ib-row-title) {
+    display: flex;
+    align-items: center;
+    gap: var(--hkui-sys-space-2xs);
+    min-width: 0;
+  }
+
+  :global(.ib-row-title-text) {
+    font-size: var(--hkui-sys-font-size-s);
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :global(.ib-row[data-unread] .ib-row-title-text) {
+    font-weight: 700;
+  }
+
+  :global(.ib-unread-dot) {
+    flex: none;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: var(--hkui-sys-radius-circle);
+    background: var(--hkui-sys-color-brand-fill-loud);
+  }
+
+  :global(.ib-row-preview) {
+    margin: 0;
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-xs);
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  :global(.ib-row-tags) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--hkui-sys-space-2xs);
+    margin-block-start: var(--hkui-sys-space-3xs);
+  }
+
+  /* ---------- 상세 열 ---------- */
+  .ib-detail-pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--hkui-sys-color-surface-default);
+  }
+
+  .ib-shell[data-mode="drawer"] .ib-detail-pane {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: 20;
+    width: min(460px, 100%);
+    background: var(--hkui-sys-color-surface-raised);
+    border-inline-start: var(--hkui-sys-border-width-s) solid var(--hkui-sys-color-surface-border);
+    box-shadow: var(--hkui-sys-shadow-l);
+    transform: translateX(0);
+    transition:
+      transform var(--hkui-sys-transition-slow) var(--hkui-sys-transition-easing),
+      visibility var(--hkui-sys-transition-slow);
+  }
+
+  .ib-shell[data-mode="drawer"][data-drawer-open="false"] .ib-detail-pane {
+    transform: translateX(100%);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .ib-detail-topbar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hkui-sys-space-xs);
+    height: 52px;
+    padding-inline: var(--hkui-sys-space-l);
+    border-block-end: var(--hkui-sys-border-width-s) solid var(--hkui-sys-color-surface-border);
+  }
+
+  .ib-detail-topbar-start,
+  .ib-detail-topbar-end {
+    display: flex;
+    align-items: center;
+    gap: var(--hkui-sys-space-xs);
+  }
+
+  .ib-mobile-back {
+    display: none;
+  }
+
+  .ib-drawer-close {
+    display: none;
+  }
+
+  .ib-shell[data-mode="drawer"] .ib-drawer-close {
+    display: inline-flex;
+  }
+
+  .ib-detail-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: var(--hkui-sys-space-l);
+  }
+
+  .ib-detail-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-m);
+    max-width: 68ch;
+  }
+
+  .ib-detail-meta-row {
+    display: flex;
+    align-items: center;
+    gap: var(--hkui-sys-space-xs);
+  }
+
+  .ib-detail-time {
+    margin-inline-start: auto;
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ib-detail-title {
+    margin: 0;
+    font-size: var(--hkui-sys-font-size-xl);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .ib-sender-row {
+    display: flex;
+    align-items: center;
+    gap: var(--hkui-sys-space-s);
+  }
+
+  .ib-sender-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-3xs);
+  }
+
+  .ib-sender-info strong {
+    font-size: var(--hkui-sys-font-size-s);
+  }
+
+  .ib-sender-info span {
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-xs);
+  }
+
+  .ib-detail-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-s);
+    font-size: var(--hkui-sys-font-size-s);
+    line-height: 1.65;
+  }
+
+  .ib-detail-body :global(p) {
+    margin: 0;
+  }
+
+  /* ---------- 댓글 스레드 ---------- */
+  .ib-comments-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-s);
+  }
+
+  .ib-comments-head {
+    display: flex;
+    align-items: center;
+    gap: var(--hkui-sys-space-xs);
+  }
+
+  .ib-comments-head h3 {
+    margin: 0;
+    font-size: var(--hkui-sys-font-size-s);
+    font-weight: 600;
+  }
+
+  .ib-comment-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-s);
+  }
+
+  :global(.ib-no-comments) {
+    margin: 0;
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-xs);
+  }
+
+  :global(.ib-comment-item) {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--hkui-sys-space-xs);
+    padding: var(--hkui-sys-space-s);
+    border-radius: var(--hkui-sys-radius-m);
+    background: var(--hkui-sys-color-surface-lowered);
+  }
+
+  :global(.ib-comment-body) {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-3xs);
+    min-width: 0;
+  }
+
+  :global(.ib-comment-head) {
+    display: flex;
+    align-items: center;
+    gap: var(--hkui-sys-space-xs);
+  }
+
+  :global(.ib-comment-head strong) {
+    font-size: var(--hkui-sys-font-size-xs);
+  }
+
+  :global(.ib-comment-head time) {
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-2xs);
+  }
+
+  :global(.ib-comment-body p) {
+    margin: 0;
+    font-size: var(--hkui-sys-font-size-xs);
+    line-height: 1.5;
+  }
+
+  /* ---------- 하단 답글 입력 ---------- */
+  .ib-reply-form {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-xs);
+    padding: var(--hkui-sys-space-s) var(--hkui-sys-space-l)
+      max(var(--hkui-sys-space-s), env(safe-area-inset-bottom));
+    background: var(--hkui-sys-color-surface-raised);
+    border-block-start: var(--hkui-sys-border-width-s) solid var(--hkui-sys-color-surface-border);
+  }
+
+  .ib-reply-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hkui-sys-space-xs);
+  }
+
+  .ib-reply-hint {
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-xs);
+  }
+
+  /* ---------- 모바일 푸시 전환 (< 52rem) ---------- */
+  @media (max-width: 51.99rem) {
+    .ib-shell,
+    .ib-shell[data-mode="drawer"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ib-list-pane {
+      border-inline-end: 0;
+    }
+
+    .ib-shell[data-mobile-view="list"] .ib-detail-pane {
+      display: none;
+    }
+
+    .ib-shell[data-mobile-view="detail"] .ib-list-pane {
+      display: none;
+    }
+
+    .ib-shell[data-mode="drawer"] .ib-detail-pane,
+    .ib-shell[data-mode="drawer"][data-drawer-open="false"] .ib-detail-pane {
+      position: static;
+      width: 100%;
+      border-inline-start: 0;
+      box-shadow: none;
+      transform: none;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .ib-mobile-back {
+      display: inline-flex;
+    }
+
+    .ib-shell[data-mode="drawer"] .ib-drawer-close {
+      display: none;
+    }
+
+    .ib-detail-topbar {
+      padding-inline: var(--hkui-sys-space-m);
+    }
+
+    .ib-detail-scroll {
+      padding: var(--hkui-sys-space-m);
+    }
+
+    .ib-reply-form {
+      padding-inline: var(--hkui-sys-space-m);
+    }
+
+    .ib-reply-hint {
+      display: none;
+    }
+
+    .ib-reply-actions {
+      justify-content: flex-end;
+    }
+  }
+</style>

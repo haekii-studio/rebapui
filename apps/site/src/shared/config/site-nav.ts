@@ -1,7 +1,7 @@
 import type { IconName } from "./site-icons";
 import { CATEGORIES } from "./categories";
 import { COMPONENTS } from "./components";
-import { LAYOUTS } from "./layouts";
+import { TEMPLATES } from "./templates";
 
 interface NavItem {
   href: string;
@@ -26,7 +26,7 @@ interface SiteSection {
 }
 
 // 사이트의 큰 갈래와 갈래마다의 사이드바 목록. 만든 페이지만 넣는다.
-// 문서는 사용법과 원리를, 레이아웃은 순수 선 기반 공간 구조를, 컴포넌트는 개요와 컴포넌트 목록을 다룬다.
+// 문서는 사용법·토큰·화면 설계 규율을, 템플릿은 실제 컴포넌트로 조합한 화면 패턴을, 컴포넌트는 개별 부품 사전을 다룬다.
 // 아이콘은 메뉴 항목에 둔다. 컴포넌트 항목은 이름에 맞는 아이콘이 없는 경우가 많아 글자만 둔다.
 const SITE_SECTIONS: readonly SiteSection[] = [
   {
@@ -56,6 +56,14 @@ const SITE_SECTIONS: readonly SiteSection[] = [
         ],
       },
       {
+        group: "화면 설계",
+        items: [
+          { href: "/guide/layout-spacing/", label: "여백과 비례", icon: "ruler" },
+          { href: "/guide/layout-structure/", label: "구조 선택과 경계", icon: "layout" },
+          { href: "/guide/layout-responsive/", label: "반응형과 모바일 전환", icon: "smartphone" },
+        ],
+      },
+      {
         group: "웹 컴포넌트",
         items: [
           { href: "/guide/web-components/getting-started/", label: "시작하기", icon: "code" },
@@ -77,11 +85,11 @@ const SITE_SECTIONS: readonly SiteSection[] = [
     ],
   },
   {
-    label: "Layouts",
-    href: LAYOUTS[0].href,
+    label: "Templates",
+    href: TEMPLATES[0].href,
     icon: "layout",
-    match: ["/layouts/"],
-    // 플레이그라운드 전용 화면이라 사이트 셸 사이드바 목록이 없다(ADR 0058 · 0059).
+    match: ["/templates/"],
+    // 플레이그라운드 전용 화면이라 사이트 셸 사이드바 목록이 없다(ADR 0058 · 0060).
     nav: [],
   },
   {

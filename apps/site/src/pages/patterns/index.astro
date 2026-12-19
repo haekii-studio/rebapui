@@ -1,8 +1,8 @@
 ---
-// 기존 패턴 주소로 들어온 요청을 레이아웃 갈래로 안내한다(ADR 0059).
-import { LAYOUTS } from "@/shared/config/layouts";
+// 기존 패턴 주소로 들어온 요청을 템플릿 갈래로 안내한다(ADR 0060).
+import { TEMPLATES } from "@/shared/config/templates";
 
-const href = LAYOUTS[0].href;
+const href = TEMPLATES[0].href;
 ---
 
 <!doctype html>
@@ -12,11 +12,11 @@ const href = LAYOUTS[0].href;
     <meta name="robots" content="noindex" />
     <link rel="canonical" href={href} />
     <meta http-equiv="refresh" content={`0; url=${href}`} />
-    <title>레이아웃 플레이그라운드로 이동</title>
+    <title>템플릿 플레이그라운드로 이동</title>
   </head>
   <body>
     <p>
-      <a href={href}>레이아웃 플레이그라운드로 이동합니다.</a>
+      <a href={href}>템플릿 플레이그라운드로 이동합니다.</a>
     </p>
   </body>
 </html>

@@ -1,0 +1,503 @@
+---
+import { sketchBox, sketchCurve, sketchLine } from "@/shared/lib/sketch-svg";
+import { CodeBlock, DocArticle, DocDiagram } from "@/shared/ui";
+
+const FLOW_ROWS = [
+  {
+    nature: "비교 · 일괄 편집",
+    hint: "속성 4개 이상 나란히 비교",
+    layout: "전체 폭 데이터 표",
+    kind: "table",
+  },
+  {
+    nature: "스캔 · 탐색",
+    hint: "제목·요약·상태로 훑어 찾기",
+    layout: "중앙 리스트",
+    kind: "list",
+  },
+  {
+    nature: "빠른 왕복",
+    hint: "목록 맥락 유지 + 연속 열람",
+    layout: "Split · Drawer",
+    kind: "split",
+  },
+  {
+    nature: "객체 집중",
+    hint: "단일 항목의 속성과 본문 편집",
+    layout: "2단 상세 · 구획 폼",
+    kind: "detail",
+  },
+  {
+    nature: "서사 몰입",
+    hint: "방해 없는 읽기 · 단일 입력",
+    layout: "단일 중앙 열",
+    kind: "column",
+  },
+] as const;
+
+const MATRIX = [
+  {
+    goal: "비교 · 일괄 편집",
+    nature: "행마다 같은 속성이 4개 이상이고 정렬·필터·다중 선택이 핵심입니다.",
+    skeleton: "전체 폭 데이터 표 (100%)",
+    templateLabel: "데이터 테이블",
+    templateHref: "/templates/data/table/",
+  },
+  {
+    goal: "스캔 · 탐색",
+    nature: "상태·제목·최근 활동 중심으로 전체 흐름을 빠르게 훑어봅니다.",
+    skeleton: "중앙 리스트 (760~960px)",
+    templateLabel: "업무 워크스페이스",
+    templateHref: "/templates/workspace/app-shell/",
+  },
+  {
+    goal: "빠른 왕복",
+    nature: "목록 위치로 돌아가지 않고 여러 항목을 연속 확인·처리합니다.",
+    skeleton: "Split 뷰 · 우측 Drawer",
+    templateLabel: "목록-상세",
+    templateHref: "/templates/workspace/inbox-split/",
+  },
+  {
+    goal: "객체 집중",
+    nature: "한 프로젝트나 계정 설정의 여러 구획을 차근차근 편집합니다.",
+    skeleton: "2단 상세 · 구획형 설정 폼",
+    templateLabel: "설정 화면",
+    templateHref: "/templates/settings/account/",
+  },
+  {
+    goal: "서사 몰입 · 단일 입력",
+    nature: "긴 문서 읽기나 로그인처럼 단일 흐름에 집중해야 합니다.",
+    skeleton: "단일 중앙 열 (420~720px)",
+    templateLabel: "로그인",
+    templateHref: "/templates/auth/login/",
+  },
+];
+
+const TOOLBAR_PATTERNS = [
+  {
+    pattern: "압축 팝오버 바",
+    threshold: "조건 5개 이상 또는 고밀도 본문(표 · 보드)",
+    anatomy: "검색 + 필터 버튼(팝오버) + 활성 알약 줄(선택 시 노출)",
+    mobile: "드로어 또는 바텀 시트로 열기",
+  },
+  {
+    pattern: "인라인 노출",
+    threshold: "조건 1~4개이고 전환 빈도가 높음",
+    anatomy: "한 줄에 검색 · 세그먼트 · 셀렉트 직접 배치",
+    mobile: "가로 스크롤 또는 2줄 정돈 배치",
+  },
+  {
+    pattern: "좌측 패싯 열",
+    threshold: "여러 다중 조건을 조합해 결과를 좁히는 탐색",
+    anatomy: "220~260px 고정 체크박스 · 범위 패널",
+    mobile: "오버레이 드로어로 숨기고 열기 버튼 제공",
+  },
+];
+
+const SEPARATION_TOOLS = [
+  {
+    title: "1px 선",
+    text: "서로 맞닿은 구조 구획(헤더, 사이드바, 표 행)의 방향을 명확히 자를 때 씁니다. 한쪽 영역만 선을 소유합니다.",
+  },
+  {
+    title: "표면 톤 차이",
+    text: "선을 추가하지 않고도 들어간 면과 기본 바탕을 나란히 두어 탐색 영역과 본문을 구분합니다.",
+  },
+  {
+    title: "여백",
+    text: "같은 표면 위의 문단·필드·항목 묶음을 나눕니다. 선을 긋기 전에 간격 차이로 해결되는지 먼저 봅니다.",
+  },
+  {
+    title: "그림자 · 블러",
+    text: "현재 작업 면 위에 떠 있는 레이어(팝오버, 드로어, 모달, 고정 저장 바)에만 아껴 씁니다.",
+  },
+];
+
+const SINGLE_OWNER_SNIPPET = `.app-shell {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  grid-template-rows: 3.5rem minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.app-header {
+  grid-column: 1 / -1;
+  border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+    var(--hkui-sys-color-surface-border);
+}
+
+.app-sidebar {
+  background: var(--hkui-sys-color-surface-lowered);
+  border-inline-end: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+    var(--hkui-sys-color-surface-border);
+}
+
+/* 본문은 바깥 테두리를 갖지 않아 2px 이중 선이 생기지 않습니다 */
+.app-main {
+  min-width: 0;
+  border: 0;
+}`;
+---
+
+<DocArticle eyebrow="화면 설계" title="구조 선택과 경계">
+  <Fragment slot="lead">
+    화면 뼈대는 취향이 아니라 다루는 데이터의 성격과 작업 왕복 빈도로 고릅니다. 필터 툴바의 공간
+    예산과 경계 수단까지 함께 절제하면 정보량이 많아도 화면이 무거워지지 않습니다.
+  </Fragment>
+
+  <section aria-labelledby="structure-matrix">
+    <p class="section-index" aria-hidden="true">
+      01
+    </p>
+    <h2 id="structure-matrix">데이터 성격 → 화면 뼈대 선택 매트릭스</h2>
+    <p>
+      새 화면을 설계할 때는 먼저 사용자의 핵심 과업이 비교·스캔·왕복·집중·몰입 중 어디에 속하는지
+      하나로 정합니다. 기본 뼈대를 고정한 뒤에만 빠른 보기 드로어 같은 보조 레이어를 덧붙입니다.
+    </p>
+
+    <DocDiagram
+      caption="왼쪽 데이터 성격에 따라 오른쪽 기본 화면 뼈대를 1:1로 대응시킵니다. 가장 오른쪽 축소 그림은 각 뼈대의 열 배치를 보여 줍니다."
+      maxWidth="44rem"
+    >
+      <svg
+        viewBox="0 0 680 318"
+        role="img"
+        aria-label="데이터 성격에서 화면 뼈대로 이어지는 결정 흐름도. 비교·일괄 편집은 전체 폭 데이터 표, 스캔·탐색은 중앙 리스트, 빠른 왕복은 Split 또는 Drawer, 객체 집중은 2단 상세와 구획 폼, 서사 몰입은 단일 중앙 열로 이어집니다."
+      >
+        <defs>
+          <marker
+            id="sk-struct-arrow"
+            markerWidth="12"
+            markerHeight="12"
+            refX="9.5"
+            refY="6"
+            orient="auto"
+            markerUnits="userSpaceOnUse"
+          >
+            <path class="dg-head-brand" d="M2 2 Q6 4.8 9.5 6 Q6 7.2 2 10"></path>
+          </marker>
+        </defs>
+
+        <text class="dg-quiet" x="14" y="18">
+          데이터 성격
+        </text>
+        <text class="dg-quiet" x="284" y="18">
+          추천 화면 뼈대
+        </text>
+        <text class="dg-quiet" x="530" y="18">
+          열 배치
+        </text>
+
+        {FLOW_ROWS.map((row, index) => {
+          const y = 30 + index * 56;
+          const midY = y + 23;
+          return (
+            <g>
+              <path class="dg-lowered" d={sketchBox(14, y, 204, 46, 10, 10 + index * 7)} />
+              <text class="dg-text" x="28" y={y + 20}>
+                {row.nature}
+              </text>
+              <text class="dg-quiet" x="28" y={y + 37}>
+                {row.hint}
+              </text>
+
+              <path
+                class="dg-line-brand"
+                d={sketchCurve(224, midY, 274, midY, index % 2 === 0 ? -3 : 3)}
+                marker-end="url(#sk-struct-arrow)"
+              />
+
+              <rect class="dg-shadow-brand" x="288" y={y + 4} width="212" height="46" rx="10" />
+              <path class="dg-brand-card" d={sketchBox(284, y, 212, 46, 10, 40 + index * 9)} />
+              <text class="dg-text dg-on-brand" x="390" y={midY + 5} text-anchor="middle">
+                {row.layout}
+              </text>
+
+              <!-- 축소 와이어프레임 -->
+              <path class="dg-surface" d={sketchBox(530, y + 3, 134, 40, 7, 80 + index * 5)} />
+              {row.kind === "table" && (
+                <g>
+                  <path class="dg-line" d={sketchLine(534, y + 16, 660, y + 16, 101)} />
+                  <path class="dg-line" d={sketchLine(534, y + 29, 660, y + 29, 102)} />
+                  <path class="dg-line" d={sketchLine(576, y + 6, 576, y + 40, 103)} />
+                  <path class="dg-line" d={sketchLine(618, y + 6, 618, y + 40, 104)} />
+                </g>
+              )}
+              {row.kind === "list" && (
+                <g>
+                  <path class="dg-lowered" d={sketchBox(562, y + 9, 70, 8, 3, 111)} />
+                  <path class="dg-lowered" d={sketchBox(562, y + 20, 70, 8, 3, 112)} />
+                  <path class="dg-lowered" d={sketchBox(562, y + 31, 70, 8, 3, 113)} />
+                </g>
+              )}
+              {row.kind === "split" && (
+                <g>
+                  <path class="dg-line-brand" d={sketchLine(578, y + 6, 578, y + 40, 121)} />
+                  <path class="dg-lowered" d={sketchBox(538, y + 11, 32, 7, 2, 122)} />
+                  <path class="dg-lowered" d={sketchBox(538, y + 22, 32, 7, 2, 123)} />
+                  <path class="dg-brand" d={sketchBox(588, y + 11, 66, 24, 4, 124)} />
+                </g>
+              )}
+              {row.kind === "detail" && (
+                <g>
+                  <path class="dg-line" d={sketchLine(616, y + 6, 616, y + 40, 131)} />
+                  <path class="dg-lowered" d={sketchBox(540, y + 11, 66, 24, 4, 132)} />
+                  <path class="dg-lowered" d={sketchBox(624, y + 11, 32, 10, 2, 133)} />
+                  <path class="dg-lowered" d={sketchBox(624, y + 25, 32, 10, 2, 134)} />
+                </g>
+              )}
+              {row.kind === "column" && (
+                <g>
+                  <path class="dg-brand" d={sketchBox(568, y + 8, 58, 30, 4, 141)} />
+                  <path class="dg-line" d={sketchLine(577, y + 17, 617, y + 17, 142)} />
+                  <path class="dg-line" d={sketchLine(577, y + 25, 610, y + 25, 143)} />
+                </g>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+    </DocDiagram>
+
+    <div class="doc-table-wrap">
+      <div class="hkui-table-scroll" role="region" tabindex="0" aria-labelledby="structure-matrix">
+        <table class="hkui-table" data-size="s">
+          <thead>
+            <tr>
+              <th scope="col">목적</th>
+              <th scope="col">데이터 성격</th>
+              <th scope="col">추천 뼈대</th>
+              <th scope="col">적용 템플릿</th>
+            </tr>
+          </thead>
+          <tbody>
+            {MATRIX.map((row) => (
+              <tr>
+                <th scope="row">{row.goal}</th>
+                <td>{row.nature}</td>
+                <td>{row.skeleton}</td>
+                <td>
+                  <a href={row.templateHref}>{row.templateLabel}</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="toolbar-budget">
+    <p class="section-index" aria-hidden="true">
+      02
+    </p>
+    <h2 id="toolbar-budget">툴바 공간 예산 (제로섬 3패턴)</h2>
+    <p>
+      상단 툴바와 본문 영역은 같은 화면 높이를 나눠 씁니다. 필터가 늘어나 툴바가 2~3줄로 불어나면
+      한눈에 보이는 행 수가 곧바로 줄어듭니다. 조건 수와 전환 빈도에 따라 아래 세 패턴 중 하나만
+      고릅니다.
+    </p>
+    <div class="doc-table-wrap">
+      <div class="hkui-table-scroll" role="region" tabindex="0" aria-labelledby="toolbar-budget">
+        <table class="hkui-table" data-size="s">
+          <thead>
+            <tr>
+              <th scope="col">패턴</th>
+              <th scope="col">선택 기준</th>
+              <th scope="col">구성 요소</th>
+              <th scope="col">모바일 전환</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TOOLBAR_PATTERNS.map((row) => (
+              <tr>
+                <th scope="row">{row.pattern}</th>
+                <td>{row.threshold}</td>
+                <td>{row.anatomy}</td>
+                <td>{row.mobile}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="note">
+      <a href="/templates/data/table/">데이터 테이블</a> 템플릿에서 압축 팝오버 바와 인라인 노출을
+      바로 전환해 가시 행 수 차이를 비교할 수 있습니다.
+    </p>
+  </section>
+
+  <section aria-labelledby="separation-tools">
+    <p class="section-index" aria-hidden="true">
+      03
+    </p>
+    <h2 id="separation-tools">경계 수단 절제 (선 · 면 · 여백 · 깊이)</h2>
+    <p>
+      영역을 나누는 도구는 선, 표면 톤, 여백, 그림자·블러 네 가지입니다. 한 계층에서 여러 도구를
+      동시에 겹치면 화면이 상자투성이가 됩니다. 특히 맞닿은 두 영역이 각자 테두리를 그려{" "}
+      <strong>2px 이중 선</strong>이 생기지 않도록 경계선 소유권을 한쪽으로 정합니다.
+    </p>
+
+    <DocDiagram
+      caption="위 줄은 경계 수단 네 가지의 역할, 아래 줄은 앱 셸에서의 단일 소유권 원칙입니다. 헤더는 아래쪽, 사이드바는 끝쪽 선만 소유하고 본문 영역은 바깥 선을 갖지 않습니다."
+      maxWidth="44rem"
+    >
+      <svg
+        viewBox="0 0 680 294"
+        role="img"
+        aria-label="경계 수단 네 가지(1px 선, 표면 톤 차이, 여백, 그림자·블러)와 이중 선 금지 비교 다이어그램. 권장은 헤더가 아래 선, 사이드바가 끝 선만 소유하고 본문은 테두리 0px입니다. 지양은 각 구획이 모두 테두리를 가져 2px 이중 선이 생기고 선과 면과 그림자가 중첩됩니다."
+      >
+        <!-- 위 줄: 4가지 경계 수단 -->
+        <rect class="dg-shadow" x="12" y="16" width="154" height="82" rx="12" />
+        <path class="dg-surface" d={sketchBox(8, 12, 154, 82, 12, 13)} />
+        <text class="dg-text" x="85" y="34" text-anchor="middle">
+          1px 선
+        </text>
+        <path class="dg-line" d={sketchLine(28, 60, 142, 60, 14)} />
+        <text class="dg-quiet" x="85" y="80" text-anchor="middle">
+          구조 경계 분할
+        </text>
+
+        <rect class="dg-shadow" x="182" y="16" width="154" height="82" rx="12" />
+        <path class="dg-surface" d={sketchBox(178, 12, 154, 82, 12, 23)} />
+        <text class="dg-text" x="255" y="34" text-anchor="middle">
+          표면 톤 차이
+        </text>
+        <path class="dg-lowered" d={sketchBox(198, 44, 52, 22, 4, 24)} />
+        <path class="dg-surface" d={sketchBox(254, 44, 58, 22, 4, 25)} />
+        <text class="dg-quiet" x="255" y="80" text-anchor="middle">
+          선 없는 영역 분리
+        </text>
+
+        <rect class="dg-shadow" x="352" y="16" width="154" height="82" rx="12" />
+        <path class="dg-surface" d={sketchBox(348, 12, 154, 82, 12, 33)} />
+        <text class="dg-text" x="425" y="34" text-anchor="middle">
+          여백
+        </text>
+        <path class="dg-lowered" d={sketchBox(368, 47, 42, 16, 4, 34)} />
+        <path class="dg-lowered" d={sketchBox(440, 47, 42, 16, 4, 35)} />
+        <text class="dg-quiet" x="425" y="80" text-anchor="middle">
+          같은 면의 묶음 분리
+        </text>
+
+        <rect class="dg-shadow" x="522" y="16" width="154" height="82" rx="12" />
+        <path class="dg-surface" d={sketchBox(518, 12, 154, 82, 12, 43)} />
+        <text class="dg-text" x="595" y="34" text-anchor="middle">
+          그림자 · 블러
+        </text>
+        <rect class="dg-shadow-brand" x="560" y="48" width="76" height="20" rx="5" />
+        <path class="dg-brand-card" d={sketchBox(556, 44, 76, 20, 5, 44)} />
+        <text class="dg-quiet" x="595" y="80" text-anchor="middle">
+          떠 있는 레이어 전용
+        </text>
+
+        <!-- 아래 줄: 단일 소유 vs 이중 선 -->
+        <text class="dg-text dg-on-success" x="14" y="130">
+          권장 · 경계선은 한쪽만 소유 (1px)
+        </text>
+        <rect class="dg-shadow-success" x="14" y="146" width="314" height="134" rx="12" />
+        <path class="dg-surface" d={sketchBox(10, 142, 314, 134, 12, 51)} />
+        <!-- 헤더 아래 선 -->
+        <path class="dg-lowered" d={sketchBox(18, 150, 298, 28, 6, 52)} />
+        <text class="dg-quiet" x="30" y="169">
+          header
+        </text>
+        <text class="dg-code dg-on-success" x="306" y="169" text-anchor="end">
+          border-bottom
+        </text>
+        <path class="dg-line-success" d={sketchLine(14, 180, 320, 180, 53)} />
+        <!-- 사이드바 끝 선 -->
+        <path class="dg-lowered" d={sketchBox(18, 184, 90, 84, 6, 54)} />
+        <text class="dg-quiet" x="63" y="218" text-anchor="middle">
+          sidebar
+        </text>
+        <text class="dg-code dg-on-success" x="63" y="236" text-anchor="middle">
+          end 1px
+        </text>
+        <path class="dg-line-success" d={sketchLine(111, 180, 111, 272, 55)} />
+        <!-- 본문 테두리 0px -->
+        <text class="dg-text" x="216" y="218" text-anchor="middle">
+          main
+        </text>
+        <text class="dg-code dg-on-success" x="216" y="236" text-anchor="middle">
+          바깥 테두리 0px
+        </text>
+
+        <!-- 지양: 이중 선 -->
+        <text class="dg-text dg-on-warning" x="358" y="130">
+          지양 · 이중 2px 선 + 효과 중첩
+        </text>
+        <rect class="dg-shadow-warning" x="358" y="146" width="314" height="134" rx="12" />
+        <path class="dg-surface" d={sketchBox(354, 142, 314, 134, 12, 61)} />
+        <!-- 각 영역마다 두꺼운 테두리가 맞닿아 2px 이중선 발생 -->
+        <path class="dg-warning" d={sketchBox(362, 150, 298, 28, 5, 62)} />
+        <text class="dg-quiet" x="374" y="169">
+          header (border all)
+        </text>
+        <path class="dg-warning" d={sketchBox(362, 183, 92, 85, 5, 63)} />
+        <text class="dg-quiet" x="408" y="220" text-anchor="middle">
+          sidebar
+        </text>
+        <text class="dg-code dg-on-warning" x="408" y="237" text-anchor="middle">
+          border
+        </text>
+        <rect class="dg-shadow-warning" x="462" y="187" width="198" height="85" rx="5" />
+        <path class="dg-warning-card" d={sketchBox(458, 183, 202, 85, 5, 64)} />
+        <text class="dg-text dg-on-warning" x="559" y="216" text-anchor="middle">
+          main (이중 선 충돌)
+        </text>
+        <text class="dg-code dg-on-warning" x="559" y="235" text-anchor="middle">
+          선 + 틴트 + 그림자
+        </text>
+      </svg>
+    </DocDiagram>
+
+    <ul class="doc-cards">
+      {SEPARATION_TOOLS.map((item) => (
+        <li class="doc-card">
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ul>
+
+    <CodeBlock code={SINGLE_OWNER_SNIPPET} lang="css" />
+  </section>
+</DocArticle>
+
+<style>
+  .doc-table-wrap {
+    min-width: 0;
+    overflow: hidden;
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-l);
+    corner-shape: var(--hkui-sys-corner-box);
+    background: var(--hkui-sys-color-surface-raised);
+  }
+
+  .doc-table-wrap .hkui-table-scroll {
+    border-radius: 0;
+  }
+
+  .doc-table-wrap :is(th, td) {
+    vertical-align: top;
+  }
+
+  .doc-table-wrap thead th {
+    background: var(--hkui-sys-color-neutral-fill-quiet);
+  }
+
+  .doc-table-wrap tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .doc-table-wrap tbody th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  a {
+    color: var(--hkui-sys-color-text-link);
+  }
+</style>

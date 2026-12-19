@@ -1,0 +1,12 @@
+---
+import type { TemplateEntry } from "@/entities/template";
+import { TemplatePlayground } from "@/widgets/template-playground";
+
+interface Props {
+  entry: TemplateEntry;
+}
+
+const { entry } = Astro.props;
+---
+
+<TemplatePlayground entry={entry} />

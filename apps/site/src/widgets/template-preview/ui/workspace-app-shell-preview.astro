@@ -1,0 +1,1626 @@
+---
+import { BrandFox, Icon } from "@/shared/ui";
+
+const NAV_WORK = [
+  { id: "overview", label: "개요", icon: "home", badge: "" },
+  { id: "tasks", label: "과제", icon: "check-circle", badge: "14" },
+  { id: "docs", label: "문서", icon: "document", badge: "5" },
+  { id: "schedule", label: "일정", icon: "calendar", badge: "" },
+] as const;
+
+const NAV_SPACE = [
+  { id: "members", label: "팀원", icon: "users", badge: "" },
+  { id: "settings", label: "설정", icon: "settings", badge: "" },
+] as const;
+
+const RECENT_TASKS = [
+  {
+    id: "t-1",
+    title: "모바일 내비게이션 접근성 점검",
+    project: "디자인 시스템",
+    status: "진행 중",
+    color: "brand",
+    assignee: "김서연",
+    initials: "서연",
+    avatarColor: "brand",
+    due: "오늘",
+  },
+  {
+    id: "t-2",
+    title: "릴리스 노트 초안 작성 및 문구 검수",
+    project: "문서 개편",
+    status: "검수 대기",
+    color: "warning",
+    assignee: "박민수",
+    initials: "민수",
+    avatarColor: "success",
+    due: "내일",
+  },
+  {
+    id: "t-3",
+    title: "다크 컬러 스킴 표 테두리 대비 확인",
+    project: "디자인 시스템",
+    status: "완료",
+    color: "success",
+    assignee: "이지은",
+    initials: "지은",
+    avatarColor: "warning",
+    due: "어제",
+  },
+  {
+    id: "t-4",
+    title: "분기 일정표 마일스톤 동기화",
+    project: "일정 관리",
+    status: "지연 위험",
+    color: "danger",
+    assignee: "정현우",
+    initials: "현우",
+    avatarColor: "neutral",
+    due: "12.20",
+  },
+  {
+    id: "t-5",
+    title: "신규 팀원 온보딩 안내 문서 정리",
+    project: "운영 가이드",
+    status: "예정",
+    color: "neutral",
+    assignee: "김서연",
+    initials: "서연",
+    avatarColor: "brand",
+    due: "12.24",
+  },
+] as const;
+
+const ACTIVITIES = [
+  {
+    actor: "김서연",
+    initials: "서연",
+    color: "brand",
+    action: "릴리스 노트 초안에 변경 내역을 추가했습니다.",
+    time: "12분 전",
+  },
+  {
+    actor: "박민수",
+    initials: "민수",
+    color: "success",
+    action: "모바일 드로어 초점 이동 검수를 요청했습니다.",
+    time: "1시간 전",
+  },
+  {
+    actor: "이지은",
+    initials: "지은",
+    color: "warning",
+    action: "다크 컬러 스킴 대비 점검 과제를 완료했습니다.",
+    time: "3시간 전",
+  },
+  {
+    actor: "정현우",
+    initials: "현우",
+    color: "neutral",
+    action: "주간 회의 일정을 목요일 오후로 조정했습니다.",
+    time: "어제",
+  },
+  {
+    actor: "김서연",
+    initials: "서연",
+    color: "brand",
+    action: "온보딩 문서 템플릿을 공유했습니다.",
+    time: "2일 전",
+  },
+] as const;
+
+const DOCS = [
+  { title: "분기 제품 로드맵 요약", author: "김서연", updated: "오늘 오전", tag: "기획" },
+  { title: "접근성 자가 점검 체크리스트", author: "박민수", updated: "어제", tag: "품질" },
+  { title: "온보딩 기본 환경 안내", author: "이지은", updated: "2일 전", tag: "운영" },
+  { title: "릴리스 절차 및 배포 기준", author: "정현우", updated: "1주 전", tag: "개발" },
+] as const;
+
+const SCHEDULES = [
+  { date: "오늘 · 15:00", title: "디자인 시스템 주간 점검 회의", place: "회의실 A" },
+  { date: "내일 · 10:30", title: "릴리스 노트 최종 문구 검수", place: "온라인" },
+  { date: "12.22 · 14:00", title: "스프린트 회고 및 다음 주기 계획", place: "회의실 B" },
+] as const;
+
+const MEMBERS = [
+  { name: "김서연", initials: "서연", color: "brand", role: "프로덕트 디자이너", state: "온라인" },
+  {
+    name: "박민수",
+    initials: "민수",
+    color: "success",
+    role: "프론트엔드 개발자",
+    state: "온라인",
+  },
+  {
+    name: "이지은",
+    initials: "지은",
+    color: "warning",
+    role: "테크니컬 라이터",
+    state: "자리 비움",
+  },
+  { name: "정현우", initials: "현우", color: "neutral", role: "프로젝트 매니저", state: "회의 중" },
+] as const;
+---
+
+<div
+  class="ws-shell"
+  data-ws-root
+  data-sidebar="expanded"
+  data-aside="on"
+  data-density="comfortable"
+>
+  <!-- 좌측 데스크톱 사이드바 -->
+  <aside class="ws-sidebar" aria-label="워크스페이스 탐색">
+    <nav class="hkui-sidebar-navigation ws-nav" data-ws-desktop-nav aria-label="주 메뉴">
+      <div class="hkui-sidebar-navigation-header ws-nav-header">
+        <div class="ws-brand">
+          <BrandFox size="header" idPrefix="ws-fox-d" />
+          <span class="ws-brand-name">Haekii Studio</span>
+        </div>
+        <button
+          type="button"
+          class="hkui-button ws-collapse-btn"
+          data-variant="plain"
+          data-size="xs"
+          data-icon-only
+          data-ws-collapse
+          aria-label="사이드바 접기"
+          title="사이드바 접기 · 펼치기"
+        >
+          <Icon name="panel-left" />
+        </button>
+      </div>
+
+      <div class="hkui-sidebar-navigation-body">
+        <section class="hkui-sidebar-navigation-group" aria-labelledby="ws-group-work-d">
+          <h2 id="ws-group-work-d" class="hkui-sidebar-navigation-heading">
+            업무
+          </h2>
+          <ul class="hkui-sidebar-navigation-list">
+            {NAV_WORK.map((item, idx) => (
+              <li>
+                <button
+                  type="button"
+                  class="hkui-sidebar-navigation-item"
+                  data-ws-nav-item={item.id}
+                  data-ws-nav-label={item.label}
+                  aria-current={idx === 0 ? "page" : undefined}
+                  title={item.label}
+                >
+                  <span class="hkui-sidebar-navigation-icon" aria-hidden="true">
+                    <Icon name={item.icon} />
+                  </span>
+                  <span class="hkui-sidebar-navigation-label">{item.label}</span>
+                  {item.badge && (
+                    <span class="hkui-sidebar-navigation-badge" data-ws-badge={item.id}>
+                      {item.badge}
+                    </span>
+                  )}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="hkui-sidebar-navigation-group" aria-labelledby="ws-group-space-d">
+          <h2 id="ws-group-space-d" class="hkui-sidebar-navigation-heading">
+            공간
+          </h2>
+          <ul class="hkui-sidebar-navigation-list">
+            {NAV_SPACE.map((item) => (
+              <li>
+                <button
+                  type="button"
+                  class="hkui-sidebar-navigation-item"
+                  data-ws-nav-item={item.id}
+                  data-ws-nav-label={item.label}
+                  title={item.label}
+                >
+                  <span class="hkui-sidebar-navigation-icon" aria-hidden="true">
+                    <Icon name={item.icon} />
+                  </span>
+                  <span class="hkui-sidebar-navigation-label">{item.label}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <div class="hkui-sidebar-navigation-footer">
+        <div class="ws-user-row">
+          <span class="hkui-avatar" data-color="brand" data-size="s" aria-hidden="true">
+            <span class="hkui-avatar-fallback">서연</span>
+          </span>
+          <div class="ws-user-meta">
+            <span class="ws-user-name">김서연</span>
+            <span class="ws-user-role">프로덕트 팀</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- 중앙 본문 열 (상단 바는 사이드바를 가로지르지 않음) -->
+  <div class="ws-body">
+    <header class="ws-topbar">
+      <div class="ws-topbar-start">
+        <button
+          type="button"
+          class="hkui-button ws-mobile-only"
+          data-variant="plain"
+          data-size="s"
+          data-icon-only
+          data-ws-open-nav
+          aria-label="메뉴 열기"
+        >
+          <Icon name="menu" />
+        </button>
+
+        <nav class="hkui-breadcrumb ws-breadcrumb" data-size="s" aria-label="현재 경로">
+          <ol>
+            <li class="ws-crumb-root">
+              <span>워크스페이스</span>
+            </li>
+            <li>
+              <span aria-current="page" data-ws-crumb-current>
+                프로젝트 개요
+              </span>
+            </li>
+          </ol>
+        </nav>
+      </div>
+
+      <div class="ws-topbar-end">
+        <button
+          type="button"
+          class="hkui-button ws-desktop-only"
+          data-variant="plain"
+          data-size="s"
+          data-icon-only
+          data-ws-toggle-aside
+          aria-pressed="true"
+          aria-label="우측 활동 패널 숨기기"
+          title="활동 패널 표시 · 숨김"
+        >
+          <Icon name="panel-right" />
+        </button>
+
+        <button
+          type="button"
+          class="hkui-button ws-mobile-only"
+          data-variant="plain"
+          data-size="s"
+          data-icon-only
+          data-ws-open-aside
+          aria-label="최근 활동 열기"
+        >
+          <Icon name="history" />
+        </button>
+
+        <button
+          type="button"
+          class="hkui-button"
+          data-color="brand"
+          data-variant="accent"
+          data-size="s"
+          data-ws-new-task-btn
+        >
+          <Icon name="plus" />
+          <span>새 과제</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="ws-main">
+      <div class="ws-page-head">
+        <div>
+          <h1 class="ws-title" data-ws-heading>
+            프로젝트 개요
+          </h1>
+          <p class="ws-subtitle" data-ws-subtitle>
+            이번 주 주요 과제와 팀 진행 현황을 한눈에 확인합니다.
+          </p>
+        </div>
+        <span class="hkui-badge" data-color="brand" data-variant="filled-outlined" data-size="m">
+          스프린트 12
+        </span>
+      </div>
+
+      <!-- 빠른 과제 추가 폼 (새 과제 버튼으로 토글) -->
+      <form
+        class="hkui-card ws-quick-form"
+        data-variant="filled-outlined"
+        data-size="s"
+        data-ws-quick-form
+        hidden
+      >
+        <div class="ws-quick-row">
+          <input
+            type="text"
+            class="hkui-text-field"
+            data-size="s"
+            data-ws-quick-input
+            placeholder="새 과제 제목을 입력하세요"
+            aria-label="새 과제 제목"
+            required
+          />
+          <div class="ws-quick-actions">
+            <button
+              type="button"
+              class="hkui-button"
+              data-variant="outlined"
+              data-size="s"
+              data-ws-quick-cancel
+            >
+              취소
+            </button>
+            <button
+              type="submit"
+              class="hkui-button"
+              data-color="neutral"
+              data-variant="outlined"
+              data-size="s"
+            >
+              추가
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- 개요 화면 -->
+      <div class="ws-view" data-ws-view="overview">
+        <section class="ws-kpi-grid" aria-label="핵심 지표">
+          <article class="hkui-card ws-kpi-card" data-variant="outlined" data-size="s">
+            <div class="ws-kpi-top">
+              <span class="ws-kpi-label">진행 중인 과제</span>
+              <span class="hkui-badge" data-color="brand" data-size="s">
+                진행
+              </span>
+            </div>
+            <div class="ws-kpi-value-row">
+              <strong class="ws-kpi-value" data-ws-active-count>
+                14
+              </strong>
+              <span class="ws-kpi-unit">건</span>
+            </div>
+            <progress
+              class="hkui-progress-bar ws-kpi-progress"
+              value="64"
+              max="100"
+              aria-label="진행 중인 과제 비율"
+            ></progress>
+          </article>
+
+          <article class="hkui-card ws-kpi-card" data-variant="outlined" data-size="s">
+            <div class="ws-kpi-top">
+              <span class="ws-kpi-label">이번 주 완료</span>
+              <span class="hkui-badge" data-color="success" data-size="s">
+                +6
+              </span>
+            </div>
+            <div class="ws-kpi-value-row">
+              <strong class="ws-kpi-value">28</strong>
+              <span class="ws-kpi-unit">건</span>
+            </div>
+            <progress
+              class="hkui-progress-bar ws-kpi-progress"
+              value="78"
+              max="100"
+              aria-label="이번 주 완료 비율"
+            ></progress>
+          </article>
+
+          <article class="hkui-card ws-kpi-card" data-variant="outlined" data-size="s">
+            <div class="ws-kpi-top">
+              <span class="ws-kpi-label">마감 임박</span>
+              <span class="hkui-badge" data-color="warning" data-size="s">
+                주의
+              </span>
+            </div>
+            <div class="ws-kpi-value-row">
+              <strong class="ws-kpi-value">3</strong>
+              <span class="ws-kpi-unit">건</span>
+            </div>
+            <progress
+              class="hkui-progress-bar ws-kpi-progress"
+              value="25"
+              max="100"
+              aria-label="마감 임박 과제 비중"
+            ></progress>
+          </article>
+        </section>
+
+        <article class="hkui-card ws-section-card" data-variant="outlined" data-size="s">
+          <div class="ws-card-head">
+            <h2>스프린트 진행률</h2>
+            <span class="ws-card-meta">42개 중 28개 완료 · 67%</span>
+          </div>
+          <progress
+            class="hkui-progress-bar"
+            value="67"
+            max="100"
+            aria-label="스프린트 12 진행률"
+          ></progress>
+          <p class="ws-card-note">
+            종료 예정일 12월 26일까지 핵심 접근성 검수와 문서 정리를 마무리합니다.
+          </p>
+        </article>
+
+        <article class="hkui-card ws-section-card" data-variant="outlined" data-size="s">
+          <div class="ws-card-head">
+            <h2>최근 작업</h2>
+            <span class="ws-card-meta">5개 항목</span>
+          </div>
+
+          <div class="ws-task-list" data-ws-task-list>
+            {RECENT_TASKS.map((task, idx) => (
+              <>
+                {idx > 0 && <hr class="hkui-divider" aria-hidden="true" />}
+                <div class="ws-task-row">
+                  <div class="ws-task-main">
+                    <span class="ws-task-title">{task.title}</span>
+                    <span class="ws-task-project">{task.project}</span>
+                  </div>
+                  <div class="ws-task-meta">
+                    <span
+                      class="hkui-badge"
+                      data-color={task.color}
+                      data-variant="accent"
+                      data-size="s"
+                    >
+                      {task.status}
+                    </span>
+                    <span
+                      class="hkui-avatar"
+                      data-color={task.avatarColor === "neutral" ? undefined : task.avatarColor}
+                      data-size="s"
+                      role="img"
+                      aria-label={task.assignee}
+                    >
+                      <span class="hkui-avatar-fallback" aria-hidden="true">
+                        {task.initials}
+                      </span>
+                    </span>
+                    <span class="ws-task-due">{task.due}</span>
+                  </div>
+                </div>
+              </>
+            ))}
+          </div>
+        </article>
+      </div>
+
+      <!-- 과제 화면 -->
+      <div class="ws-view" data-ws-view="tasks" hidden>
+        <article class="hkui-card ws-section-card" data-variant="outlined" data-size="s">
+          <div class="ws-card-head">
+            <h2>전체 과제 목록</h2>
+            <span class="hkui-badge" data-color="brand" data-size="s">
+              총 14건
+            </span>
+          </div>
+          <div class="ws-task-list">
+            {RECENT_TASKS.map((task, idx) => (
+              <>
+                {idx > 0 && <hr class="hkui-divider" aria-hidden="true" />}
+                <div class="ws-task-row">
+                  <div class="ws-task-main">
+                    <span class="ws-task-title">{task.title}</span>
+                    <span class="ws-task-project">
+                      {task.project} · 담당 {task.assignee}
+                    </span>
+                  </div>
+                  <div class="ws-task-meta">
+                    <span class="hkui-badge" data-color={task.color} data-size="s">
+                      {task.status}
+                    </span>
+                    <span class="ws-task-due">{task.due}</span>
+                  </div>
+                </div>
+              </>
+            ))}
+          </div>
+        </article>
+      </div>
+
+      <!-- 문서 화면 -->
+      <div class="ws-view" data-ws-view="docs" hidden>
+        <article class="hkui-card ws-section-card" data-variant="outlined" data-size="s">
+          <div class="ws-card-head">
+            <h2>공유 문서</h2>
+            <span class="ws-card-meta">최근 수정 순</span>
+          </div>
+          <div class="ws-task-list">
+            {DOCS.map((doc, idx) => (
+              <>
+                {idx > 0 && <hr class="hkui-divider" aria-hidden="true" />}
+                <div class="ws-task-row">
+                  <div class="ws-task-main">
+                    <span class="ws-task-title">{doc.title}</span>
+                    <span class="ws-task-project">{doc.author}</span>
+                  </div>
+                  <div class="ws-task-meta">
+                    <span class="hkui-badge" data-variant="filled-outlined" data-size="s">
+                      {doc.tag}
+                    </span>
+                    <span class="ws-task-due">{doc.updated}</span>
+                  </div>
+                </div>
+              </>
+            ))}
+          </div>
+        </article>
+      </div>
+
+      <!-- 일정 화면 -->
+      <div class="ws-view" data-ws-view="schedule" hidden>
+        <article class="hkui-card ws-section-card" data-variant="outlined" data-size="s">
+          <div class="ws-card-head">
+            <h2>이번 주 일정</h2>
+            <span class="ws-card-meta">주요 회의 및 마감</span>
+          </div>
+          <div class="ws-task-list">
+            {SCHEDULES.map((item, idx) => (
+              <>
+                {idx > 0 && <hr class="hkui-divider" aria-hidden="true" />}
+                <div class="ws-task-row">
+                  <div class="ws-task-main">
+                    <span class="ws-task-title">{item.title}</span>
+                    <span class="ws-task-project">{item.place}</span>
+                  </div>
+                  <div class="ws-task-meta">
+                    <span
+                      class="hkui-badge"
+                      data-color="brand"
+                      data-variant="filled-outlined"
+                      data-size="s"
+                    >
+                      {item.date}
+                    </span>
+                  </div>
+                </div>
+              </>
+            ))}
+          </div>
+        </article>
+      </div>
+
+      <!-- 팀원 화면 -->
+      <div class="ws-view" data-ws-view="members" hidden>
+        <div class="ws-member-grid">
+          {MEMBERS.map((member) => (
+            <article class="hkui-card ws-member-card" data-variant="outlined" data-size="s">
+              <div class="ws-member-row">
+                <span
+                  class="hkui-avatar"
+                  data-color={member.color === "neutral" ? undefined : member.color}
+                  data-size="m"
+                  aria-hidden="true"
+                >
+                  <span class="hkui-avatar-fallback">{member.initials}</span>
+                </span>
+                <div class="ws-member-info">
+                  <strong>{member.name}</strong>
+                  <span>{member.role}</span>
+                </div>
+                <span
+                  class="hkui-badge"
+                  data-color={member.state === "온라인" ? "success" : "neutral"}
+                  data-size="s"
+                >
+                  {member.state}
+                </span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <!-- 설정 화면 -->
+      <div class="ws-view" data-ws-view="settings" hidden>
+        <article class="hkui-card ws-section-card" data-variant="outlined" data-size="s">
+          <div class="ws-card-head">
+            <h2>워크스페이스 기본 정보</h2>
+            <span class="hkui-badge" data-color="neutral" data-size="s">
+              일반
+            </span>
+          </div>
+          <div class="ws-task-list">
+            <div class="ws-task-row">
+              <div class="ws-task-main">
+                <span class="ws-task-title">공간 이름</span>
+                <span class="ws-task-project">Haekii Studio</span>
+              </div>
+              <span class="ws-task-due">편집 가능</span>
+            </div>
+            <hr class="hkui-divider" aria-hidden="true" />
+            <div class="ws-task-row">
+              <div class="ws-task-main">
+                <span class="ws-task-title">공개 범위</span>
+                <span class="ws-task-project">팀 내부만 공개</span>
+              </div>
+              <span class="hkui-badge" data-color="brand" data-size="s">
+                보호됨
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <!-- 우측 데스크톱 활동 패널 -->
+  <aside class="ws-aside" aria-label="최근 활동">
+    <div class="ws-aside-head">
+      <h2>최근 활동</h2>
+      <span class="hkui-badge" data-size="s">
+        5
+      </span>
+    </div>
+
+    <div class="ws-aside-body">
+      <ul class="ws-activity-list">
+        {ACTIVITIES.map((item) => (
+          <li class="ws-activity-item">
+            <span
+              class="hkui-avatar"
+              data-color={item.color === "neutral" ? undefined : item.color}
+              data-size="s"
+              aria-hidden="true"
+            >
+              <span class="hkui-avatar-fallback">{item.initials}</span>
+            </span>
+            <div class="ws-activity-copy">
+              <p>
+                <strong>{item.actor}</strong> {item.action}
+              </p>
+              <time>{item.time}</time>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <hr class="hkui-divider" aria-hidden="true" />
+
+      <section class="ws-milestone-section" aria-label="다가오는 마일스톤">
+        <h3>다가오는 마일스톤</h3>
+        <div class="ws-milestone-item">
+          <div class="ws-milestone-top">
+            <span>모바일 점검 완료</span>
+            <span class="ws-task-due">12.22</span>
+          </div>
+          <progress
+            class="hkui-progress-bar ws-kpi-progress"
+            value="80"
+            max="100"
+            aria-label="모바일 점검 완료율"
+          ></progress>
+        </div>
+        <div class="ws-milestone-item">
+          <div class="ws-milestone-top">
+            <span>정식 릴리스 배포</span>
+            <span class="ws-task-due">12.26</span>
+          </div>
+          <progress
+            class="hkui-progress-bar ws-kpi-progress"
+            value="48"
+            max="100"
+            aria-label="정식 릴리스 준비율"
+          ></progress>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- 모바일 좌측 내비게이션 드로어 -->
+  <dialog
+    id="ws-nav-drawer"
+    class="hkui-drawer ws-drawer"
+    data-placement="start"
+    data-ws-nav-drawer
+    closedby="any"
+    aria-labelledby="ws-nav-drawer-title"
+  >
+    <nav class="hkui-sidebar-navigation ws-drawer-nav" aria-label="모바일 주 메뉴">
+      <div class="hkui-sidebar-navigation-header ws-nav-header">
+        <div class="ws-brand">
+          <BrandFox size="header" idPrefix="ws-fox-m" />
+          <span id="ws-nav-drawer-title" class="ws-brand-name">
+            Haekii Studio
+          </span>
+        </div>
+        <button
+          type="button"
+          class="hkui-button"
+          data-variant="plain"
+          data-size="xs"
+          data-icon-only
+          data-ws-close-nav
+          aria-label="메뉴 닫기"
+        >
+          <Icon name="close" />
+        </button>
+      </div>
+
+      <div class="hkui-sidebar-navigation-body">
+        <section class="hkui-sidebar-navigation-group" aria-labelledby="ws-group-work-m">
+          <h2 id="ws-group-work-m" class="hkui-sidebar-navigation-heading">
+            업무
+          </h2>
+          <ul class="hkui-sidebar-navigation-list">
+            {NAV_WORK.map((item, idx) => (
+              <li>
+                <button
+                  type="button"
+                  class="hkui-sidebar-navigation-item"
+                  data-ws-nav-item={item.id}
+                  data-ws-nav-label={item.label}
+                  aria-current={idx === 0 ? "page" : undefined}
+                >
+                  <span class="hkui-sidebar-navigation-icon" aria-hidden="true">
+                    <Icon name={item.icon} />
+                  </span>
+                  <span class="hkui-sidebar-navigation-label">{item.label}</span>
+                  {item.badge && (
+                    <span class="hkui-sidebar-navigation-badge" data-ws-badge={item.id}>
+                      {item.badge}
+                    </span>
+                  )}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="hkui-sidebar-navigation-group" aria-labelledby="ws-group-space-m">
+          <h2 id="ws-group-space-m" class="hkui-sidebar-navigation-heading">
+            공간
+          </h2>
+          <ul class="hkui-sidebar-navigation-list">
+            {NAV_SPACE.map((item) => (
+              <li>
+                <button
+                  type="button"
+                  class="hkui-sidebar-navigation-item"
+                  data-ws-nav-item={item.id}
+                  data-ws-nav-label={item.label}
+                >
+                  <span class="hkui-sidebar-navigation-icon" aria-hidden="true">
+                    <Icon name={item.icon} />
+                  </span>
+                  <span class="hkui-sidebar-navigation-label">{item.label}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <div class="hkui-sidebar-navigation-footer">
+        <div class="ws-user-row">
+          <span class="hkui-avatar" data-color="brand" data-size="s" aria-hidden="true">
+            <span class="hkui-avatar-fallback">서연</span>
+          </span>
+          <div class="ws-user-meta">
+            <span class="ws-user-name">김서연</span>
+            <span class="ws-user-role">프로덕트 팀</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </dialog>
+
+  <!-- 모바일 우측 활동 드로어 -->
+  <dialog
+    id="ws-aside-drawer"
+    class="hkui-drawer ws-drawer"
+    data-placement="end"
+    data-ws-aside-drawer
+    closedby="any"
+    aria-labelledby="ws-aside-drawer-title"
+  >
+    <div class="ws-drawer-aside">
+      <div class="ws-aside-head">
+        <h2 id="ws-aside-drawer-title">최근 활동</h2>
+        <button
+          type="button"
+          class="hkui-button"
+          data-variant="plain"
+          data-size="xs"
+          data-icon-only
+          data-ws-close-aside
+          aria-label="최근 활동 닫기"
+        >
+          <Icon name="close" />
+        </button>
+      </div>
+
+      <ul class="ws-activity-list">
+        {ACTIVITIES.map((item) => (
+          <li class="ws-activity-item">
+            <span
+              class="hkui-avatar"
+              data-color={item.color === "neutral" ? undefined : item.color}
+              data-size="s"
+              aria-hidden="true"
+            >
+              <span class="hkui-avatar-fallback">{item.initials}</span>
+            </span>
+            <div class="ws-activity-copy">
+              <p>
+                <strong>{item.actor}</strong> {item.action}
+              </p>
+              <time>{item.time}</time>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  const VIEW_COPY: Record<string, { title: string; subtitle: string }> = {
+    overview: {
+      title: "프로젝트 개요",
+      subtitle: "이번 주 주요 과제와 팀 진행 현황을 한눈에 확인합니다.",
+    },
+    tasks: {
+      title: "과제",
+      subtitle: "진행 중인 작업과 마감 일정을 우선순위별로 점검합니다.",
+    },
+    docs: {
+      title: "문서",
+      subtitle: "팀이 함께 참조하는 기획·점검·운영 문서를 모아 봅니다.",
+    },
+    schedule: {
+      title: "일정",
+      subtitle: "다가오는 회의와 배포 마일스톤을 시간순으로 확인합니다.",
+    },
+    members: {
+      title: "팀원",
+      subtitle: "현재 워크스페이스에 참여한 구성원과 상태를 살핍니다.",
+    },
+    settings: {
+      title: "설정",
+      subtitle: "워크스페이스 이름과 기본 공개 범위를 관리합니다.",
+    },
+  };
+
+  const root = document.querySelector<HTMLElement>("[data-ws-root]");
+  if (root) {
+    const desktopNav = root.querySelector<HTMLElement>("[data-ws-desktop-nav]");
+    const collapseBtn = root.querySelector<HTMLButtonElement>("[data-ws-collapse]");
+    const asideToggleBtn = root.querySelector<HTMLButtonElement>("[data-ws-toggle-aside]");
+    const openNavBtn = root.querySelector<HTMLButtonElement>("[data-ws-open-nav]");
+    const closeNavBtn = root.querySelector<HTMLButtonElement>("[data-ws-close-nav]");
+    const openAsideBtn = root.querySelector<HTMLButtonElement>("[data-ws-open-aside]");
+    const closeAsideBtn = root.querySelector<HTMLButtonElement>("[data-ws-close-aside]");
+    const navDrawer = root.querySelector<HTMLDialogElement>("[data-ws-nav-drawer]");
+    const asideDrawer = root.querySelector<HTMLDialogElement>("[data-ws-aside-drawer]");
+    const navItems = [...root.querySelectorAll<HTMLButtonElement>("[data-ws-nav-item]")];
+    const views = [...root.querySelectorAll<HTMLElement>("[data-ws-view]")];
+    const crumbCurrent = root.querySelector<HTMLElement>("[data-ws-crumb-current]");
+    const heading = root.querySelector<HTMLElement>("[data-ws-heading]");
+    const subtitle = root.querySelector<HTMLElement>("[data-ws-subtitle]");
+    const newTaskBtn = root.querySelector<HTMLButtonElement>("[data-ws-new-task-btn]");
+    const quickForm = root.querySelector<HTMLFormElement>("[data-ws-quick-form]");
+    const quickInput = root.querySelector<HTMLInputElement>("[data-ws-quick-input]");
+    const quickCancel = root.querySelector<HTMLButtonElement>("[data-ws-quick-cancel]");
+    const taskList = root.querySelector<HTMLElement>("[data-ws-task-list]");
+    const activeCountEl = root.querySelector<HTMLElement>("[data-ws-active-count]");
+    const taskBadges = [...root.querySelectorAll<HTMLElement>('[data-ws-badge="tasks"]')];
+
+    let activeTasksCount = 14;
+
+    const applyOptions = (options: Record<string, string>) => {
+      if (options.sidebar === "rail" || options.sidebar === "expanded") {
+        root.dataset.sidebar = options.sidebar;
+        const isRail = options.sidebar === "rail";
+        if (desktopNav) {
+          if (isRail) desktopNav.setAttribute("data-collapsed", "");
+          else desktopNav.removeAttribute("data-collapsed");
+        }
+        collapseBtn?.setAttribute("aria-label", isRail ? "사이드바 펼치기" : "사이드바 접기");
+      }
+
+      if (options.aside === "on" || options.aside === "off") {
+        root.dataset.aside = options.aside;
+        const isOn = options.aside === "on";
+        asideToggleBtn?.setAttribute("aria-pressed", String(isOn));
+        asideToggleBtn?.setAttribute(
+          "aria-label",
+          isOn ? "우측 활동 패널 숨기기" : "우측 활동 패널 표시",
+        );
+      }
+
+      if (options.density === "compact" || options.density === "comfortable") {
+        root.dataset.density = options.density;
+      }
+    };
+
+    const setActiveView = (id: string) => {
+      const meta = VIEW_COPY[id] ?? VIEW_COPY.overview;
+      for (const item of navItems) {
+        if (item.dataset.wsNavItem === id) item.setAttribute("aria-current", "page");
+        else item.removeAttribute("aria-current");
+      }
+      for (const view of views) {
+        view.hidden = view.dataset.wsView !== id;
+      }
+      if (crumbCurrent) crumbCurrent.textContent = meta.title;
+      if (heading) heading.textContent = meta.title;
+      if (subtitle) subtitle.textContent = meta.subtitle;
+    };
+
+    const bindBackdropClose = (dialog: HTMLDialogElement | null) => {
+      dialog?.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+    };
+
+    // 초기 URL 쿼리 반영
+    const params = new URLSearchParams(location.search);
+    const initial: Record<string, string> = {};
+    for (const key of ["sidebar", "aside", "density"]) {
+      const value = params.get(key);
+      if (value) initial[key] = value;
+    }
+    applyOptions(initial);
+
+    // 플레이그라운드 옵션 이벤트 수신
+    window.addEventListener("hkui:template-options", (event) => {
+      const options = (event as CustomEvent<{ options?: Record<string, string> }>).detail?.options;
+      if (options) applyOptions(options);
+    });
+
+    // 사이드바 내부 접기·펼치기 버튼
+    collapseBtn?.addEventListener("click", () => {
+      applyOptions({ sidebar: root.dataset.sidebar === "rail" ? "expanded" : "rail" });
+    });
+
+    // 상단 바 활동 패널 토글
+    asideToggleBtn?.addEventListener("click", () => {
+      applyOptions({ aside: root.dataset.aside === "off" ? "on" : "off" });
+    });
+
+    // 모바일 드로어 제어
+    openNavBtn?.addEventListener("click", () => navDrawer?.showModal());
+    closeNavBtn?.addEventListener("click", () => navDrawer?.close());
+    openAsideBtn?.addEventListener("click", () => asideDrawer?.showModal());
+    closeAsideBtn?.addEventListener("click", () => asideDrawer?.close());
+    bindBackdropClose(navDrawer);
+    bindBackdropClose(asideDrawer);
+
+    // 내비게이션 항목 전환
+    for (const item of navItems) {
+      item.addEventListener("click", () => {
+        const id = item.dataset.wsNavItem ?? "overview";
+        setActiveView(id);
+        if (navDrawer?.open) navDrawer.close();
+      });
+    }
+
+    // 새 과제 빠른 추가
+    newTaskBtn?.addEventListener("click", () => {
+      setActiveView("overview");
+      if (!quickForm) return;
+      quickForm.hidden = false;
+      quickInput?.focus();
+    });
+
+    quickCancel?.addEventListener("click", () => {
+      if (!quickForm) return;
+      quickForm.reset();
+      quickForm.hidden = true;
+    });
+
+    quickForm?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const title = quickInput?.value.trim() ?? "";
+      if (!title || !taskList) return;
+
+      const row = document.createElement("div");
+      row.className = "ws-task-row";
+
+      const main = document.createElement("div");
+      main.className = "ws-task-main";
+      const titleEl = document.createElement("span");
+      titleEl.className = "ws-task-title";
+      titleEl.textContent = title;
+      const projEl = document.createElement("span");
+      projEl.className = "ws-task-project";
+      projEl.textContent = "새로 추가됨";
+      main.append(titleEl, projEl);
+
+      const meta = document.createElement("div");
+      meta.className = "ws-task-meta";
+      const badge = document.createElement("span");
+      badge.className = "hkui-badge";
+      badge.dataset.color = "brand";
+      badge.dataset.variant = "filled";
+      badge.dataset.size = "s";
+      badge.textContent = "진행 중";
+      const avatar = document.createElement("span");
+      avatar.className = "hkui-avatar";
+      avatar.dataset.color = "brand";
+      avatar.dataset.size = "s";
+      avatar.setAttribute("role", "img");
+      avatar.setAttribute("aria-label", "김서연");
+      const fallback = document.createElement("span");
+      fallback.className = "hkui-avatar-fallback";
+      fallback.setAttribute("aria-hidden", "true");
+      fallback.textContent = "서연";
+      avatar.append(fallback);
+      const due = document.createElement("span");
+      due.className = "ws-task-due";
+      due.textContent = "방금";
+      meta.append(badge, avatar, due);
+
+      row.append(main, meta);
+
+      const divider = document.createElement("hr");
+      divider.className = "hkui-divider";
+      divider.setAttribute("aria-hidden", "true");
+
+      taskList.prepend(row, divider);
+
+      activeTasksCount += 1;
+      if (activeCountEl) activeCountEl.textContent = String(activeTasksCount);
+      for (const b of taskBadges) b.textContent = String(activeTasksCount);
+
+      quickForm.reset();
+      quickForm.hidden = true;
+    });
+  }
+</script>
+
+<style>
+  .ws-shell {
+    --_sidebar-w: 248px;
+    --_aside-w: 280px;
+    --_main-pad: var(--hkui-sys-space-l);
+    --_grid-gap: var(--hkui-sys-space-m);
+    --_card-pad: var(--hkui-sys-space-m);
+    --_card-gap: var(--hkui-sys-space-s);
+    --_row-pad-y: var(--hkui-sys-space-s);
+
+    display: grid;
+    grid-template-columns: var(--_sidebar-w) minmax(0, 1fr) var(--_aside-w);
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--hkui-sys-color-surface-default);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .ws-shell[data-sidebar="rail"] {
+    --_sidebar-w: 64px;
+  }
+
+  .ws-shell[data-aside="off"] {
+    grid-template-columns: var(--_sidebar-w) minmax(0, 1fr);
+  }
+
+  .ws-shell[data-aside="off"] .ws-aside {
+    display: none;
+  }
+
+  .ws-shell[data-density="compact"] {
+    --_main-pad: var(--hkui-sys-space-m);
+    --_grid-gap: var(--hkui-sys-space-s);
+    --_card-pad: var(--hkui-sys-space-s);
+    --_card-gap: var(--hkui-sys-space-xs);
+    --_row-pad-y: var(--hkui-sys-space-xs);
+  }
+
+  /* ---------- 좌측 사이드바 ---------- */
+  .ws-sidebar {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    padding: var(--hkui-sys-space-s);
+    background: var(--hkui-sys-color-surface-lowered);
+    border-inline-end: var(--hkui-sys-border-width-s) solid var(--hkui-sys-color-surface-border);
+  }
+
+  .ws-shell[data-sidebar="rail"] .ws-sidebar {
+    padding-inline: var(--hkui-sys-space-2xs);
+  }
+
+  .ws-nav {
+    height: 100%;
+  }
+
+  .ws-nav-header {
+    justify-content: space-between;
+    padding-block-end: var(--hkui-sys-space-xs);
+    border-block-end: var(--hkui-sys-border-width-s) solid var(--hkui-sys-color-surface-border);
+    margin-block-end: var(--hkui-sys-space-xs);
+  }
+
+  .ws-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hkui-sys-space-xs);
+    min-width: 0;
+  }
+
+  .ws-brand-name {
+    font-family: var(--hkui-sys-font-family-heading);
+    font-size: var(--hkui-sys-font-size-s);
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ws-shell[data-sidebar="rail"] .ws-nav {
+    width: 100%;
+  }
+
+  .ws-shell[data-sidebar="rail"] .ws-nav-header {
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--hkui-sys-space-2xs);
+    padding-inline: 0;
+  }
+
+  .ws-shell[data-sidebar="rail"] .ws-brand-name {
+    display: none;
+  }
+
+  .ws-shell[data-sidebar="rail"] .ws-user-row {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .ws-shell[data-sidebar="rail"] .ws-user-meta {
+    display: none;
+  }
+
+  .ws-user-row {
+    display: flex;
+    align-items: center;
+    gap: var(--hkui-sys-space-xs);
+    padding: var(--hkui-sys-space-2xs) var(--hkui-sys-space-xs);
+    min-width: 0;
+  }
+
+  .ws-user-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ws-user-name {
+    font-size: var(--hkui-sys-font-size-s);
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ws-user-role {
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-xs);
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ---------- 중앙 본문 ---------- */
+  .ws-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .ws-topbar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hkui-sys-space-s);
+    height: 52px;
+    padding-inline: var(--_main-pad);
+    background: var(--hkui-sys-color-surface-default);
+    border-block-end: var(--hkui-sys-border-width-s) solid var(--hkui-sys-color-surface-border);
+  }
+
+  .ws-topbar-start,
+  .ws-topbar-end {
+    display: flex;
+    align-items: center;
+    gap: var(--hkui-sys-space-xs);
+    min-width: 0;
+  }
+
+  .ws-breadcrumb > ol {
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  .ws-main {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: var(--_main-pad);
+    display: flex;
+    flex-direction: column;
+    gap: var(--_grid-gap);
+  }
+
+  .ws-page-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--hkui-sys-space-s);
+  }
+
+  .ws-title {
+    margin: 0;
+    font-size: var(--hkui-sys-font-size-xl);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .ws-subtitle {
+    margin: var(--hkui-sys-space-3xs) 0 0;
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-s);
+  }
+
+  .ws-quick-form {
+    padding: var(--_card-pad);
+  }
+
+  .ws-quick-row {
+    display: flex;
+    align-items: center;
+    gap: var(--hkui-sys-space-xs);
+  }
+
+  .ws-quick-actions {
+    display: flex;
+    flex: none;
+    gap: var(--hkui-sys-space-2xs);
+  }
+
+  .ws-view {
+    display: flex;
+    flex-direction: column;
+    gap: var(--_grid-gap);
+  }
+
+  .ws-view[hidden] {
+    display: none;
+  }
+
+  /* ---------- KPI 카드 ---------- */
+  .ws-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--_grid-gap);
+  }
+
+  .ws-kpi-card,
+  .ws-section-card,
+  .ws-member-card {
+    padding: var(--_card-pad);
+    gap: var(--_card-gap);
+  }
+
+  .ws-kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hkui-sys-space-xs);
+  }
+
+  .ws-kpi-label {
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-xs);
+    font-weight: 600;
+  }
+
+  .ws-kpi-value-row {
+    display: flex;
+    align-items: baseline;
+    gap: var(--hkui-sys-space-3xs);
+  }
+
+  .ws-kpi-value {
+    font-size: var(--hkui-sys-font-size-2xl);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+  }
+
+  .ws-kpi-unit {
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-xs);
+  }
+
+  .ws-kpi-progress {
+    height: 0.375rem;
+  }
+
+  /* ---------- 작업 목록 카드 ---------- */
+  .ws-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hkui-sys-space-xs);
+  }
+
+  .ws-card-head h2 {
+    margin: 0;
+    font-size: var(--hkui-sys-font-size-m);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .ws-card-meta,
+  .ws-card-note {
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ws-task-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  :global(.ws-task-row) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hkui-sys-space-s);
+    padding-block: var(--_row-pad-y);
+    min-width: 0;
+  }
+
+  :global(.ws-task-main) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-3xs);
+    min-width: 0;
+  }
+
+  :global(.ws-task-title) {
+    font-size: var(--hkui-sys-font-size-s);
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :global(.ws-task-project) {
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-xs);
+  }
+
+  :global(.ws-task-meta) {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--hkui-sys-space-s);
+  }
+
+  :global(.ws-task-due) {
+    min-width: 2.75rem;
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .ws-member-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--_grid-gap);
+  }
+
+  .ws-member-row {
+    display: flex;
+    align-items: center;
+    gap: var(--hkui-sys-space-s);
+  }
+
+  .ws-member-info {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ws-member-info strong {
+    font-size: var(--hkui-sys-font-size-s);
+  }
+
+  .ws-member-info span {
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-xs);
+  }
+
+  /* ---------- 우측 활동 패널 ---------- */
+  .ws-aside {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--hkui-sys-color-surface-lowered);
+    border-inline-start: var(--hkui-sys-border-width-s) solid var(--hkui-sys-color-surface-border);
+  }
+
+  .ws-aside-head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hkui-sys-space-xs);
+    height: 52px;
+    padding-inline: var(--hkui-sys-space-m);
+    border-block-end: var(--hkui-sys-border-width-s) solid var(--hkui-sys-color-surface-border);
+  }
+
+  .ws-aside-head h2 {
+    margin: 0;
+    font-size: var(--hkui-sys-font-size-s);
+    font-weight: 600;
+  }
+
+  .ws-aside-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: var(--hkui-sys-space-m);
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-m);
+  }
+
+  .ws-activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ws-activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--hkui-sys-space-xs);
+  }
+
+  .ws-activity-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-3xs);
+    min-width: 0;
+  }
+
+  .ws-activity-copy p {
+    margin: 0;
+    font-size: var(--hkui-sys-font-size-xs);
+    line-height: 1.45;
+  }
+
+  .ws-activity-copy time {
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-2xs);
+  }
+
+  .ws-milestone-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-s);
+  }
+
+  .ws-milestone-section h3 {
+    margin: 0;
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-xs);
+    font-weight: 600;
+  }
+
+  .ws-milestone-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-2xs);
+  }
+
+  .ws-milestone-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--hkui-sys-font-size-xs);
+  }
+
+  /* ---------- 드로어 내부 ---------- */
+  .ws-drawer {
+    padding: var(--hkui-sys-space-s);
+  }
+
+  .ws-drawer-nav {
+    height: 100%;
+  }
+
+  .ws-drawer-aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-m);
+  }
+
+  .ws-drawer-aside .ws-aside-head {
+    height: auto;
+    padding: 0 0 var(--hkui-sys-space-xs);
+  }
+
+  .ws-mobile-only {
+    display: none;
+  }
+
+  /* ---------- 반응형 (< 52rem) ---------- */
+  @media (max-width: 51.99rem) {
+    .ws-shell,
+    .ws-shell[data-aside="off"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ws-sidebar,
+    .ws-aside,
+    .ws-desktop-only,
+    .ws-crumb-root {
+      display: none;
+    }
+
+    .ws-breadcrumb li + li::before {
+      display: none;
+    }
+
+    .ws-mobile-only {
+      display: inline-flex;
+    }
+
+    .ws-topbar {
+      padding-inline: var(--hkui-sys-space-m);
+    }
+
+    .ws-kpi-grid,
+    .ws-member-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    :global(.ws-task-row) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--hkui-sys-space-xs);
+    }
+
+    :global(.ws-task-meta) {
+      width: 100%;
+    }
+
+    :global(.ws-task-due) {
+      margin-inline-start: auto;
+    }
+
+    .ws-quick-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .ws-quick-actions {
+      justify-content: flex-end;
+    }
+  }
+</style>

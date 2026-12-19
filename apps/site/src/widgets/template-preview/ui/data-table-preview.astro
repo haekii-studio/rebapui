@@ -1,0 +1,1505 @@
+---
+import { Icon } from "@/shared/ui";
+
+// 고밀도 프로젝트 과제 데이터 테이블 미리보기.
+// 압축 팝오버 바·인라인 필터 바, 보통/고밀도 전환, 다중 선택 일괄 작업 바, 실시간 검색·필터·정렬·빈 상태를 지원한다.
+---
+
+<main class="dt-page" data-dt-root data-toolbar="compact" data-density="m" data-selection="on">
+  <header class="dt-header">
+    <div class="dt-heading">
+      <div class="dt-title-row">
+        <h1>프로젝트 과제 목록</h1>
+        <span class="hkui-badge" data-color="neutral" data-size="s" data-dt-total>
+          8건
+        </span>
+      </div>
+      <p class="dt-subtitle">설계·개발·문서·검증 과제의 상태와 일정을 한곳에서 점검합니다.</p>
+    </div>
+
+    <div class="dt-header-actions">
+      <button
+        type="button"
+        class="hkui-button"
+        data-color="brand"
+        data-variant="accent"
+        data-size="s"
+        data-dt-add
+      >
+        <span slot="start" aria-hidden="true">
+          <Icon name="plus" />
+        </span>
+        <span>새 과제</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 삭제·추가·완료 처리 후 되돌리기 안내 -->
+  <div
+    class="hkui-callout dt-notice"
+    data-color="neutral"
+    data-size="s"
+    role="status"
+    aria-live="polite"
+    data-dt-notice
+    hidden
+  >
+    <span slot="icon" aria-hidden="true">
+      <Icon name="info" />
+    </span>
+    <div class="hkui-callout-body dt-notice-body">
+      <span data-dt-notice-text>변경 사항이 반영되었습니다.</span>
+      <div class="dt-notice-actions">
+        <button
+          type="button"
+          class="hkui-button"
+          data-variant="outlined"
+          data-size="xs"
+          data-dt-undo
+          hidden
+        >
+          실행 취소
+        </button>
+        <button
+          type="button"
+          class="hkui-button"
+          data-variant="plain"
+          data-size="xs"
+          data-icon-only
+          data-dt-notice-close
+          aria-label="알림 닫기"
+        >
+          <Icon name="close" />
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 툴바 구역: 행 선택이 없으면 필터·검색 툴바, 1개 이상 선택하면 같은 높이의 일괄 작업 바로 교체 -->
+  <section class="dt-bar" aria-label="과제 목록 도구 모음">
+    <!-- 일반 툴바 -->
+    <div class="dt-toolbar" data-dt-toolbar>
+      <div class="dt-toolbar-start">
+        <!-- 압축 팝오버 바 전용 필터 버튼 -->
+        <button
+          type="button"
+          class="hkui-button dt-compact-only"
+          data-variant="outlined"
+          data-size="s"
+          data-with-caret
+          popovertarget="dt-filter-popover"
+          data-dt-filter-trigger
+        >
+          <span slot="start" aria-hidden="true">
+            <Icon name="filter" />
+          </span>
+          <span>필터</span>
+          <span
+            class="hkui-badge"
+            data-color="brand"
+            data-size="xs"
+            slot="end"
+            data-dt-filter-count
+            hidden
+          >
+            0
+          </span>
+        </button>
+
+        <!-- 네이티브 Popover API 필터 패널 -->
+        <div
+          id="dt-filter-popover"
+          class="hkui-popover dt-popover"
+          popover
+          data-placement="bottom"
+          aria-label="상태 및 우선순위 필터"
+        >
+          <div class="dt-popover-section">
+            <p class="dt-popover-title">상태</p>
+            <div class="dt-popover-list">
+              <label class="dt-check-row">
+                <input
+                  type="checkbox"
+                  class="hkui-checkbox"
+                  data-size="s"
+                  data-filter-status="in-progress"
+                />
+                <span>진행 중</span>
+              </label>
+              <label class="dt-check-row">
+                <input
+                  type="checkbox"
+                  class="hkui-checkbox"
+                  data-size="s"
+                  data-filter-status="review"
+                />
+                <span>검토</span>
+              </label>
+              <label class="dt-check-row">
+                <input
+                  type="checkbox"
+                  class="hkui-checkbox"
+                  data-size="s"
+                  data-filter-status="done"
+                />
+                <span>완료</span>
+              </label>
+              <label class="dt-check-row">
+                <input
+                  type="checkbox"
+                  class="hkui-checkbox"
+                  data-size="s"
+                  data-filter-status="todo"
+                />
+                <span>대기</span>
+              </label>
+            </div>
+          </div>
+
+          <hr class="hkui-divider" aria-hidden="true" />
+
+          <div class="dt-popover-section">
+            <p class="dt-popover-title">우선순위</p>
+            <div class="dt-popover-list">
+              <label class="dt-check-row">
+                <input
+                  type="checkbox"
+                  class="hkui-checkbox"
+                  data-size="s"
+                  data-filter-priority="high"
+                />
+                <span>높음</span>
+              </label>
+              <label class="dt-check-row">
+                <input
+                  type="checkbox"
+                  class="hkui-checkbox"
+                  data-size="s"
+                  data-filter-priority="medium"
+                />
+                <span>보통</span>
+              </label>
+              <label class="dt-check-row">
+                <input
+                  type="checkbox"
+                  class="hkui-checkbox"
+                  data-size="s"
+                  data-filter-priority="low"
+                />
+                <span>낮음</span>
+              </label>
+            </div>
+          </div>
+
+          <hr class="hkui-divider" aria-hidden="true" />
+
+          <div class="dt-popover-foot">
+            <button
+              type="button"
+              class="hkui-button"
+              data-variant="plain"
+              data-size="xs"
+              data-dt-reset
+            >
+              초기화
+            </button>
+            <button
+              type="button"
+              class="hkui-button"
+              data-variant="outlined"
+              data-size="xs"
+              popovertarget="dt-filter-popover"
+              popovertargetaction="hide"
+            >
+              완료
+            </button>
+          </div>
+        </div>
+
+        <!-- 활성 필터 칩 (압축형) -->
+        <div class="dt-chips dt-compact-only" data-dt-chips aria-label="적용된 필터"></div>
+
+        <!-- 인라인 필터 바 전용 검색 & 필터 셀렉트 -->
+        <div class="hkui-text-field-control dt-search dt-inline-only" data-size="s">
+          <span slot="start" aria-hidden="true">
+            <Icon name="search" />
+          </span>
+          <input
+            type="search"
+            class="hkui-text-field"
+            data-dt-search-inline
+            aria-label="과제 검색"
+            placeholder="과제·담당자 검색"
+          />
+          <span slot="end">
+            <button
+              type="button"
+              class="hkui-button"
+              data-variant="plain"
+              data-size="xs"
+              data-icon-only
+              data-dt-clear-search
+              aria-label="검색어 지우기"
+              hidden
+            >
+              <Icon name="close" />
+            </button>
+          </span>
+        </div>
+
+        <select
+          class="hkui-select dt-select dt-inline-only"
+          data-size="s"
+          data-dt-status-select
+          aria-label="상태 필터"
+        >
+          <option value="all">전체 상태</option>
+          <option value="in-progress">진행 중</option>
+          <option value="review">검토</option>
+          <option value="done">완료</option>
+          <option value="todo">대기</option>
+        </select>
+
+        <select
+          class="hkui-select dt-select dt-inline-only"
+          data-size="s"
+          data-dt-priority-select
+          aria-label="우선순위 필터"
+        >
+          <option value="all">전체 우선순위</option>
+          <option value="high">높음</option>
+          <option value="medium">보통</option>
+          <option value="low">낮음</option>
+        </select>
+      </div>
+
+      <div class="dt-toolbar-end">
+        <div class="hkui-text-field-control dt-search dt-compact-only" data-size="s">
+          <span slot="start" aria-hidden="true">
+            <Icon name="search" />
+          </span>
+          <input
+            type="search"
+            class="hkui-text-field"
+            data-dt-search-compact
+            aria-label="과제 검색"
+            placeholder="과제·담당자 검색"
+          />
+          <span slot="end">
+            <button
+              type="button"
+              class="hkui-button"
+              data-variant="plain"
+              data-size="xs"
+              data-icon-only
+              data-dt-clear-search
+              aria-label="검색어 지우기"
+              hidden
+            >
+              <Icon name="close" />
+            </button>
+          </span>
+        </div>
+
+        <select
+          class="hkui-select dt-sort-select"
+          data-size="s"
+          data-dt-sort-select
+          aria-label="정렬 기준"
+        >
+          <option value="id:asc">정렬: ID 오름차순</option>
+          <option value="id:desc">정렬: ID 내림차순</option>
+          <option value="updated:desc">정렬: 최근 수정순</option>
+          <option value="updated:asc">정렬: 오래된 수정순</option>
+          <option value="status:asc">정렬: 상태순</option>
+          <option value="priority:desc">정렬: 우선순위 높은순</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 일괄 작업 바 (다중 선택 시 같은 자리를 대체) -->
+    <div
+      class="dt-bulk-bar"
+      data-dt-bulk-bar
+      role="region"
+      aria-label="선택한 과제 일괄 작업"
+      hidden
+    >
+      <div class="dt-bulk-start">
+        <span class="dt-bulk-count" data-dt-bulk-count>
+          0개 선택됨
+        </span>
+        <div
+          class="hkui-divider dt-bulk-divider"
+          role="separator"
+          aria-orientation="vertical"
+          data-orientation="vertical"
+        ></div>
+        <button
+          type="button"
+          class="hkui-button"
+          data-variant="outlined"
+          data-size="s"
+          data-dt-bulk-done
+        >
+          <span slot="start" aria-hidden="true">
+            <Icon name="check-circle" />
+          </span>
+          <span>완료 처리</span>
+        </button>
+        <button
+          type="button"
+          class="hkui-button"
+          data-color="danger"
+          data-variant="outlined"
+          data-size="s"
+          data-dt-bulk-delete
+        >
+          <span slot="start" aria-hidden="true">
+            <Icon name="trash" />
+          </span>
+          <span>삭제</span>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="hkui-button"
+        data-variant="plain"
+        data-size="s"
+        data-dt-bulk-clear
+      >
+        <span slot="start" aria-hidden="true">
+          <Icon name="close" />
+        </span>
+        <span>선택 해제</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 표 본문 -->
+  <div
+    class="hkui-table-scroll dt-scroll"
+    tabindex="0"
+    role="region"
+    aria-label="프로젝트 과제 목록 표"
+    data-dt-scroll
+  >
+    <table class="hkui-table dt-table" data-size="m" data-sticky-header data-dt-table>
+      <caption class="dt-sr-only">프로젝트 과제 목록</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="dt-col-check" data-dt-check-col>
+            <input
+              type="checkbox"
+              class="hkui-checkbox"
+              data-size="s"
+              data-dt-select-all
+              aria-label="표시된 모든 과제 선택"
+            />
+          </th>
+          <th scope="col" class="dt-col-id" aria-sort="ascending" data-sort-th="id">
+            <button type="button" class="hkui-table-sort" data-sort-key="id">
+              ID
+            </button>
+          </th>
+          <th scope="col" class="dt-col-title">
+            제목
+          </th>
+          <th scope="col" class="dt-col-category">
+            분류
+          </th>
+          <th scope="col" class="dt-col-status" aria-sort="none" data-sort-th="status">
+            <button type="button" class="hkui-table-sort" data-sort-key="status">
+              상태
+            </button>
+          </th>
+          <th scope="col" class="dt-col-priority" aria-sort="none" data-sort-th="priority">
+            <button type="button" class="hkui-table-sort" data-sort-key="priority">
+              우선순위
+            </button>
+          </th>
+          <th scope="col" class="dt-col-assignee">
+            담당자
+          </th>
+          <th
+            scope="col"
+            class="dt-col-updated"
+            data-align="end"
+            aria-sort="none"
+            data-sort-th="updated"
+          >
+            <button type="button" class="hkui-table-sort" data-sort-key="updated">
+              수정일
+            </button>
+          </th>
+        </tr>
+      </thead>
+      <tbody data-dt-tbody></tbody>
+    </table>
+  </div>
+
+  <!-- 빈 상태 (검색·필터 0건 또는 전체 삭제) -->
+  <div class="hkui-empty-state dt-empty" data-size="m" role="status" data-dt-empty hidden>
+    <span slot="illustration" aria-hidden="true">
+      <Icon name="search" />
+    </span>
+    <h2 data-dt-empty-title>조건에 맞는 과제가 없습니다</h2>
+    <p data-dt-empty-desc>검색어를 줄이거나 적용한 필터를 초기화해 다시 확인해 보세요.</p>
+    <div slot="actions">
+      <button type="button" class="hkui-button" data-variant="outlined" data-size="s" data-dt-reset>
+        필터 초기화
+      </button>
+    </div>
+  </div>
+
+  <footer class="dt-footer">
+    <p class="dt-footer-meta" data-dt-summary>
+      표시 중 8건 / 전체 8건
+    </p>
+    <button
+      type="button"
+      class="hkui-button"
+      data-variant="plain"
+      data-size="xs"
+      data-dt-restore-all
+      hidden
+    >
+      <span slot="start" aria-hidden="true">
+        <Icon name="refresh" />
+      </span>
+      <span>예시 데이터 복원</span>
+    </button>
+  </footer>
+</main>
+
+<script>
+  type ToolbarMode = "compact" | "inline";
+  type DensityMode = "m" | "s";
+  type SelectionMode = "on" | "off";
+  type StatusKey = "in-progress" | "review" | "done" | "todo";
+  type PriorityKey = "high" | "medium" | "low";
+  type SortKey = "id" | "status" | "priority" | "updated";
+  type SortDir = "asc" | "desc";
+
+  interface TaskItem {
+    id: string;
+    num: number;
+    title: string;
+    category: "설계" | "개발" | "문서" | "검증";
+    status: StatusKey;
+    priority: PriorityKey;
+    assignee: string;
+    initials: string;
+    avatarColor: "brand" | "success" | "warning" | "neutral";
+    updated: string;
+  }
+
+  const STATUS_META: Record<StatusKey, { label: string; color: string; rank: number }> = {
+    "in-progress": { label: "진행 중", color: "brand", rank: 1 },
+    review: { label: "검토", color: "warning", rank: 2 },
+    todo: { label: "대기", color: "neutral", rank: 3 },
+    done: { label: "완료", color: "success", rank: 4 },
+  };
+
+  const PRIORITY_META: Record<PriorityKey, { label: string; rank: number }> = {
+    high: { label: "높음", rank: 3 },
+    medium: { label: "보통", rank: 2 },
+    low: { label: "낮음", rank: 1 },
+  };
+
+  const INITIAL_TASKS: readonly TaskItem[] = [
+    {
+      id: "TSK-101",
+      num: 101,
+      title: "온보딩 빈 상태 문구 정리",
+      category: "문서",
+      status: "in-progress",
+      priority: "high",
+      assignee: "김서연",
+      initials: "서연",
+      avatarColor: "brand",
+      updated: "2026-12-18",
+    },
+    {
+      id: "TSK-102",
+      num: 102,
+      title: "알림 설정 폼 유효성 검증 보강",
+      category: "개발",
+      status: "review",
+      priority: "medium",
+      assignee: "박민수",
+      initials: "민수",
+      avatarColor: "neutral",
+      updated: "2026-12-17",
+    },
+    {
+      id: "TSK-103",
+      num: 103,
+      title: "프로젝트 대시보드 필터 바 설계",
+      category: "설계",
+      status: "in-progress",
+      priority: "high",
+      assignee: "이지은",
+      initials: "지은",
+      avatarColor: "warning",
+      updated: "2026-12-16",
+    },
+    {
+      id: "TSK-104",
+      num: 104,
+      title: "키보드 초점 이동 회귀 점검",
+      category: "검증",
+      status: "done",
+      priority: "high",
+      assignee: "정현우",
+      initials: "현우",
+      avatarColor: "success",
+      updated: "2026-12-15",
+    },
+    {
+      id: "TSK-105",
+      num: 105,
+      title: "모바일 상단 바 높이 비율 조정",
+      category: "설계",
+      status: "todo",
+      priority: "medium",
+      assignee: "최유진",
+      initials: "유진",
+      avatarColor: "brand",
+      updated: "2026-12-14",
+    },
+    {
+      id: "TSK-106",
+      num: 106,
+      title: "문서 검색 결과 정렬 기준 추가",
+      category: "개발",
+      status: "in-progress",
+      priority: "low",
+      assignee: "김서연",
+      initials: "서연",
+      avatarColor: "brand",
+      updated: "2026-12-13",
+    },
+    {
+      id: "TSK-107",
+      num: 107,
+      title: "권한 안내 콜아웃 접근성 검수",
+      category: "검증",
+      status: "review",
+      priority: "medium",
+      assignee: "정현우",
+      initials: "현우",
+      avatarColor: "success",
+      updated: "2026-12-11",
+    },
+    {
+      id: "TSK-108",
+      num: 108,
+      title: "주간 릴리스 노트 작성 템플릿화",
+      category: "문서",
+      status: "done",
+      priority: "low",
+      assignee: "최유진",
+      initials: "유진",
+      avatarColor: "brand",
+      updated: "2026-12-09",
+    },
+  ];
+
+  const isToolbar = (v: string | undefined): v is ToolbarMode => v === "compact" || v === "inline";
+  const isDensity = (v: string | undefined): v is DensityMode => v === "m" || v === "s";
+  const isSelection = (v: string | undefined): v is SelectionMode => v === "on" || v === "off";
+
+  const root = document.querySelector<HTMLElement>("[data-dt-root]");
+  if (root && !root.dataset.hkuiReady) {
+    root.dataset.hkuiReady = "true";
+
+    let tasks: TaskItem[] = INITIAL_TASKS.map((t) => ({ ...t }));
+    let undoSnapshot: TaskItem[] | null = null;
+    let nextTaskNum = 109;
+    let query = "";
+    const statusFilters = new Set<StatusKey>();
+    const priorityFilters = new Set<PriorityKey>();
+    let sortKey: SortKey = "id";
+    let sortDir: SortDir = "asc";
+    const selectedIds = new Set<string>();
+    let mutated = false;
+
+    const totalBadge = root.querySelector<HTMLElement>("[data-dt-total]");
+    const toolbarEl = root.querySelector<HTMLElement>("[data-dt-toolbar]");
+    const bulkBar = root.querySelector<HTMLElement>("[data-dt-bulk-bar]");
+    const bulkCount = root.querySelector<HTMLElement>("[data-dt-bulk-count]");
+    const filterCount = root.querySelector<HTMLElement>("[data-dt-filter-count]");
+    const chipsContainer = root.querySelector<HTMLElement>("[data-dt-chips]");
+    const searchCompact = root.querySelector<HTMLInputElement>("[data-dt-search-compact]");
+    const searchInline = root.querySelector<HTMLInputElement>("[data-dt-search-inline]");
+    const clearSearchBtns = root.querySelectorAll<HTMLButtonElement>("[data-dt-clear-search]");
+    const statusSelect = root.querySelector<HTMLSelectElement>("[data-dt-status-select]");
+    const prioritySelect = root.querySelector<HTMLSelectElement>("[data-dt-priority-select]");
+    const sortSelect = root.querySelector<HTMLSelectElement>("[data-dt-sort-select]");
+    const statusChecks = root.querySelectorAll<HTMLInputElement>("[data-filter-status]");
+    const priorityChecks = root.querySelectorAll<HTMLInputElement>("[data-filter-priority]");
+    const table = root.querySelector<HTMLTableElement>("[data-dt-table]");
+    const scrollWrap = root.querySelector<HTMLElement>("[data-dt-scroll]");
+    const tbody = root.querySelector<HTMLTableSectionElement>("[data-dt-tbody]");
+    const selectAll = root.querySelector<HTMLInputElement>("[data-dt-select-all]");
+    const sortHeaders = root.querySelectorAll<HTMLTableCellElement>("[data-sort-th]");
+    const emptyEl = root.querySelector<HTMLElement>("[data-dt-empty]");
+    const emptyTitle = root.querySelector<HTMLElement>("[data-dt-empty-title]");
+    const emptyDesc = root.querySelector<HTMLElement>("[data-dt-empty-desc]");
+    const emptyResetBtn = emptyEl?.querySelector<HTMLButtonElement>("[data-dt-reset]") ?? null;
+    const filterPopover = root.querySelector<HTMLElement>("#dt-filter-popover");
+    const summaryEl = root.querySelector<HTMLElement>("[data-dt-summary]");
+    const restoreBtn = root.querySelector<HTMLButtonElement>("[data-dt-restore-all]");
+    const noticeEl = root.querySelector<HTMLElement>("[data-dt-notice]");
+    const noticeText = root.querySelector<HTMLElement>("[data-dt-notice-text]");
+    const undoBtn = root.querySelector<HTMLButtonElement>("[data-dt-undo]");
+
+    const showNotice = (text: string, canUndo = false) => {
+      if (!noticeEl || !noticeText || !undoBtn) return;
+      noticeText.textContent = text;
+      undoBtn.hidden = !canUndo;
+      noticeEl.hidden = false;
+    };
+
+    const hideNotice = () => {
+      if (noticeEl) noticeEl.hidden = true;
+    };
+
+    const filteredTasks = (): TaskItem[] => {
+      const q = query.trim().toLowerCase();
+      const rows = tasks.filter((task) => {
+        if (statusFilters.size > 0 && !statusFilters.has(task.status)) return false;
+        if (priorityFilters.size > 0 && !priorityFilters.has(task.priority)) return false;
+        if (q) {
+          const hay = `${task.id} ${task.title} ${task.category} ${task.assignee}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const factor = sortDir === "asc" ? 1 : -1;
+      return rows.sort((a, b) => {
+        if (sortKey === "id") return (a.num - b.num) * factor;
+        if (sortKey === "updated") return a.updated.localeCompare(b.updated) * factor;
+        if (sortKey === "status") {
+          const diff = STATUS_META[a.status].rank - STATUS_META[b.status].rank;
+          return (diff !== 0 ? diff : a.num - b.num) * factor;
+        }
+        const diff = PRIORITY_META[a.priority].rank - PRIORITY_META[b.priority].rank;
+        return (diff !== 0 ? diff : a.num - b.num) * factor;
+      });
+    };
+
+    const createCloseIcon = (): SVGSVGElement => {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("width", "12");
+      svg.setAttribute("height", "12");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "1.8");
+      svg.setAttribute("stroke-linecap", "round");
+      const path = document.createElementNS(ns, "path");
+      path.setAttribute("d", "M18 6 6 18M6 6l12 12");
+      svg.append(path);
+      return svg;
+    };
+
+    const syncControlsFromState = () => {
+      if (searchCompact && searchCompact.value !== query) searchCompact.value = query;
+      if (searchInline && searchInline.value !== query) searchInline.value = query;
+      for (const btn of clearSearchBtns) btn.hidden = query.length === 0;
+
+      for (const cb of statusChecks) {
+        const key = cb.dataset.filterStatus as StatusKey;
+        cb.checked = statusFilters.has(key);
+      }
+      for (const cb of priorityChecks) {
+        const key = cb.dataset.filterPriority as PriorityKey;
+        cb.checked = priorityFilters.has(key);
+      }
+
+      if (statusSelect) {
+        statusSelect.value = statusFilters.size === 1 ? [...statusFilters][0] : "all";
+      }
+      if (prioritySelect) {
+        prioritySelect.value = priorityFilters.size === 1 ? [...priorityFilters][0] : "all";
+      }
+
+      if (sortSelect) {
+        const val = `${sortKey}:${sortDir}`;
+        if ([...sortSelect.options].some((o) => o.value === val)) {
+          sortSelect.value = val;
+        }
+      }
+
+      const activeFilterTotal = statusFilters.size + priorityFilters.size;
+      if (filterCount) {
+        filterCount.textContent = String(activeFilterTotal);
+        filterCount.hidden = activeFilterTotal === 0;
+      }
+
+      if (chipsContainer) {
+        chipsContainer.replaceChildren();
+        for (const key of statusFilters) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hkui-button dt-chip";
+          btn.dataset.variant = "filled-outlined";
+          btn.dataset.size = "xs";
+          btn.dataset.removeStatus = key;
+          btn.setAttribute("aria-label", `상태 필터 제거: ${STATUS_META[key].label}`);
+          btn.append(`상태: ${STATUS_META[key].label}`, createCloseIcon());
+          chipsContainer.append(btn);
+        }
+        for (const key of priorityFilters) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hkui-button dt-chip";
+          btn.dataset.variant = "filled-outlined";
+          btn.dataset.size = "xs";
+          btn.dataset.removePriority = key;
+          btn.setAttribute("aria-label", `우선순위 필터 제거: ${PRIORITY_META[key].label}`);
+          btn.append(`우선순위: ${PRIORITY_META[key].label}`, createCloseIcon());
+          chipsContainer.append(btn);
+        }
+      }
+    };
+
+    const render = () => {
+      const visible = filteredTasks();
+      const selectionOn = root.dataset.selection !== "off";
+      if (!selectionOn) selectedIds.clear();
+
+      syncControlsFromState();
+
+      if (totalBadge) totalBadge.textContent = `${tasks.length}건`;
+      if (summaryEl) {
+        summaryEl.textContent = `표시 중 ${visible.length}건 / 전체 ${tasks.length}건`;
+      }
+      if (restoreBtn) restoreBtn.hidden = !mutated;
+
+      for (const th of sortHeaders) {
+        const key = th.dataset.sortTh as SortKey;
+        th.setAttribute(
+          "aria-sort",
+          key === sortKey ? (sortDir === "asc" ? "ascending" : "descending") : "none",
+        );
+      }
+
+      const showBulk = selectionOn && selectedIds.size > 0;
+      if (toolbarEl) toolbarEl.hidden = showBulk;
+      if (bulkBar) bulkBar.hidden = !showBulk;
+      if (bulkCount) bulkCount.textContent = `${selectedIds.size}개 선택됨`;
+
+      if (tbody) {
+        tbody.replaceChildren();
+        for (const task of visible) {
+          const isSelected = selectionOn && selectedIds.has(task.id);
+          const tr = document.createElement("tr");
+          if (isSelected) {
+            tr.dataset.selected = "";
+            tr.setAttribute("aria-selected", "true");
+          }
+
+          if (selectionOn) {
+            const checkTd = document.createElement("td");
+            checkTd.className = "dt-col-check";
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.className = "hkui-checkbox";
+            checkbox.dataset.size = "s";
+            checkbox.dataset.rowId = task.id;
+            checkbox.checked = isSelected;
+            checkbox.setAttribute("aria-label", `${task.id} ${task.title} 선택`);
+            checkTd.append(checkbox);
+            tr.append(checkTd);
+          }
+
+          const idTd = document.createElement("td");
+          idTd.className = "dt-col-id";
+          idTd.textContent = task.id;
+
+          const titleTd = document.createElement("td");
+          titleTd.className = "dt-col-title";
+          titleTd.textContent = task.title;
+
+          const catTd = document.createElement("td");
+          catTd.className = "dt-col-category";
+          const catBadge = document.createElement("span");
+          catBadge.className = "hkui-badge";
+          catBadge.dataset.color = "neutral";
+          catBadge.dataset.variant = "filled-outlined";
+          catBadge.dataset.size = "s";
+          catBadge.dataset.shape = "rounded";
+          catBadge.textContent = task.category;
+          catTd.append(catBadge);
+
+          const statusTd = document.createElement("td");
+          statusTd.className = "dt-col-status";
+          const statusBadge = document.createElement("span");
+          statusBadge.className = "hkui-badge";
+          statusBadge.dataset.color = STATUS_META[task.status].color;
+          statusBadge.dataset.size = "s";
+          statusBadge.textContent = STATUS_META[task.status].label;
+          statusTd.append(statusBadge);
+
+          const prioTd = document.createElement("td");
+          prioTd.className = "dt-col-priority";
+          const prioWrap = document.createElement("span");
+          prioWrap.className = "dt-priority";
+          prioWrap.dataset.level = task.priority;
+          const dot = document.createElement("span");
+          dot.className = "dt-priority-dot";
+          dot.setAttribute("aria-hidden", "true");
+          const prioText = document.createElement("span");
+          prioText.textContent = PRIORITY_META[task.priority].label;
+          prioWrap.append(dot, prioText);
+          prioTd.append(prioWrap);
+
+          const assigneeTd = document.createElement("td");
+          assigneeTd.className = "dt-col-assignee";
+          const person = document.createElement("span");
+          person.className = "dt-assignee";
+          const avatar = document.createElement("span");
+          avatar.className = "hkui-avatar";
+          avatar.dataset.size = "xs";
+          avatar.dataset.color = task.avatarColor;
+          avatar.setAttribute("aria-hidden", "true");
+          const fallback = document.createElement("span");
+          fallback.className = "hkui-avatar-fallback";
+          fallback.textContent = task.initials;
+          avatar.append(fallback);
+          const nameSpan = document.createElement("span");
+          nameSpan.textContent = task.assignee;
+          person.append(avatar, nameSpan);
+          assigneeTd.append(person);
+
+          const updatedTd = document.createElement("td");
+          updatedTd.className = "dt-col-updated";
+          updatedTd.dataset.align = "end";
+          updatedTd.textContent = task.updated;
+
+          tr.append(idTd, titleTd, catTd, statusTd, prioTd, assigneeTd, updatedTd);
+          tbody.append(tr);
+        }
+      }
+
+      if (selectAll) {
+        const visibleSelected = visible.filter((t) => selectedIds.has(t.id)).length;
+        selectAll.disabled = visible.length === 0;
+        selectAll.checked = visible.length > 0 && visibleSelected === visible.length;
+        selectAll.indeterminate = visibleSelected > 0 && visibleSelected < visible.length;
+      }
+
+      const isEmpty = visible.length === 0;
+      if (scrollWrap) scrollWrap.hidden = isEmpty;
+      if (emptyEl) emptyEl.hidden = !isEmpty;
+      if (isEmpty && emptyTitle && emptyDesc) {
+        if (tasks.length === 0) {
+          emptyTitle.textContent = "남아 있는 과제가 없습니다";
+          emptyDesc.textContent =
+            "예시 데이터를 복원하거나 상단의 새 과제 버튼으로 항목을 추가하세요.";
+          if (emptyResetBtn) emptyResetBtn.textContent = "예시 데이터 복원";
+        } else {
+          emptyTitle.textContent = "조건에 맞는 과제가 없습니다";
+          emptyDesc.textContent = "검색어를 줄이거나 적용한 필터를 초기화해 다시 확인해 보세요.";
+          if (emptyResetBtn) emptyResetBtn.textContent = "필터 초기화";
+        }
+      }
+    };
+
+    const applyOptions = (options: Record<string, string>) => {
+      if (isToolbar(options.toolbar)) {
+        root.dataset.toolbar = options.toolbar;
+        if (options.toolbar === "inline" && filterPopover?.matches(":popover-open")) {
+          filterPopover.hidePopover?.();
+        }
+      }
+      if (isDensity(options.density)) {
+        root.dataset.density = options.density;
+        table?.setAttribute("data-size", options.density);
+      }
+      if (isSelection(options.selection)) {
+        root.dataset.selection = options.selection;
+      }
+      render();
+    };
+
+    const resetFiltersOrData = () => {
+      query = "";
+      statusFilters.clear();
+      priorityFilters.clear();
+      if (tasks.length === 0) {
+        tasks = INITIAL_TASKS.map((t) => ({ ...t }));
+        nextTaskNum = 109;
+        mutated = false;
+        undoSnapshot = null;
+        hideNotice();
+      }
+      render();
+    };
+
+    const params = new URLSearchParams(location.search);
+    applyOptions({
+      toolbar: params.get("toolbar") ?? "compact",
+      density: params.get("density") ?? "m",
+      selection: params.get("selection") ?? "on",
+    });
+
+    window.addEventListener("hkui:template-options", (event) => {
+      const options = (event as CustomEvent<{ options?: Record<string, string> }>).detail?.options;
+      if (options) applyOptions(options);
+    });
+
+    const handleSearchInput = (input: HTMLInputElement) => {
+      query = input.value;
+      render();
+    };
+
+    searchCompact?.addEventListener("input", () => handleSearchInput(searchCompact));
+    searchInline?.addEventListener("input", () => handleSearchInput(searchInline));
+
+    for (const cb of statusChecks) {
+      cb.addEventListener("change", () => {
+        const key = cb.dataset.filterStatus as StatusKey;
+        if (cb.checked) statusFilters.add(key);
+        else statusFilters.delete(key);
+        render();
+      });
+    }
+
+    for (const cb of priorityChecks) {
+      cb.addEventListener("change", () => {
+        const key = cb.dataset.filterPriority as PriorityKey;
+        if (cb.checked) priorityFilters.add(key);
+        else priorityFilters.delete(key);
+        render();
+      });
+    }
+
+    statusSelect?.addEventListener("change", () => {
+      statusFilters.clear();
+      if (statusSelect.value !== "all") statusFilters.add(statusSelect.value as StatusKey);
+      render();
+    });
+
+    prioritySelect?.addEventListener("change", () => {
+      priorityFilters.clear();
+      if (prioritySelect.value !== "all") priorityFilters.add(prioritySelect.value as PriorityKey);
+      render();
+    });
+
+    sortSelect?.addEventListener("change", () => {
+      const [key, dir] = sortSelect.value.split(":") as [SortKey, SortDir];
+      sortKey = key;
+      sortDir = dir;
+      render();
+    });
+
+    selectAll?.addEventListener("change", () => {
+      const visible = filteredTasks();
+      if (selectAll.checked) {
+        for (const t of visible) selectedIds.add(t.id);
+      } else {
+        for (const t of visible) selectedIds.delete(t.id);
+      }
+      render();
+    });
+
+    tbody?.addEventListener("change", (event) => {
+      const target = event.target as HTMLInputElement | null;
+      const rowId = target?.dataset.rowId;
+      if (!rowId || !target) return;
+      if (target.checked) selectedIds.add(rowId);
+      else selectedIds.delete(rowId);
+      render();
+    });
+
+    root.addEventListener("click", (event) => {
+      const target = event.target as Element | null;
+
+      const sortBtn = target?.closest<HTMLButtonElement>("[data-sort-key]");
+      if (sortBtn) {
+        const key = sortBtn.dataset.sortKey as SortKey;
+        if (sortKey === key) {
+          sortDir = sortDir === "asc" ? "desc" : "asc";
+        } else {
+          sortKey = key;
+          sortDir = key === "updated" || key === "priority" ? "desc" : "asc";
+        }
+        render();
+        return;
+      }
+
+      if (target?.closest("[data-dt-clear-search]")) {
+        query = "";
+        render();
+        const activeInput = root.dataset.toolbar === "inline" ? searchInline : searchCompact;
+        activeInput?.focus();
+        return;
+      }
+
+      const removeStatus = target?.closest<HTMLButtonElement>("[data-remove-status]");
+      if (removeStatus?.dataset.removeStatus) {
+        statusFilters.delete(removeStatus.dataset.removeStatus as StatusKey);
+        render();
+        return;
+      }
+
+      const removePriority = target?.closest<HTMLButtonElement>("[data-remove-priority]");
+      if (removePriority?.dataset.removePriority) {
+        priorityFilters.delete(removePriority.dataset.removePriority as PriorityKey);
+        render();
+        return;
+      }
+
+      if (target?.closest("[data-dt-reset]")) {
+        resetFiltersOrData();
+        return;
+      }
+
+      if (target?.closest("[data-dt-bulk-clear]")) {
+        selectedIds.clear();
+        render();
+        return;
+      }
+
+      if (target?.closest("[data-dt-bulk-done]")) {
+        if (selectedIds.size === 0) return;
+        undoSnapshot = tasks.map((t) => ({ ...t }));
+        const count = selectedIds.size;
+        tasks = tasks.map((t) =>
+          selectedIds.has(t.id) ? { ...t, status: "done", updated: "2026-12-19" } : t,
+        );
+        selectedIds.clear();
+        mutated = true;
+        showNotice(`선택한 과제 ${count}건을 완료 상태로 변경했습니다.`, true);
+        render();
+        return;
+      }
+
+      if (target?.closest("[data-dt-bulk-delete]")) {
+        if (selectedIds.size === 0) return;
+        undoSnapshot = tasks.map((t) => ({ ...t }));
+        const count = selectedIds.size;
+        tasks = tasks.filter((t) => !selectedIds.has(t.id));
+        selectedIds.clear();
+        mutated = true;
+        showNotice(`선택한 과제 ${count}건을 삭제했습니다.`, true);
+        render();
+        return;
+      }
+
+      if (target?.closest("[data-dt-undo]")) {
+        if (!undoSnapshot) return;
+        tasks = undoSnapshot;
+        undoSnapshot = null;
+        hideNotice();
+        render();
+        return;
+      }
+
+      if (target?.closest("[data-dt-notice-close]")) {
+        hideNotice();
+        return;
+      }
+
+      if (target?.closest("[data-dt-restore-all]")) {
+        tasks = INITIAL_TASKS.map((t) => ({ ...t }));
+        nextTaskNum = 109;
+        selectedIds.clear();
+        undoSnapshot = null;
+        mutated = false;
+        showNotice("예시 데이터 8건을 처음 상태로 복원했습니다.", false);
+        render();
+        return;
+      }
+
+      if (target?.closest("[data-dt-add]")) {
+        const num = nextTaskNum++;
+        const id = `TSK-${num}`;
+        const newTask: TaskItem = {
+          id,
+          num,
+          title: `신규 검토 과제 ${num - 108}`,
+          category: "설계",
+          status: "todo",
+          priority: "medium",
+          assignee: "이지은",
+          initials: "지은",
+          avatarColor: "warning",
+          updated: "2026-12-19",
+        };
+        undoSnapshot = tasks.map((t) => ({ ...t }));
+        tasks = [newTask, ...tasks];
+        sortKey = "id";
+        sortDir = "desc";
+        mutated = true;
+        showNotice(`${id} 과제를 목록에 추가했습니다.`, true);
+        render();
+      }
+    });
+  }
+</script>
+
+<style>
+  .dt-page [hidden] {
+    display: none !important;
+  }
+
+  .dt-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-l);
+    max-width: 72rem;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: var(--hkui-sys-space-l) var(--hkui-sys-space-m);
+    background: var(--hkui-sys-color-surface-default);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  @media (min-width: 52rem) {
+    .dt-page [hidden] {
+      display: none !important;
+    }
+
+    .dt-page {
+      padding: var(--hkui-sys-space-xl) var(--hkui-sys-space-l);
+    }
+  }
+
+  .dt-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--hkui-sys-space-s) var(--hkui-sys-space-m);
+  }
+
+  .dt-heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-3xs);
+    min-width: 0;
+  }
+
+  .dt-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--hkui-sys-space-xs);
+  }
+
+  .dt-title-row h1 {
+    margin: 0;
+    font-size: var(--hkui-sys-font-size-2xl);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .dt-subtitle {
+    margin: 0;
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-s);
+    line-height: 1.5;
+  }
+
+  .dt-header-actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--hkui-sys-space-xs);
+  }
+
+  .dt-notice-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hkui-sys-space-xs);
+  }
+
+  .dt-notice-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hkui-sys-space-2xs);
+  }
+
+  /* 툴바·일괄 작업 바: 48~56px 호흡 안에 s 크기 컨트롤 배치 */
+  .dt-bar {
+    padding-block: var(--hkui-sys-space-xs);
+    border-block: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+  }
+
+  .dt-toolbar,
+  .dt-bulk-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hkui-sys-space-xs);
+    min-height: calc(2rem * var(--hkui-sys-scale-field));
+  }
+
+  /* hidden 속성이 flex display에 밀리지 않게 강제한다. */
+  .dt-toolbar[hidden],
+  .dt-bulk-bar[hidden],
+  .dt-scroll[hidden],
+  .dt-empty[hidden],
+  .dt-notice[hidden] {
+    display: none;
+  }
+
+  .dt-toolbar-start,
+  .dt-toolbar-end,
+  .dt-bulk-start {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--hkui-sys-space-xs);
+    min-width: 0;
+  }
+
+  .dt-toolbar-start {
+    flex: 1 1 auto;
+  }
+
+  .dt-toolbar-end {
+    flex: 0 1 auto;
+  }
+
+  /* 변형별 노출 제어 */
+  .dt-page[data-toolbar="compact"] .dt-inline-only {
+    display: none;
+  }
+
+  .dt-page[data-toolbar="inline"] .dt-compact-only {
+    display: none;
+  }
+
+  .dt-page[data-selection="off"] [data-dt-check-col],
+  .dt-page[data-selection="off"] .dt-col-check {
+    display: none;
+  }
+
+  .dt-search {
+    width: 14rem;
+    max-width: 100%;
+  }
+
+  .dt-page[data-toolbar="inline"] .dt-search {
+    flex: 1 1 12rem;
+    width: auto;
+    min-width: 10rem;
+    max-width: 18rem;
+  }
+
+  .dt-select,
+  .dt-sort-select {
+    width: auto;
+    min-width: 7.75rem;
+  }
+
+  .dt-sort-select {
+    min-width: 10rem;
+  }
+
+  @media (max-width: 40rem) {
+    .dt-toolbar-start,
+    .dt-toolbar-end {
+      width: 100%;
+    }
+
+    .dt-page[data-toolbar="compact"] .dt-search,
+    .dt-page[data-toolbar="inline"] .dt-search {
+      flex: 1 1 100%;
+      width: 100%;
+      max-width: none;
+    }
+
+    .dt-select,
+    .dt-sort-select {
+      flex: 1 1 8rem;
+    }
+  }
+
+  /* 활성 필터 칩 */
+  .dt-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--hkui-sys-space-2xs);
+  }
+
+  .dt-chips:empty {
+    display: none;
+  }
+
+  :global(.dt-chip) {
+    font-weight: 500;
+  }
+
+  /* 필터 팝오버 */
+  .dt-popover {
+    width: min(16.5rem, calc(100vw - 2rem));
+    padding: var(--hkui-sys-space-s);
+  }
+
+  .dt-popover:popover-open {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-s);
+  }
+
+  .dt-popover-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-xs);
+  }
+
+  .dt-popover-title {
+    margin: 0;
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-xs);
+    font-weight: 600;
+  }
+
+  .dt-popover-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--hkui-sys-space-xs);
+  }
+
+  .dt-check-row {
+    font-size: var(--hkui-sys-font-size-s);
+  }
+
+  .dt-popover-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hkui-sys-space-xs);
+  }
+
+  /* 일괄 작업 바 */
+  .dt-bulk-count {
+    font-size: var(--hkui-sys-font-size-s);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .dt-bulk-divider {
+    height: 1.25rem;
+    align-self: center;
+  }
+
+  /* 표 */
+  .dt-scroll {
+    max-height: calc(100dvh - 16rem);
+    min-height: 12rem;
+    border-radius: var(--hkui-sys-radius-square);
+  }
+
+  .dt-table {
+    min-width: 46rem;
+  }
+
+  .dt-table :global(td) {
+    white-space: nowrap;
+  }
+
+  .dt-table :global(.dt-col-check) {
+    width: 2.5rem;
+    padding-inline: var(--hkui-sys-space-xs);
+    text-align: center;
+  }
+
+  .dt-table :global(.dt-col-id) {
+    width: 6rem;
+    color: var(--hkui-sys-color-text-quiet);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+
+  .dt-table :global(.dt-col-title) {
+    width: 100%;
+    min-width: 14rem;
+    font-weight: 500;
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .dt-table :global(.dt-col-updated) {
+    width: 7rem;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  :global(.dt-priority) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hkui-sys-space-2xs);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  :global(.dt-priority-dot) {
+    flex: none;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: var(--hkui-sys-radius-circle);
+    background: var(--hkui-sys-color-neutral-border-normal);
+  }
+
+  :global(.dt-priority[data-level="high"] .dt-priority-dot) {
+    background: var(--hkui-sys-color-danger-fill-loud);
+  }
+
+  :global(.dt-priority[data-level="medium"] .dt-priority-dot) {
+    background: var(--hkui-sys-color-warning-fill-loud);
+  }
+
+  :global(.dt-assignee) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hkui-sys-space-xs);
+  }
+
+  .dt-empty {
+    border-block-end: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+  }
+
+  .dt-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hkui-sys-space-xs);
+    margin-block-start: calc(var(--hkui-sys-space-s) * -1);
+  }
+
+  .dt-footer-meta {
+    margin: 0;
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dt-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

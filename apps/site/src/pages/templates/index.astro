@@ -1,0 +1,22 @@
+---
+// 템플릿 갈래의 첫 주소. 첫 화면 템플릿 플레이그라운드로 보낸다.
+import { TEMPLATES } from "@/shared/config/templates";
+
+const href = TEMPLATES[0].href;
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={href} />
+    <meta http-equiv="refresh" content={`0; url=${href}`} />
+    <title>템플릿 플레이그라운드로 이동</title>
+  </head>
+  <body>
+    <p>
+      <a href={href}>템플릿 플레이그라운드로 이동합니다.</a>
+    </p>
+  </body>
+</html>

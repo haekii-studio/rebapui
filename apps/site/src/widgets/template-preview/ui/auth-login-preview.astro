@@ -1,0 +1,755 @@
+---
+import { BrandFox, Icon } from "@/shared/ui";
+
+// 로그인 화면 템플릿 미리보기. 중앙 카드형·좌우 분할형·미니멀 패스키형 3변형과 간편 로그인 토글을 지원한다.
+// 모든 색·간격·둥글기는 @haekii-studio/ui 시스템 토큰(--hkui-sys-*)과 컴포넌트 클래스를 따른다.
+const HIGHLIGHTS = [
+  {
+    icon: "layers" as const,
+    title: "하나의 작업 흐름",
+    detail: "프로젝트·문서·검토 요청을 같은 구조와 단축 동작으로 다룹니다.",
+  },
+  {
+    icon: "shield" as const,
+    title: "안전한 접근 제어",
+    detail: "패스키와 조직 SSO를 지원해 비밀번호 관리 부담을 줄입니다.",
+  },
+  {
+    icon: "sparkles" as const,
+    title: "즉시 이어지는 맥락",
+    detail: "마지막에 보던 문서와 과제 필터 상태를 그대로 복원합니다.",
+  },
+] as const;
+---
+
+<div class="login-shell" data-login-root data-variant="centered" data-social="on">
+  <!-- 좌우 분할형에서만 보이는 좌측 안내 패널. 52rem 미만에서는 숨긴다. -->
+  <aside class="login-aside" aria-label="워크스페이스 소개">
+    <div class="aside-brand">
+      <BrandFox size="header" idPrefix="login-aside-fox" />
+      <span class="brand-name">Haekii Workspace</span>
+      <span class="hkui-badge" data-color="neutral" data-variant="filled-outlined" data-size="s">
+        팀 공간
+      </span>
+    </div>
+
+    <div class="aside-body">
+      <p class="aside-eyebrow">정리된 협업 환경</p>
+      <h2 class="aside-title">모든 프로젝트 맥락을 한 화면에서 이어갑니다.</h2>
+      <p class="aside-lead">
+        복잡한 메뉴 이동 없이 오늘의 과제와 문서를 바로 확인하고 결정을 남기세요.
+      </p>
+
+      <ul class="aside-highlights">
+        {HIGHLIGHTS.map((item) => (
+          <li class="highlight-row">
+            <span class="highlight-icon" aria-hidden="true">
+              <Icon name={item.icon} size={18} />
+            </span>
+            <div class="highlight-copy">
+              <strong>{item.title}</strong>
+              <p>{item.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <p class="aside-foot">Haekii Workspace · 팀 권한 관리 및 감사 기록 지원</p>
+  </aside>
+
+  <!-- 메인 인증 영역 -->
+  <main class="login-main">
+    <section
+      class="hkui-card login-card"
+      data-variant="outlined"
+      data-size="l"
+      aria-labelledby="login-heading"
+    >
+      <div class="login-brand" data-login-brand>
+        <BrandFox size="header" idPrefix="login-main-fox" />
+        <span class="brand-name">Haekii Workspace</span>
+      </div>
+
+      <header class="login-head">
+        <h1 id="login-heading">워크스페이스에 로그인</h1>
+        <p data-login-subtitle>팀 프로젝트와 문서를 한곳에서 이어갑니다.</p>
+      </header>
+
+      <!-- 데모 제출·보조 동작 피드백 -->
+      <div
+        class="hkui-callout login-feedback"
+        data-color="success"
+        data-size="s"
+        role="status"
+        aria-live="polite"
+        data-login-feedback
+        hidden
+      >
+        <span slot="icon" aria-hidden="true" data-feedback-icon-success>
+          <Icon name="check-circle" />
+        </span>
+        <span slot="icon" aria-hidden="true" data-feedback-icon-info hidden>
+          <Icon name="info" />
+        </span>
+        <div class="hkui-callout-body">
+          <strong data-feedback-title>데모 로그인 확인됨</strong>
+          <p data-feedback-desc>워크스페이스로 이동할 준비가 되었습니다.</p>
+          <div class="feedback-actions">
+            <button
+              type="button"
+              class="hkui-button"
+              data-variant="outlined"
+              data-size="xs"
+              data-login-reset
+            >
+              다시 입력하기
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <form class="hkui-field-group login-form" data-login-form novalidate>
+        <div class="hkui-field" data-field-wrap="email">
+          <label class="hkui-field-label" for="login-email">
+            업무 이메일
+          </label>
+          <input
+            id="login-email"
+            name="email"
+            type="email"
+            class="hkui-text-field"
+            autocomplete="email"
+            placeholder="name@example.com"
+            aria-describedby="login-email-error"
+            required
+          />
+          <p id="login-email-error" class="hkui-field-error" role="alert" hidden></p>
+        </div>
+
+        <div class="hkui-field" data-field-wrap="password" data-login-password-group>
+          <label class="hkui-field-label" for="login-password">
+            비밀번호
+          </label>
+          <div class="hkui-text-field-control">
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              class="hkui-text-field"
+              autocomplete="current-password"
+              placeholder="비밀번호 입력"
+              aria-describedby="login-password-error"
+              required
+            />
+            <span slot="end">
+              <button
+                type="button"
+                class="hkui-button"
+                data-variant="plain"
+                data-size="xs"
+                data-pw-toggle
+                aria-label="비밀번호 표시"
+                aria-pressed="false"
+              >
+                표시
+              </button>
+            </span>
+          </div>
+          <p id="login-password-error" class="hkui-field-error" role="alert" hidden></p>
+        </div>
+
+        <div class="login-meta-row" data-login-meta-row>
+          <label class="remember-check">
+            <input type="checkbox" class="hkui-checkbox" data-size="s" name="remember" />
+            <span>로그인 상태 유지</span>
+          </label>
+          <a href="#forgot" class="login-link" data-demo-action="forgot">
+            비밀번호 찾기
+          </a>
+        </div>
+
+        <button
+          type="submit"
+          class="hkui-button login-submit"
+          data-color="brand"
+          data-variant="accent"
+          data-login-submit
+        >
+          로그인
+        </button>
+      </form>
+
+      <div class="login-social" data-login-social>
+        <div class="hkui-divider" role="separator">
+          <span>또는</span>
+        </div>
+        <div class="sso-stack">
+          <button
+            type="button"
+            class="hkui-button sso-btn"
+            data-variant="outlined"
+            data-sso="passkey"
+          >
+            <span slot="start" aria-hidden="true">
+              <Icon name="shield" />
+            </span>
+            <span>패스키로 로그인</span>
+          </button>
+          <button type="button" class="hkui-button sso-btn" data-variant="outlined" data-sso="sso">
+            <span slot="start" aria-hidden="true">
+              <Icon name="users" />
+            </span>
+            <span>SSO로 계속하기</span>
+          </button>
+        </div>
+      </div>
+
+      <div slot="footer" class="login-footer">
+        <span>아직 계정이 없으신가요?</span>
+        <a href="#signup" class="login-link" data-demo-action="signup">
+          워크스페이스 시작하기
+        </a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  type LoginVariant = "centered" | "split" | "minimal";
+  type SocialMode = "on" | "off";
+
+  const isVariant = (v: string | undefined): v is LoginVariant =>
+    v === "centered" || v === "split" || v === "minimal";
+  const isSocial = (v: string | undefined): v is SocialMode => v === "on" || v === "off";
+
+  const root = document.querySelector<HTMLElement>("[data-login-root]");
+  if (root && !root.dataset.hkuiReady) {
+    root.dataset.hkuiReady = "true";
+
+    const form = root.querySelector<HTMLFormElement>("[data-login-form]");
+    const emailInput = root.querySelector<HTMLInputElement>("#login-email");
+    const emailError = root.querySelector<HTMLElement>("#login-email-error");
+    const emailWrap = root.querySelector<HTMLElement>('[data-field-wrap="email"]');
+    const pwInput = root.querySelector<HTMLInputElement>("#login-password");
+    const pwError = root.querySelector<HTMLElement>("#login-password-error");
+    const pwWrap = root.querySelector<HTMLElement>('[data-field-wrap="password"]');
+    const pwToggle = root.querySelector<HTMLButtonElement>("[data-pw-toggle]");
+    const submitBtn = root.querySelector<HTMLButtonElement>("[data-login-submit]");
+    const subtitle = root.querySelector<HTMLElement>("[data-login-subtitle]");
+    const feedback = root.querySelector<HTMLElement>("[data-login-feedback]");
+    const feedbackTitle = root.querySelector<HTMLElement>("[data-feedback-title]");
+    const feedbackDesc = root.querySelector<HTMLElement>("[data-feedback-desc]");
+    const iconSuccess = root.querySelector<HTMLElement>("[data-feedback-icon-success]");
+    const iconInfo = root.querySelector<HTMLElement>("[data-feedback-icon-info]");
+    const resetBtn = root.querySelector<HTMLButtonElement>("[data-login-reset]");
+    const socialSection = root.querySelector<HTMLElement>("[data-login-social]");
+
+    const clearErrors = () => {
+      if (emailInput) emailInput.removeAttribute("aria-invalid");
+      if (emailWrap) delete emailWrap.dataset.invalid;
+      if (emailError) {
+        emailError.hidden = true;
+        emailError.textContent = "";
+      }
+      if (pwInput) pwInput.removeAttribute("aria-invalid");
+      if (pwWrap) delete pwWrap.dataset.invalid;
+      if (pwError) {
+        pwError.hidden = true;
+        pwError.textContent = "";
+      }
+    };
+
+    const setFieldError = (
+      input: HTMLInputElement | null,
+      wrap: HTMLElement | null,
+      errorEl: HTMLElement | null,
+      message: string,
+    ) => {
+      if (input) input.setAttribute("aria-invalid", "true");
+      if (wrap) wrap.dataset.invalid = "";
+      if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.hidden = false;
+      }
+    };
+
+    const hideFeedback = () => {
+      if (feedback) feedback.hidden = true;
+      if (form) form.hidden = false;
+      if (socialSection && root.dataset.social === "on") socialSection.hidden = false;
+    };
+
+    const showFeedback = (
+      kind: "success" | "info",
+      title: string,
+      desc: string,
+      hideForm: boolean,
+    ) => {
+      if (!feedback || !feedbackTitle || !feedbackDesc) return;
+      feedback.dataset.color = kind === "success" ? "success" : "brand";
+      feedbackTitle.textContent = title;
+      feedbackDesc.textContent = desc;
+      if (iconSuccess) iconSuccess.hidden = kind !== "success";
+      if (iconInfo) iconInfo.hidden = kind !== "info";
+      feedback.hidden = false;
+      if (hideForm) {
+        if (form) form.hidden = true;
+        if (socialSection) socialSection.hidden = true;
+      } else {
+        if (form) form.hidden = false;
+        if (socialSection && root.dataset.social === "on") socialSection.hidden = false;
+      }
+    };
+
+    const applyOptions = (options: Record<string, string>) => {
+      const nextVariant: LoginVariant = isVariant(options.variant)
+        ? options.variant
+        : isVariant(root.dataset.variant)
+          ? root.dataset.variant
+          : "centered";
+      const nextSocial: SocialMode = isSocial(options.social)
+        ? options.social
+        : isSocial(root.dataset.social)
+          ? root.dataset.social
+          : "on";
+
+      root.dataset.variant = nextVariant;
+      root.dataset.social = nextSocial;
+
+      if (socialSection) {
+        socialSection.hidden = nextSocial === "off" || Boolean(form?.hidden);
+      }
+
+      if (subtitle) {
+        subtitle.textContent =
+          nextVariant === "minimal"
+            ? "이메일 링크 또는 패스키로 빠르게 계속하세요."
+            : "팀 프로젝트와 문서를 한곳에서 이어갑니다.";
+      }
+
+      if (submitBtn) {
+        submitBtn.textContent = nextVariant === "minimal" ? "이메일로 계속하기" : "로그인";
+      }
+
+      clearErrors();
+    };
+
+    const initialParams = new URLSearchParams(location.search);
+    applyOptions({
+      variant: initialParams.get("variant") ?? "centered",
+      social: initialParams.get("social") ?? "on",
+    });
+
+    window.addEventListener("hkui:template-options", (event) => {
+      const options = (event as CustomEvent<{ options?: Record<string, string> }>).detail?.options;
+      if (options) applyOptions(options);
+    });
+
+    pwToggle?.addEventListener("click", () => {
+      if (!pwInput) return;
+      const show = pwInput.type === "password";
+      pwInput.type = show ? "text" : "password";
+      pwToggle.textContent = show ? "숨김" : "표시";
+      pwToggle.setAttribute("aria-pressed", String(show));
+      pwToggle.setAttribute("aria-label", show ? "비밀번호 숨기기" : "비밀번호 표시");
+    });
+
+    emailInput?.addEventListener("input", () => {
+      if (emailInput.getAttribute("aria-invalid") === "true") {
+        emailInput.removeAttribute("aria-invalid");
+        if (emailWrap) delete emailWrap.dataset.invalid;
+        if (emailError) {
+          emailError.hidden = true;
+          emailError.textContent = "";
+        }
+      }
+    });
+
+    pwInput?.addEventListener("input", () => {
+      if (pwInput.getAttribute("aria-invalid") === "true") {
+        pwInput.removeAttribute("aria-invalid");
+        if (pwWrap) delete pwWrap.dataset.invalid;
+        if (pwError) {
+          pwError.hidden = true;
+          pwError.textContent = "";
+        }
+      }
+    });
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      clearErrors();
+
+      const email = emailInput?.value.trim() ?? "";
+      const isMinimal = root.dataset.variant === "minimal";
+      const password = pwInput?.value ?? "";
+      let firstInvalid: HTMLInputElement | null = null;
+
+      if (!email) {
+        setFieldError(emailInput, emailWrap, emailError, "이메일 주소를 입력해 주세요.");
+        firstInvalid = emailInput;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setFieldError(emailInput, emailWrap, emailError, "올바른 이메일 주소 형식이 아닙니다.");
+        firstInvalid = emailInput;
+      }
+
+      if (!isMinimal && !password.trim()) {
+        setFieldError(pwInput, pwWrap, pwError, "비밀번호를 입력해 주세요.");
+        if (!firstInvalid) firstInvalid = pwInput;
+      }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      showFeedback(
+        "success",
+        "데모 로그인 확인됨",
+        isMinimal
+          ? `${email} 주소로 계속할 준비가 되었습니다. (데모 화면)`
+          : `${email} 계정으로 워크스페이스로 이동할 준비가 되었습니다.`,
+        true,
+      );
+    });
+
+    resetBtn?.addEventListener("click", () => {
+      clearErrors();
+      hideFeedback();
+      emailInput?.focus();
+    });
+
+    root.addEventListener("click", (event) => {
+      const target = event.target as Element | null;
+      const ssoBtn = target?.closest<HTMLButtonElement>("[data-sso]");
+      if (ssoBtn) {
+        const mode = ssoBtn.dataset.sso === "passkey" ? "패스키" : "SSO";
+        showFeedback(
+          "success",
+          `데모 ${mode} 로그인 확인됨`,
+          `등록된 ${mode} 인증으로 워크스페이스로 이동할 준비가 되었습니다.`,
+          true,
+        );
+        return;
+      }
+
+      const demoLink = target?.closest<HTMLAnchorElement>("[data-demo-action]");
+      if (demoLink) {
+        event.preventDefault();
+        const isForgot = demoLink.dataset.demoAction === "forgot";
+        showFeedback(
+          "info",
+          isForgot ? "비밀번호 재설정 안내" : "새 워크스페이스 시작",
+          isForgot
+            ? "업무 이메일을 입력한 뒤 데모 화면에서 재설정 흐름을 연결할 수 있습니다."
+            : "실제 서비스에서는 팀 이름 입력과 멤버 초대 단계로 이어집니다.",
+          false,
+        );
+      }
+    });
+  }
+</script>
+
+<style>
+  .login-shell [hidden] {
+    display: none !important;
+  }
+
+  .login-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 100dvh;
+    background: var(--hkui-sys-color-surface-lowered);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .login-shell[data-variant="minimal"] {
+    background: var(--hkui-sys-color-surface-default);
+  }
+
+  .login-shell[data-variant="split"] {
+    background: var(--hkui-sys-color-surface-default);
+  }
+
+  /* 좌측 안내 패널 (분할형 데스크톱 전용) */
+  .login-aside {
+    display: none;
+  }
+
+  .login-shell[data-variant="split"] .login-aside {
+    display: none;
+  }
+
+  @media (min-width: 52rem) {
+    .login-shell[data-variant="split"] {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .login-shell[data-variant="split"] .login-aside {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--hkui-sys-space-2xl);
+      padding: var(--hkui-sys-space-2xl) var(--hkui-sys-space-3xl);
+      border-inline-end: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+        var(--hkui-sys-color-surface-border);
+      background: var(--hkui-sys-color-surface-lowered);
+    }
+
+    .login-shell[data-variant="split"] .login-brand {
+      display: none;
+    }
+  }
+
+  .aside-brand,
+  .login-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hkui-sys-space-xs);
+  }
+
+  .brand-name {
+    font-family: var(--site-font-brand);
+    font-size: var(--hkui-sys-font-size-l);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .aside-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-m);
+    max-width: 30rem;
+  }
+
+  .aside-eyebrow {
+    margin: 0;
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .aside-title {
+    margin: 0;
+    font-size: var(--hkui-sys-font-size-3xl);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .aside-lead {
+    margin: 0;
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-m);
+    line-height: 1.6;
+  }
+
+  .aside-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-m);
+    margin: var(--hkui-sys-space-s) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .highlight-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--hkui-sys-space-s);
+  }
+
+  .highlight-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-field);
+    corner-shape: var(--hkui-sys-corner-field);
+    background: var(--hkui-sys-color-surface-raised);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .highlight-copy strong {
+    display: block;
+    font-size: var(--hkui-sys-font-size-s);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .highlight-copy p {
+    margin: var(--hkui-sys-space-3xs) 0 0;
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-s);
+    line-height: 1.5;
+  }
+
+  .aside-foot {
+    margin: 0;
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-xs);
+  }
+
+  /* 메인 폼 영역 */
+  .login-main {
+    display: grid;
+    place-items: center;
+    padding: var(--hkui-sys-space-l) var(--hkui-sys-space-m);
+  }
+
+  @media (min-width: 52rem) {
+    .login-main {
+      padding: var(--hkui-sys-space-2xl) var(--hkui-sys-space-l);
+    }
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: 26.25rem;
+    gap: var(--hkui-sys-space-l);
+    box-shadow: var(--hkui-sys-shadow-s);
+  }
+
+  @container style(--hkui-sys-depth: flat) {
+    .login-card {
+      box-shadow: none;
+    }
+  }
+
+  /* 분할형·미니멀형은 이중 테두리를 없애고 단일 열 폭만 잡는다. */
+  .login-shell[data-variant="split"] .login-card {
+    max-width: 25rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    background-image: none;
+    box-shadow: none;
+  }
+
+  .login-shell[data-variant="minimal"] .login-card {
+    max-width: 23.75rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    background-image: none;
+    box-shadow: none;
+  }
+
+  .login-shell[data-variant="minimal"] .login-brand,
+  .login-shell[data-variant="minimal"] .login-head {
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .login-shell[data-variant="minimal"] [data-login-password-group],
+  .login-shell[data-variant="minimal"] [data-login-meta-row] {
+    display: none;
+  }
+
+  .login-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-2xs);
+  }
+
+  .login-head h1 {
+    margin: 0;
+    font-size: var(--hkui-sys-font-size-2xl);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .login-head p {
+    margin: 0;
+    color: var(--hkui-sys-color-text-quiet);
+    font-size: var(--hkui-sys-font-size-s);
+    line-height: 1.5;
+  }
+
+  .login-feedback .feedback-actions {
+    margin-block-start: var(--hkui-sys-space-xs);
+  }
+
+  .login-form {
+    gap: var(--hkui-sys-space-m);
+  }
+
+  .login-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hkui-sys-space-xs);
+    font-size: var(--hkui-sys-font-size-s);
+  }
+
+  .remember-check {
+    color: var(--hkui-sys-color-text-normal);
+    font-size: var(--hkui-sys-font-size-s);
+  }
+
+  .login-link {
+    color: var(--hkui-sys-color-text-link);
+    font-size: var(--hkui-sys-font-size-s);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .login-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .login-submit {
+    width: 100%;
+    margin-block-start: var(--hkui-sys-space-2xs);
+  }
+
+  .login-social {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-m);
+  }
+
+  .sso-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hkui-sys-space-xs);
+  }
+
+  .sso-btn {
+    width: 100%;
+  }
+
+  /* 카드 푸터는 중앙형에서만 카드 하단 구분선을 쓰고, 분할·미니멀은 가벼운 문장 행으로 정리한다. */
+  .login-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hkui-sys-space-2xs) var(--hkui-sys-space-xs);
+    font-size: var(--hkui-sys-font-size-s);
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .login-shell:not([data-variant="centered"]) .login-footer {
+    margin: var(--hkui-sys-space-2xs) 0 0;
+    padding: var(--hkui-sys-space-m) 0 0;
+    border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+  }
+
+  .login-shell[data-variant="split"] .login-footer {
+    justify-content: flex-start;
+  }
+</style>
