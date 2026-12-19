@@ -1,0 +1,841 @@
+---
+import "./wireframe.css";
+
+const TABS = ["TAB 01", "TAB 02", "TAB 03", "TAB 04"] as const;
+const FILTER_OPTIONS = [
+  { id: "A", label: "TAG: A" },
+  { id: "B", label: "TAG: B" },
+  { id: "C", label: "TAG: C" },
+] as const;
+const FACET_GROUPS = [
+  { id: "FACET A", items: ["OPTION 01", "OPTION 02", "OPTION 03"] },
+  { id: "FACET B", items: ["GROUP 01", "GROUP 02", "GROUP 03"] },
+  { id: "FACET C", items: ["STATE 01", "STATE 02"] },
+] as const;
+const VIEWPORT_SLOTS = Array.from(
+  { length: 4 },
+  (_, i) => `VIEWPORT SLOT ${String(i + 1).padStart(2, "0")}`,
+);
+---
+
+<div
+  class="wf-shell vht-shell"
+  data-vht-preview
+  data-toolbar="compact-bar"
+  data-header-style="single-row"
+  data-bulk-bar="off"
+>
+  <header class="vht-header" aria-label="페이지 상단 영역">
+    <div class="vht-header-top">
+      <div class="vht-title-group">
+        <span class="wf-meta vht-breadcrumb">SECTION / SUB-VIEW</span>
+        <div class="vht-title-line">
+          <span class="wf-tag">TITLE SLOT</span>
+          <span class="wf-meta" data-vht-header-meta>
+            single-row
+          </span>
+        </div>
+      </div>
+      <div class="vht-actions">
+        <button type="button" class="wf-btn">
+          [SECONDARY]
+        </button>
+        <button type="button" class="wf-btn vht-btn-strong">
+          [PRIMARY]
+        </button>
+      </div>
+    </div>
+
+    <nav class="vht-tabs" role="tablist" aria-label="뷰 전환 탭">
+      {TABS.map((tab, index) => (
+        <button
+          type="button"
+          class="vht-tab"
+          role="tab"
+          aria-selected={index === 0 ? "true" : "false"}
+          data-vht-tab={tab}
+        >
+          {tab}
+        </button>
+      ))}
+    </nav>
+  </header>
+
+  <section class="vht-toolbar-area" aria-label="툴바 영역">
+    <div class="vht-toolbar-regular">
+      <div class="vht-bar vht-bar-compact">
+        <div class="vht-bar-start">
+          <div class="vht-popover-anchor">
+            <button
+              type="button"
+              class="wf-btn"
+              data-vht-popover-toggle
+              aria-expanded="false"
+              aria-controls="vht-filter-popover"
+            >
+              [+ FILTER]
+            </button>
+            <div
+              id="vht-filter-popover"
+              class="vht-popover"
+              data-vht-popover
+              role="dialog"
+              aria-label="필터 선택 팝오버"
+              hidden
+            >
+              <div class="vht-popover-head">
+                <span class="wf-tag">FILTER POPOVER</span>
+                <button
+                  type="button"
+                  class="wf-btn"
+                  data-vht-popover-close
+                  aria-label="필터 팝오버 닫기"
+                >
+                  [x]
+                </button>
+              </div>
+              <div class="vht-popover-list">
+                {FILTER_OPTIONS.map((opt) => (
+                  <button
+                    type="button"
+                    class="vht-check-row"
+                    data-vht-filter-option={opt.id}
+                    aria-pressed={opt.id === "C" ? "false" : "true"}
+                  >
+                    <span class="wf-meta" data-vht-check-mark>
+                      {opt.id === "C" ? "[ ]" : "[x]"}
+                    </span>
+                    <span class="wf-tag">{opt.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+          <span class="wf-meta">1-line chrome</span>
+        </div>
+        <div class="vht-bar-end">
+          <button type="button" class="wf-btn">
+            [SORT]
+          </button>
+          <button type="button" class="wf-btn">
+            [DISPLAY]
+          </button>
+        </div>
+      </div>
+
+      <div class="vht-bar vht-bar-inline">
+        <div class="wf-slot vht-search-slot">
+          <span>[SEARCH SLOT]</span>
+          <span>flex</span>
+        </div>
+        <button type="button" class="wf-btn">
+          [FILTER 01]
+        </button>
+        <button type="button" class="wf-btn">
+          [FILTER 02]
+        </button>
+        <button type="button" class="wf-btn">
+          [VIEW]
+        </button>
+      </div>
+
+      <div class="vht-bar vht-bar-facet">
+        <div class="vht-bar-start">
+          <button
+            type="button"
+            class="wf-btn vht-facet-open-btn"
+            data-vht-drawer-open
+            aria-expanded="false"
+            aria-controls="vht-facet-drawer"
+          >
+            [FACETS]
+          </button>
+          <span class="wf-meta vht-facet-desktop-label">FACET MODE · 220px LEFT</span>
+        </div>
+        <div class="vht-bar-end">
+          <button type="button" class="wf-btn">
+            [SORT]
+          </button>
+          <button type="button" class="wf-btn">
+            [DISPLAY]
+          </button>
+        </div>
+      </div>
+
+      <div class="vht-tokens" data-vht-tokens aria-label="활성 필터 토큰 줄">
+        <span class="wf-meta">ACTIVE:</span>
+        {FILTER_OPTIONS.map((opt) => (
+          <button
+            type="button"
+            class="vht-token"
+            data-vht-token={opt.id}
+            hidden={opt.id === "C"}
+            aria-label={`${opt.label} 필터 해제`}
+          >
+            <span>{opt.label}</span>
+            <span>[x]</span>
+          </button>
+        ))}
+        <button type="button" class="wf-btn" data-vht-clear-filters>
+          [CLEAR ALL]
+        </button>
+      </div>
+    </div>
+
+    <div class="vht-bulk-bar" role="region" aria-label="일괄 선택 바">
+      <div class="vht-bar-start">
+        <span class="wf-tag" data-vht-bulk-label>
+          3 SELECTED
+        </span>
+        <span class="wf-meta">selection swap</span>
+      </div>
+      <div class="vht-bar-end">
+        <button type="button" class="wf-btn">
+          [ACTION A]
+        </button>
+        <button type="button" class="wf-btn">
+          [ACTION B]
+        </button>
+        <button type="button" class="wf-btn" data-vht-bulk-clear>
+          [CLEAR]
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main class="vht-body" aria-label="본문 뷰포트">
+    <aside class="vht-facet-side" aria-label="좌측 패싯 열">
+      <div class="vht-region-head">
+        <span class="wf-tag">FACETS</span>
+        <span class="wf-meta">220px</span>
+      </div>
+      <div class="vht-facet-scroll">
+        {FACET_GROUPS.map((group) => (
+          <fieldset class="vht-facet-group">
+            <legend class="wf-tag">{group.id}</legend>
+            {group.items.map((item, idx) => (
+              <button
+                type="button"
+                class="vht-check-row"
+                data-vht-facet-item
+                aria-pressed={idx === 0 ? "true" : "false"}
+              >
+                <span class="wf-meta" data-vht-check-mark>
+                  {idx === 0 ? "[x]" : "[ ]"}
+                </span>
+                <span class="wf-meta">{item}</span>
+              </button>
+            ))}
+          </fieldset>
+        ))}
+      </div>
+    </aside>
+
+    <div class="vht-viewport">
+      <div class="vht-region-head">
+        <span class="wf-tag">CONTENT VIEWPORT</span>
+        <span class="wf-meta" data-vht-viewport-meta>
+          compact-bar · active filters: 2 · TAB 01
+        </span>
+      </div>
+
+      <div class="vht-viewport-grid">
+        {VIEWPORT_SLOTS.map((slot, index) => (
+          <article class="wf-block vht-slot-block">
+            <div class="vht-slot-top">
+              <span class="wf-tag">{slot}</span>
+              <span class="wf-meta">{`ROW 0${index + 1}`}</span>
+            </div>
+            <p class="wf-note">툴바 영역이 줄어들수록 본문 뷰포트가 세로 높이를 회수합니다.</p>
+            <span class="wf-meta" data-vht-slot-meta>
+              toolbar: compact-bar
+            </span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </main>
+
+  <div class="wf-drawer-backdrop" data-vht-backdrop hidden></div>
+
+  <div
+    id="vht-facet-drawer"
+    class="wf-drawer"
+    data-side="left"
+    data-vht-drawer
+    role="dialog"
+    aria-modal="true"
+    aria-label="모바일 패싯 드로어"
+    hidden
+  >
+    <div class="wf-drawer-head">
+      <span class="wf-tag">DRAWER · FACETS</span>
+      <button type="button" class="wf-btn" data-vht-drawer-close aria-label="패싯 드로어 닫기">
+        [x]
+      </button>
+    </div>
+    <div class="wf-drawer-body">
+      {FACET_GROUPS.map((group) => (
+        <fieldset class="vht-facet-group">
+          <legend class="wf-tag">{group.id}</legend>
+          {group.items.map((item, idx) => (
+            <button
+              type="button"
+              class="vht-check-row"
+              data-vht-facet-item
+              aria-pressed={idx === 0 ? "true" : "false"}
+            >
+              <span class="wf-meta" data-vht-check-mark>
+                {idx === 0 ? "[x]" : "[ ]"}
+              </span>
+              <span class="wf-meta">{item}</span>
+            </button>
+          ))}
+        </fieldset>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  const TOOLBARS = new Set(["compact-bar", "inline", "facet-side"]);
+  const HEADERS = new Set(["single-row", "with-tabs"]);
+  const BULKS = new Set(["off", "on"]);
+
+  const root = document.querySelector<HTMLElement>("[data-vht-preview]");
+  if (root) {
+    const headerMeta = root.querySelector<HTMLElement>("[data-vht-header-meta]");
+    const viewportMeta = root.querySelector<HTMLElement>("[data-vht-viewport-meta]");
+    const slotMetas = [...root.querySelectorAll<HTMLElement>("[data-vht-slot-meta]")];
+    const tokenStrip = root.querySelector<HTMLElement>("[data-vht-tokens]");
+    const popover = root.querySelector<HTMLElement>("[data-vht-popover]");
+    const popoverToggle = root.querySelector<HTMLButtonElement>("[data-vht-popover-toggle]");
+    const popoverClose = root.querySelector<HTMLButtonElement>("[data-vht-popover-close]");
+    const backdrop = root.querySelector<HTMLElement>("[data-vht-backdrop]");
+    const drawer = root.querySelector<HTMLElement>("[data-vht-drawer]");
+    const drawerOpen = root.querySelector<HTMLButtonElement>("[data-vht-drawer-open]");
+    const drawerClose = root.querySelector<HTMLButtonElement>("[data-vht-drawer-close]");
+    const tabButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-vht-tab]")];
+    const filterButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-vht-filter-option]")];
+    const tokenButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-vht-token]")];
+    const clearFiltersBtn = root.querySelector<HTMLButtonElement>("[data-vht-clear-filters]");
+    const bulkClearBtn = root.querySelector<HTMLButtonElement>("[data-vht-bulk-clear]");
+
+    const activeFilters = new Set<string>(["A", "B"]);
+    let activeTab = "TAB 01";
+
+    const closePopover = () => {
+      if (popover) popover.hidden = true;
+      popoverToggle?.setAttribute("aria-expanded", "false");
+    };
+
+    const togglePopover = () => {
+      if (!popover) return;
+      const nextHidden = !popover.hidden;
+      popover.hidden = nextHidden;
+      popoverToggle?.setAttribute("aria-expanded", nextHidden ? "false" : "true");
+    };
+
+    const closeDrawer = () => {
+      if (drawer) drawer.hidden = true;
+      if (backdrop) backdrop.hidden = true;
+      drawerOpen?.setAttribute("aria-expanded", "false");
+    };
+
+    const openDrawer = () => {
+      if (!drawer || !backdrop) return;
+      drawer.hidden = false;
+      backdrop.hidden = false;
+      drawerOpen?.setAttribute("aria-expanded", "true");
+    };
+
+    const syncFilters = () => {
+      for (const btn of filterButtons) {
+        const id = btn.dataset.vhtFilterOption ?? "";
+        const pressed = activeFilters.has(id);
+        btn.setAttribute("aria-pressed", pressed ? "true" : "false");
+        const mark = btn.querySelector<HTMLElement>("[data-vht-check-mark]");
+        if (mark) mark.textContent = pressed ? "[x]" : "[ ]";
+      }
+      for (const tok of tokenButtons) {
+        const id = tok.dataset.vhtToken ?? "";
+        tok.hidden = !activeFilters.has(id);
+      }
+      if (tokenStrip) {
+        tokenStrip.dataset.empty = activeFilters.size === 0 ? "true" : "false";
+      }
+    };
+
+    const syncLabels = () => {
+      const toolbar = root.dataset.toolbar ?? "compact-bar";
+      const headerStyle = root.dataset.headerStyle ?? "single-row";
+      const bulkBar = root.dataset.bulkBar ?? "off";
+
+      if (headerMeta) {
+        headerMeta.textContent = headerStyle === "with-tabs" ? "with-tabs · 2-row" : "single-row";
+      }
+      if (viewportMeta) {
+        const tabPart = headerStyle === "with-tabs" ? ` · ${activeTab}` : "";
+        const bulkPart = bulkBar === "on" ? " · bulk active" : "";
+        const filterPart =
+          toolbar === "compact-bar" ? ` · active filters: ${activeFilters.size}` : "";
+        viewportMeta.textContent = `${toolbar}${filterPart}${bulkPart}${tabPart}`;
+      }
+      for (const el of slotMetas) {
+        el.textContent = bulkBar === "on" ? "toolbar: bulk-bar (swapped)" : `toolbar: ${toolbar}`;
+      }
+
+      if (toolbar !== "compact-bar" || bulkBar === "on") closePopover();
+      if (toolbar !== "facet-side" || bulkBar === "on") closeDrawer();
+    };
+
+    const applyOptions = (options: Record<string, string | undefined>) => {
+      if (options.toolbar && TOOLBARS.has(options.toolbar)) root.dataset.toolbar = options.toolbar;
+      if (options.headerStyle && HEADERS.has(options.headerStyle)) {
+        root.dataset.headerStyle = options.headerStyle;
+      }
+      if (options.bulkBar && BULKS.has(options.bulkBar)) root.dataset.bulkBar = options.bulkBar;
+      syncFilters();
+      syncLabels();
+    };
+
+    for (const btn of tabButtons) {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.vhtTab ?? "TAB 01";
+        for (const item of tabButtons) {
+          item.setAttribute("aria-selected", item === btn ? "true" : "false");
+        }
+        syncLabels();
+      });
+    }
+
+    popoverToggle?.addEventListener("click", (event) => {
+      event.stopPropagation();
+      togglePopover();
+    });
+    popoverClose?.addEventListener("click", closePopover);
+    popover?.addEventListener("click", (event) => event.stopPropagation());
+    document.addEventListener("click", () => closePopover());
+
+    for (const btn of filterButtons) {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.vhtFilterOption;
+        if (!id) return;
+        if (activeFilters.has(id)) activeFilters.delete(id);
+        else activeFilters.add(id);
+        syncFilters();
+        syncLabels();
+      });
+    }
+
+    for (const tok of tokenButtons) {
+      tok.addEventListener("click", () => {
+        const id = tok.dataset.vhtToken;
+        if (!id) return;
+        activeFilters.delete(id);
+        syncFilters();
+        syncLabels();
+      });
+    }
+
+    clearFiltersBtn?.addEventListener("click", () => {
+      activeFilters.clear();
+      syncFilters();
+      syncLabels();
+    });
+
+    for (const item of root.querySelectorAll<HTMLButtonElement>("[data-vht-facet-item]")) {
+      item.addEventListener("click", () => {
+        const next = item.getAttribute("aria-pressed") !== "true";
+        item.setAttribute("aria-pressed", next ? "true" : "false");
+        const mark = item.querySelector<HTMLElement>("[data-vht-check-mark]");
+        if (mark) mark.textContent = next ? "[x]" : "[ ]";
+      });
+    }
+
+    drawerOpen?.addEventListener("click", openDrawer);
+    drawerClose?.addEventListener("click", closeDrawer);
+    backdrop?.addEventListener("click", closeDrawer);
+
+    bulkClearBtn?.addEventListener("click", () => {
+      root.dataset.bulkBar = "off";
+      syncLabels();
+    });
+
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closePopover();
+        closeDrawer();
+      }
+    });
+
+    window.addEventListener("hkui:layout-options", (event) => {
+      const options = (event as CustomEvent<{ options?: Record<string, string> }>).detail?.options;
+      if (options) applyOptions(options);
+    });
+
+    const params = new URLSearchParams(location.search);
+    applyOptions({
+      toolbar: params.get("toolbar") ?? undefined,
+      headerStyle: params.get("headerStyle") ?? undefined,
+      bulkBar: params.get("bulkBar") ?? undefined,
+    });
+  }
+</script>
+
+<style>
+  .vht-shell {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+
+  /* ---------- 상단 행 ---------- */
+  .vht-header {
+    display: grid;
+    border-bottom: 1px solid var(--wf-line);
+    background: var(--wf-bg);
+  }
+
+  .vht-header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+  }
+
+  .vht-title-group {
+    display: grid;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .vht-title-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .vht-breadcrumb {
+    display: none;
+  }
+
+  .vht-shell[data-header-style="with-tabs"] .vht-breadcrumb {
+    display: block;
+  }
+
+  .vht-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .vht-btn-strong {
+    border-color: var(--wf-line-strong);
+  }
+
+  .vht-tabs {
+    display: none;
+    align-items: stretch;
+    gap: 0.25rem;
+    padding: 0 1rem;
+    border-top: 1px dashed var(--wf-line-subtle);
+    overflow-x: auto;
+  }
+
+  .vht-shell[data-header-style="with-tabs"] .vht-tabs {
+    display: flex;
+  }
+
+  .vht-tab {
+    appearance: none;
+    flex: none;
+    padding: 0.625rem 0.75rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--wf-muted);
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .vht-tab[aria-selected="true"] {
+    border-bottom-color: var(--wf-line-strong);
+    color: var(--wf-ink);
+  }
+
+  .vht-tab:focus-visible {
+    outline: 1px solid var(--wf-line-strong);
+    outline-offset: -2px;
+  }
+
+  /* ---------- 툴바 영역 ---------- */
+  .vht-toolbar-area {
+    position: relative;
+    padding: 0.625rem 1rem;
+    border-bottom: 1px solid var(--wf-line);
+    background: var(--wf-bg);
+  }
+
+  .vht-toolbar-regular {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .vht-shell[data-bulk-bar="on"] .vht-toolbar-regular {
+    display: none;
+  }
+
+  .vht-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .vht-shell[data-toolbar="compact-bar"] .vht-bar-compact,
+  .vht-shell[data-toolbar="facet-side"] .vht-bar-facet {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .vht-shell[data-toolbar="inline"] .vht-bar-inline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .vht-bar-start,
+  .vht-bar-end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .vht-search-slot {
+    flex: 1 1 180px;
+    min-width: 140px;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .vht-facet-desktop-label {
+    display: none;
+  }
+
+  /* ---------- 팝오버 ---------- */
+  .vht-popover-anchor {
+    position: relative;
+  }
+
+  .vht-popover {
+    position: absolute;
+    inset-block-start: calc(100% + 0.375rem);
+    inset-inline-start: 0;
+    z-index: 30;
+    width: 220px;
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.625rem;
+    background: var(--wf-bg);
+    border: 1px dashed var(--wf-line-strong);
+  }
+
+  .vht-popover[hidden] {
+    display: none;
+  }
+
+  .vht-popover-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.375rem;
+    border-bottom: 1px dashed var(--wf-line-subtle);
+  }
+
+  .vht-popover-list {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .vht-check-row {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.375rem 0.5rem;
+    border: 1px dashed var(--wf-line-subtle);
+    background: transparent;
+    color: var(--wf-ink);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .vht-check-row[aria-pressed="true"] {
+    border-style: solid;
+    border-color: var(--wf-line-strong);
+  }
+
+  .vht-check-row:focus-visible {
+    outline: 1px solid var(--wf-line-strong);
+    outline-offset: 1px;
+  }
+
+  /* ---------- 활성 필터 토큰 줄 ---------- */
+  .vht-tokens {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--wf-line-subtle);
+  }
+
+  .vht-shell[data-toolbar="compact-bar"] .vht-tokens:not([data-empty="true"]) {
+    display: flex;
+  }
+
+  .vht-token {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.2rem 0.4375rem;
+    border: 1px solid var(--wf-line);
+    background: transparent;
+    color: var(--wf-ink);
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .vht-token[hidden] {
+    display: none;
+  }
+
+  .vht-token:hover {
+    border-color: var(--wf-line-strong);
+  }
+
+  /* ---------- 일괄 선택 바 ---------- */
+  .vht-bulk-bar {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.375rem 0.625rem;
+    border: 1px solid var(--wf-line-strong);
+    background: var(--wf-bg);
+  }
+
+  .vht-shell[data-bulk-bar="on"] .vht-bulk-bar {
+    display: flex;
+  }
+
+  /* ---------- 본문 + 좌측 패싯 ---------- */
+  .vht-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .vht-facet-side {
+    display: none;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+    border-inline-end: 1px solid var(--wf-line);
+  }
+
+  .vht-region-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px dashed var(--wf-line-subtle);
+  }
+
+  .vht-facet-scroll {
+    display: grid;
+    align-content: start;
+    gap: 0.875rem;
+    padding: 0.875rem;
+    overflow-y: auto;
+  }
+
+  .vht-facet-group {
+    display: grid;
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0 0 0.75rem;
+    border: 0;
+    border-bottom: 1px dashed var(--wf-line-subtle);
+  }
+
+  .vht-facet-group legend {
+    margin-bottom: 0.375rem;
+    padding: 0;
+  }
+
+  .vht-viewport {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .vht-viewport-grid {
+    display: grid;
+    align-content: start;
+    gap: 0.875rem;
+    padding: 1rem;
+  }
+
+  .vht-slot-block {
+    min-height: 8.5rem;
+  }
+
+  .vht-slot-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  /* ---------- 데스크톱 (>= 52rem) ---------- */
+  @media (min-width: 52rem) {
+    .vht-facet-open-btn {
+      display: none !important;
+    }
+
+    .vht-facet-desktop-label {
+      display: inline;
+    }
+
+    .vht-shell[data-toolbar="facet-side"] .vht-body {
+      grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .vht-shell[data-toolbar="facet-side"] .vht-facet-side {
+      display: grid;
+    }
+  }
+</style>

@@ -1,0 +1,671 @@
+---
+import "./wireframe.css";
+
+const OBJECT_PROPS = [
+  { key: "STATUS", value: "OPEN" },
+  { key: "OWNER", value: "USER 01" },
+  { key: "PRIORITY", value: "NORMAL" },
+  { key: "CYCLE", value: "Q4 · SPRINT 02" },
+  { key: "UPDATED", value: "2026-12-19" },
+  { key: "TAGS", value: "TAG A · TAG B" },
+  { key: "LINKS", value: "REF 01 · REF 02" },
+] as const;
+
+const SUB_ITEMS = ["SUB-ITEM 01", "SUB-ITEM 02", "SUB-ITEM 03", "SUB-ITEM 04"] as const;
+const ACTIVITIES = [
+  { time: "10:20", text: "ACTIVITY SLOT 01 · 상태가 검토 중으로 변경됨" },
+  { time: "09:45", text: "ACTIVITY SLOT 02 · 참조 문서가 연결됨" },
+  { time: "어제", text: "ACTIVITY SLOT 03 · 항목이 생성됨" },
+] as const;
+
+const SETTINGS_SECTIONS = [
+  {
+    id: "SECTION 01 · PROFILE",
+    desc: "표시 이름, 기본 언어, 시간대처럼 계정의 기본 식별 정보를 묶는 영역입니다.",
+    fields: ["FIELD 01 · DISPLAY NAME", "FIELD 02 · EMAIL ADDRESS", "FIELD 03 · TIMEZONE"],
+  },
+  {
+    id: "SECTION 02 · WORKSPACE",
+    desc: "작업 공간 경로와 기본 보기 옵션을 관리합니다.",
+    fields: ["FIELD 04 · WORKSPACE SLUG", "FIELD 05 · DEFAULT VIEW"],
+  },
+  {
+    id: "SECTION 03 · NOTIFICATIONS",
+    desc: "이메일과 앱 내 알림 빈도를 조정하는 토글·선택 슬롯입니다.",
+    fields: ["FIELD 06 · DIGEST FREQUENCY", "FIELD 07 · MENTION RULE"],
+  },
+  {
+    id: "SECTION 04 · ACCESS & SECURITY",
+    desc: "세션 유지 기간과 인증 정책을 가로 구분선 아래 분리 배치합니다.",
+    fields: ["FIELD 08 · SESSION TIMEOUT", "FIELD 09 · TWO-FACTOR POLICY"],
+  },
+] as const;
+---
+
+<div class="wf-shell vdd-shell" data-vdd-preview data-kind="object-detail" data-sticky-footer="on">
+  <!-- 1. 객체 상세 · 2단 -->
+  <section class="vdd-pane vdd-pane-object" aria-label="객체 상세 2단 구조">
+    <header class="vdd-obj-header">
+      <div class="vdd-title-group">
+        <span class="wf-meta">SECTION / ITEM 01</span>
+        <span class="wf-tag">OBJECT TITLE SLOT</span>
+      </div>
+      <div class="vdd-actions">
+        <button type="button" class="wf-btn">
+          [SECONDARY]
+        </button>
+        <button type="button" class="wf-btn vdd-btn-strong">
+          [PRIMARY]
+        </button>
+      </div>
+    </header>
+
+    <div class="vdd-obj-grid">
+      <div class="vdd-obj-main">
+        <div class="vdd-region-head">
+          <span class="wf-tag">MAIN CONTENT</span>
+          <span class="wf-meta">minmax(0, 1fr)</span>
+        </div>
+
+        <article class="wf-block vdd-desc-block">
+          <span class="wf-tag">DESCRIPTION SLOT</span>
+          <p class="wf-note">
+            긴 본문 설명과 하위 목록, 활동 기록은 좌측 가변 열에 놓습니다. 모바일({"< 52rem"})에서는
+            PROPERTIES 요약이 위로 먼저 올라옵니다.
+          </p>
+          <span class="wf-meta">reading flow</span>
+        </article>
+
+        <article class="wf-block vdd-list-block">
+          <div class="vdd-inline-head">
+            <span class="wf-tag">SUB-ITEMS / TIMELINE</span>
+            <span class="wf-meta">4 slots</span>
+          </div>
+          {SUB_ITEMS.map((item) => (
+            <div class="wf-slot">
+              <span>{item}</span>
+              <span>ROW</span>
+            </div>
+          ))}
+        </article>
+
+        <article class="wf-block vdd-list-block">
+          <div class="vdd-inline-head">
+            <span class="wf-tag">ACTIVITY LOG</span>
+            <span class="wf-meta">chronological</span>
+          </div>
+          {ACTIVITIES.map((act) => (
+            <div class="vdd-activity-row">
+              <span class="wf-meta">{act.time}</span>
+              <span class="wf-note">{act.text}</span>
+            </div>
+          ))}
+        </article>
+      </div>
+
+      <aside class="vdd-obj-props" aria-label="속성 열">
+        <div class="vdd-region-head">
+          <span class="wf-tag">PROPERTIES</span>
+          <span class="wf-meta">280px</span>
+        </div>
+        <dl class="vdd-prop-list">
+          {OBJECT_PROPS.map((prop) => (
+            <div class="vdd-prop-row">
+              <dt class="wf-meta">{prop.key}</dt>
+              <dd class="wf-tag">{prop.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. 문서 서사 · 단일 열 -->
+  <section class="vdd-pane vdd-pane-doc" aria-label="문서 서사 단일 열 구조">
+    <div class="vdd-doc-wrap">
+      <div class="vdd-gutter vdd-gutter-start" aria-hidden="true">
+        <span class="wf-meta">MARGIN</span>
+      </div>
+
+      <article class="vdd-doc-col">
+        <header class="vdd-doc-header">
+          <span class="wf-meta">DOC TITLE + META · max-width: 680px</span>
+          <h1 class="vdd-doc-title">문서 서사 단일 열 제목 슬롯</h1>
+          <div class="vdd-doc-meta">
+            <span class="wf-meta">AUTHOR: USER 01</span>
+            <span class="wf-meta">DATE: 2026-12-19</span>
+            <span class="wf-meta">READ: 6 MIN</span>
+          </div>
+        </header>
+
+        <section class="vdd-doc-block">
+          <span class="wf-tag">PARAGRAPH BLOCK 01</span>
+          <p class="vdd-prose">
+            긴 서사 문서의 줄 길이를 680px로 제한해 눈의 이동 폭을 줄입니다. 데스크톱에서는 양옆에
+            점선 여백 가이드가 나타나고, 모바일에서는 가이드가 접혀 100% 폭을 씁니다.
+          </p>
+        </section>
+
+        <blockquote class="vdd-callout">
+          <span class="wf-tag">CALLOUT / QUOTE SLOT</span>
+          <p class="vdd-prose">
+            색 채움 없이 좌측 실선과 점선 외곽선만으로 인용과 강조 단락을 본문과 구분합니다.
+          </p>
+        </blockquote>
+
+        <section class="vdd-doc-block">
+          <h2 class="vdd-doc-subhead">SUBHEADING · PARAGRAPH BLOCK 02</h2>
+          <p class="vdd-prose">
+            소제목 아래 본문 단락과 참조 표를 수직 리듬으로 이어 배치합니다. 상단 여백과 가로
+            구분선만으로도 문서 위계가 또렷하게 드러납니다.
+          </p>
+        </section>
+
+        <div class="vdd-doc-table-wrap" aria-label="임베드 표 슬롯">
+          <div class="vdd-inline-head vdd-doc-table-head">
+            <span class="wf-tag">EMBED / TABLE SLOT</span>
+            <span class="wf-meta">3 cols × 3 rows</span>
+          </div>
+          <div class="vdd-doc-table">
+            <div class="vdd-doc-tr vdd-doc-th">
+              <span class="wf-tag">COL A</span>
+              <span class="wf-tag">COL B</span>
+              <span class="wf-tag">COL C</span>
+            </div>
+            <div class="vdd-doc-tr">
+              <span class="wf-meta">ROW 01</span>
+              <span class="wf-meta">VALUE A</span>
+              <span class="wf-meta">VALUE B</span>
+            </div>
+            <div class="vdd-doc-tr">
+              <span class="wf-meta">ROW 02</span>
+              <span class="wf-meta">VALUE C</span>
+              <span class="wf-meta">VALUE D</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="vdd-doc-block">
+          <span class="wf-tag">PARAGRAPH BLOCK 03</span>
+          <p class="vdd-prose">
+            문서 끝까지 스크롤해도 중앙 정렬 축과 좌우 점선 여백 기준선이 그대로 유지되는지
+            확인합니다.
+          </p>
+        </section>
+      </article>
+
+      <div class="vdd-gutter vdd-gutter-end" aria-hidden="true">
+        <span class="wf-meta">MARGIN</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 설정 2단 폼 -->
+  <section class="vdd-pane vdd-pane-settings" aria-label="설정 2단 폼 구조">
+    <div class="vdd-settings-wrap">
+      <header class="vdd-settings-header">
+        <span class="wf-tag">SETTINGS 2-COLUMN FORM</span>
+        <span class="wf-meta" data-vdd-settings-meta>
+          max-width: 920px · sticky footer: on
+        </span>
+      </header>
+
+      {SETTINGS_SECTIONS.map((sec) => (
+        <div class="vdd-settings-row">
+          <div class="vdd-settings-label">
+            <span class="wf-tag">{sec.id}</span>
+            <p class="wf-note">{sec.desc}</p>
+          </div>
+          <div class="vdd-settings-fields">
+            {sec.fields.map((field) => (
+              <div class="vdd-field">
+                <span class="wf-meta">{field}</span>
+                <div class="vdd-input-slot">
+                  <span class="wf-meta">INPUT SLOT</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <footer class="vdd-sticky-footer" aria-label="하단 고정 저장 바">
+      <div class="vdd-sticky-inner">
+        <div class="vdd-footer-start">
+          <span class="wf-tag" data-vdd-save-status>
+            UNSAVED CHANGES
+          </span>
+          <span class="wf-meta">56px · sticky</span>
+        </div>
+        <div class="vdd-actions">
+          <button type="button" class="wf-btn" data-vdd-reset>
+            [RESET]
+          </button>
+          <button type="button" class="wf-btn vdd-btn-strong" data-vdd-save>
+            [SAVE]
+          </button>
+        </div>
+      </div>
+    </footer>
+  </section>
+</div>
+
+<script>
+  const KINDS = new Set(["object-detail", "document", "settings-form"]);
+  const TOGGLES = new Set(["on", "off"]);
+
+  const root = document.querySelector<HTMLElement>("[data-vdd-preview]");
+  if (root) {
+    const settingsMeta = root.querySelector<HTMLElement>("[data-vdd-settings-meta]");
+    const saveStatus = root.querySelector<HTMLElement>("[data-vdd-save-status]");
+    const resetBtn = root.querySelector<HTMLButtonElement>("[data-vdd-reset]");
+    const saveBtn = root.querySelector<HTMLButtonElement>("[data-vdd-save]");
+
+    const syncLabels = () => {
+      const footer = root.dataset.stickyFooter ?? "on";
+      if (settingsMeta) {
+        settingsMeta.textContent = `max-width: 920px · sticky footer: ${footer}`;
+      }
+    };
+
+    const applyOptions = (options: Record<string, string | undefined>) => {
+      if (options.kind && KINDS.has(options.kind)) root.dataset.kind = options.kind;
+      if (options.stickyFooter && TOGGLES.has(options.stickyFooter)) {
+        root.dataset.stickyFooter = options.stickyFooter;
+      }
+      if (saveStatus) saveStatus.textContent = "UNSAVED CHANGES";
+      syncLabels();
+    };
+
+    resetBtn?.addEventListener("click", () => {
+      if (saveStatus) saveStatus.textContent = "RESET TO DEFAULT";
+    });
+
+    saveBtn?.addEventListener("click", () => {
+      if (saveStatus) saveStatus.textContent = "CHANGES SAVED";
+    });
+
+    window.addEventListener("hkui:layout-options", (event) => {
+      const options = (event as CustomEvent<{ options?: Record<string, string> }>).detail?.options;
+      if (options) applyOptions(options);
+    });
+
+    const params = new URLSearchParams(location.search);
+    applyOptions({
+      kind: params.get("kind") ?? undefined,
+      stickyFooter: params.get("stickyFooter") ?? undefined,
+    });
+  }
+</script>
+
+<style>
+  .vdd-shell {
+    min-height: 100dvh;
+    display: grid;
+  }
+
+  .vdd-pane {
+    display: none;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .vdd-shell[data-kind="object-detail"] .vdd-pane-object,
+  .vdd-shell[data-kind="document"] .vdd-pane-doc,
+  .vdd-shell[data-kind="settings-form"] .vdd-pane-settings {
+    display: grid;
+  }
+
+  .vdd-title-group {
+    display: grid;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .vdd-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .vdd-btn-strong {
+    border-color: var(--wf-line-strong);
+  }
+
+  .vdd-region-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px dashed var(--wf-line-subtle);
+  }
+
+  .vdd-inline-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  /* ---------- 1. 객체 상세 · 2단 ---------- */
+  .vdd-pane-object {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .vdd-obj-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid var(--wf-line);
+    background: var(--wf-bg);
+  }
+
+  .vdd-obj-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .vdd-obj-main {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    min-width: 0;
+  }
+
+  .vdd-obj-main > .wf-block {
+    margin-inline: 1rem;
+  }
+
+  .vdd-desc-block {
+    min-height: 8.5rem;
+  }
+
+  .vdd-list-block {
+    min-height: 0;
+    align-content: start;
+  }
+
+  .vdd-activity-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed var(--wf-line-subtle);
+  }
+
+  .vdd-activity-row:last-child {
+    border-bottom: 0;
+  }
+
+  .vdd-obj-props {
+    order: -1;
+    border-bottom: 1px solid var(--wf-line);
+    min-width: 0;
+  }
+
+  .vdd-prop-list {
+    margin: 0;
+    padding: 0.5rem 1rem 1rem;
+    display: grid;
+  }
+
+  .vdd-prop-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed var(--wf-line-subtle);
+  }
+
+  .vdd-prop-row:last-child {
+    border-bottom: 0;
+  }
+
+  .vdd-prop-row dd {
+    margin: 0;
+  }
+
+  /* ---------- 2. 문서 서사 · 단일 열 ---------- */
+  .vdd-doc-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+
+  .vdd-gutter {
+    display: none;
+  }
+
+  .vdd-doc-col {
+    display: grid;
+    align-content: start;
+    gap: 1.5rem;
+    padding: 1.5rem 1rem 2.5rem;
+    min-width: 0;
+  }
+
+  .vdd-doc-header {
+    display: grid;
+    gap: 0.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--wf-line);
+  }
+
+  .vdd-doc-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--wf-ink);
+  }
+
+  .vdd-doc-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  .vdd-doc-block {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .vdd-doc-subhead {
+    margin: 0;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--wf-line-subtle);
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--wf-ink);
+  }
+
+  .vdd-prose {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--wf-ink);
+  }
+
+  .vdd-callout {
+    margin: 0;
+    display: grid;
+    gap: 0.375rem;
+    padding: 0.875rem 1rem;
+    border: 1px dashed var(--wf-line-subtle);
+    border-inline-start: 2px solid var(--wf-line-strong);
+  }
+
+  .vdd-doc-table-wrap {
+    display: grid;
+    border: 1px solid var(--wf-line);
+  }
+
+  .vdd-doc-table-head {
+    padding: 0.625rem 0.75rem;
+    border-bottom: 1px dashed var(--wf-line-subtle);
+  }
+
+  .vdd-doc-table {
+    display: grid;
+  }
+
+  .vdd-doc-tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px dashed var(--wf-line-subtle);
+  }
+
+  .vdd-doc-tr:last-child {
+    border-bottom: 0;
+  }
+
+  .vdd-doc-th {
+    border-bottom: 1px solid var(--wf-line);
+  }
+
+  /* ---------- 3. 설정 2단 폼 ---------- */
+  .vdd-pane-settings {
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: 100dvh;
+  }
+
+  .vdd-settings-wrap {
+    width: 100%;
+    max-width: 920px;
+    margin-inline: auto;
+    padding: 1rem 1rem 2rem;
+    display: grid;
+    align-content: start;
+  }
+
+  .vdd-settings-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    padding-bottom: 0.875rem;
+    border-bottom: 1px solid var(--wf-line);
+  }
+
+  .vdd-settings-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--wf-line);
+  }
+
+  .vdd-settings-row:last-child {
+    border-bottom: 0;
+  }
+
+  .vdd-settings-label {
+    display: grid;
+    align-content: start;
+    gap: 0.375rem;
+  }
+
+  .vdd-settings-fields {
+    display: grid;
+    gap: 0.875rem;
+    min-width: 0;
+  }
+
+  .vdd-field {
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .vdd-input-slot {
+    display: flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 0.75rem;
+    border: 1px solid var(--wf-line);
+  }
+
+  .vdd-sticky-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    min-height: 56px;
+    display: grid;
+    align-items: center;
+    border-top: 1px solid var(--wf-line);
+    background: var(--wf-bg);
+  }
+
+  .vdd-shell[data-sticky-footer="off"] .vdd-sticky-footer {
+    display: none;
+  }
+
+  .vdd-sticky-inner {
+    width: 100%;
+    max-width: 920px;
+    margin-inline: auto;
+    padding: 0.5rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .vdd-footer-start {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  /* ---------- 데스크톱 (>= 52rem) ---------- */
+  @media (min-width: 52rem) {
+    .vdd-obj-grid {
+      grid-template-columns: minmax(0, 1fr) 280px;
+    }
+
+    .vdd-obj-props {
+      order: 0;
+      border-bottom: 0;
+      border-inline-start: 1px solid var(--wf-line);
+    }
+
+    .vdd-doc-wrap {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 680px) minmax(0, 1fr);
+    }
+
+    .vdd-gutter {
+      display: grid;
+      place-items: start center;
+      padding: 1.5rem 0.5rem;
+    }
+
+    .vdd-gutter-start {
+      border-inline-end: 1px dashed var(--wf-line-subtle);
+    }
+
+    .vdd-gutter-end {
+      border-inline-start: 1px dashed var(--wf-line-subtle);
+    }
+
+    .vdd-settings-row {
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 2rem;
+    }
+  }
+</style>

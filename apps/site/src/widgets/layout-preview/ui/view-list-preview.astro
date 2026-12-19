@@ -1,0 +1,446 @@
+---
+import "./wireframe.css";
+
+const TABLE_COLS = [
+  { label: "COL 01 · ID", width: "88px" },
+  { label: "COL 02 · TITLE", width: "minmax(220px, 1fr)" },
+  { label: "COL 03 · OWNER", width: "120px" },
+  { label: "COL 04 · STATUS", width: "100px" },
+  { label: "COL 05 · UPDATED", width: "110px" },
+  { label: "COL 06 · ACTION", width: "82px" },
+] as const;
+
+const TABLE_ROWS = Array.from({ length: 10 }, (_, i) => {
+  const num = String(i + 1).padStart(2, "0");
+  return {
+    id: `REC-${num}`,
+    title: `ITEM ${num} · ROW SLOT`,
+    owner: `USER ${String((i % 4) + 1).padStart(2, "0")}`,
+    status: i % 3 === 0 ? "OPEN" : i % 3 === 1 ? "REVIEW" : "DONE",
+    updated: `2026-12-${String(19 - i).padStart(2, "0")}`,
+  };
+});
+
+const GRID_CARDS = Array.from({ length: 8 }, (_, i) => {
+  const num = String(i + 1).padStart(2, "0");
+  return {
+    title: `CARD ${num}`,
+    meta: `SLOT · 16:10`,
+  };
+});
+
+const MASONRY_HEIGHTS = [120, 180, 140, 220, 160, 200, 140, 180, 120] as const;
+const MASONRY_CARDS = MASONRY_HEIGHTS.map((height, i) => ({
+  title: `MASONRY ${String(i + 1).padStart(2, "0")}`,
+  height,
+}));
+---
+
+<div class="wf-shell vl-shell" data-vl-preview data-pattern="table-full" data-density="comfortable">
+  <header class="vl-head">
+    <span class="wf-tag">LIST VIEW</span>
+    <span class="wf-meta" data-vl-meta>
+      table-full · comfortable (52px / 16px)
+    </span>
+  </header>
+
+  <section class="vl-pane vl-pane-table" aria-label="전체 폭 테이블">
+    <div class="vl-table-scroll">
+      <table class="vl-table">
+        <colgroup>
+          <col style="width: 88px;" />
+          <col />
+          <col style="width: 120px;" />
+          <col style="width: 100px;" />
+          <col style="width: 110px;" />
+          <col style="width: 82px;" />
+        </colgroup>
+        <thead>
+          <tr>
+            {TABLE_COLS.map((col) => (
+              <th scope="col">
+                <div class="vl-th-inner">
+                  <span class="wf-tag">{col.label}</span>
+                  <span class="wf-meta">{col.width}</span>
+                </div>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {TABLE_ROWS.map((row) => (
+            <tr>
+              <td>
+                <span class="wf-meta">{row.id}</span>
+              </td>
+              <td>
+                <span class="wf-tag">{row.title}</span>
+              </td>
+              <td>
+                <span class="wf-meta">{row.owner}</span>
+              </td>
+              <td>
+                <span class="wf-meta vl-inline-box">{row.status}</span>
+              </td>
+              <td>
+                <span class="wf-meta">{row.updated}</span>
+              </td>
+              <td>
+                <span class="wf-meta">[ACT]</span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="wf-note vl-table-note">
+      최소 폭 720px을 유지해 좁은 화면({"< 52rem"})에서 가로 스크롤로 넘침을 막습니다.
+    </p>
+  </section>
+
+  <section class="vl-pane vl-pane-centered" aria-label="중앙 정렬 리스트">
+    <div class="vl-centered-wrap">
+      <div class="vl-gutter vl-gutter-start" aria-hidden="true">
+        <span class="wf-meta">MARGIN</span>
+      </div>
+      <div class="vl-list-col">
+        <div class="vl-sub-head">
+          <span class="wf-tag">CENTERED LIST</span>
+          <span class="wf-meta">max-width: 760px</span>
+        </div>
+        <ul class="vl-list">
+          {TABLE_ROWS.map((row) => (
+            <li class="vl-list-row">
+              <div class="vl-list-primary">
+                <span class="wf-tag">{row.title}</span>
+                <span class="wf-meta">{`${row.id} · PRIMARY SLOT`}</span>
+              </div>
+              <div class="vl-list-secondary">
+                <span class="wf-meta">{row.updated}</span>
+                <span class="wf-meta vl-inline-box">{row.status}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="vl-gutter vl-gutter-end" aria-hidden="true">
+        <span class="wf-meta">MARGIN</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="vl-pane vl-pane-grid" aria-label="균일 그리드">
+    <div class="vl-sub-head vl-padded-head">
+      <span class="wf-tag">UNIFORM GRID</span>
+      <span class="wf-meta">repeat(auto-fill, minmax(220px, 1fr))</span>
+    </div>
+    <div class="vl-grid">
+      {GRID_CARDS.map((card) => (
+        <article class="vl-card">
+          <div class="vl-card-media">
+            <span class="wf-meta">MEDIA 16:10</span>
+          </div>
+          <div class="vl-card-body">
+            <span class="wf-tag">{card.title}</span>
+            <span class="wf-meta">{card.meta}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="vl-pane vl-pane-masonry" aria-label="마손리 다단">
+    <div class="vl-sub-head vl-padded-head">
+      <span class="wf-tag">MASONRY COLUMNS</span>
+      <span class="wf-meta">columns: 3 220px (mobile: 1)</span>
+    </div>
+    <div class="vl-masonry">
+      {MASONRY_CARDS.map((card) => (
+        <article class="vl-masonry-card" style={`min-height: ${card.height}px;`}>
+          <div class="vl-masonry-top">
+            <span class="wf-tag">{card.title}</span>
+            <span class="wf-meta">{`H: ${card.height}px`}</span>
+          </div>
+          <span class="wf-meta">break-inside: avoid</span>
+        </article>
+      ))}
+    </div>
+  </section>
+</div>
+
+<script>
+  const PATTERNS = new Set(["table-full", "list-centered", "grid-cards", "masonry"]);
+  const DENSITIES = new Set(["comfortable", "compact"]);
+
+  const root = document.querySelector<HTMLElement>("[data-vl-preview]");
+  if (root) {
+    const meta = root.querySelector<HTMLElement>("[data-vl-meta]");
+
+    const syncLabels = () => {
+      const pattern = root.dataset.pattern ?? "table-full";
+      const density = root.dataset.density ?? "comfortable";
+      const metric = density === "compact" ? "36px / 8px" : "52px / 16px";
+      if (meta) {
+        meta.textContent = `${pattern} · ${density} (${metric})`;
+      }
+    };
+
+    const applyOptions = (options: Record<string, string | undefined>) => {
+      if (options.pattern && PATTERNS.has(options.pattern)) root.dataset.pattern = options.pattern;
+      if (options.density && DENSITIES.has(options.density)) root.dataset.density = options.density;
+      syncLabels();
+    };
+
+    window.addEventListener("hkui:layout-options", (event) => {
+      const options = (event as CustomEvent<{ options?: Record<string, string> }>).detail?.options;
+      if (options) applyOptions(options);
+    });
+
+    const params = new URLSearchParams(location.search);
+    applyOptions({
+      pattern: params.get("pattern") ?? undefined,
+      density: params.get("density") ?? undefined,
+    });
+  }
+</script>
+
+<style>
+  .vl-shell {
+    --vl-row-h: 52px;
+    --vl-gap: 16px;
+    --vl-pad: 16px;
+
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+
+  .vl-shell[data-density="compact"] {
+    --vl-row-h: 36px;
+    --vl-gap: 8px;
+    --vl-pad: 8px;
+  }
+
+  .vl-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--wf-line);
+    background: var(--wf-bg);
+  }
+
+  .vl-pane {
+    display: none;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .vl-shell[data-pattern="table-full"] .vl-pane-table,
+  .vl-shell[data-pattern="list-centered"] .vl-pane-centered,
+  .vl-shell[data-pattern="grid-cards"] .vl-pane-grid,
+  .vl-shell[data-pattern="masonry"] .vl-pane-masonry {
+    display: grid;
+    align-content: start;
+  }
+
+  .vl-sub-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px dashed var(--wf-line-subtle);
+  }
+
+  .vl-padded-head {
+    padding: 0.75rem var(--vl-gap);
+  }
+
+  .vl-inline-box {
+    display: inline-block;
+    padding: 0.125rem 0.375rem;
+    border: 1px dashed var(--wf-line);
+  }
+
+  /* ---------- 1. 전체 폭 테이블 ---------- */
+  .vl-table-scroll {
+    width: 100%;
+    max-height: calc(100dvh - 5.5rem);
+    overflow: auto;
+    border-bottom: 1px solid var(--wf-line);
+  }
+
+  .vl-table {
+    width: 100%;
+    min-width: 720px;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--wf-bg);
+  }
+
+  .vl-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 0.625rem 0.75rem;
+    border-bottom: 1px solid var(--wf-line-strong);
+    background: var(--wf-bg);
+    text-align: start;
+    vertical-align: bottom;
+  }
+
+  .vl-th-inner {
+    display: grid;
+    gap: 0.125rem;
+  }
+
+  .vl-table tbody td {
+    height: var(--vl-row-h);
+    padding: 0 0.75rem;
+    border-bottom: 1px solid var(--wf-line-subtle);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .vl-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .vl-table-note {
+    padding: 0.75rem 1rem;
+  }
+
+  /* ---------- 2. 중앙 정렬 리스트 ---------- */
+  .vl-centered-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: calc(100dvh - 3rem);
+  }
+
+  .vl-gutter {
+    display: none;
+  }
+
+  .vl-list-col {
+    padding: 0 1rem 1rem;
+    min-width: 0;
+  }
+
+  .vl-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .vl-list-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    min-height: var(--vl-row-h);
+    padding-block: calc(var(--vl-gap) * 0.5);
+    border-bottom: 1px solid var(--wf-line-subtle);
+  }
+
+  .vl-list-primary {
+    display: grid;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .vl-list-secondary {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    flex: none;
+  }
+
+  /* ---------- 3. 균일 그리드 ---------- */
+  .vl-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--vl-gap);
+    padding: var(--vl-gap);
+  }
+
+  .vl-card {
+    display: grid;
+    border: 1px solid var(--wf-line);
+    min-width: 0;
+  }
+
+  .vl-card-media {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    border-bottom: 1px dashed var(--wf-line-subtle);
+  }
+
+  .vl-card-body {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: var(--vl-pad);
+  }
+
+  /* ---------- 4. 마손리 다단 ---------- */
+  .vl-masonry {
+    columns: 1;
+    column-gap: var(--vl-gap);
+    padding: var(--vl-gap);
+  }
+
+  .vl-masonry-card {
+    break-inside: avoid;
+    display: grid;
+    align-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: var(--vl-gap);
+    padding: var(--vl-pad);
+    border: 1px solid var(--wf-line);
+  }
+
+  .vl-masonry-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  /* ---------- 데스크톱 (>= 52rem) ---------- */
+  @media (min-width: 52rem) {
+    .vl-centered-wrap {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 760px) minmax(0, 1fr);
+    }
+
+    .vl-gutter {
+      display: grid;
+      place-items: start center;
+      padding: 1rem 0.5rem;
+    }
+
+    .vl-gutter-start {
+      border-inline-end: 1px dashed var(--wf-line-subtle);
+    }
+
+    .vl-gutter-end {
+      border-inline-start: 1px dashed var(--wf-line-subtle);
+    }
+
+    .vl-grid {
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+
+    .vl-masonry {
+      columns: 3 220px;
+    }
+  }
+</style>

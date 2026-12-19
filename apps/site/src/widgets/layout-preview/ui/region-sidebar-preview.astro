@@ -1,0 +1,663 @@
+---
+import "./wireframe.css";
+
+const GROUPS = [
+  { id: "A", label: "GROUP A", items: ["01", "02", "03", "04", "05"] },
+  { id: "B", label: "GROUP B", items: ["06", "07", "08", "09", "10"] },
+  { id: "C", label: "GROUP C", items: ["11", "12", "13", "14"] },
+] as const;
+
+const FLAT_ITEMS = Array.from({ length: 14 }, (_, i) => String(i + 1).padStart(2, "0"));
+---
+
+<div
+  class="wf-shell rs-shell"
+  data-rs-preview
+  data-state="expanded"
+  data-sections="three-zone"
+  data-density="grouped"
+>
+  <header class="rs-mobile-bar" aria-label="모바일 상단 바">
+    <div class="rs-bar-start">
+      <button
+        type="button"
+        class="wf-btn"
+        data-rs-open
+        aria-label="사이드바 드로어 열기"
+        aria-expanded="false"
+      >
+        [=]
+      </button>
+      <span class="wf-tag">MOBILE BAR</span>
+    </div>
+    <span class="wf-meta">48px</span>
+  </header>
+
+  <aside class="rs-sidebar" aria-label="좌측 사이드바 크롬 영역">
+    <div class="rs-zone-top">
+      <div class="rs-top-row">
+        <div class="rs-top-brand">
+          <span class="wf-tag rs-exp-only rs-three-only">SWITCHER</span>
+          <span class="wf-tag rs-exp-only rs-two-only">BRAND</span>
+          <span class="wf-meta rs-exp-only">248px</span>
+          <span class="wf-tag rs-rail-only rs-three-only">SW</span>
+          <span class="wf-tag rs-rail-only rs-two-only">BR</span>
+        </div>
+        <button
+          type="button"
+          class="wf-btn rs-toggle-btn"
+          data-rs-toggle
+          aria-label="사이드바 접기"
+          aria-pressed="false"
+        >
+          {"[<]"}
+        </button>
+      </div>
+      <div class="wf-slot rs-switcher-slot rs-exp-only rs-three-only">
+        <span>WORKSPACE</span>
+        <span>[v]</span>
+      </div>
+    </div>
+
+    <nav class="rs-zone-middle" aria-label="사이드바 탐색 목록">
+      <div class="rs-mid-meta rs-exp-only">
+        <span class="wf-meta">MIDDLE · NAV</span>
+        <span class="wf-meta">1fr scroll</span>
+      </div>
+
+      <div class="rs-nav-grouped">
+        {GROUPS.map((group) => (
+          <section class="rs-group" aria-label={group.label}>
+            <div class="rs-group-head">
+              <span class="wf-meta rs-exp-only">{group.label}</span>
+              <span class="wf-meta rs-rail-only">{group.id}</span>
+            </div>
+            <div class="rs-group-list">
+              {group.items.map((num) => (
+                <button
+                  type="button"
+                  class="rs-nav-item"
+                  data-rs-item={num}
+                  aria-current={num === "01" ? "true" : "false"}
+                >
+                  <span class="rs-exp-only">{`ITEM ${num}`}</span>
+                  <span class="wf-meta rs-exp-only">NAV</span>
+                  <span class="rs-rail-only">{`[${num}]`}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <div class="rs-nav-flat">
+        {FLAT_ITEMS.map((num) => (
+          <button
+            type="button"
+            class="rs-nav-item"
+            data-rs-item={num}
+            aria-current={num === "01" ? "true" : "false"}
+          >
+            <span class="rs-exp-only">{`ITEM ${num}`}</span>
+            <span class="wf-meta rs-exp-only">NAV</span>
+            <span class="rs-rail-only">{`[${num}]`}</span>
+          </button>
+        ))}
+      </div>
+    </nav>
+
+    <div class="rs-zone-bottom" aria-label="하단 고정 유틸 영역">
+      <div class="wf-slot rs-bottom-slot rs-exp-only">
+        <span>UTILITY</span>
+        <span>FIX</span>
+      </div>
+      <div class="wf-slot rs-bottom-slot rs-exp-only">
+        <span>PROFILE</span>
+        <span>[o]</span>
+      </div>
+      <div class="wf-slot rs-bottom-rail rs-rail-only">
+        <span>[U]</span>
+      </div>
+      <div class="wf-slot rs-bottom-rail rs-rail-only">
+        <span>[P]</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="rs-main" aria-label="배경 본문 맥락 영역">
+    <div class="rs-context-head">
+      <span class="wf-meta">MAIN (CONTEXT · MUTED)</span>
+      <span class="wf-meta" data-rs-status>
+        SIDEBAR INTERNAL FOCUS
+      </span>
+    </div>
+
+    <div class="rs-context-body">
+      <article class="rs-muted-block">
+        <span class="wf-meta">SIDEBAR INTERNAL FOCUS</span>
+        <p class="wf-note">
+          좌측 사이드바 내부의 상단 스위처, 중앙 독립 스크롤 목록, 하단 고정 유틸리티의 경계를
+          확인하는 화면입니다. 상단 버튼으로 펼침(248px)과 레일(64px)을 바로 전환할 수 있습니다.
+        </p>
+        <span class="wf-meta" data-rs-state-meta>
+          state: expanded · sections: three-zone · density: grouped
+        </span>
+      </article>
+
+      <article class="rs-muted-block">
+        <span class="wf-meta">SCROLL TEST</span>
+        <p class="wf-note">
+          중앙 목록에는 14개 항목이 배치되어 있어 3구획에서도 상단과 하단이 움직이지 않고 중앙만
+          따로 스크롤되는지 검증할 수 있습니다.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <div class="wf-drawer-backdrop" data-rs-backdrop hidden></div>
+
+  <div
+    class="wf-drawer rs-drawer"
+    data-side="left"
+    data-rs-drawer
+    role="dialog"
+    aria-modal="true"
+    aria-label="모바일 사이드바 드로어"
+    hidden
+  >
+    <div class="wf-drawer-head">
+      <span class="wf-tag">SIDEBAR · DRAWER</span>
+      <button type="button" class="wf-btn" data-rs-close aria-label="닫기">
+        [x]
+      </button>
+    </div>
+
+    <div class="rs-drawer-shell">
+      <div class="rs-zone-top">
+        <div class="rs-top-row">
+          <span class="wf-tag rs-three-only">SWITCHER</span>
+          <span class="wf-tag rs-two-only">BRAND</span>
+          <span class="wf-meta">drawer: expanded</span>
+        </div>
+        <div class="wf-slot rs-switcher-slot rs-three-only">
+          <span>WORKSPACE</span>
+          <span>[v]</span>
+        </div>
+      </div>
+
+      <nav class="rs-zone-middle" aria-label="드로어 탐색 목록">
+        <div class="rs-nav-grouped">
+          {GROUPS.map((group) => (
+            <section class="rs-group" aria-label={group.label}>
+              <div class="rs-group-head">
+                <span class="wf-meta">{group.label}</span>
+              </div>
+              <div class="rs-group-list">
+                {group.items.map((num) => (
+                  <button
+                    type="button"
+                    class="rs-nav-item"
+                    data-rs-item={num}
+                    aria-current={num === "01" ? "true" : "false"}
+                  >
+                    <span>{`ITEM ${num}`}</span>
+                    <span class="wf-meta">NAV</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+
+        <div class="rs-nav-flat">
+          {FLAT_ITEMS.map((num) => (
+            <button
+              type="button"
+              class="rs-nav-item"
+              data-rs-item={num}
+              aria-current={num === "01" ? "true" : "false"}
+            >
+              <span>{`ITEM ${num}`}</span>
+              <span class="wf-meta">NAV</span>
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      <div class="rs-zone-bottom" aria-label="드로어 하단 고정 유틸 영역">
+        <div class="wf-slot rs-bottom-slot">
+          <span>UTILITY</span>
+          <span>FIX</span>
+        </div>
+        <div class="wf-slot rs-bottom-slot">
+          <span>PROFILE</span>
+          <span>[o]</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STATES = new Set(["expanded", "rail"]);
+  const SECTIONS = new Set(["three-zone", "two-zone"]);
+  const DENSITIES = new Set(["grouped", "flat"]);
+
+  const root = document.querySelector<HTMLElement>("[data-rs-preview]");
+  if (root) {
+    const toggleBtn = root.querySelector<HTMLButtonElement>("[data-rs-toggle]");
+    const statusEl = root.querySelector<HTMLElement>("[data-rs-status]");
+    const stateMeta = root.querySelector<HTMLElement>("[data-rs-state-meta]");
+    const openBtn = root.querySelector<HTMLButtonElement>("[data-rs-open]");
+    const drawer = root.querySelector<HTMLElement>("[data-rs-drawer]");
+    const backdrop = root.querySelector<HTMLElement>("[data-rs-backdrop]");
+
+    let activeItem = "01";
+
+    const closeDrawer = () => {
+      if (drawer) drawer.hidden = true;
+      if (backdrop) backdrop.hidden = true;
+      openBtn?.setAttribute("aria-expanded", "false");
+    };
+
+    const openDrawer = () => {
+      if (!drawer || !backdrop) return;
+      drawer.hidden = false;
+      backdrop.hidden = false;
+      openBtn?.setAttribute("aria-expanded", "true");
+    };
+
+    const syncItems = () => {
+      for (const el of root.querySelectorAll<HTMLElement>("[data-rs-item]")) {
+        el.setAttribute("aria-current", el.dataset.rsItem === activeItem ? "true" : "false");
+      }
+    };
+
+    const syncUi = () => {
+      const state = root.dataset.state ?? "expanded";
+      const sections = root.dataset.sections ?? "three-zone";
+      const density = root.dataset.density ?? "grouped";
+      const isRail = state === "rail";
+
+      if (toggleBtn) {
+        toggleBtn.textContent = isRail ? "[>]" : "[<]";
+        toggleBtn.setAttribute("aria-label", isRail ? "사이드바 펼치기" : "사이드바 접기");
+        toggleBtn.setAttribute("aria-pressed", String(isRail));
+      }
+      if (statusEl) {
+        statusEl.textContent = `SIDEBAR INTERNAL FOCUS · ${isRail ? "64px" : "248px"}`;
+      }
+      if (stateMeta) {
+        stateMeta.textContent = `state: ${state} · sections: ${sections} · density: ${density}`;
+      }
+    };
+
+    const applyOptions = (options: Record<string, string | undefined>) => {
+      if (options.state && STATES.has(options.state)) root.dataset.state = options.state;
+      if (options.sections && SECTIONS.has(options.sections)) {
+        root.dataset.sections = options.sections;
+      }
+      if (options.density && DENSITIES.has(options.density)) {
+        root.dataset.density = options.density;
+      }
+      syncUi();
+    };
+
+    toggleBtn?.addEventListener("click", () => {
+      root.dataset.state = root.dataset.state === "rail" ? "expanded" : "rail";
+      syncUi();
+    });
+
+    openBtn?.addEventListener("click", openDrawer);
+    backdrop?.addEventListener("click", closeDrawer);
+    for (const btn of root.querySelectorAll<HTMLButtonElement>("[data-rs-close]")) {
+      btn.addEventListener("click", closeDrawer);
+    }
+    for (const btn of root.querySelectorAll<HTMLElement>("[data-rs-item]")) {
+      btn.addEventListener("click", () => {
+        activeItem = btn.dataset.rsItem ?? "01";
+        syncItems();
+      });
+    }
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeDrawer();
+    });
+
+    window.addEventListener("hkui:layout-options", (event) => {
+      const options = (event as CustomEvent<{ options?: Record<string, string> }>).detail?.options;
+      if (options) applyOptions(options);
+    });
+
+    const params = new URLSearchParams(location.search);
+    applyOptions({
+      state: params.get("state") ?? undefined,
+      sections: params.get("sections") ?? undefined,
+      density: params.get("density") ?? undefined,
+    });
+    syncItems();
+  }
+</script>
+
+<style>
+  .rs-shell {
+    --rs-sidebar-w: 248px;
+    --rs-bar-h: 48px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--rs-bar-h) minmax(0, 1fr);
+    grid-template-areas:
+      "mobilebar"
+      "main";
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .rs-shell[data-state="rail"] {
+    --rs-sidebar-w: 64px;
+  }
+
+  /* ---------- 모바일 상단 바 ---------- */
+  .rs-mobile-bar {
+    grid-area: mobilebar;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0 0.75rem;
+    background: var(--wf-bg);
+    border-bottom: 1px solid var(--wf-line);
+  }
+
+  .rs-bar-start {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* ---------- 사이드바 (모바일 숨김) ---------- */
+  .rs-sidebar {
+    display: none;
+  }
+
+  /* ---------- 구획 표시 규칙 (사이드바·드로어 공통) ---------- */
+  .rs-two-only {
+    display: none;
+  }
+
+  .rs-shell[data-sections="two-zone"] .rs-three-only {
+    display: none !important;
+  }
+
+  .rs-shell[data-sections="two-zone"] .rs-two-only {
+    display: inline;
+  }
+
+  .rs-shell[data-sections="two-zone"] .rs-zone-bottom {
+    display: none !important;
+  }
+
+  .rs-nav-flat {
+    display: none;
+  }
+
+  .rs-shell[data-density="flat"] .rs-nav-grouped {
+    display: none;
+  }
+
+  .rs-shell[data-density="flat"] .rs-nav-flat {
+    display: grid;
+    align-content: start;
+    gap: 0.3125rem;
+  }
+
+  .rs-zone-top {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.625rem 0.75rem;
+    border-bottom: 1px solid var(--wf-line);
+  }
+
+  .rs-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .rs-top-brand {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .rs-switcher-slot {
+    min-height: 32px;
+    border-color: var(--wf-line);
+    color: var(--wf-ink);
+  }
+
+  .rs-zone-middle {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 0.625rem 0.75rem;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .rs-mid-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px dashed var(--wf-line-subtle);
+  }
+
+  .rs-nav-grouped {
+    display: grid;
+    gap: 0.625rem;
+  }
+
+  .rs-group {
+    display: grid;
+    gap: 0.3125rem;
+  }
+
+  .rs-group + .rs-group {
+    padding-top: 0.625rem;
+    border-top: 1px dashed var(--wf-line);
+  }
+
+  .rs-group-head {
+    padding-inline: 0.125rem;
+  }
+
+  .rs-group-list {
+    display: grid;
+    gap: 0.3125rem;
+  }
+
+  .rs-nav-item {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 32px;
+    padding: 0 0.5625rem;
+    border: 1px dashed var(--wf-line-subtle);
+    border-inline-start: 2px solid transparent;
+    background: transparent;
+    color: var(--wf-muted);
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.6875rem;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .rs-nav-item:hover {
+    border-color: var(--wf-line);
+    color: var(--wf-ink);
+  }
+
+  .rs-nav-item[aria-current="true"] {
+    border-color: var(--wf-line);
+    border-inline-start: 2px solid var(--wf-line-strong);
+    color: var(--wf-ink);
+    font-weight: 700;
+  }
+
+  .rs-zone-bottom {
+    display: grid;
+    gap: 0.375rem;
+    padding: 0.625rem 0.75rem;
+    border-top: 1px solid var(--wf-line);
+  }
+
+  .rs-bottom-slot {
+    min-height: 30px;
+    border-color: var(--wf-line);
+    color: var(--wf-ink);
+  }
+
+  .rs-bottom-rail {
+    justify-content: center;
+    padding: 0.375rem 0.25rem;
+    border-color: var(--wf-line);
+    color: var(--wf-ink);
+  }
+
+  /* 드로어 내부 동일 3구획 / 2구획 해부 구조 */
+  .rs-drawer-shell {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .rs-shell[data-sections="two-zone"] .rs-drawer-shell {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  /* ---------- 배경 본문 맥락 ---------- */
+  .rs-main {
+    grid-area: main;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    background-color: var(--wf-bg);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      color-mix(in oklch, var(--wf-ink) 5%, transparent) 0,
+      color-mix(in oklch, var(--wf-ink) 5%, transparent) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+  }
+
+  .rs-context-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px dashed var(--wf-line-subtle);
+    background: color-mix(in oklch, var(--wf-bg) 82%, transparent);
+  }
+
+  .rs-context-body {
+    display: grid;
+    align-content: start;
+    gap: 0.875rem;
+    padding: 1rem;
+  }
+
+  .rs-muted-block {
+    display: grid;
+    gap: 0.625rem;
+    max-width: 42rem;
+    padding: 1rem;
+    border: 1px dashed var(--wf-line-subtle);
+    background: color-mix(in oklch, var(--wf-bg) 70%, transparent);
+  }
+
+  /* ---------- 데스크톱 (>= 52rem) ---------- */
+  @media (min-width: 52rem) {
+    .rs-mobile-bar {
+      display: none;
+    }
+
+    .rs-shell {
+      grid-template-columns: var(--rs-sidebar-w) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      grid-template-areas: "sidebar main";
+    }
+
+    .rs-sidebar {
+      grid-area: sidebar;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      background: var(--wf-bg);
+      border-inline-end: 1px solid var(--wf-line);
+    }
+
+    .rs-shell[data-sections="two-zone"] .rs-sidebar {
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .rs-rail-only {
+      display: none;
+    }
+
+    .rs-shell[data-state="rail"] .rs-exp-only {
+      display: none !important;
+    }
+
+    .rs-shell[data-state="rail"] .rs-rail-only {
+      display: inline;
+    }
+
+    .rs-shell[data-state="rail"] .rs-bottom-rail.rs-rail-only {
+      display: flex;
+    }
+
+    .rs-shell[data-state="rail"] .rs-zone-top {
+      padding: 0.5rem 0.375rem;
+      justify-items: center;
+    }
+
+    .rs-shell[data-state="rail"] .rs-top-row {
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.375rem;
+    }
+
+    .rs-shell[data-state="rail"] .rs-zone-middle {
+      padding: 0.5rem 0.375rem;
+    }
+
+    .rs-shell[data-state="rail"] .rs-group-head {
+      text-align: center;
+    }
+
+    .rs-shell[data-state="rail"] .rs-nav-item {
+      justify-content: center;
+      padding-inline: 0.25rem;
+    }
+
+    .rs-shell[data-state="rail"] .rs-zone-bottom {
+      padding: 0.5rem 0.375rem;
+    }
+  }
+</style>

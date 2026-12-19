@@ -6,6 +6,13 @@ import {
   MacroHeaderFirstPreview,
   MacroSidebarFirstPreview,
   MacroSinglePreview,
+  RegionAsidePreview,
+  RegionHeaderPreview,
+  RegionSidebarPreview,
+  ViewDetailDocPreview,
+  ViewHeaderToolbarPreview,
+  ViewListDetailPreview,
+  ViewListPreview,
 } from "@/widgets/layout-preview";
 
 export function getStaticPaths() {
@@ -64,6 +71,13 @@ const entry = LAYOUT_ENTRIES[slug];
     {slug === "macro/single" && <MacroSinglePreview />}
     {slug === "macro/header-first" && <MacroHeaderFirstPreview />}
     {slug === "macro/sidebar-first" && <MacroSidebarFirstPreview />}
+    {slug === "region/header" && <RegionHeaderPreview />}
+    {slug === "region/sidebar" && <RegionSidebarPreview />}
+    {slug === "region/aside" && <RegionAsidePreview />}
+    {slug === "view/header-toolbar" && <ViewHeaderToolbarPreview />}
+    {slug === "view/list" && <ViewListPreview />}
+    {slug === "view/list-detail" && <ViewListDetailPreview />}
+    {slug === "view/detail-doc" && <ViewDetailDocPreview />}
 
     <script>
       const root = document.documentElement;

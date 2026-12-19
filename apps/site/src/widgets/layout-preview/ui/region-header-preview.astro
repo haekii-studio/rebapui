@@ -1,0 +1,662 @@
+---
+import "./wireframe.css";
+
+const NAV_ITEMS = ["NAV 01", "NAV 02", "NAV 03", "NAV 04"] as const;
+const SUB_ITEMS = ["SUB 01", "SUB 02", "SUB 03", "SUB 04", "SUB 05", "SUB 06"] as const;
+const MAIN_BLOCKS = Array.from({ length: 8 }, (_, i) => `BLOCK ${String(i + 1).padStart(2, "0")}`);
+---
+
+<div
+  class="wf-shell rh-shell"
+  data-rh-preview
+  data-arrangement="three-slot"
+  data-mobile="drawer"
+  data-sticky="sticky"
+>
+  <header class="rh-header" aria-label="상단 헤더 크롬 영역">
+    <div class="rh-row-main">
+      <div class="rh-slot-start">
+        <button
+          type="button"
+          class="wf-btn rh-drawer-btn"
+          data-rh-open
+          aria-label="탐색 드로어 열기"
+          aria-expanded="false"
+        >
+          [=]
+        </button>
+        <div class="rh-cell-box">
+          <span class="wf-tag">BRAND</span>
+          <span class="wf-meta rh-track-label rh-track-three">1fr</span>
+          <span class="wf-meta rh-track-label rh-track-search">auto</span>
+          <span class="wf-meta rh-track-label rh-track-tier">START</span>
+        </div>
+      </div>
+
+      <nav class="rh-slot-center rh-center-nav" aria-label="중앙 탐색 슬롯">
+        <div class="rh-center-group">
+          {NAV_ITEMS.map((item, index) => (
+            <button
+              type="button"
+              class="rh-nav-item"
+              data-rh-nav={String(index)}
+              aria-current={index === 0 ? "true" : "false"}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+        <span class="wf-meta rh-track-label">auto</span>
+      </nav>
+
+      <div class="rh-slot-center rh-center-search" aria-label="중앙 검색 슬롯">
+        <div class="rh-search-box">
+          <span class="wf-tag">SEARCH SLOT</span>
+          <span class="wf-meta">minmax(220px, 480px)</span>
+        </div>
+      </div>
+
+      <div class="rh-slot-end">
+        <span class="wf-meta rh-track-label rh-track-three">1fr</span>
+        <span class="wf-meta rh-track-label rh-track-search">auto</span>
+        <span class="wf-meta rh-track-label rh-track-tier">END</span>
+        <div class="rh-end-slot rh-mobile-search-badge">
+          <span>[S]</span>
+        </div>
+        <div class="rh-end-slot">
+          <span>ACT</span>
+        </div>
+        <div class="rh-end-slot">
+          <span>UTIL</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="rh-row-sub" aria-label="보조 탐색 행">
+      <div class="rh-sub-desktop">
+        <span class="wf-meta rh-sub-tag">SUB NAV · 40px</span>
+        <div class="rh-sub-strip">
+          {SUB_ITEMS.map((item, index) => (
+            <button
+              type="button"
+              class="rh-sub-item"
+              data-rh-sub={String(index)}
+              aria-current={index === 0 ? "true" : "false"}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="rh-sub-mobile" data-rh-mobile-row>
+        {NAV_ITEMS.map((item, index) => (
+          <button
+            type="button"
+            class="rh-mobile-tab"
+            data-rh-nav={String(index)}
+            aria-current={index === 0 ? "true" : "false"}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+    </nav>
+  </header>
+
+  <main class="rh-main" aria-label="배경 본문 맥락 영역">
+    <div class="rh-context-head">
+      <span class="wf-meta">MAIN (CONTEXT · MUTED)</span>
+      <span class="wf-meta" data-rh-status>
+        three-slot · sticky · drawer
+      </span>
+    </div>
+
+    <div class="rh-context-body">
+      {MAIN_BLOCKS.map((block, index) => (
+        <article class="rh-muted-block">
+          <div class="rh-muted-top">
+            <span class="wf-meta">{block}</span>
+            <span class="wf-meta">{`SCROLL ${String(index + 1).padStart(2, "0")}`}</span>
+          </div>
+          <p class="wf-note">
+            이 영역은 헤더 슬롯과 고정 방식을 확인하기 위한 배경 본문입니다. 아래로 스크롤해 상단
+            고정(sticky)과 문서 흐름(static)의 차이를 비교합니다.
+          </p>
+        </article>
+      ))}
+    </div>
+  </main>
+
+  <div class="wf-drawer-backdrop" data-rh-backdrop hidden></div>
+
+  <div
+    class="wf-drawer"
+    data-side="left"
+    data-rh-drawer
+    role="dialog"
+    aria-modal="true"
+    aria-label="모바일 헤더 탐색 드로어"
+    hidden
+  >
+    <div class="wf-drawer-head">
+      <span class="wf-tag">HEADER · DRAWER</span>
+      <button type="button" class="wf-btn" data-rh-close aria-label="드로어 닫기">
+        [x]
+      </button>
+    </div>
+    <div class="wf-drawer-body">
+      <span class="wf-meta rh-drawer-label">PRIMARY NAV</span>
+      {NAV_ITEMS.map((item, index) => (
+        <button
+          type="button"
+          class="wf-slot rh-drawer-item"
+          data-rh-nav={String(index)}
+          aria-current={index === 0 ? "true" : "false"}
+        >
+          <span>{item}</span>
+          <span>SLOT</span>
+        </button>
+      ))}
+      <div class="rh-drawer-divider"></div>
+      <span class="wf-meta rh-drawer-label">SUB NAV (TWO-TIER)</span>
+      {SUB_ITEMS.map((item, index) => (
+        <button
+          type="button"
+          class="wf-slot rh-drawer-item"
+          data-rh-sub={String(index)}
+          aria-current={index === 0 ? "true" : "false"}
+        >
+          <span>{item}</span>
+          <span>SUB</span>
+        </button>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  const ARRANGEMENTS = new Set(["three-slot", "search-center", "two-tier"]);
+  const MOBILES = new Set(["drawer", "two-row"]);
+  const STICKIES = new Set(["sticky", "static"]);
+
+  const root = document.querySelector<HTMLElement>("[data-rh-preview]");
+  if (root) {
+    const statusEl = root.querySelector<HTMLElement>("[data-rh-status]");
+    const openBtn = root.querySelector<HTMLButtonElement>("[data-rh-open]");
+    const drawer = root.querySelector<HTMLElement>("[data-rh-drawer]");
+    const backdrop = root.querySelector<HTMLElement>("[data-rh-backdrop]");
+
+    let activeNav = "0";
+    let activeSub = "0";
+
+    const closeDrawer = () => {
+      if (drawer) drawer.hidden = true;
+      if (backdrop) backdrop.hidden = true;
+      openBtn?.setAttribute("aria-expanded", "false");
+    };
+
+    const openDrawer = () => {
+      if (!drawer || !backdrop || root.dataset.mobile !== "drawer") return;
+      drawer.hidden = false;
+      backdrop.hidden = false;
+      openBtn?.setAttribute("aria-expanded", "true");
+    };
+
+    const syncActive = () => {
+      for (const el of root.querySelectorAll<HTMLElement>("[data-rh-nav]")) {
+        el.setAttribute("aria-current", el.dataset.rhNav === activeNav ? "true" : "false");
+      }
+      for (const el of root.querySelectorAll<HTMLElement>("[data-rh-sub]")) {
+        el.setAttribute("aria-current", el.dataset.rhSub === activeSub ? "true" : "false");
+      }
+    };
+
+    const syncStatus = () => {
+      const arrangement = root.dataset.arrangement ?? "three-slot";
+      const mobile = root.dataset.mobile ?? "drawer";
+      const sticky = root.dataset.sticky ?? "sticky";
+      if (statusEl) {
+        statusEl.textContent = `${arrangement} · ${sticky} · mobile: ${mobile}`;
+      }
+      if (mobile !== "drawer" && drawer && !drawer.hidden) {
+        closeDrawer();
+      }
+    };
+
+    const applyOptions = (options: Record<string, string | undefined>) => {
+      if (options.arrangement && ARRANGEMENTS.has(options.arrangement)) {
+        root.dataset.arrangement = options.arrangement;
+      }
+      if (options.mobile && MOBILES.has(options.mobile)) {
+        root.dataset.mobile = options.mobile;
+      }
+      if (options.sticky && STICKIES.has(options.sticky)) {
+        root.dataset.sticky = options.sticky;
+      }
+      syncStatus();
+    };
+
+    openBtn?.addEventListener("click", openDrawer);
+    backdrop?.addEventListener("click", closeDrawer);
+    for (const btn of root.querySelectorAll<HTMLButtonElement>("[data-rh-close]")) {
+      btn.addEventListener("click", closeDrawer);
+    }
+    for (const btn of root.querySelectorAll<HTMLElement>("[data-rh-nav]")) {
+      btn.addEventListener("click", () => {
+        activeNav = btn.dataset.rhNav ?? "0";
+        syncActive();
+      });
+    }
+    for (const btn of root.querySelectorAll<HTMLElement>("[data-rh-sub]")) {
+      btn.addEventListener("click", () => {
+        activeSub = btn.dataset.rhSub ?? "0";
+        syncActive();
+      });
+    }
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeDrawer();
+    });
+
+    window.addEventListener("hkui:layout-options", (event) => {
+      const options = (event as CustomEvent<{ options?: Record<string, string> }>).detail?.options;
+      if (options) applyOptions(options);
+    });
+
+    const params = new URLSearchParams(location.search);
+    applyOptions({
+      arrangement: params.get("arrangement") ?? undefined,
+      mobile: params.get("mobile") ?? undefined,
+      sticky: params.get("sticky") ?? undefined,
+    });
+    syncActive();
+  }
+</script>
+
+<style>
+  .rh-shell {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- 헤더 기본 (모바일 < 52rem) ---------- */
+  .rh-header {
+    position: relative;
+    z-index: 20;
+    background: var(--wf-bg);
+    border-bottom: 1px solid var(--wf-line-strong);
+  }
+
+  .rh-shell[data-sticky="sticky"] .rh-header {
+    position: sticky;
+    top: 0;
+  }
+
+  .rh-row-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 56px;
+    padding: 0 0.75rem;
+  }
+
+  .rh-slot-start,
+  .rh-slot-end {
+    display: flex;
+    align-items: center;
+    gap: 0.4375rem;
+    min-width: 0;
+  }
+
+  .rh-cell-box {
+    display: flex;
+    align-items: center;
+    gap: 0.4375rem;
+    min-height: 32px;
+    padding: 0 0.5rem;
+    border: 1px dashed var(--wf-line);
+    min-width: 0;
+  }
+
+  .rh-end-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 30px;
+    padding: 0 0.4375rem;
+    border: 1px dashed var(--wf-line-subtle);
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.6875rem;
+    color: var(--wf-muted);
+    white-space: nowrap;
+  }
+
+  .rh-mobile-search-badge {
+    display: none;
+  }
+
+  .rh-shell[data-arrangement="search-center"] .rh-mobile-search-badge {
+    display: inline-flex;
+    border-color: var(--wf-line);
+    color: var(--wf-ink);
+  }
+
+  .rh-slot-center,
+  .rh-track-label,
+  .rh-sub-desktop,
+  .rh-row-sub {
+    display: none;
+  }
+
+  /* 모바일 2줄 분할 모드 */
+  .rh-shell[data-mobile="two-row"] .rh-drawer-btn {
+    display: none;
+  }
+
+  .rh-shell[data-mobile="two-row"] .rh-row-main {
+    min-height: 48px;
+  }
+
+  .rh-shell[data-mobile="two-row"] .rh-row-sub {
+    display: block;
+    border-top: 1px dashed var(--wf-line);
+  }
+
+  .rh-sub-mobile {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(88px, 1fr);
+    min-height: 40px;
+    overflow-x: auto;
+  }
+
+  .rh-mobile-tab {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.5rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--wf-muted);
+    font-family: var(--hkui-sys-font-family-code);
+    font-size: 0.6875rem;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .rh-mobile-tab + .rh-mobile-tab {
+    border-inline-start: 1px dashed var(--wf-line-subtle);
+  }
+
+  .rh-mobile-tab[aria-current="true"] {
+    color: var(--wf-ink);
+    font-weight: 700;
+    border-bottom-color: var(--wf-line-strong);
+  }
+
+  /* ---------- 배경 본문 맥락 (의도적으로 낮춤) ---------- */
+  .rh-main {
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    background-color: var(--wf-bg);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      color-mix(in oklch, var(--wf-ink) 5%, transparent) 0,
+      color-mix(in oklch, var(--wf-ink) 5%, transparent) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+  }
+
+  .rh-context-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    padding: 0.625rem 0.875rem;
+    border-bottom: 1px dashed var(--wf-line-subtle);
+    background: color-mix(in oklch, var(--wf-bg) 82%, transparent);
+  }
+
+  .rh-context-body {
+    display: grid;
+    align-content: start;
+    gap: 0.875rem;
+    padding: 0.875rem;
+  }
+
+  .rh-muted-block {
+    display: grid;
+    align-content: space-between;
+    gap: 0.75rem;
+    min-height: 10.5rem;
+    padding: 0.875rem;
+    border: 1px dashed var(--wf-line-subtle);
+    background: color-mix(in oklch, var(--wf-bg) 70%, transparent);
+  }
+
+  .rh-muted-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  /* ---------- 모바일 드로어 보조 ---------- */
+  .rh-drawer-label {
+    padding: 0.25rem 0.125rem;
+  }
+
+  .rh-drawer-item {
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .rh-drawer-item[aria-current="true"] {
+    border-style: solid;
+    border-color: var(--wf-line-strong);
+    color: var(--wf-ink);
+    font-weight: 700;
+  }
+
+  .rh-drawer-divider {
+    height: 1px;
+    margin-block: 0.375rem;
+    border-top: 1px dashed var(--wf-line);
+  }
+
+  /* ---------- 데스크톱 (>= 52rem) ---------- */
+  @media (min-width: 52rem) {
+    .rh-drawer-btn,
+    .rh-mobile-search-badge,
+    .rh-sub-mobile {
+      display: none !important;
+    }
+
+    .rh-row-main {
+      padding-inline: 0;
+      gap: 0;
+    }
+
+    .rh-slot-start,
+    .rh-slot-end {
+      padding-inline: 0.875rem;
+    }
+
+    .rh-slot-end {
+      justify-content: flex-end;
+    }
+
+    .rh-track-label {
+      display: inline;
+    }
+
+    .rh-track-three,
+    .rh-track-search,
+    .rh-track-tier {
+      display: none;
+    }
+
+    /* 1) three-slot: 1fr / auto / 1fr 정중앙 고정 */
+    .rh-shell[data-arrangement="three-slot"] .rh-row-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: stretch;
+      min-height: 56px;
+    }
+
+    .rh-shell[data-arrangement="three-slot"] .rh-track-three {
+      display: inline;
+    }
+
+    .rh-shell[data-arrangement="three-slot"] .rh-center-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      padding-inline: 0.875rem;
+      border-inline: 1px dashed var(--wf-line);
+    }
+
+    .rh-center-group {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .rh-nav-item {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 0 0.5625rem;
+      border: 1px dashed var(--wf-line-subtle);
+      background: transparent;
+      color: var(--wf-muted);
+      font-family: var(--hkui-sys-font-family-code);
+      font-size: 0.6875rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .rh-nav-item:hover {
+      border-color: var(--wf-line);
+      color: var(--wf-ink);
+    }
+
+    .rh-nav-item[aria-current="true"] {
+      border-style: solid;
+      border-color: var(--wf-line-strong);
+      color: var(--wf-ink);
+      font-weight: 700;
+    }
+
+    /* 2) search-center: auto / minmax(220px, 480px) centered / auto */
+    .rh-shell[data-arrangement="search-center"] .rh-row-main {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: stretch;
+      min-height: 56px;
+    }
+
+    .rh-shell[data-arrangement="search-center"] .rh-track-search {
+      display: inline;
+    }
+
+    .rh-shell[data-arrangement="search-center"] .rh-center-search {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 1rem;
+      border-inline: 1px dashed var(--wf-line);
+      min-width: 0;
+    }
+
+    .rh-search-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: min(100%, 480px);
+      min-width: 220px;
+      min-height: 34px;
+      padding: 0 0.75rem;
+      border: 1px dashed var(--wf-line-strong);
+    }
+
+    /* 3) two-tier: Row 1 (52px) + Row 2 (40px) */
+    .rh-shell[data-arrangement="two-tier"] .rh-row-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 52px;
+    }
+
+    .rh-shell[data-arrangement="two-tier"] .rh-track-tier {
+      display: inline;
+    }
+
+    .rh-shell[data-arrangement="two-tier"] .rh-row-sub {
+      display: block;
+      border-top: 1px dashed var(--wf-line);
+    }
+
+    .rh-shell[data-arrangement="two-tier"] .rh-sub-desktop {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 40px;
+      padding-inline: 0.875rem;
+    }
+
+    .rh-sub-tag {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .rh-sub-strip {
+      display: flex;
+      align-items: stretch;
+      gap: 0.25rem;
+      overflow-x: auto;
+    }
+
+    .rh-sub-item {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 0.625rem;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--wf-muted);
+      font-family: var(--hkui-sys-font-family-code);
+      font-size: 0.6875rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .rh-sub-item:hover {
+      color: var(--wf-ink);
+    }
+
+    .rh-sub-item[aria-current="true"] {
+      color: var(--wf-ink);
+      font-weight: 700;
+      border-bottom-color: var(--wf-line-strong);
+    }
+
+    .rh-shell[data-arrangement="three-slot"] .rh-row-sub,
+    .rh-shell[data-arrangement="search-center"] .rh-row-sub {
+      display: none;
+    }
+  }
+</style>
