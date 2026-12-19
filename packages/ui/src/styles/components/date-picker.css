@@ -145,18 +145,22 @@
     );
   }
 
+  .hkui-date-picker-trigger:focus,
   .hkui-date-picker-trigger:focus-visible {
-    outline: var(--hkui-sys-focus-ring);
-    outline-offset: var(--hkui-sys-focus-ring-offset);
+    outline: none;
   }
 
-  /* 오류 상태는 테두리와 초점 고리를 위험 색으로 바꾼다. 무엇이 틀렸는지는 쓰는 쪽이 글로 함께 알린다. */
+  .hkui-date-picker-trigger:focus:not(:disabled) {
+    border-color: color-mix(in oklab, var(--_border), var(--hkui-sys-color-text-normal) 34%);
+  }
+
+  /* 오류 상태는 테두리를 위험 색으로 바꾸고, 초점 시 한 단계 더 또렷하게 강조한다. */
   .hkui-date-picker-trigger[aria-invalid="true"] {
     --_border: var(--hkui-sys-color-danger-border-loud);
   }
 
-  .hkui-date-picker-trigger[aria-invalid="true"]:focus-visible {
-    outline-color: var(--hkui-sys-color-danger-border-loud);
+  .hkui-date-picker-trigger[aria-invalid="true"]:focus:not(:disabled) {
+    border-color: var(--hkui-sys-color-danger-fill-loud);
   }
 
   .hkui-date-picker-trigger:disabled {
@@ -313,8 +317,9 @@
   }
 
   .hkui-date-picker-nav:focus-visible {
-    outline: var(--hkui-sys-focus-ring);
-    outline-offset: calc(var(--hkui-sys-focus-ring-width) * -1);
+    outline: none;
+    background: var(--hkui-sys-color-neutral-fill-normal);
+    color: var(--hkui-sys-color-text-normal);
   }
 
   .hkui-date-picker-nav:disabled {
@@ -387,9 +392,14 @@
     --_layer: color-mix(in oklch, currentColor var(--hkui-sys-color-mix-active), transparent);
   }
 
+  .hkui-date-picker-day:focus,
   .hkui-date-picker-day:focus-visible {
-    outline: var(--hkui-sys-focus-ring);
-    outline-offset: var(--hkui-sys-focus-ring-offset);
+    outline: none;
+  }
+
+  .hkui-date-picker-day:focus-visible {
+    border-color: var(--hkui-sys-color-neutral-border-normal);
+    --_layer: color-mix(in oklch, currentColor var(--hkui-sys-color-mix-hover), transparent);
   }
 
   .hkui-date-picker-day[data-outside] {
@@ -417,6 +427,12 @@
   @media (forced-colors: active) {
     .hkui-date-picker-trigger {
       border-color: ButtonText;
+    }
+
+    .hkui-date-picker-trigger:focus-visible,
+    .hkui-date-picker-day:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 1px;
     }
 
     .hkui-date-picker-trigger[aria-invalid="true"] {

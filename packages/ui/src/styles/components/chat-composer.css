@@ -86,10 +86,7 @@
   }
 
   .hkui-chat-composer:focus-within:not([data-disabled]) {
-    border-color: var(--hkui-sys-color-neutral-border-normal);
-    box-shadow:
-      0 0 0 1px color-mix(in oklch, var(--hkui-sys-color-focus) 28%, transparent),
-      var(--_shadow);
+    border-color: color-mix(in oklab, var(--_border), var(--hkui-sys-color-text-normal) 30%);
   }
 
   .hkui-chat-composer[data-disabled] {

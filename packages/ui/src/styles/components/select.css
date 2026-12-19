@@ -96,9 +96,13 @@
     );
   }
 
+  .hkui-select:focus,
   .hkui-select:focus-visible {
-    outline: var(--hkui-sys-focus-ring);
-    outline-offset: var(--hkui-sys-focus-ring-offset);
+    outline: none;
+  }
+
+  .hkui-select:focus:not(:disabled) {
+    border-color: color-mix(in oklab, var(--_border), var(--hkui-sys-color-text-normal) 34%);
   }
 
   /* ---------- 스타일 ---------- */
@@ -112,6 +116,10 @@
     border-color: transparent;
   }
 
+  .hkui-select[data-variant="filled"]:focus:not(:disabled) {
+    border-color: var(--hkui-sys-color-surface-border);
+  }
+
   @container style(--hkui-sys-depth: flat) {
     .hkui-select[data-variant="filled"] {
       --_border: var(--hkui-sys-color-surface-border);
@@ -123,7 +131,7 @@
     --_border: transparent;
   }
 
-  .hkui-select[data-variant="plain"]:hover:not(:disabled) {
+  .hkui-select[data-variant="plain"]:is(:hover, :focus):not(:disabled) {
     background-color: var(--hkui-sys-color-neutral-fill-quiet);
     border-color: transparent;
   }
@@ -132,8 +140,8 @@
     --_border: var(--hkui-sys-color-danger-border-loud);
   }
 
-  .hkui-select[aria-invalid="true"]:focus-visible {
-    outline-color: var(--hkui-sys-color-danger-border-loud);
+  .hkui-select[aria-invalid="true"]:focus:not(:disabled) {
+    border-color: var(--hkui-sys-color-danger-fill-loud);
   }
 
   .hkui-select:disabled {
@@ -299,6 +307,11 @@
     .hkui-select {
       --_icon: ButtonText;
       border-color: ButtonText;
+    }
+
+    .hkui-select:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 1px;
     }
 
     .hkui-select[aria-invalid="true"] {

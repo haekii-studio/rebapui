@@ -82,6 +82,10 @@
       display var(--hkui-sys-transition-slow) allow-discrete;
   }
 
+  .hkui-bottom-sheet:focus {
+    outline: none;
+  }
+
   .hkui-bottom-sheet[open] {
     display: flex;
     translate: 0 0;

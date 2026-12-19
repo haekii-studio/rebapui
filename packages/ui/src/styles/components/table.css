@@ -63,9 +63,9 @@
     max-height: min(70dvh, 45rem);
   }
 
+  .hkui-table-scroll:focus,
   .hkui-table-scroll:focus-visible {
-    outline: var(--hkui-sys-focus-ring);
-    outline-offset: var(--hkui-sys-focus-ring-offset);
+    outline: none;
   }
 
   .hkui-table {

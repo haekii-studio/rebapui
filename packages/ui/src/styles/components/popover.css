@@ -59,6 +59,10 @@
       display var(--hkui-sys-transition-normal) allow-discrete;
   }
 
+  .hkui-popover:focus {
+    outline: none;
+  }
+
   .hkui-popover[data-placement="top"] {
     --_enter-x: 0;
     --_enter-y: 0.25rem;

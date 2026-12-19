@@ -86,6 +86,10 @@
     --_from: 100%;
   }
 
+  .hkui-drawer:focus {
+    outline: none;
+  }
+
   .hkui-drawer[open] {
     translate: 0 0;
   }

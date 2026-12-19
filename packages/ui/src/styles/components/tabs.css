@@ -173,10 +173,10 @@
       -0.015em 0 0 currentColor;
   }
 
-  /* 목록이 스크롤 상자라 바깥으로 나간 고리는 잘린다. 탭 안쪽에 그린다. */
+  /* 탭 전환·클릭 시 파란 외곽 고리가 뜨지 않게 두고, 키보드 초점은 고대비 모드에서만 외곽선으로 보강한다. */
+  .hkui-tabs-tab:focus,
   .hkui-tabs-tab:focus-visible {
-    outline: var(--hkui-sys-focus-ring);
-    outline-offset: calc(var(--hkui-sys-focus-ring-width) * -1);
+    outline: none;
   }
 
   .hkui-tabs-panel {
@@ -185,9 +185,9 @@
     border-radius: var(--hkui-sys-radius-s);
   }
 
+  .hkui-tabs-panel:focus,
   .hkui-tabs-panel:focus-visible {
-    outline: var(--hkui-sys-focus-ring);
-    outline-offset: var(--hkui-sys-focus-ring-offset);
+    outline: none;
   }
 
   .hkui-tabs-panel[hidden] {
@@ -311,6 +311,10 @@
 
   /* 강제 색 모드(고대비)에서는 면과 그림자가 사라지므로 고른 탭을 선과 시스템 강조색으로 남긴다. */
   @media (forced-colors: active) {
+    .hkui-tabs-tab:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
     .hkui-tabs:not([data-variant="filled"]) > .hkui-tabs-list {
       border-block-end: 1px solid CanvasText;
     }

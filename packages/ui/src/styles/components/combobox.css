@@ -60,6 +60,10 @@
     border-color: transparent;
   }
 
+  .hkui-combobox[data-variant="filled"] .hkui-combobox-control:focus-within:not([data-disabled]) {
+    border-color: var(--hkui-sys-color-surface-border);
+  }
+
   @container style(--hkui-sys-depth: flat) {
     .hkui-combobox[data-variant="filled"] {
       --_border: var(--hkui-sys-color-surface-border);
@@ -116,8 +120,11 @@
   }
 
   .hkui-combobox-control:focus-within {
-    outline: var(--hkui-sys-focus-ring);
-    outline-offset: var(--hkui-sys-focus-ring-offset);
+    outline: none;
+  }
+
+  .hkui-combobox-control:focus-within:not([data-disabled]) {
+    border-color: color-mix(in oklab, var(--_border), var(--hkui-sys-color-text-normal) 34%);
   }
 
   .hkui-combobox-control[data-disabled] {
@@ -291,6 +298,11 @@
   @media (forced-colors: active) {
     .hkui-combobox-control {
       border-color: ButtonText;
+    }
+
+    .hkui-combobox-control:focus-within {
+      outline: 2px solid Highlight;
+      outline-offset: 1px;
     }
 
     .hkui-combobox-trigger::before {

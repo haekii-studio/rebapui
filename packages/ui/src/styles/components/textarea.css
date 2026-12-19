@@ -73,9 +73,13 @@
     );
   }
 
+  .hkui-textarea:focus,
   .hkui-textarea:focus-visible {
-    outline: var(--hkui-sys-focus-ring);
-    outline-offset: var(--hkui-sys-focus-ring-offset);
+    outline: none;
+  }
+
+  .hkui-textarea:focus:not(:disabled, :read-only) {
+    border-color: color-mix(in oklab, var(--_border), var(--hkui-sys-color-text-normal) 34%);
   }
 
   /* ---------- 크기 조절 ---------- */
@@ -105,6 +109,10 @@
     border-color: transparent;
   }
 
+  .hkui-textarea[data-variant="filled"]:focus:not(:disabled, :read-only) {
+    border-color: var(--hkui-sys-color-surface-border);
+  }
+
   @container style(--hkui-sys-depth: flat) {
     .hkui-textarea[data-variant="filled"] {
       --_border: var(--hkui-sys-color-surface-border);
@@ -118,7 +126,7 @@
     --_padding-x: 0px;
   }
 
-  .hkui-textarea[data-variant="plain"]:hover:not(:disabled, :read-only) {
+  .hkui-textarea[data-variant="plain"]:is(:hover, :focus):not(:disabled, :read-only) {
     border-color: transparent;
   }
 
@@ -128,13 +136,13 @@
     resize: none;
   }
 
-  /* 오류 상태는 테두리와 초점 고리를 위험 색으로 바꾼다. 무엇이 틀렸는지는 쓰는 쪽이 글로 함께 알린다. */
+  /* 오류 상태는 테두리를 위험 색으로 바꾸고, 초점 시 한 단계 더 또렷하게 강조한다. */
   .hkui-textarea[aria-invalid="true"] {
     --_border: var(--hkui-sys-color-danger-border-loud);
   }
 
-  .hkui-textarea[aria-invalid="true"]:focus-visible {
-    outline-color: var(--hkui-sys-color-danger-border-loud);
+  .hkui-textarea[aria-invalid="true"]:focus:not(:disabled, :read-only) {
+    border-color: var(--hkui-sys-color-danger-fill-loud);
   }
 
   .hkui-textarea:disabled {
@@ -181,6 +189,11 @@
   @media (forced-colors: active) {
     .hkui-textarea {
       border-color: ButtonText;
+    }
+
+    .hkui-textarea:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 1px;
     }
 
     .hkui-textarea[aria-invalid="true"] {

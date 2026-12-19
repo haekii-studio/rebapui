@@ -69,6 +69,10 @@
       display var(--hkui-sys-transition-normal) allow-discrete;
   }
 
+  :is(.hkui-modal-dialog, .hkui-alert-dialog):focus {
+    outline: none;
+  }
+
   :is(.hkui-modal-dialog, .hkui-alert-dialog)[open] {
     display: grid;
     opacity: 1;
