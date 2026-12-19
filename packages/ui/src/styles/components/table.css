@@ -32,7 +32,7 @@
  *   data-sticky-header   스크롤할 때 머리 줄을 위에 고정
  *
  * 칸과 행에 주는 속성: 칸(th·td)의 data-align="end"는 끝 정렬과 같은 폭 숫자, "center"는 가운데 정렬이다.
- * 행(tr)의 data-selected나 aria-selected="true"는 고른 행을 강조한다.
+ * 행(tr)의 data-selected나 aria-selected="true"는 고른 행을 강조하고, data-interactive는 행 전체 클릭을 뜻한다.
  *
  * 감싸는 .hkui-table-scroll은 표가 담는 칸보다 넓으면 가로로 스크롤한다. 머리 줄 고정은 가장 가까운 스크롤 상자를
  * 기준으로 하므로, data-sticky-header가 켜진 표를 감싼 상자에는 기본 max-height(min(70dvh, 45rem))를 두어
@@ -69,11 +69,16 @@
   }
 
   .hkui-table {
-    /* 크기가 채우는 자리. */
+    /* 크기가 채우는 자리. 기본(m)도 여유 있는 행 높이를 확보해 캔버스에 바로 올려도 답답하지 않게 둔다. */
     --_font-size: var(--hkui-sys-font-size-s);
-    --_padding-y: var(--hkui-sys-space-xs);
-    --_padding-x: var(--hkui-sys-space-s);
-    --_line: var(--hkui-sys-color-surface-border);
+    --_head-font-size: var(--hkui-sys-font-size-xs);
+    --_padding-y: var(--hkui-sys-space-s);
+    --_padding-x: var(--hkui-sys-space-m);
+    --_head-padding-y: var(--hkui-sys-space-xs);
+    --_head-line: var(--hkui-sys-color-surface-border);
+    --_line: color-mix(in oklch, var(--hkui-sys-color-surface-border) 72%, transparent);
+    --_row-radius: var(--hkui-sys-radius-field);
+    --_row-corner: var(--hkui-sys-corner-field);
 
     width: 100%;
     margin: 0;
@@ -99,9 +104,13 @@
     vertical-align: middle;
   }
 
+  /* 머리 줄은 본문보다 한 단계 작고 가볍게 눌러 데이터 행이 먼저 읽히게 한다. */
   .hkui-table thead th {
+    padding-block: var(--_head-padding-y);
+    border-block-end-color: var(--_head-line);
     color: var(--hkui-sys-color-text-quiet);
-    font-weight: 600;
+    font-size: var(--_head-font-size);
+    font-weight: 500;
     white-space: nowrap;
   }
 
@@ -116,17 +125,53 @@
   }
 
   /* ---------- 행 ---------- */
-  /* 행 바탕(줄무늬·선택)과 호버 덧칠을 따로 두어, 줄무늬 행에 올려도 호버가 바탕을 지우지 않고 덮는다. */
+  /* 행 바탕(줄무늬·선택)은 tr이 갖고, 호버 덧칠은 양 끝 모서리를 둥글게 깎은 칸(th·td) 위에 깔아 둥근 면으로 강조한다. */
   .hkui-table tbody tr {
     --_row-bg: transparent;
     --_layer: transparent;
 
     background-color: var(--_row-bg);
-    background-image: linear-gradient(var(--_layer), var(--_layer));
+  }
+
+  .hkui-table tbody tr > :is(th, td) {
+    background-image: linear-gradient(var(--_layer, transparent), var(--_layer, transparent));
+    transition: border-color var(--hkui-sys-transition-fast) var(--hkui-sys-transition-easing);
+  }
+
+  .hkui-table tbody tr > :first-child {
+    border-start-start-radius: var(--_row-radius);
+    border-end-start-radius: var(--_row-radius);
+    corner-shape: var(--_row-corner);
+  }
+
+  .hkui-table tbody tr > :last-child {
+    border-start-end-radius: var(--_row-radius);
+    border-end-end-radius: var(--_row-radius);
+    corner-shape: var(--_row-corner);
   }
 
   .hkui-table tbody tr:hover {
-    --_layer: color-mix(in oklch, var(--hkui-sys-color-text-normal) 4%, transparent);
+    --_layer: color-mix(in oklch, var(--hkui-sys-color-text-normal) 4.5%, transparent);
+  }
+
+  /* 호버된 행의 위·아래 가로선을 투명하게 감춰 둥근 면이 끊김 없이 이어지게 한다(선 두께는 유지해 흔들리지 않는다). */
+  .hkui-table tbody tr:hover > :is(th, td),
+  .hkui-table tbody tr:has(+ tr:hover) > :is(th, td) {
+    border-block-end-color: transparent;
+  }
+
+  /* 요약 줄이 없으면 마지막 본문 행의 불필요한 끝 가로선을 감춘다. */
+  .hkui-table:not(:has(> tfoot)) tbody tr:last-child > :is(th, td) {
+    border-block-end-color: transparent;
+  }
+
+  .hkui-table tbody tr[data-interactive] {
+    cursor: pointer;
+  }
+
+  .hkui-table tbody tr[data-interactive]:focus-visible {
+    --_layer: color-mix(in oklch, var(--hkui-sys-color-text-normal) 6%, transparent);
+    outline: none;
   }
 
   .hkui-table[data-striped] tbody tr:nth-child(even):not([data-selected], [aria-selected="true"]) {
@@ -221,18 +266,32 @@
     --_font-size: var(--hkui-sys-font-size-xs);
     --_padding-y: var(--hkui-sys-space-2xs);
     --_padding-x: var(--hkui-sys-space-xs);
+    --_head-padding-y: var(--hkui-sys-space-2xs);
+    --_row-radius: var(--hkui-sys-radius-s);
   }
 
   .hkui-table[data-size="l"] {
     --_font-size: var(--hkui-sys-font-size-m);
-    --_padding-y: var(--hkui-sys-space-s);
+    --_padding-y: var(--hkui-sys-space-m);
     --_padding-x: var(--hkui-sys-space-m);
+    --_head-padding-y: var(--hkui-sys-space-s);
   }
 
   /* 강제 색 모드(고대비)는 면 색을 지우므로, 칸 경계는 시스템 글자색으로, 고른 행은 시스템 강조색으로 남긴다. */
   @media (forced-colors: active) {
     .hkui-table {
+      --_head-line: CanvasText;
       --_line: CanvasText;
+    }
+
+    .hkui-table tbody tr:hover > :is(th, td),
+    .hkui-table tbody tr:has(+ tr:hover) > :is(th, td) {
+      border-block-end-color: CanvasText;
+    }
+
+    .hkui-table tbody tr[data-interactive]:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
     }
 
     .hkui-table tbody tr:is([data-selected], [aria-selected="true"]) > * {
