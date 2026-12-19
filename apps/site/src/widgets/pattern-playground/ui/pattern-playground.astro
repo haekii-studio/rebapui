@@ -1,12 +1,11 @@
 ---
 // 전체 화면(100dvh) 패턴 플레이그라운드(ADR 0058).
-// 상단 바에서 패턴·테마·라이트/다크·데스크톱/모바일 뷰포트를 전환하고,
-// 다축 레시피 패턴은 바로 아래 레시피 바에서 구조 × 경계 연출 옵션을 실시간 조합한다.
-// 오른쪽 캔버스에서 독립 iframe 미리보기를 1:1 실제 화면으로 크게 확인하고,
-// 왼쪽 접이식 레일에서 조합 코드와 패턴 가이드를 필요할 때만 펼쳐 본다.
+// 모든 패턴이 동일한 단일 상단 바를 쓰고, 왼쪽 2단 사이드바(1단 패턴 목록 + 2단 옵션·코드·가이드 보조 패널)에서
+// 패턴 전환·레시피 조합·변형 선택·코드·가이드를 다루며, 오른쪽 캔버스에서 독립 iframe 미리보기를 확인한다.
 import type { PatternEntry } from "@/entities/pattern";
 import { COMPONENTS } from "@/shared/config/components";
 import { PATTERN_GROUPS, PATTERNS } from "@/shared/config/patterns";
+import { SITE_SECTIONS } from "@/shared/config/site-nav";
 import { THEME } from "@/shared/config/theme";
 import { BrandFox, CodeBlock, Icon } from "@/shared/ui";
 
@@ -51,62 +50,44 @@ const usedComponents = entry.components.flatMap((slug) => {
   class="playground"
   data-pattern-playground
   data-viewport="desktop"
-  data-panel="closed"
+  data-menu="closed"
+  data-inspector="open"
+  data-current-slug={entry.slug}
   data-preview-base={entry.previewHref}
   data-initial-scene={firstScene.id}
   data-initial-recipe={JSON.stringify(initialRecipe)}
 >
   <header class="pg-bar">
     <div class="pg-bar-start">
-      <a class="pg-brand" href="/patterns/overview/" title="패턴 목록으로 돌아가기">
-        <BrandFox size="header" idPrefix="pg-fox" />
-        <Icon name="arrow-left" size={15} />
-        <span>패턴</span>
-      </a>
-
-      <select class="hkui-select pg-select" data-size="s" aria-label="패턴 선택" data-pg-pattern>
-        {PATTERN_OPTIONS.map(({ group, items }) => (
-          <optgroup label={group.labelKo}>
-            {items.map((item) => (
-              <option value={item.href} selected={item.slug === entry.slug}>
-                {item.label}
-              </option>
-            ))}
-          </optgroup>
-        ))}
-      </select>
-
-      <select
-        class="hkui-select pg-select pg-theme-select"
-        data-size="s"
-        aria-label="테마 선택"
-        data-pg-theme
-      >
-        {THEME.options.map((option) => (
-          <option value={option.value}>{option.label}</option>
-        ))}
-      </select>
-    </div>
-
-    <div class="pg-bar-center">
       <button
         type="button"
-        class="hkui-button pg-icon-btn"
+        class="hkui-button pg-icon-btn pg-menu-toggle"
         data-variant="plain"
         data-size="s"
         data-icon-only
-        data-pg-scheme
-        aria-label="컬러 스킴 전환"
-        title="라이트 · 다크 전환"
+        data-pg-menu-toggle
+        aria-expanded="false"
+        aria-label="패턴 목록 열기"
+        title="패턴 목록"
       >
-        <span class="scheme-icon-light" aria-hidden="true">
-          <Icon name="sun" />
-        </span>
-        <span class="scheme-icon-dark" aria-hidden="true">
-          <Icon name="moon" />
-        </span>
+        <Icon name="menu" />
       </button>
 
+      <a class="pg-brand" href="/" aria-label="Haekii UI 첫 화면">
+        <BrandFox size="header" idPrefix="pg-fox" />
+        <span class="pg-brand-name">Haekii UI</span>
+      </a>
+
+      <nav class="pg-site-nav" aria-label="주요">
+        {SITE_SECTIONS.map((item) => (
+          <a href={item.href} aria-current={item.label === "Patterns" ? "true" : undefined}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+
+    <div class="pg-bar-center">
       <div class="vp-switch" role="group" aria-label="화면 크기">
         <button
           type="button"
@@ -129,6 +110,51 @@ const usedComponents = entry.components.flatMap((slug) => {
           <span class="vp-label">모바일</span>
         </button>
       </div>
+    </div>
+
+    <div class="pg-bar-end">
+      <button
+        type="button"
+        class="hkui-button pg-inspector-btn"
+        data-variant="plain"
+        data-size="s"
+        data-pg-inspector-toggle
+        aria-pressed="true"
+        aria-label="옵션 패널 닫기"
+        title="옵션 패널 열기 · 닫기"
+      >
+        <Icon name="sliders" />
+        <span class="opt-btn-label">옵션</span>
+      </button>
+
+      <select
+        class="hkui-select pg-select pg-theme-select"
+        data-size="s"
+        aria-label="테마 선택"
+        data-pg-theme
+      >
+        {THEME.options.map((option) => (
+          <option value={option.value}>{option.label}</option>
+        ))}
+      </select>
+
+      <button
+        type="button"
+        class="hkui-button pg-icon-btn"
+        data-variant="plain"
+        data-size="s"
+        data-icon-only
+        data-pg-scheme
+        aria-label="컬러 스킴 전환"
+        title="라이트 · 다크 전환"
+      >
+        <span class="scheme-icon-light" aria-hidden="true">
+          <Icon name="sun" />
+        </span>
+        <span class="scheme-icon-dark" aria-hidden="true">
+          <Icon name="moon" />
+        </span>
+      </button>
 
       <button
         type="button"
@@ -158,116 +184,177 @@ const usedComponents = entry.components.flatMap((slug) => {
         <Icon name="external-link" />
       </a>
     </div>
-
-    {recipeControls.length === 0 && (
-      <div class="pg-bar-end" role="tablist" aria-label="패턴 장면">
-        {entry.scenes.map((scene, index) => (
-          <button
-            type="button"
-            role="tab"
-            class="scene-pill"
-            data-pg-scene={scene.id}
-            data-scene-summary={scene.summary}
-            aria-selected={index === 0 ? "true" : "false"}
-          >
-            {scene.label}
-          </button>
-        ))}
-      </div>
-    )}
   </header>
 
-  {recipeControls.length > 0 && (
-    <div class="pg-recipe-bar" role="region" aria-label="레시피 조합 옵션">
-      {recipeControls.map((control) => (
-        <div
-          class="recipe-group"
-          data-recipe-group={control.id}
-          data-when-control={control.when?.control}
-          data-when-values={control.when?.values.join(",")}
-        >
-          <span class="recipe-label">{control.label}</span>
-          <div class="recipe-pills" role="group" aria-label={control.label}>
-            {control.options.map((opt) => (
-              <button
-                type="button"
-                class="recipe-pill"
-                data-pg-recipe-control={control.id}
-                data-pg-recipe-value={opt.value}
-                aria-pressed={opt.value === control.default ? "true" : "false"}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  )}
-
   <div class="pg-workspace">
-    <!-- 아스트릭스형 왼쪽 세로 아이콘 레일: 필요할 때만 코드/가이드 패널을 열고 닫는다 -->
-    <aside class="pg-rail" aria-label="보조 패널">
-      <button
-        type="button"
-        class="rail-btn"
-        data-pg-panel-btn="code"
-        aria-pressed="false"
-        aria-label="조합 코드 열기"
-        title="조합 코드"
-      >
-        <Icon name="code" size={18} />
-      </button>
-      <button
-        type="button"
-        class="rail-btn"
-        data-pg-panel-btn="guide"
-        aria-pressed="false"
-        aria-label="패턴 가이드 열기"
-        title="패턴 가이드"
-      >
-        <Icon name="book" size={18} />
-      </button>
-    </aside>
-
-    <!-- 접이식 왼쪽 패널 (코드 / 가이드) -->
-    <aside class="pg-drawer" data-pg-drawer aria-label="패턴 상세 패널">
-      <div class="drawer-header">
-        <div class="drawer-tabs" role="tablist" aria-label="패널 종류">
-          <button
-            type="button"
-            role="tab"
-            class="drawer-tab"
-            data-pg-panel-tab="code"
-            aria-selected="true"
-          >
-            코드
-          </button>
-          <button
-            type="button"
-            role="tab"
-            class="drawer-tab"
-            data-pg-panel-tab="guide"
-            aria-selected="false"
-          >
-            가이드
-          </button>
-        </div>
+    <!-- 1단: 패턴 목록 사이드바 -->
+    <aside class="pg-menu" data-pg-menu aria-label="패턴 목록">
+      <div class="menu-head">
+        <h2>패턴</h2>
         <button
           type="button"
-          class="hkui-button"
+          class="hkui-button menu-close"
           data-variant="plain"
           data-size="xs"
           data-icon-only
-          data-pg-panel-close
-          aria-label="패널 닫기"
+          data-pg-menu-close
+          aria-label="패턴 목록 닫기"
         >
           <Icon name="close" />
         </button>
       </div>
 
-      <div class="drawer-body">
-        <div class="pane-code" data-pg-pane="code">
+      <nav class="hkui-sidebar-navigation pg-menu-nav" aria-label="패턴 분류">
+        <div class="hkui-sidebar-navigation-body">
+          {PATTERN_OPTIONS.map(({ group, items }, index) => {
+            const headingId = `pg-pattern-group-${index}`;
+            return (
+              <section class="hkui-sidebar-navigation-group" aria-labelledby={headingId}>
+                <h3 id={headingId} class="hkui-sidebar-navigation-heading">
+                  {group.labelKo}
+                </h3>
+                <ul class="hkui-sidebar-navigation-list">
+                  {items.map((item) => (
+                    <li>
+                      <a
+                        class="hkui-sidebar-navigation-item pg-menu-item"
+                        href={item.href}
+                        data-pg-menu-slug={item.slug}
+                        aria-current={item.slug === entry.slug ? "page" : undefined}
+                      >
+                        <span class="hkui-sidebar-navigation-label">{item.label}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
+        </div>
+      </nav>
+    </aside>
+
+    <!-- 2단: 보조 사이드바 (옵션 / 코드 / 가이드) -->
+    <aside class="pg-inspector" data-pg-inspector aria-label="패턴 옵션 및 정보">
+      <div class="inspector-head">
+        <div class="inspector-title-row">
+          <h2>{entry.label}</h2>
+          <button
+            type="button"
+            class="hkui-button"
+            data-variant="plain"
+            data-size="xs"
+            data-icon-only
+            data-pg-inspector-close
+            aria-label="보조 패널 닫기"
+          >
+            <Icon name="close" />
+          </button>
+        </div>
+
+        <div class="inspector-tabs" role="tablist" aria-label="패턴 정보 탭">
+          <button
+            type="button"
+            role="tab"
+            class="inspector-tab"
+            data-pg-tab="options"
+            aria-selected="true"
+          >
+            <Icon name="sliders" size={14} />
+            <span>옵션</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="inspector-tab"
+            data-pg-tab="code"
+            aria-selected="false"
+          >
+            <Icon name="code" size={14} />
+            <span>코드</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="inspector-tab"
+            data-pg-tab="guide"
+            aria-selected="false"
+          >
+            <Icon name="book" size={14} />
+            <span>가이드</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="inspector-body">
+        <div class="pane-options" data-pg-pane="options">
+          <p class="opt-summary">{entry.summary}</p>
+
+          {recipeControls.length > 0 ? (
+            <>
+              <div class="opt-groups">
+                {recipeControls.map((control) => (
+                  <section
+                    class="opt-group"
+                    data-recipe-group={control.id}
+                    data-when-control={control.when?.control}
+                    data-when-values={control.when?.values.join(",")}
+                  >
+                    <h3 class="opt-group-title">{control.label}</h3>
+                    <div class="opt-choices" role="group" aria-label={control.label}>
+                      {control.options.map((opt) => (
+                        <button
+                          type="button"
+                          class="opt-choice"
+                          data-pg-recipe-control={control.id}
+                          data-pg-recipe-value={opt.value}
+                          aria-pressed={opt.value === control.default ? "true" : "false"}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </section>
+                ))}
+              </div>
+
+              <div class="opt-reset-row">
+                <button
+                  type="button"
+                  class="hkui-button"
+                  data-variant="outlined"
+                  data-size="s"
+                  data-pg-recipe-reset
+                >
+                  <Icon name="refresh" size={14} />
+                  기본값으로 초기화
+                </button>
+              </div>
+            </>
+          ) : (
+            <section class="opt-group">
+              <h3 class="opt-group-title">변형</h3>
+              <div class="opt-choices" role="group" aria-label="변형">
+                {entry.scenes.map((scene, index) => (
+                  <button
+                    type="button"
+                    class="opt-choice"
+                    data-pg-scene={scene.id}
+                    data-scene-summary={scene.summary}
+                    aria-pressed={index === 0 ? "true" : "false"}
+                  >
+                    {scene.label}
+                  </button>
+                ))}
+              </div>
+              <p class="scene-note" data-pg-scene-note>
+                {firstScene.summary}
+              </p>
+            </section>
+          )}
+        </div>
+
+        <div class="pane-code" data-pg-pane="code" hidden>
           <div class="impl-bar">
             <hkui-tabs variant="plain" size="s" label="코드 구현 선택" data-pg-impl-tabs value="wc">
               {IMPLS.map((impl) => (
@@ -288,9 +375,6 @@ const usedComponents = entry.components.flatMap((slug) => {
           <section class="guide-block">
             <h1>{entry.name}</h1>
             <p class="guide-lead">{entry.summary}</p>
-            <p class="scene-note" data-pg-scene-note>
-              {firstScene.summary}
-            </p>
           </section>
 
           <section class="guide-block">
@@ -375,6 +459,9 @@ const usedComponents = entry.components.flatMap((slug) => {
       </div>
     </aside>
 
+    <!-- 중간·좁은 화면 오버레이 바깥 클릭 영역 -->
+    <div class="pg-backdrop" data-pg-backdrop aria-hidden="true"></div>
+
     <!-- 오른쪽 전체 높이 실시간 프리뷰 캔버스 -->
     <main class="pg-stage" aria-label={`${entry.label} 실시간 미리보기`}>
       <div class="pg-frame-shell">
@@ -390,9 +477,8 @@ const usedComponents = entry.components.flatMap((slug) => {
 </div>
 
 <script>
-  import { navigate } from "astro:transitions/client";
-
   type TabsEl = HTMLElement & { value?: string };
+  type InspectorTab = "options" | "code" | "guide";
 
   const IMPL_KEY = "hkui-site-impl";
   const THEME_KEY = "hkui-site-theme";
@@ -425,22 +511,29 @@ const usedComponents = entry.components.flatMap((slug) => {
     controller = new AbortController();
     const { signal } = controller;
 
+    const overlayMq = matchMedia("(max-width: 63.99rem)");
+    const mobileMq = matchMedia("(max-width: 47.99rem)");
+    const currentSlug = root.dataset.currentSlug ?? "";
     const previewBase = root.dataset.previewBase ?? "";
-    const iframe = root.querySelector<HTMLIFrameElement>("[data-pg-iframe]")!;
-    const patternSelect = root.querySelector<HTMLSelectElement>("[data-pg-pattern]")!;
-    const themeSelect = root.querySelector<HTMLSelectElement>("[data-pg-theme]")!;
-    const schemeBtn = root.querySelector<HTMLButtonElement>("[data-pg-scheme]")!;
-    const reloadBtn = root.querySelector<HTMLButtonElement>("[data-pg-reload]")!;
-    const standaloneLink = root.querySelector<HTMLAnchorElement>("[data-pg-standalone]")!;
+    const iframe = root.querySelector<HTMLIFrameElement>("[data-pg-iframe]");
+    const themeSelect = root.querySelector<HTMLSelectElement>("[data-pg-theme]");
+    const schemeBtn = root.querySelector<HTMLButtonElement>("[data-pg-scheme]");
+    const reloadBtn = root.querySelector<HTMLButtonElement>("[data-pg-reload]");
+    const standaloneLink = root.querySelector<HTMLAnchorElement>("[data-pg-standalone]");
+    const menuToggle = root.querySelector<HTMLButtonElement>("[data-pg-menu-toggle]");
+    const menuClose = root.querySelector<HTMLButtonElement>("[data-pg-menu-close]");
+    const menuLinks = [...root.querySelectorAll<HTMLAnchorElement>("[data-pg-menu-slug]")];
+    const inspectorToggle = root.querySelector<HTMLButtonElement>("[data-pg-inspector-toggle]");
+    const inspectorClose = root.querySelector<HTMLButtonElement>("[data-pg-inspector-close]");
+    const backdrop = root.querySelector<HTMLElement>("[data-pg-backdrop]");
+    const tabButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-pg-tab]")];
+    const panes = [...root.querySelectorAll<HTMLElement>("[data-pg-pane]")];
     const sceneButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-pg-scene]")];
+    const sceneNote = root.querySelector<HTMLElement>("[data-pg-scene-note]");
     const recipeGroups = [...root.querySelectorAll<HTMLElement>("[data-recipe-group]")];
     const recipeButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-pg-recipe-control]")];
+    const recipeResetBtn = root.querySelector<HTMLButtonElement>("[data-pg-recipe-reset]");
     const vpButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-pg-vp]")];
-    const railButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-pg-panel-btn]")];
-    const drawerTabs = [...root.querySelectorAll<HTMLButtonElement>("[data-pg-panel-tab]")];
-    const panelClose = root.querySelector<HTMLButtonElement>("[data-pg-panel-close]")!;
-    const panes = [...root.querySelectorAll<HTMLElement>("[data-pg-pane]")];
-    const sceneNote = root.querySelector<HTMLElement>("[data-pg-scene-note]");
     const implTabs = root.querySelector<TabsEl>("[data-pg-impl-tabs]");
     const codeSlots = [...root.querySelectorAll<HTMLElement>("[data-pg-code]")];
 
@@ -476,12 +569,12 @@ const usedComponents = entry.components.flatMap((slug) => {
     };
 
     const syncStandaloneHref = () => {
-      standaloneLink.href = previewUrl();
+      if (standaloneLink) standaloneLink.href = previewUrl();
     };
 
     const postToPreview = () => {
       syncStandaloneHref();
-      iframe.contentWindow?.postMessage(
+      iframe?.contentWindow?.postMessage(
         {
           type: "hkui-pattern-preview",
           theme: state.theme,
@@ -494,22 +587,33 @@ const usedComponents = entry.components.flatMap((slug) => {
 
     const syncSchemeUi = () => {
       root.dataset.previewScheme = state.scheme;
-      schemeBtn.setAttribute(
+      schemeBtn?.setAttribute(
         "aria-label",
         state.scheme === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환",
       );
     };
 
-    const setPanel = (panel: "closed" | "code" | "guide") => {
-      root.dataset.panel = panel;
-      for (const btn of railButtons) {
-        btn.setAttribute("aria-pressed", String(btn.dataset.pgPanelBtn === panel));
-      }
-      for (const tab of drawerTabs) {
-        tab.setAttribute("aria-selected", String(tab.dataset.pgPanelTab === panel));
+    const setMenu = (mode: "open" | "closed") => {
+      root.dataset.menu = mode;
+      menuToggle?.setAttribute("aria-expanded", String(mode === "open"));
+      menuToggle?.setAttribute("aria-label", mode === "open" ? "패턴 목록 닫기" : "패턴 목록 열기");
+    };
+
+    const setInspector = (mode: "open" | "closed") => {
+      root.dataset.inspector = mode;
+      inspectorToggle?.setAttribute("aria-pressed", String(mode === "open"));
+      inspectorToggle?.setAttribute(
+        "aria-label",
+        mode === "open" ? "옵션 패널 닫기" : "옵션 패널 열기",
+      );
+    };
+
+    const setTab = (tab: InspectorTab) => {
+      for (const btn of tabButtons) {
+        btn.setAttribute("aria-selected", String(btn.dataset.pgTab === tab));
       }
       for (const pane of panes) {
-        pane.hidden = pane.dataset.pgPane !== panel;
+        pane.hidden = pane.dataset.pgPane !== tab;
       }
     };
 
@@ -520,25 +624,19 @@ const usedComponents = entry.components.flatMap((slug) => {
       }
     };
 
-    // 초기 상태 반영
-    themeSelect.value = state.theme;
+    // 초기 상태 반영 (< 64rem에서는 프리뷰를 가리지 않도록 보조 패널을 닫아 둔다)
+    if (themeSelect) themeSelect.value = state.theme;
     syncSchemeUi();
     syncImpl(currentImpl());
     syncRecipeConditions();
     syncStandaloneHref();
-    iframe.addEventListener("load", postToPreview, { signal });
-
-    // 패턴 전환
-    patternSelect.addEventListener(
-      "change",
-      () => {
-        if (patternSelect.value) navigate(patternSelect.value);
-      },
-      { signal },
-    );
+    setTab("options");
+    setMenu("closed");
+    setInspector(overlayMq.matches ? "closed" : "open");
+    iframe?.addEventListener("load", postToPreview, { signal });
 
     // 테마 전환 (플레이그라운드와 사이트 루트·미리보기 동시 반영)
-    themeSelect.addEventListener(
+    themeSelect?.addEventListener(
       "change",
       () => {
         state.theme = themeSelect.value;
@@ -556,7 +654,7 @@ const usedComponents = entry.components.flatMap((slug) => {
     );
 
     // 라이트/다크 전환
-    schemeBtn.addEventListener(
+    schemeBtn?.addEventListener(
       "click",
       () => {
         state.scheme = state.scheme === "dark" ? "light" : "dark";
@@ -595,7 +693,7 @@ const usedComponents = entry.components.flatMap((slug) => {
           const scene = btn.dataset.pgScene ?? "";
           state.scene = scene;
           for (const other of sceneButtons) {
-            other.setAttribute("aria-selected", String(other.dataset.pgScene === scene));
+            other.setAttribute("aria-pressed", String(other.dataset.pgScene === scene));
           }
           if (sceneNote && btn.dataset.sceneSummary) {
             sceneNote.textContent = btn.dataset.sceneSummary;
@@ -627,37 +725,112 @@ const usedComponents = entry.components.flatMap((slug) => {
       );
     }
 
-    // 미리보기 초기화 (iframe 새로고침)
-    reloadBtn.addEventListener(
+    // 레시피 기본값 초기화
+    recipeResetBtn?.addEventListener(
       "click",
       () => {
-        iframe.src = previewUrl();
+        state.recipe = { ...initialRecipe };
+        for (const btn of recipeButtons) {
+          const id = btn.dataset.pgRecipeControl ?? "";
+          const value = btn.dataset.pgRecipeValue ?? "";
+          btn.setAttribute("aria-pressed", String(state.recipe[id] === value));
+        }
+        syncRecipeConditions();
+        postToPreview();
       },
       { signal },
     );
 
-    // 왼쪽 레일 · 패널 열기/닫기
-    for (const btn of railButtons) {
+    // 미리보기 초기화 (iframe 새로고침)
+    reloadBtn?.addEventListener(
+      "click",
+      () => {
+        if (iframe) iframe.src = previewUrl();
+      },
+      { signal },
+    );
+
+    // 1단 패턴 목록 열기/닫기
+    menuToggle?.addEventListener(
+      "click",
+      () => {
+        const next = root.dataset.menu === "open" ? "closed" : "open";
+        if (next === "open" && mobileMq.matches) setInspector("closed");
+        setMenu(next);
+      },
+      { signal },
+    );
+    menuClose?.addEventListener("click", () => setMenu("closed"), { signal });
+
+    // 현재 선택된 패턴을 다시 누르면 리로드 대신 보조 패널을 열거나 토글한다.
+    for (const link of menuLinks) {
+      link.addEventListener(
+        "click",
+        (event) => {
+          if (link.dataset.pgMenuSlug !== currentSlug) return;
+          event.preventDefault();
+          if (mobileMq.matches) {
+            setMenu("closed");
+            setTab("options");
+            setInspector("open");
+            return;
+          }
+          if (root.dataset.inspector === "open") {
+            setInspector("closed");
+          } else {
+            setTab("options");
+            setInspector("open");
+          }
+        },
+        { signal },
+      );
+    }
+
+    // 2단 보조 패널 열기/닫기 및 탭 전환
+    inspectorToggle?.addEventListener(
+      "click",
+      () => {
+        const next = root.dataset.inspector === "open" ? "closed" : "open";
+        if (next === "open" && mobileMq.matches) setMenu("closed");
+        setInspector(next);
+      },
+      { signal },
+    );
+    inspectorClose?.addEventListener("click", () => setInspector("closed"), { signal });
+
+    for (const btn of tabButtons) {
       btn.addEventListener(
         "click",
         () => {
-          const target = btn.dataset.pgPanelBtn as "code" | "guide";
-          setPanel(root.dataset.panel === target ? "closed" : target);
+          const target = btn.dataset.pgTab as InspectorTab;
+          setTab(target);
         },
         { signal },
       );
     }
-    for (const tab of drawerTabs) {
-      tab.addEventListener(
-        "click",
-        () => {
-          const target = tab.dataset.pgPanelTab as "code" | "guide";
-          setPanel(target);
-        },
-        { signal },
-      );
-    }
-    panelClose.addEventListener("click", () => setPanel("closed"), { signal });
+
+    // 오버레이 바깥 클릭 · Escape 닫기
+    backdrop?.addEventListener(
+      "click",
+      () => {
+        if (mobileMq.matches) setMenu("closed");
+        if (overlayMq.matches) setInspector("closed");
+      },
+      { signal },
+    );
+
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.key !== "Escape") return;
+        if (mobileMq.matches && root.dataset.menu === "open") {
+          setMenu("closed");
+        } else if (overlayMq.matches && root.dataset.inspector === "open") {
+          setInspector("closed");
+        }
+      },
+      { signal },
+    );
 
     // 코드 탭 구현 전환
     implTabs?.addEventListener(
@@ -700,11 +873,10 @@ const usedComponents = entry.components.flatMap((slug) => {
     color: var(--hkui-sys-color-text-normal);
   }
 
-  /* ---------- 상단 플레이그라운드 툴바 ---------- */
+  /* ---------- 단일 상단 플레이그라운드 툴바 ---------- */
   .pg-bar {
     flex: none;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem 0.75rem;
@@ -725,15 +897,22 @@ const usedComponents = entry.components.flatMap((slug) => {
     min-width: 0;
   }
 
+  .pg-menu-toggle {
+    display: none;
+  }
+
   .pg-brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.375rem;
+    gap: 0.4375rem;
     padding: 0.25rem 0.5rem 0.25rem 0.25rem;
     border-radius: var(--hkui-sys-radius-m);
     color: var(--hkui-sys-color-text-normal);
-    font-size: 0.875rem;
+    font-family: var(--site-font-brand);
+    font-size: 1rem;
     font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1;
     text-decoration: none;
     white-space: nowrap;
   }
@@ -742,14 +921,56 @@ const usedComponents = entry.components.flatMap((slug) => {
     background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 6%, transparent);
   }
 
-  .pg-select {
-    width: auto;
-    max-width: 13rem;
+  .pg-site-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+    margin-inline-start: 0.25rem;
+    padding-inline-start: 0.5rem;
+    border-inline-start: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
   }
 
-  .pg-icon-btn :global(svg) {
+  .pg-site-nav a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3125rem 0.625rem;
+    border-radius: var(--hkui-sys-radius-m);
+    corner-shape: var(--hkui-sys-corner-box);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--hkui-sys-color-text-quiet);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .pg-site-nav a:hover {
+    background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 5%, transparent);
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .pg-site-nav a[aria-current="true"] {
+    color: var(--hkui-sys-color-text-normal);
+    font-weight: 600;
+  }
+
+  .pg-select {
+    width: auto;
+    max-width: 11rem;
+  }
+
+  .pg-icon-btn :global(svg),
+  .pg-inspector-btn :global(svg) {
     width: 1rem;
     height: 1rem;
+  }
+
+  .pg-inspector-btn[aria-pressed="true"] {
+    background: var(--hkui-sys-color-brand-fill-quiet);
+    color: var(--hkui-sys-color-brand-on-quiet);
   }
 
   .playground[data-preview-scheme="dark"] .scheme-icon-dark,
@@ -800,126 +1021,7 @@ const usedComponents = entry.components.flatMap((slug) => {
     box-shadow: var(--hkui-sys-shadow-s);
   }
 
-  .pg-bar-end {
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .pg-bar-end::-webkit-scrollbar {
-    display: none;
-  }
-
-  .scene-pill {
-    appearance: none;
-    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) transparent;
-    border-radius: var(--hkui-sys-radius-pill);
-    background: transparent;
-    color: var(--hkui-sys-color-text-quiet);
-    font: inherit;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    padding: 0.25rem 0.6875rem;
-    cursor: pointer;
-    white-space: nowrap;
-    transition:
-      background-color 140ms ease,
-      color 140ms ease,
-      border-color 140ms ease;
-  }
-
-  .scene-pill:hover {
-    color: var(--hkui-sys-color-text-normal);
-  }
-
-  .scene-pill[aria-selected="true"] {
-    border-color: var(--hkui-sys-color-brand-border-normal);
-    background: var(--hkui-sys-color-brand-fill-quiet);
-    color: var(--hkui-sys-color-brand-on-quiet);
-    font-weight: 600;
-  }
-
-  /* ---------- 다축 레시피 조합 바 ---------- */
-  .pg-recipe-bar {
-    flex: none;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem 1.125rem;
-    padding: 0.4375rem 0.875rem;
-    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-    background: var(--hkui-sys-color-surface-raised);
-    overflow-x: auto;
-    scrollbar-width: none;
-    z-index: 19;
-  }
-
-  .pg-recipe-bar::-webkit-scrollbar {
-    display: none;
-  }
-
-  .recipe-group {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4375rem;
-    flex: none;
-  }
-
-  .recipe-group[hidden] {
-    display: none;
-  }
-
-  .recipe-group + .recipe-group:not([hidden]) {
-    padding-inline-start: 1rem;
-    border-inline-start: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-  }
-
-  .recipe-label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--hkui-sys-color-text-quiet);
-    white-space: nowrap;
-  }
-
-  .recipe-pills {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    padding: 2px;
-    border-radius: var(--hkui-sys-radius-field);
-    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-    background: var(--hkui-sys-color-surface-lowered);
-  }
-
-  .recipe-pill {
-    appearance: none;
-    border: 0;
-    border-radius: calc(var(--hkui-sys-radius-field) - 2px);
-    background: transparent;
-    color: var(--hkui-sys-color-text-quiet);
-    font: inherit;
-    font-size: 0.75rem;
-    font-weight: 500;
-    padding: 0.1875rem 0.5625rem;
-    cursor: pointer;
-    white-space: nowrap;
-    transition:
-      background-color 140ms ease,
-      color 140ms ease;
-  }
-
-  .recipe-pill:hover {
-    color: var(--hkui-sys-color-text-normal);
-  }
-
-  .recipe-pill[aria-pressed="true"] {
-    background: var(--hkui-sys-color-brand-fill-quiet);
-    color: var(--hkui-sys-color-brand-on-quiet);
-    font-weight: 600;
-  }
-
-  /* ---------- 작업 공간: 왼쪽 레일 + 접이식 패널 + 오른쪽 전체 프리뷰 ---------- */
+  /* ---------- 작업 공간: 1단 패턴 목록 + 2단 보조 패널 + 오른쪽 프리뷰 무대 ---------- */
   .pg-workspace {
     flex: 1 1 auto;
     display: flex;
@@ -928,125 +1030,274 @@ const usedComponents = entry.components.flatMap((slug) => {
     position: relative;
   }
 
-  .pg-rail {
-    flex: 0 0 3rem;
+  /* 1단: 패턴 목록 사이드바 */
+  .pg-menu {
+    flex: 0 0 12.5rem;
+    width: 12.5rem;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 0;
+    border-inline-end: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    background: var(--hkui-sys-color-surface-default);
+    z-index: 17;
+  }
+
+  .menu-head {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 0.375rem;
-    padding: 0.625rem 0.375rem;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+  }
+
+  .menu-head h2 {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  .menu-close {
+    display: none;
+  }
+
+  .pg-menu-nav {
+    min-height: 0;
+    padding: 0.625rem 0.5rem;
+  }
+
+  /* 2단: 보조 사이드바 (옵션 / 코드 / 가이드) */
+  .pg-inspector {
+    flex: 0 0 19rem;
+    width: 19rem;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 0;
     border-inline-end: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
       var(--hkui-sys-color-surface-border);
     background: var(--hkui-sys-color-surface-default);
     z-index: 15;
   }
 
-  .rail-btn {
-    appearance: none;
-    display: grid;
-    place-items: center;
-    width: 2.125rem;
-    height: 2.125rem;
-    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style) transparent;
-    border-radius: var(--hkui-sys-radius-m);
-    background: transparent;
-    color: var(--hkui-sys-color-text-quiet);
-    cursor: pointer;
-    transition:
-      background-color 140ms ease,
-      color 140ms ease,
-      border-color 140ms ease;
-  }
-
-  .rail-btn:hover {
-    background: color-mix(in oklch, var(--hkui-sys-color-text-normal) 6%, transparent);
-    color: var(--hkui-sys-color-text-normal);
-  }
-
-  .rail-btn[aria-pressed="true"] {
-    border-color: var(--hkui-sys-color-brand-border-normal);
-    background: var(--hkui-sys-color-brand-fill-quiet);
-    color: var(--hkui-sys-color-brand-on-quiet);
-  }
-
-  /* 접이식 왼쪽 패널 */
-  .pg-drawer {
-    flex: 0 0 26rem;
-    width: 26rem;
-    max-width: calc(100vw - 3rem);
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    border-inline-end: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
-      var(--hkui-sys-color-surface-border);
-    background: var(--hkui-sys-color-surface-default);
-    min-height: 0;
-    z-index: 14;
-  }
-
-  .playground[data-panel="closed"] .pg-drawer {
+  .playground[data-inspector="closed"] .pg-inspector {
     display: none;
   }
 
-  .drawer-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.5rem 0.75rem;
+  .inspector-head {
+    display: grid;
     border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
       var(--hkui-sys-color-surface-border);
   }
 
-  .drawer-tabs {
+  .inspector-title-row {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem 0.375rem;
   }
 
-  .drawer-tab {
+  .inspector-title-row h2 {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .inspector-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-inline: 0.5rem;
+  }
+
+  .inspector-tab {
     appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3125rem;
+    padding: 0.5rem 0.25rem;
     border: 0;
-    border-radius: var(--hkui-sys-radius-m);
     background: transparent;
     color: var(--hkui-sys-color-text-quiet);
     font: inherit;
     font-size: 0.8125rem;
     font-weight: 500;
-    padding: 0.3125rem 0.625rem;
     cursor: pointer;
+    box-shadow: inset 0 -2px 0 transparent;
+    transition:
+      color 140ms ease,
+      box-shadow 140ms ease;
   }
 
-  .drawer-tab[aria-selected="true"] {
+  .inspector-tab:hover {
+    color: var(--hkui-sys-color-text-normal);
+  }
+
+  .inspector-tab[aria-selected="true"] {
+    color: var(--hkui-sys-color-text-normal);
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 var(--hkui-sys-color-brand-border-normal);
+  }
+
+  .inspector-tab:focus-visible,
+  .opt-choice:focus-visible,
+  .pg-site-nav a:focus-visible,
+  .vp-btn:focus-visible {
+    outline: var(--hkui-sys-focus-ring);
+    outline-offset: -2px;
+  }
+
+  .inspector-body {
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 1rem;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .pane-options[hidden],
+  .pane-code[hidden],
+  .pane-guide[hidden],
+  .code-slot[hidden],
+  .opt-group[hidden] {
+    display: none;
+  }
+
+  /* ---------- 옵션 패널 ---------- */
+  .pane-options {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+    min-width: 0;
+  }
+
+  .opt-summary {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .opt-groups {
+    display: grid;
+    gap: 1.125rem;
+    min-width: 0;
+  }
+
+  .opt-group {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  /* Customize 편집기와 같은 구획 제목: 이름 + 우측으로 이어지는 1px 선 */
+  .opt-group-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--hkui-sys-color-text-quiet);
+  }
+
+  .opt-group-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--hkui-sys-color-surface-border);
+  }
+
+  .opt-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .opt-choice {
+    appearance: none;
+    flex: 1 1 auto;
+    min-width: calc(50% - 0.1875rem);
+    min-height: 2rem;
+    padding: 0.375rem 0.625rem;
+    border: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
+    border-radius: var(--hkui-sys-radius-field);
+    corner-shape: var(--hkui-sys-corner-field);
+    background: var(--hkui-sys-color-surface-lowered);
+    color: var(--hkui-sys-color-text-normal);
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .opt-choice:hover {
+    background: var(--hkui-sys-color-neutral-fill-quiet);
+  }
+
+  .opt-choice[aria-pressed="true"] {
+    border-color: var(--hkui-sys-color-brand-border-normal);
     background: var(--hkui-sys-color-brand-fill-quiet);
     color: var(--hkui-sys-color-brand-on-quiet);
     font-weight: 600;
   }
 
-  .drawer-body {
-    overflow-y: auto;
-    padding: 1rem;
-    min-height: 0;
+  .opt-reset-row {
+    display: flex;
+    padding-top: 0.25rem;
+    border-top: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
+      var(--hkui-sys-color-surface-border);
   }
 
-  .pane-code[hidden],
-  .pane-guide[hidden],
-  .code-slot[hidden] {
-    display: none;
+  .opt-reset-row .hkui-button {
+    width: 100%;
+    justify-content: center;
   }
 
+  .opt-reset-row :global(svg) {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  /* ---------- 코드 패널 ---------- */
   .pane-code {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .code-slot {
+    min-width: 0;
   }
 
   .impl-bar {
+    min-width: 0;
     border-bottom: var(--hkui-sys-border-width-s) var(--hkui-sys-border-style)
       var(--hkui-sys-color-surface-border);
   }
 
+  /* ---------- 가이드 패널 ---------- */
   .pane-guide {
     display: grid;
     gap: 1.5rem;
     align-content: start;
+    min-width: 0;
   }
 
   .guide-block {
@@ -1056,14 +1307,14 @@ const usedComponents = entry.components.flatMap((slug) => {
 
   .guide-block h1 {
     margin: 0;
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     font-weight: 700;
     line-height: 1.3;
   }
 
   .guide-block h2 {
     margin: 0;
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     font-weight: 600;
   }
 
@@ -1076,18 +1327,19 @@ const usedComponents = entry.components.flatMap((slug) => {
 
   .guide-lead {
     margin: 0;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     line-height: 1.6;
     color: var(--hkui-sys-color-text-quiet);
   }
 
   .scene-note {
-    margin: 0;
+    margin: 0.25rem 0 0;
     padding: 0.625rem 0.75rem;
     border-radius: var(--hkui-sys-radius-m);
     background: var(--hkui-sys-color-surface-lowered);
     font-size: 0.8125rem;
     line-height: 1.55;
+    color: var(--hkui-sys-color-text-quiet);
   }
 
   .rule-list {
@@ -1180,6 +1432,14 @@ const usedComponents = entry.components.flatMap((slug) => {
     gap: 0.375rem;
   }
 
+  .pg-backdrop {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: var(--hkui-sys-color-overlay-modal);
+    z-index: 14;
+  }
+
   /* ---------- 오른쪽 빗금 프리뷰 무대: 제어 패널과 여백을 둔 박스 프레임 ↔ 모바일 390px 프레임 ---------- */
   .pg-stage {
     flex: 1 1 auto;
@@ -1232,27 +1492,96 @@ const usedComponents = entry.components.flatMap((slug) => {
     background: var(--hkui-sys-color-surface-default);
   }
 
-  @media (max-width: 60rem) {
-    .pg-drawer {
+  /* ---------- 중간 화면 (< 64rem): 사이트 탐색 숨김 · 보조 패널 오버레이 ---------- */
+  @media (max-width: 63.99rem) {
+    .pg-site-nav {
+      display: none;
+    }
+
+    .pg-inspector {
       position: absolute;
       inset-block: 0;
-      inset-inline-start: 3rem;
+      inset-inline-start: 12.5rem;
+      max-width: calc(100% - 12.5rem);
+      z-index: 16;
       box-shadow: var(--hkui-sys-shadow-l);
     }
 
+    .playground[data-inspector="open"] .pg-backdrop {
+      display: block;
+    }
+  }
+
+  /* ---------- 좁은 화면 (< 48rem): 1단 목록도 오버레이 전환 ---------- */
+  @media (max-width: 47.99rem) {
+    .pg-bar {
+      padding-inline: 0.5rem;
+      gap: 0.375rem;
+    }
+
+    .pg-bar-start,
+    .pg-bar-end {
+      gap: 0.25rem;
+    }
+
+    .pg-menu-toggle,
+    .menu-close {
+      display: inline-flex;
+    }
+
     .vp-label,
-    .pg-theme-select {
+    .pg-theme-select,
+    .opt-btn-label {
       display: none;
+    }
+
+    .pg-menu {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      max-width: min(17rem, 85vw);
+      z-index: 18;
+      box-shadow: var(--hkui-sys-shadow-l);
+    }
+
+    .playground[data-menu="closed"] .pg-menu {
+      display: none;
+    }
+
+    .pg-inspector {
+      inset-inline-start: 0;
+      width: min(20.5rem, 92vw);
+      max-width: 100%;
+      z-index: 18;
+    }
+
+    .pg-backdrop {
+      z-index: 15;
+    }
+
+    .playground[data-menu="open"] .pg-backdrop {
+      display: block;
+    }
+  }
+
+  @media (width >= 72rem) {
+    .pg-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+
+    .pg-bar-end {
+      justify-content: flex-end;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .pg-stage,
     .pg-frame-shell,
+    .pg-site-nav a,
     .vp-btn,
-    .scene-pill,
-    .recipe-pill,
-    .rail-btn {
+    .inspector-tab,
+    .opt-choice {
       transition: none;
     }
   }

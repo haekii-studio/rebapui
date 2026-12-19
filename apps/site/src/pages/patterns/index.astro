@@ -1,6 +1,8 @@
 ---
-// 패턴 갈래의 첫 주소. 사이드바 첫 문서인 개요로 보낸다.
-const href = "/patterns/overview/";
+// 패턴 갈래의 첫 주소. 첫 패턴 플레이그라운드로 보낸다.
+import { PATTERNS } from "@/shared/config/patterns";
+
+const href = PATTERNS[0].href;
 ---
 
 <!doctype html>
@@ -10,11 +12,11 @@ const href = "/patterns/overview/";
     <meta name="robots" content="noindex" />
     <link rel="canonical" href={href} />
     <meta http-equiv="refresh" content={`0; url=${href}`} />
-    <title>패턴 개요로 이동</title>
+    <title>패턴 플레이그라운드로 이동</title>
   </head>
   <body>
     <p>
-      <a href={href}>패턴 개요로 이동합니다.</a>
+      <a href={href}>패턴 플레이그라운드로 이동합니다.</a>
     </p>
   </body>
 </html>
