@@ -67,4 +67,12 @@ describe("TextField", () => {
     expect(container.querySelector(".hkui-text-field-control")).toBeNull();
     expect(container.firstElementChild!.localName).toBe("input");
   });
+
+  it("plain 스타일은 테두리와 배경을 투명하게 두고 접근성 위반이 없다", async () => {
+    const { container } = await render(<TextField variant="plain" aria-label="문서 제목" />);
+    const input = container.querySelector("input")!;
+    expect(input.dataset.variant).toBe("plain");
+    expect(getComputedStyle(input).backgroundColor).toBe("rgba(0, 0, 0, 0)");
+    expect((await axe.run(container)).violations).toEqual([]);
+  });
 });

@@ -10,7 +10,7 @@
  *   </select>
  *
  * 속성
- *   data-variant  outlined(기본) · filled   스타일
+ *   data-variant  outlined(기본) · filled · plain   스타일
  *   data-size     xs · s · m(기본) · l · xl
  *   :disabled     비활성
  *   [aria-invalid="true"]  오류 상태
@@ -51,7 +51,9 @@
     font: inherit;
     font-size: max(var(--hkui-sys-font-size-input-min), var(--_font-size));
     cursor: pointer;
-    transition: border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+    transition:
+      background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
+      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
 
     /* 브라우저 기본 화살표를 지우고, 글자색으로 그린 꺾쇠를 오른쪽에 둔다(그림 파일 없이 색이 테마를 따른다). */
     appearance: none;
@@ -86,7 +88,28 @@
   /* ---------- 스타일 ---------- */
   .hkui-select[data-variant="filled"] {
     --_bg: var(--hkui-sys-color-neutral-fill-quiet);
-    --_border: var(--hkui-sys-color-surface-border);
+    --_border: transparent;
+  }
+
+  .hkui-select[data-variant="filled"]:hover:not(:disabled) {
+    background-color: var(--hkui-sys-color-neutral-fill-normal);
+    border-color: transparent;
+  }
+
+  @container style(--hkui-sys-depth: flat) {
+    .hkui-select[data-variant="filled"] {
+      --_border: var(--hkui-sys-color-surface-border);
+    }
+  }
+
+  .hkui-select[data-variant="plain"] {
+    --_bg: transparent;
+    --_border: transparent;
+  }
+
+  .hkui-select[data-variant="plain"]:hover:not(:disabled) {
+    background-color: var(--hkui-sys-color-neutral-fill-quiet);
+    border-color: transparent;
   }
 
   .hkui-select[aria-invalid="true"] {

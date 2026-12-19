@@ -9,7 +9,7 @@
  *   <textarea class="hkui-textarea" data-resize="auto" aria-label="회의 메모"></textarea>
  *
  * 속성
- *   data-variant  outlined(기본) · filled   스타일
+ *   data-variant  outlined(기본) · filled · plain   스타일
  *   data-size     xs · s · m(기본) · l · xl
  *   data-resize   vertical(기본) · none · auto   크기 조절. auto는 내용에 맞춰 높이가 늘어난다
  *   :disabled     비활성
@@ -56,7 +56,9 @@
     font-size: max(var(--hkui-sys-font-size-input-min), var(--_font-size));
     line-height: 1.5;
     resize: vertical;
-    transition: border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
+    transition:
+      background-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing),
+      border-color var(--hkui-sys-transition-normal) var(--hkui-sys-transition-easing);
   }
 
   .hkui-textarea::placeholder {
@@ -92,10 +94,32 @@
     }
   }
 
-  /* ---------- 스타일: filled도 연한 구분선을 남겨 채움 카드 안에서 사라지지 않게 한다 ---------- */
+  /* ---------- 스타일: filled는 평소 테두리 없이 연한 면으로 구분해 폼 밀도를 낮춘다 ---------- */
   .hkui-textarea[data-variant="filled"] {
     --_bg: var(--hkui-sys-color-neutral-fill-quiet);
-    --_border: var(--hkui-sys-color-surface-border);
+    --_border: transparent;
+  }
+
+  .hkui-textarea[data-variant="filled"]:hover:not(:disabled, :read-only) {
+    background-color: var(--hkui-sys-color-neutral-fill-normal);
+    border-color: transparent;
+  }
+
+  @container style(--hkui-sys-depth: flat) {
+    .hkui-textarea[data-variant="filled"] {
+      --_border: var(--hkui-sys-color-surface-border);
+    }
+  }
+
+  /* ---------- 스타일: plain은 테두리와 배경 없이 본문 작성 영역으로 녹아든다 ---------- */
+  .hkui-textarea[data-variant="plain"] {
+    --_bg: transparent;
+    --_border: transparent;
+    --_padding-x: 0px;
+  }
+
+  .hkui-textarea[data-variant="plain"]:hover:not(:disabled, :read-only) {
+    border-color: transparent;
   }
 
   /* 읽기 전용은 고칠 수 없음을 한 단계 들어간 면으로 알린다. 글은 그대로 읽고 고를 수 있다. */

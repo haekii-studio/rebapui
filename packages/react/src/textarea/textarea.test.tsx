@@ -41,4 +41,12 @@ describe("Textarea", () => {
     expect(textarea.hasAttribute("aria-invalid")).toBe(false);
     expect((await axe.run(container)).violations).toEqual([]);
   });
+
+  it("plain 스타일은 배경 없이 투명하게 그려진다", async () => {
+    const { container } = await render(<Textarea variant="plain" aria-label="본문" />);
+    const textarea = container.querySelector("textarea")!;
+    expect(textarea.dataset.variant).toBe("plain");
+    expect(getComputedStyle(textarea).backgroundColor).toBe("rgba(0, 0, 0, 0)");
+    expect((await axe.run(container)).violations).toEqual([]);
+  });
 });
