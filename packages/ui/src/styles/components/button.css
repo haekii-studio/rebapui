@@ -95,6 +95,10 @@
     outline-offset: var(--hkui-sys-focus-ring-offset);
   }
 
+  :is(.hkui-button, hkui-button)[hidden] {
+    display: none;
+  }
+
   .hkui-button svg {
     flex: none;
     width: calc(var(--_icon) * var(--hkui-sys-scale-field));
